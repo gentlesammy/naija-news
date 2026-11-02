@@ -1,0 +1,75 @@
+# NaijaNews — convenience wrappers around docker compose.
+#
+# Windows users without GNU Make: see AGENTS.md for equivalent commands.
+# Docker Compose is the primary execution interface; Make is optional.
+
+COMPOSE := docker compose
+
+# ── Stack lifecycle ──────────────────────────────────────────────────────────
+.PHONY: up down logs migrate
+
+up:
+	$(COMPOSE) up --build -d
+
+down:
+	$(COMPOSE) down
+
+logs:
+	$(COMPOSE) logs -f api worker beat
+
+migrate:
+	$(COMPOSE) run --rm api flask --app wsgi db upgrade
+
+# ── Backend quality ──────────────────────────────────────────────────────────
+.PHONY: test-backend lint-backend audit-backend
+
+test-backend:
+	$(COMPOSE) run --rm api pytest
+
+lint-backend:
+	$(COMPOSE) run --rm api sh -c "ruff check . && ruff format --check . && python -m mypy app && lint-imports"
+
+audit-backend:
+	$(COMPOSE) run --rm api sh -c "pip-audit && bandit -r app -q"
+
+# ── Frontend quality ─────────────────────────────────────────────────────────
+# Frontend checks run against the pnpm workspace in frontend/.
+.PHONY: lint-frontend typecheck-frontend format-frontend test-frontend build-frontend audit-frontend e2e
+
+lint-frontend:
+	pnpm --dir frontend lint
+
+typecheck-frontend:
+	pnpm --dir frontend typecheck
+
+format-frontend:
+	pnpm --dir frontend format:check
+
+test-frontend:
+	pnpm --dir frontend test
+
+build-frontend:
+	pnpm --dir frontend build
+
+audit-frontend:
+	pnpm --dir frontend audit --audit-level high
+
+e2e:
+	pnpm --dir frontend exec playwright test
+
+# ── Contract ─────────────────────────────────────────────────────────────────
+.PHONY: openapi types
+
+# The tools-profile service has a writable docs mount only for this export.
+openapi:
+	$(COMPOSE) build api
+	$(COMPOSE) run --rm --no-deps openapi-export
+
+# Regenerate the checked-in TypeScript contract from the public OpenAPI spec.
+types:
+	pnpm --dir frontend types
+
+# ── Local CI aggregate; Git history scan runs in GitHub Actions ─────────────
+.PHONY: ci
+
+ci: lint-backend test-backend audit-backend lint-frontend typecheck-frontend format-frontend test-frontend build-frontend audit-frontend

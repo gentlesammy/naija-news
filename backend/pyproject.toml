@@ -1,0 +1,181 @@
+[build-system]
+# Build-time only: editable installation makes both pytest entry points reliable.
+requires = ["setuptools==80.9.0"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["app", "app.*"]
+
+[tool.setuptools]
+py-modules = ["wsgi", "celery_app"]
+
+[tool.setuptools.package-data]
+app = ["py.typed"]
+
+[project]
+name = "naijanews-backend"
+version = "0.1.0"
+description = "NaijaNews Flask REST API and background workers"
+requires-python = ">=3.12"
+# Exact pins: reproducible builds. Dependabot (Milestone 2) proposes upgrades.
+dependencies = [
+    "flask==3.1.3",
+    "flask-smorest==0.47.0",
+    "marshmallow==4.3.1",
+    "flask-sqlalchemy==3.1.1",
+    "sqlalchemy==2.1.6",
+    "flask-migrate==4.1.0",
+    "psycopg[binary]==3.3.6",
+    "celery[redis]==5.6.3",
+    # kombu 5.6 caps redis below 6.5; bump together with celery/kombu.
+    "redis==6.4.0",
+    "python-dotenv==1.2.4",
+    "flask-cors==6.0.5",
+    "gunicorn==26.2.0",
+]
+
+[dependency-groups]
+dev = [
+    "pytest==9.2.0",
+    "pytest-cov==7.1.0",
+    "ruff==0.17.3",
+    "mypy==2.4.0",
+    "import-linter==2.15",
+    "pip-audit==2.10.1",
+    "bandit==1.9.4",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra --strict-markers"
+markers = [
+    "integration: needs real PostgreSQL and Redis (set TEST_DATABASE_URL / TEST_REDIS_URL)",
+]
+filterwarnings = ["error::DeprecationWarning:app.*"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+extend-exclude = ["migrations"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "S", "SIM", "RUF"]
+ignore = []
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101"] # assert is how pytest works
+"app/config.py" = ["RUF012"] # Flask config classes are read via from_object(), never mutated
+
+# ── mypy ─────────────────────────────────────────────────────────────────────
+# Target: strict on app/. Third-party overrides below are justified because
+# these libraries do not ship py.typed markers or complete stubs. Each
+# override is scoped to the specific library and documented.
+[tool.mypy]
+python_version = "3.12"
+strict = true
+warn_return_any = true
+warn_unused_configs = true
+show_error_codes = true
+
+# -- Per-module overrides for untyped third-party libraries -------------------
+# celery: no py.typed marker; its decorators and base classes are untyped.
+[[tool.mypy.overrides]]
+module = "celery.*"
+ignore_missing_imports = true
+disallow_subclassing_any = false
+disallow_untyped_decorators = false
+
+# flask_smorest: no py.typed marker; decorators (@blp.route, @blp.response,
+# @blp.arguments, @blp.alt_response) and the Api class are untyped.
+[[tool.mypy.overrides]]
+module = "flask_smorest.*"
+ignore_missing_imports = true
+disallow_subclassing_any = false
+disallow_untyped_decorators = false
+
+# flask_cors: no py.typed marker.
+[[tool.mypy.overrides]]
+module = "flask_cors.*"
+ignore_missing_imports = true
+
+# flask_migrate: no py.typed marker.
+[[tool.mypy.overrides]]
+module = "flask_migrate.*"
+ignore_missing_imports = true
+
+# -- Per-file overrides for our modules that use untyped third-party bases ----
+# extensions.py: subclasses flask_smorest.Api and celery.Task (both untyped).
+[[tool.mypy.overrides]]
+module = "app.extensions"
+disallow_subclassing_any = false
+
+# core/beat.py: subclasses celery.beat.PersistentScheduler (untyped).
+# PersistentScheduler.tick() returns Any; our override returns float.
+[[tool.mypy.overrides]]
+module = "app.core.beat"
+disallow_subclassing_any = false
+warn_return_any = false
+
+# api/v1/health.py: flask_smorest decorators (@blp.route, @blp.response,
+# @blp.alt_response) are untyped and make decorated functions untyped.
+[[tool.mypy.overrides]]
+module = "app.api.v1.health"
+disallow_untyped_decorators = false
+
+# tasks/health.py: celery @shared_task decorator is untyped.
+[[tool.mypy.overrides]]
+module = "app.tasks.health"
+disallow_untyped_decorators = false
+
+# ── import-linter ────────────────────────────────────────────────────────────
+# Contracts enforce the backend layering rules from architecture.md §5.
+# See AGENTS.md "Architecture rules" for the full description.
+
+[tool.importlinter]
+root_packages = ["app"]
+
+# Contract 1: api/ may import services/, schemas/, errors, extensions.
+# It must NEVER import models/, ingestion/, or tasks/.
+[[tool.importlinter.contracts]]
+name = "api must not import models, ingestion, or tasks"
+type = "forbidden"
+source_modules = ["app.api"]
+forbidden_modules = ["app.models", "app.ingestion", "app.tasks"]
+
+# Contract 2: services/ must not import api/ or tasks/.
+[[tool.importlinter.contracts]]
+name = "services must not import api or tasks"
+type = "forbidden"
+source_modules = ["app.services"]
+forbidden_modules = ["app.api", "app.tasks"]
+
+# Contract 3: ingestion/ may import services/ and core/.
+# It must NEVER import api/ or tasks/.
+[[tool.importlinter.contracts]]
+name = "ingestion must not import api or tasks"
+type = "forbidden"
+source_modules = ["app.ingestion"]
+forbidden_modules = ["app.api", "app.tasks"]
+
+# Contract 4: tasks/ contains no logic: it calls ingestion/ and services/.
+# It must NEVER import api/.
+[[tool.importlinter.contracts]]
+name = "tasks must not import api"
+type = "forbidden"
+source_modules = ["app.tasks"]
+forbidden_modules = ["app.api"]
+
+# Contract 5: models/ imports only extensions (for db) and other models.
+# It must NEVER import services/, api/, ingestion/, tasks/, or schemas/.
+[[tool.importlinter.contracts]]
+name = "models must not import services, api, ingestion, tasks, or schemas"
+type = "forbidden"
+source_modules = ["app.models"]
+forbidden_modules = ["app.services", "app.api", "app.ingestion", "app.tasks", "app.schemas"]
+
+# Contract 6: core/ imports nothing from the other app layers.
+[[tool.importlinter.contracts]]
+name = "core must not import any app layer"
+type = "forbidden"
+source_modules = ["app.core"]
+forbidden_modules = ["app.models", "app.services", "app.api", "app.ingestion", "app.tasks", "app.schemas"]

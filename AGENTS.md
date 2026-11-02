@@ -1,0 +1,212 @@
+# AGENTS.md
+
+Conventions for anyone (human or AI agent) working in this repository. Read [architecture.md](architecture.md) first. If this file and the architecture disagree, stop and ask.
+
+> Status (2026-10-29): Milestone 1 is complete. Milestone 2 steps 1-7 are implemented and locally verified; the first hosted CI run and optimized image rebuild remain to be confirmed. See [milestone2_plan.md](milestone2_plan.md).
+
+## Current milestone checkpoint
+
+- Both milestones belong to architecture.md **Phase 0: Foundations**. Milestone 2 is not Phase 2 (ingestion).
+- **Step 1 — Backend tooling additions (complete):** the four new dev tools, strict mypy configuration, six import-linter contracts, and `backend/app/py.typed` are present. A built wheel contains the marker; host Ruff, format, mypy, and import checks pass, and Python 3.12 Docker mypy passes.
+- **Step 2 — Makefile (complete):** all required targets exist. OpenAPI export has a dedicated Compose service with a writable docs mount; ordinary services keep their read-only docs mount. Frontend targets and `types` now have their implementations.
+- **Steps 3-5 - Implemented:** the Next.js health shell, generated API types, frontend Compose service, and pre-commit hooks are present. Frontend lint, typecheck, formatting, tests, and production build pass. Full pre-commit hook execution awaits a Git checkout.
+- **Steps 6-7 - Implemented locally:** GitHub Actions now checks both backend Python versions, frontend quality/build/audit, contract artifacts, and Git history with Gitleaks. Local source checks, tests, audits, integration, and contract regeneration pass. A hosted run requires a Git checkout; the optimized image rebuild requires a responsive Docker daemon.
+- [milestone2_plan.md](milestone2_plan.md) tracks the implementation sequence. The next external checkpoint is the first GitHub Actions run. `docs/milestone-1-review.md` is historical evidence from before Milestone 2 began.
+
+## Project at a glance
+
+- `backend/`: **Flask** REST API (final decision, see `docs/adr/0001-flask-backend.md`; do not introduce FastAPI or other ASGI frameworks). Flask-Smorest + Marshmallow for the API and OpenAPI, Flask-SQLAlchemy + Flask-Migrate on PostgreSQL 16, Celery + Redis for background jobs.
+- `frontend/`: Next.js App Router, TypeScript strict, Tailwind. It is a pure API client.
+- `infra/`: Postgres init exists; nginx, Terraform for AWS (EC2, S3, CloudFront), deploy and backup scripts are planned. `docs/`: ADR 0001 and the generated public OpenAPI spec exist; the admin spec is planned.
+- Target production architecture: one AWS EC2 instance with Docker Compose, with images served from S3 via CloudFront. Deployment and image storage are not implemented yet.
+- A future React Native app will consume the same API. Never build frontend-only shortcuts into the backend.
+
+## Architecture rules (local import checks and CI workflow configured)
+
+Backend layout (architecture.md §5): `app/models/`, `app/schemas/`, `app/services/`, `app/api/v1/`, `app/ingestion/`, `app/tasks/`, `app/core/`, plus `app/extensions.py`, `app/config.py`, and `app/errors.py`. A domain gets the same file name in each layer (`models/articles.py`, `services/articles.py`, …).
+
+1. Routes (`app/api/v1/*`) are Flask-Smorest Blueprints and stay thin: `@blp.arguments(Schema)` → call one service function → `@blp.response(Schema)`. No queries, no commits, no business logic.
+2. `api/` imports `services/`, `schemas/`, `errors`, `extensions`. Never `models/`, `ingestion/`, or `tasks/`.
+3. `services/` holds business logic and Flask-SQLAlchemy queries, and owns transactions (`db.session.commit()`). There is no repository layer.
+4. `models/` holds tables and relationships only. Every model is imported in `models/__init__.py` so Flask-Migrate sees it.
+5. `tasks/` holds thin Celery wrappers only (`@shared_task`). Logic lives in `ingestion/` or `services/` as plain functions. Tasks run inside a Flask app context automatically.
+6. The ingestion pipeline has **seven fixed stages** (architecture.md §7): fetch approved source → parse → normalise and validate → check existing → categorise and tag → save and update story cluster → invalidate cache and refresh. Every stage is a separate, separately tested function. Do not merge stages or skip one for a "fast path".
+7. New source types are new adapters in `ingestion/sources/` implementing `SourceAdapter`. Stages 3–7 must not branch on `source_type`.
+8. Cache invalidation only happens through `core/cache.invalidate_after_commit(...)`. Never bump versions or call revalidation before the transaction commits.
+9. `core/` must not import from `models/`, `services/`, `ingestion/`, `tasks/`, or `api/`.
+10. A significant design change needs an ADR in `docs/adr/NNNN-title.md`.
+
+## Coding conventions
+
+### Python
+- Python 3.12, full type hints, strict mypy on `app/` configured in `backend/pyproject.toml`. Run `python -m mypy app`; documented third-party overrides apply. Current verification is recorded in architecture.md §15.
+- Formatting and linting: `ruff format` + `ruff check`. Line length 100.
+- Flask-SQLAlchemy with SQLAlchemy 2.x style: `db.Model` with `Mapped[]` columns, `db.session.execute(db.select(...))`. No legacy `Model.query`.
+- Validation and serialisation go through Marshmallow schemas in `app/schemas/`. Never hand-parse `request.json` in a route.
+- Names: modules `snake_case`, classes `PascalCase`, constants `UPPER_SNAKE`.
+- Raise `AppError` subclasses from `app/errors.py` (`NotFound`, `ValidationFailed`, `Conflict`, …). They become problem+json. Never return error tuples from services. Use `flask_smorest.abort` only for HTTP-only concerns in routes.
+- No `print`. Use `logging.getLogger(__name__)`. Logs are JSON with a request ID (`app/logging_config.py`).
+- Config comes only from `app/config.py` (env vars, `.env` loaded by python-dotenv in development). Read settings with `current_app.config[...]`. Never read `os.environ` elsewhere.
+- Extensions are created once in `app/extensions.py` and initialised in `create_app()`. Never create a second `SQLAlchemy()`, `Api()`, or `Celery()` instance.
+
+### TypeScript / Next.js
+- `strict: true`. No `any` without an inline justification comment.
+- Server Components by default. Add `"use client"` only for interactivity.
+- All API access goes through `src/lib/api/client.ts`, which uses types generated from OpenAPI. Never hand-write API types.
+- Never use `dangerouslySetInnerHTML`. Article text is plain text.
+- Outbound article links: `target="_blank" rel="noopener noreferrer"`.
+- Accessibility: semantic HTML, visible focus, labelled controls, AA contrast.
+
+### Database and migrations
+- Every schema change ships as an Alembic migration with a working `downgrade`.
+- Review autogenerated migrations by hand. Never edit a migration that has already been merged.
+- Timestamps are `timestamptz` in UTC. Convert to WAT only in the UI.
+- Tests run against real PostgreSQL. Do not add SQLite shims.
+
+### API
+- Breaking changes require `/api/v2`. Within v1 only additive changes are allowed.
+- Responses, including health probes: `{ "data": ..., "meta": {...} }`. Health success metadata is `{}`. Readiness failures use HTTP 503 `application/problem+json` with numeric `status`, `code="service_unavailable"`, and per-dependency `checks` (architecture.md §10).
+- List endpoints use cursor pagination, with a maximum `limit` of 100.
+- After changing any schema or route, regenerate and commit the available contract artifacts. Currently run `python export_openapi.py` from `backend/` on the host to regenerate `docs/openapi/v1.json`. `make openapi` now regenerates the public spec through the tools-profile `openapi-export` service. `make types` runs `openapi-typescript` against the public spec and refreshes the checked-in frontend types. The admin API remains planned.
+
+## Security rules (non-negotiable)
+
+- All outbound HTTP from ingestion goes through `app/core/security.py`, which provides the SSRF guard. Never call `httpx` directly elsewhere.
+- Feed content is stored as plain text (sanitised with nh3). URLs must be http(s).
+- Never commit secrets. Add new env vars to `.env.example` with a placeholder value.
+- No raw SQL string building. Use bound parameters only.
+- New dependencies: pin versions in the lockfile, prefer well-maintained packages, and note the reason in the PR.
+- Tests must never make real network calls. Use `respx` and the fixtures in `backend/tests/fixtures/feeds/`.
+- Every admin route lives under the `admin` blueprint (session + CSRF checks) and **must** declare `@requires("<permission>")`. The app refuses to start otherwise. When adding a route, add it to the route × role matrix test. Never register admin routes elsewhere.
+- Owner-level actions (removal execution, blocklist, publisher disable, admin management) also require `@requires_step_up`.
+- Never weaken a security default (TOTP, lockout, session lifetimes, CSRF, step-up, audit database grants) without an ADR and explicit approval.
+- Destructive or bulk admin operations run as `admin_jobs`: bounded, idempotent, with progress reporting. Never loop over thousands of rows inside a request.
+- Keyword rules and mappings are plain strings. Never evaluate admin-supplied regex, templates, or code.
+- Admin free-text fields (reasons, notes) are plain text. Never render them as HTML.
+- Operational settings belong in database tables editable from the dashboard, not in code or env, unless they are security- or quality-gated (e.g. clustering thresholds).
+- Every admin mutation calls `audit.record(...)` inside the same transaction.
+- Publishers and feeds are soft-deleted (`is_active = false`) from the dashboard. Hard delete is CLI-only.
+- Storage: `app/services/storage.py` is the single abstraction for all application S3 operations. No other module may call `boto3` or the S3 API directly. Keep its interface modular and provider-independent where practical (`put`, `delete`, `public_url`), with provider-specific details confined to storage backends. This is a future design boundary for Phase 6; S3 integration is outside both foundation milestones.
+- Images: media business logic lives in `app/services/media.py` and calls `services/storage.py` for storage operations. Never serve or return publisher-origin image URLs. Never accept SVG. Always re-encode.
+- There is no endpoint that fetches an arbitrary URL on request, except the admin-only, rate-limited `feeds/test` dry run.
+- Only `approved` sources are ever scheduled. Article links must match the publisher's `allowed_domains`. Rejected entries go to `rejected_items`, never silently dropped.
+- The revalidation webhook must stay HMAC-signed and internal-only (`/internal/*` is denied at nginx).
+- Clustering thresholds may only change if the labelled precision/recall test still passes.
+- AWS: no static access keys anywhere. Use the instance IAM role. All infrastructure changes go through Terraform in `infra/aws/`.
+
+## Commands
+
+The Makefile now exists. Backend and stack targets wrap Docker Compose; frontend targets call host `pnpm`. On Windows without GNU Make, run the equivalent commands below. Run `pnpm install --frozen-lockfile` before frontend targets.
+
+### Available now (completed foundation and started tooling)
+```bash
+# Stack (from repo root)
+cp .env.example .env                                   # first time; replace every "change-me"
+docker compose up --build                              # postgres, redis, migrate, api, worker, beat, frontend
+docker compose down                                    # stop (add -v to also wipe DB/Redis volumes)
+docker compose logs -f api worker beat
+docker compose run --rm api flask --app wsgi db upgrade
+docker compose run --rm api pytest                     # full suite, inside the container
+docker compose run --rm -e TEST_DATABASE_URL -e TEST_REDIS_URL api pytest -m integration
+
+# Backend on the host (from backend/)
+python -m venv .venv
+.venv/Scripts/activate                                 # Windows; on macOS/Linux: source .venv/bin/activate
+pip install -r requirements.txt -r requirements-dev.txt
+pip install --no-deps -e .                          # install the backend package for both pytest entry points
+pytest                                                 # unit + API tests; no DB or Redis needed
+pytest --cov=app --cov-report=term-missing
+ruff check .
+ruff format --check .
+python -m mypy app
+lint-imports
+pip-audit
+bandit -r app -q
+python export_openapi.py                              # host: writes ../docs/openapi/v1.json
+flask --app wsgi run --debug                           # http://localhost:5000/docs
+flask --app wsgi routes
+flask --app wsgi db migrate -m "describe change"       # new migration (review it by hand)
+celery -A celery_app worker --loglevel=INFO            # add --pool=solo on Windows
+celery -A celery_app beat --loglevel=INFO
+```
+
+### Makefile targets and limitations
+
+| Target | Current behavior / equivalent without Make |
+|---|---|
+| `make up`, `make down`, `make logs` | `docker compose up --build -d`, `docker compose down`, `docker compose logs -f api worker beat` |
+| `make migrate` | `docker compose run --rm api flask --app wsgi db upgrade` |
+| `make test-backend` | `docker compose run --rm api pytest`; integration tests need both test dependency URLs |
+| `make lint-backend` | `docker compose run --rm api sh -c "ruff check . && ruff format --check . && python -m mypy app && lint-imports"` |
+| `make audit-backend` | `docker compose run --rm api sh -c "pip-audit && bandit -r app -q"`; host audit and Bandit pass, Docker run awaits a responsive engine |
+| `make openapi` | `docker compose build api` then `docker compose run --rm --no-deps openapi-export`; the exporter alone mounts `/docs` writable |
+| `make types` | `pnpm --dir frontend types` |
+| `make test-frontend` | `pnpm --dir frontend test` |
+| `make e2e` | Planned Playwright suite; not installed yet |
+| `make ci` | Aggregates backend lint/tests/audits and frontend lint/typecheck/format/tests/build/audit. Git-history scanning runs in the GitHub Actions workflow. |
+
+Rebuild the backend dev image after dependency changes. `uv.lock` is not present; the current install path uses pinned requirements files. The CI workflow is present; its first hosted run is pending.
+
+### Future workflows (not yet available)
+
+```bash
+# Locally (from backend/, with uv and a running postgres):
+uv sync
+uv run pytest                                    # all tests
+uv run pytest tests/unit                         # fast, no DB
+uv run pytest tests/integration -k dedup         # targeted
+uv run pytest tests/unit/ingestion               # the seven pipeline stages, isolated
+uv run pytest tests/integration/test_clustering_quality.py   # precision/recall gate
+uv run pytest tests/api/admin -k "matrix or audit"             # route × role authz + audit coverage
+uv run pytest --cov=app --cov-report=term-missing
+uv run flask db migrate -m "describe change"     # new migration
+uv run flask feeds fetch <feed_id>               # run one feed synchronously
+uv run flask admin create <email> --role owner   # bootstrap the first owner (others are invited from the dashboard)
+uv run flask admin reset-2fa <email>             # recovery for a lost TOTP device
+uv run flask retention run --dry-run             # preview the 180-day prune
+```
+
+Phase 6 will add MinIO to Docker Compose as the development S3 stand-in. Image tests must use it, never real AWS; MinIO is not in the current stack.
+
+### Infrastructure (planned)
+```bash
+cd infra/aws && terraform fmt -check && terraform validate && terraform plan   # CI runs fmt + validate
+infra/scripts/deploy.sh                          # run on the instance via SSM; pulls images, migrates, restarts
+```
+Never run `terraform apply` against production without explicit approval.
+
+### Frontend (scaffold available)
+```bash
+make test-frontend                   # pnpm --dir frontend test
+make e2e                             # pnpm --dir frontend exec playwright test (stack must be up)
+
+# Locally (from frontend/):
+pnpm install --frozen-lockfile
+pnpm dev
+pnpm lint && pnpm typecheck && pnpm test
+```
+
+### Contract
+```bash
+make openapi                         # builds shared backend image, then regenerates docs/openapi/v1.json
+make types                           # regenerate frontend/src/lib/api/schema.d.ts
+```
+
+### Local CI aggregate
+```bash
+make ci                              # backend lint/tests/audits + frontend lint/typecheck/format/tests/build/audit
+```
+
+## Definition of done
+
+- Tests added or updated for the change. For a bug fix, the test fails before the fix.
+- The `make ci` checks and GitHub Actions workflow must pass. On Windows without GNU Make, run the listed equivalent commands; record checks that cannot run locally. The full Git-history Gitleaks scan requires a Git checkout.
+- Migration added if the schema changed. OpenAPI and types regenerated if the API changed.
+- No new lint suppressions without a comment explaining why.
+- Docs (architecture.md, ADRs, this file) updated if conventions or boundaries changed.
+
+## Git
+
+- Branch from `main`: `feat/…`, `fix/…`, `chore/…`, `docs/…`.
+- Conventional Commits (`feat(ingestion): add conditional GET`).
+- Never push directly to `main`. Every change goes through a PR with green CI.

@@ -1,0 +1,14 @@
+"""Version 1 of the public API. Every Blueprint here is mounted under /api/v1."""
+
+from flask_smorest import Api
+
+from app.api.v1 import health
+
+API_V1_PREFIX = "/api/v1"
+
+BLUEPRINTS = (health.blp,)
+
+
+def register_blueprints(api: Api) -> None:
+    for blp in BLUEPRINTS:
+        api.register_blueprint(blp, url_prefix=f"{API_V1_PREFIX}{blp.url_prefix or ''}")

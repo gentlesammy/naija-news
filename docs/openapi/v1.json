@@ -1,0 +1,334 @@
+{
+  "components": {
+    "responses": {
+      "DEFAULT_PROBLEM": {
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/Problem"
+            }
+          }
+        },
+        "description": "Problem details"
+      }
+    },
+    "schemas": {
+      "DependencyCheck": {
+        "additionalProperties": false,
+        "properties": {
+          "error": {
+            "description": "Error class, never details",
+            "type": "string"
+          },
+          "latency_ms": {
+            "nullable": true,
+            "type": "number"
+          },
+          "status": {
+            "enum": [
+              "ok",
+              "down"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "latency_ms",
+          "status"
+        ],
+        "type": "object"
+      },
+      "DependencyChecks": {
+        "additionalProperties": false,
+        "properties": {
+          "database": {
+            "$ref": "#/components/schemas/DependencyCheck"
+          },
+          "redis": {
+            "$ref": "#/components/schemas/DependencyCheck"
+          }
+        },
+        "required": [
+          "database",
+          "redis"
+        ],
+        "type": "object"
+      },
+      "Liveness": {
+        "additionalProperties": false,
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/LivenessData"
+          },
+          "meta": {
+            "additionalProperties": {},
+            "type": "object"
+          }
+        },
+        "required": [
+          "data",
+          "meta"
+        ],
+        "type": "object"
+      },
+      "LivenessData": {
+        "additionalProperties": false,
+        "properties": {
+          "service": {
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "ok"
+            ],
+            "type": "string"
+          },
+          "time": {
+            "description": "Server time (UTC)",
+            "format": "date-time",
+            "type": "string"
+          },
+          "version": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "service",
+          "status",
+          "time",
+          "version"
+        ],
+        "type": "object"
+      },
+      "PaginationMetadata": {
+        "additionalProperties": false,
+        "properties": {
+          "first_page": {
+            "description": "First available page number.",
+            "type": "integer"
+          },
+          "last_page": {
+            "description": "Last available page number.",
+            "type": "integer"
+          },
+          "next_page": {
+            "description": "Next page number.",
+            "type": "integer"
+          },
+          "page": {
+            "description": "Current page number.",
+            "type": "integer"
+          },
+          "previous_page": {
+            "description": "Previous page number.",
+            "type": "integer"
+          },
+          "total": {
+            "description": "Total number of items.",
+            "type": "integer"
+          },
+          "total_pages": {
+            "description": "Total number of pages.",
+            "type": "integer"
+          }
+        },
+        "type": "object"
+      },
+      "Problem": {
+        "additionalProperties": false,
+        "properties": {
+          "code": {
+            "description": "Stable machine-readable error code",
+            "type": "string"
+          },
+          "detail": {
+            "description": "Explanation specific to this occurrence",
+            "type": "string"
+          },
+          "errors": {
+            "additionalProperties": {},
+            "description": "Field-level validation errors, if any",
+            "type": "object"
+          },
+          "instance": {
+            "description": "Request path that produced the error",
+            "type": "string"
+          },
+          "request_id": {
+            "description": "Correlates with server logs",
+            "type": "string"
+          },
+          "status": {
+            "description": "HTTP status code",
+            "type": "integer"
+          },
+          "title": {
+            "description": "Short, human-readable summary",
+            "type": "string"
+          },
+          "type": {
+            "description": "URI identifying the problem type",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "Readiness": {
+        "additionalProperties": false,
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/ReadinessData"
+          },
+          "meta": {
+            "additionalProperties": {},
+            "type": "object"
+          }
+        },
+        "required": [
+          "data",
+          "meta"
+        ],
+        "type": "object"
+      },
+      "ReadinessData": {
+        "additionalProperties": false,
+        "properties": {
+          "checks": {
+            "$ref": "#/components/schemas/DependencyChecks"
+          },
+          "status": {
+            "enum": [
+              "ok"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "checks",
+          "status"
+        ],
+        "type": "object"
+      },
+      "ReadinessProblem": {
+        "additionalProperties": false,
+        "properties": {
+          "checks": {
+            "$ref": "#/components/schemas/DependencyChecks"
+          },
+          "code": {
+            "enum": [
+              "service_unavailable"
+            ],
+            "type": "string"
+          },
+          "detail": {
+            "description": "Explanation specific to this occurrence",
+            "type": "string"
+          },
+          "errors": {
+            "additionalProperties": {},
+            "description": "Field-level validation errors, if any",
+            "type": "object"
+          },
+          "instance": {
+            "description": "Request path that produced the error",
+            "type": "string"
+          },
+          "request_id": {
+            "description": "Correlates with server logs",
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              503
+            ],
+            "type": "integer"
+          },
+          "title": {
+            "description": "Short, human-readable summary",
+            "type": "string"
+          },
+          "type": {
+            "description": "URI identifying the problem type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "checks",
+          "code",
+          "status"
+        ],
+        "type": "object"
+      }
+    }
+  },
+  "info": {
+    "title": "NaijaNews API",
+    "version": "v1"
+  },
+  "openapi": "3.0.3",
+  "paths": {
+    "/api/v1/health": {
+      "get": {
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Liveness"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "default": {
+            "$ref": "#/components/responses/DEFAULT_PROBLEM"
+          }
+        },
+        "summary": "Return a success envelope without checking dependencies.",
+        "tags": [
+          "health"
+        ]
+      }
+    },
+    "/api/v1/health/ready": {
+      "get": {
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Readiness"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "503": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReadinessProblem"
+                }
+              }
+            },
+            "description": "A dependency is unavailable"
+          },
+          "default": {
+            "$ref": "#/components/responses/DEFAULT_PROBLEM"
+          }
+        },
+        "summary": "Return a success envelope, or problem+json with per-dependency checks.",
+        "tags": [
+          "health"
+        ]
+      }
+    }
+  },
+  "tags": [
+    {
+      "description": "Service liveness and readiness probes.",
+      "name": "health"
+    }
+  ]
+}

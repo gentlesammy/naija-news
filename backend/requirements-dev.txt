@@ -1,0 +1,9 @@
+# Dev/CI tools. Mirrors [dependency-groups.dev] in pyproject.toml.
+# Used by the Docker image until uv.lock lands with CI in Milestone 2.
+pytest==9.2.0
+pytest-cov==7.1.0
+ruff==0.17.3
+mypy==2.4.0
+import-linter==2.15
+pip-audit==2.10.1
+bandit==1.9.4
