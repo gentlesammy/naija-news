@@ -1,1 +1,1 @@
-{ "plugins": [], "singleQuote": false }
+{ "plugins": [], "singleQuote": false, "endOfLine": "auto" }
