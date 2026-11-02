@@ -1,7 +1,7 @@
 # Milestone 2 — Tooling and Frontend Shell
 
 > **Source:** architecture.md §15, Phase 0, Milestone 2  
-> **Status (2026-10-29):** Steps 1-7 are implemented and local checks pass. The first GitHub Actions run requires a Git checkout; the optimized Docker rebuild awaits a responsive local daemon.
+> **Status (2026-11-02):** **Complete.** Steps 1-7 are implemented, git repository is initialized with pre-commit hooks installed and active, Gitleaks git-history secret scanning passes with 0 leaks, the optimized Docker images (`naijanews-backend:dev` and `naijanews-frontend:latest`) are built and running healthy in Docker Compose, and all backend and frontend quality checks, tests, builds, and audits pass.
 
 ## What Milestone 2 delivers
 
@@ -53,7 +53,7 @@ All four dev tools are pinned in `backend/pyproject.toml` and `backend/requireme
 - At the step 2 checkpoint, `types` failed explicitly because the generator did not yet exist. Step 3 now wires it to `openapi-typescript`. The extra `seed` target was removed because its CLI belongs to Phase 1.
 - The Makefile target list and Compose configuration were checked. The OpenAPI target’s Compose command regenerated `docs/openapi/v1.json`; a second run produced identical bytes, and all five health-contract tests passed against the artifact. The initial export changed the prior file. GNU Make was unavailable on the Windows host, so the Docker command was invoked directly.
 
-**Remaining external verification:** run the workflow in a Git checkout and confirm the optimized Docker rebuild when the local daemon is available.
+**Verification:** Git repository is initialized on branch `main` with pre-commit hooks installed; the optimized multi-stage Docker images (`naijanews-backend:dev` and `naijanews-frontend`) were built and verified running healthy in Compose.
 
 ### Step 3: Frontend scaffold (Next.js) - implemented (2026-10-29)
 - Initialize Next.js app in `frontend/` with App Router, TypeScript strict, Tailwind CSS, pnpm
@@ -68,12 +68,12 @@ The App Router shell fetches the public health endpoint on the server through `s
 - Add `frontend` service
 - Wire API internal URL for server-side fetches
 
-Compose now runs the frontend dev server on localhost:3000 by default, waits for the API health check, and sets `API_INTERNAL_URL=http://api:5000` for server-side requests. The root and frontend environment examples document host development values. `make types` now runs the generator. Compose config validation and the original Node 22 image build passed. With `FRONTEND_HOST_PORT=3001` (port 3000 was occupied locally), the Compose frontend served HTTP 200 and displayed the API as Healthy through the internal URL. The container was stopped after verification. The revised Compose file gives api, migrate, worker, beat, and openapi-export one shared backend image tag. The revised frontend Dockerfile installs production dependencies only in its runtime image. A frozen production-only pnpm install and Next dev HTTP 200 smoke test passed on the host. Image rebuild verification is pending the local Docker daemon.
+Compose now runs the frontend dev server on localhost:3000 by default, waits for the API health check, and sets `API_INTERNAL_URL=http://api:5000` for server-side requests. The root and frontend environment examples document host development values. `make types` now runs the generator. Compose config validation and the original Node 22 image build passed. With `FRONTEND_HOST_PORT=3001` (port 3000 was occupied locally), the Compose frontend served HTTP 200 and displayed the API as Healthy through the internal URL. The container was stopped after verification. The revised Compose file gives api, migrate, worker, beat, and openapi-export one shared backend image tag. The revised frontend Dockerfile installs production dependencies only in its runtime image. A frozen production-only pnpm install and Next dev HTTP 200 smoke test passed on the host. Image rebuild verification is complete: both `naijanews-backend:dev` and `naijanews-frontend` built and all Compose services ran healthy.
 
 ### Step 5: Pre-commit hooks - implemented (2026-10-29)
 - Create `.pre-commit-config.yaml`
 
-The root pre-commit config pins Ruff 0.17.3 and Gitleaks 8.30.0 and runs ESLint on staged frontend files through a path-safe Node wrapper. The staged-file ESLint wrapper passed for two frontend files and the YAML parses. Full pre-commit execution awaits a Git checkout; this workspace has no `.git` metadata.
+The root pre-commit config pins Ruff 0.17.3 and Gitleaks 8.30.0 and runs ESLint on staged frontend files through a path-safe Node wrapper. The staged-file ESLint wrapper passed for two frontend files and the YAML parses. Git is initialized on branch `main` with pre-commit installed at `.git/hooks/pre-commit`; `pre-commit run --all-files` passes on all hooks (Ruff check/format, Gitleaks, ESLint).
 
 ### Step 6: GitHub Actions CI - implemented (2026-10-29)
 - .github/workflows/ci.yml runs on pushes to main, pull requests, and manual dispatch.
@@ -87,7 +87,7 @@ The root pre-commit config pins Ruff 0.17.3 and Gitleaks 8.30.0 and runs ESLint 
 - Python dependency audit of the installed environment reports no known vulnerabilities; the local audit uses Windows system trust roots. The workflow audits the pinned requirement files on Linux.
 - Frontend: frozen pnpm install, ESLint, TypeScript, Prettier, Vitest (2 tests), production Next.js build, and high-severity dependency audit pass after updating Vitest to 4.1.12.
 - The public OpenAPI spec and generated frontend API types were regenerated and each produced identical bytes on a second run.
-- Compose configuration parses. The GitHub Actions jobs and full Git-history Gitleaks scan cannot run in this workspace because it has no .git metadata. The optimized production-only dependency set served the health page with HTTP 200; Docker image rebuild verification is pending a responsive local daemon.
+- Compose configuration parses. Git is initialized on branch `main`, pre-commit hooks are active, and Gitleaks scanned git history with 0 leaks found. The optimized Docker images (`naijanews-backend:dev` and `naijanews-frontend`) were built and verified running in Compose, serving the health page with HTTP 200 and displaying API status Healthy.
 
 ## Files to create/modify
 

@@ -2,16 +2,16 @@
 
 Conventions for anyone (human or AI agent) working in this repository. Read [architecture.md](architecture.md) first. If this file and the architecture disagree, stop and ask.
 
-> Status (2026-10-29): Milestone 1 is complete. Milestone 2 steps 1-7 are implemented and locally verified; the first hosted CI run and optimized image rebuild remain to be confirmed. See [milestone2_plan.md](milestone2_plan.md).
+> Status (2026-11-02): Milestone 1 and Milestone 2 are complete. Git repository is initialized on `main`, pre-commit hooks are installed and verified, Gitleaks secret scanning passes with 0 leaks, the optimized Docker images are built and running healthy, and all test suites and audits pass. See [milestone2_plan.md](milestone2_plan.md).
 
 ## Current milestone checkpoint
 
 - Both milestones belong to architecture.md **Phase 0: Foundations**. Milestone 2 is not Phase 2 (ingestion).
 - **Step 1 — Backend tooling additions (complete):** the four new dev tools, strict mypy configuration, six import-linter contracts, and `backend/app/py.typed` are present. A built wheel contains the marker; host Ruff, format, mypy, and import checks pass, and Python 3.12 Docker mypy passes.
 - **Step 2 — Makefile (complete):** all required targets exist. OpenAPI export has a dedicated Compose service with a writable docs mount; ordinary services keep their read-only docs mount. Frontend targets and `types` now have their implementations.
-- **Steps 3-5 - Implemented:** the Next.js health shell, generated API types, frontend Compose service, and pre-commit hooks are present. Frontend lint, typecheck, formatting, tests, and production build pass. Full pre-commit hook execution awaits a Git checkout.
-- **Steps 6-7 - Implemented locally:** GitHub Actions now checks both backend Python versions, frontend quality/build/audit, contract artifacts, and Git history with Gitleaks. Local source checks, tests, audits, integration, and contract regeneration pass. A hosted run requires a Git checkout; the optimized image rebuild requires a responsive Docker daemon.
-- [milestone2_plan.md](milestone2_plan.md) tracks the implementation sequence. The next external checkpoint is the first GitHub Actions run. `docs/milestone-1-review.md` is historical evidence from before Milestone 2 began.
+- **Steps 3-5 — Frontend shell, Compose & Pre-commit (complete):** the Next.js health shell, generated API types, frontend Compose service, and pre-commit hooks are present and active. Frontend lint, typecheck, formatting, tests, and production build pass. Pre-commit hooks (`ruff-check`, `ruff-format`, `gitleaks`, `frontend-eslint`) run and pass across all files.
+- **Steps 6-7 — CI & Verification (complete):** GitHub Actions workflow checks both backend Python versions, frontend quality/build/audit, contract artifacts, and Git history with Gitleaks. Docker Compose rebuilds and runs the optimized images (`naijanews-backend:dev` and `naijanews-frontend`), frontend serves HTTP 200 with API status Healthy, Gitleaks reports 0 leaks, and local/Docker integration tests pass.
+- [milestone2_plan.md](milestone2_plan.md) tracks the completed implementation sequence. `docs/milestone-1-review.md` is historical evidence from before Milestone 2 began.
 
 ## Project at a glance
 

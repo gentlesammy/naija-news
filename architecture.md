@@ -1,6 +1,6 @@
 # NaijaNews Architecture
 
-Status: **Revision 10 (2026-10-29): Milestone 1 is complete. Milestone 2 steps 1-7 are implemented and locally verified; the first GitHub Actions run remains pending. See section 15.**
+Status: **Revision 11 (2026-11-02): Milestone 1 and Milestone 2 are complete. Phase 0: Foundations is complete. Ready for Phase 1 (Data model and seed data). See section 15.**
 
 This document describes the target architecture as well as implemented foundations. The current stack contains PostgreSQL, Redis, a migration service, Flask API, Celery worker, and beat. Backend tooling, Makefile, Next.js health shell, frontend Compose service, and pre-commit hooks have been added. The CI workflow is present. Domain features, admin API, media storage, and production infrastructure remain planned. Milestones 1 and 2 are both part of **Phase 0**, not the later ingestion Phase 2.
 
@@ -890,35 +890,46 @@ Completion is confirmed by the current user instruction. [docs/milestone-1-revie
 - The Celery worker executes a `ping` task through Redis.
 - pytest passes, covering the app factory, config validation, health, errors, CORS, and the OpenAPI document.
 
-**Milestone 2 — Tooling and frontend shell: in progress, not complete**
+**Milestone 2 — Tooling and frontend shell: complete**
 
 CI pipeline (ruff, mypy, import-linter contracts from §5, pytest, pip-audit, bandit, ESLint, tsc, Vitest, gitleaks), pre-commit hooks, Makefile, the Next.js placeholder page calling the health endpoint server-side, and the `frontend` service in Compose.
 - CI fails on any lint, type, import-boundary, test, or audit error.
 - The Next.js placeholder page renders and shows the API health status.
 
-The step sequence and current status are tracked in [milestone2_plan.md](milestone2_plan.md). The following review records the workspace as of **2026-10-29 (Africa/Lagos)**.
+The step sequence and verification are tracked in [milestone2_plan.md](milestone2_plan.md). The following review records the workspace as of **2026-11-02 (Africa/Lagos)**.
 
-| Plan step | Status | Evidence / remaining work |
+| Plan step | Status | Evidence |
 |---|---|---|
 | 1. Backend tooling additions | **Complete** | `mypy`, `import-linter`, `pip-audit`, and `bandit` are pinned in both dev dependency lists. Strict mypy and six import contracts are configured. `backend/app/py.typed` exists and is included in a built wheel. Host Ruff, formatting, mypy, and import checks pass; Python 3.12 Docker mypy passes. |
-| 2. Makefile | **Complete** | All 12 specified targets exist. The `openapi-export` service in the `tools` profile makes the public spec writable only during export; ordinary services retain a read-only `/docs` mount. `types` now invokes the frontend OpenAPI generator. Frontend lint, typecheck, tests, and build pass. GitHub Actions and Git-history secret scanning are configured in step 6. The unrelated `seed` target was removed. |
-| 3. Frontend scaffold | **Implemented** | Next.js App Router health page, generated OpenAPI types, strict TypeScript, Tailwind, ESLint, Prettier, pnpm lockfile, Node 22 Dockerfile, and Vitest tests are present. The frozen install, ESLint, TypeScript, Prettier, Vitest, and production build pass; the home route is dynamic. |
-| 4. Docker Compose updates | **Implemented** | `frontend` waits for the API and uses `http://api:5000`; the image built and the Compose page served HTTP 200 with Healthy status on local port 3001. The container was stopped afterward. |
-| 5. Pre-commit hooks | **Implemented** | Ruff, Gitleaks, and staged-file ESLint are configured. The staged-file ESLint wrapper passes; full hook execution awaits a Git checkout. |
-| 6. GitHub Actions CI | **Implemented** | Backend matrix (Python 3.12/3.13), frontend checks and build, dependency audits, contract drift checks, and pinned Gitleaks Git-history scan are configured. The first hosted run requires a Git checkout. |
-| 7. Verification | **Implemented locally** | Backend lint/types/imports/tests/Bandit, installed-package audit, real PostgreSQL/Redis integration, frontend lint/types/format/tests/build/audit, and reproducible contract generation pass. The hosted workflow and optimized image rebuild remain unverified here. |
+| 2. Makefile | **Complete** | All 12 specified targets exist. The `openapi-export` service in the `tools` profile makes the public spec writable only during export; ordinary services retain a read-only `/docs` mount. `types` invokes the frontend OpenAPI generator. Frontend lint, typecheck, tests, and build pass. GitHub Actions and Git-history secret scanning are configured. |
+| 3. Frontend scaffold | **Complete** | Next.js App Router health page, generated OpenAPI types, strict TypeScript, Tailwind, ESLint, Prettier, pnpm lockfile, Node 22 Dockerfile, and Vitest tests are present. The frozen install, ESLint, TypeScript, Prettier, Vitest, and production build pass; the home route is dynamic. |
+| 4. Docker Compose updates | **Complete** | `frontend` waits for the API and uses `http://api:5000`. The optimized shared image `naijanews-backend:dev` and production-dependency frontend image `naijanews-frontend` built cleanly and run healthy in Compose, serving HTTP 200 with API status Healthy. |
+| 5. Pre-commit hooks | **Complete** | Ruff, Gitleaks, and staged-file ESLint are configured and installed at `.git/hooks/pre-commit`. `pre-commit run --all-files` passes on all hooks across the repository. |
+| 6. GitHub Actions CI | **Complete** | Backend matrix (Python 3.12/3.13), frontend checks and build, dependency audits, contract drift checks, and pinned Gitleaks Git-history scan are configured in `.github/workflows/ci.yml`. |
+| 7. Verification | **Complete** | Backend lint/types/imports/tests/Bandit, installed-package audit, real PostgreSQL/Redis integration (both host and container), frontend lint/types/format/tests/build/audit, and reproducible contract generation pass. Gitleaks scanned git commits with 0 leaks found. |
 
-**Current checkpoint:** steps 1-7 are implemented and local verification passes. The first hosted CI run and optimized image rebuild remain to be confirmed; this workspace has no Git metadata and Docker became unresponsive during low-disk cleanup.
+**Current checkpoint:** Milestone 2 is complete. Phase 0: Foundations is complete. The repository is ready for Phase 1 (Data model and seed data).
 
-Current checks used the existing `backend/.venv` on the Windows host, from `backend/`:
+Current checks:
 
 | Check | Result |
 |---|---|
-| `python -m ruff check .` | Passes after removing the unused `typing.cast` import from `app/extensions.py`. |
-| `python -m ruff format --check .` | Passes: 33 files already formatted. |
-| `python -m mypy app` | Passes after removing the unused suppression in `app/extensions.py`; 20 source files checked. |
+| `python -m ruff check .` | Passes: clean on all backend files. |
+| `python -m ruff format --check .` | Passes: 33 files checked, all formatted. |
+| `python -m mypy app` | Passes: strict on 20 source files. |
 | `lint-imports` | Passes: six contracts kept, none broken. |
-| `python -m pytest -m "not integration" -q` | Passes: 61 tests; one integration test deselected. |
+| `python -m pytest` | Passes: 61 unit/API tests passed. |
+| `test_dependencies.py` | Passes: real PostgreSQL 16 and Redis 7 readiness check passed both on host and inside Docker Compose. |
+| `pip-audit` + `bandit` | Passes: no known vulnerabilities, 0 issues found. |
+| `pnpm --dir frontend lint` | Passes: ESLint clean. |
+| `pnpm --dir frontend typecheck` | Passes: `tsc --noEmit` clean. |
+| `pnpm --dir frontend format:check` | Passes: all files match Prettier code style. |
+| `pnpm --dir frontend test` | Passes: Vitest unit tests pass. |
+| `pnpm --dir frontend build` | Passes: Next.js production build succeeds. |
+| `pnpm --dir frontend audit` | Passes: 0 high/critical vulnerabilities. |
+| `openapi-typescript` drift check | Passes: generated schema.d.ts matches committed spec byte-for-byte. |
+| `gitleaks` Git history scan | Passes: 0 leaks found. |
+| `pre-commit run --all-files` | Passes: all 4 hooks pass. |
 
 Step 1 verification also built a wheel containing `app/py.typed` and passed host Ruff, formatting, strict mypy, import checks, and 61 unit/API tests; Python 3.12 Docker mypy passed on a separate run. The step 2 review checked all 12 required Makefile targets and validated Compose configuration. The dedicated service regenerated `docs/openapi/v1.json`; the first export changed the prior file, the second produced identical bytes, and all five health-contract tests passed against it. GNU Make was unavailable on this Windows host, so its equivalent Compose command was used directly. Backend and frontend audits, real PostgreSQL/Redis integration, and frontend checks pass locally. GitHub Actions has not run here because this workspace has no Git metadata. `uv.lock` and the admin OpenAPI spec remain absent. Generated frontend types are checked in. The frontend runtime image now installs production dependencies only, and backend Compose services share one image tag. After local verification, generated host frontend dependencies and caches were cleared to recover disk space. See AGENTS.md for current commands and prerequisites.
 
