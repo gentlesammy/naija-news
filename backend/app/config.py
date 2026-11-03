@@ -13,6 +13,7 @@ import os
 from pathlib import Path
 from typing import Any
 
+from celery.schedules import crontab
 from dotenv import load_dotenv
 
 _BACKEND_DIR = Path(__file__).resolve().parent.parent
@@ -85,9 +86,28 @@ class BaseConfig:
         "task_acks_late": True,
         "worker_prefetch_multiplier": 1,
         "broker_connection_retry_on_startup": True,
-        "beat_schedule": {},  # populated by ingestion tasks in later milestones
+        "task_routes": {
+            "ingestion.*": {"queue": "ingestion"},
+            "images.*": {"queue": "images"},
+            "clustering.*": {"queue": "clustering"},
+            "maintenance.*": {"queue": "maintenance"},
+        },
+        "beat_schedule": {
+            "schedule-due-feeds-every-minute": {
+                "task": "ingestion.schedule_due_feeds",
+                "schedule": 60.0,
+            },
+            "prune-expired-data-daily": {
+                "task": "maintenance.prune_expired_data",
+                "schedule": crontab(hour=2, minute=0),  # 03:00 WAT (UTC+1)
+            },
+        },
     }
-    CELERY_TASK_MODULES = ("app.tasks.health",)
+    CELERY_TASK_MODULES = (
+        "app.tasks.health",
+        "app.tasks.ingestion",
+        "app.tasks.maintenance",
+    )
 
     # --- API / OpenAPI (Flask-Smorest) -------------------------------------------------
     API_TITLE = "NaijaNews API"

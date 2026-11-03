@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:media="http://search.yahoo.com/mrss/" xmlns:dc="http://purl.org/dc/elements/1.1/">
+  <channel>
+    <title>Punch Newspapers - Latest News</title>
+    <link>https://punchng.com</link>
+    <description>Nigeria news headlines</description>
+    <item>
+      <title>Tinubu meets CBN Governor in Abuja over monetary policy</title>
+      <link>https://punchng.com/tinubu-meets-cbn-governor-abuja/</link>
+      <guid isPermaLink="false">punch-1001</guid>
+      <description>&lt;p&gt;President Bola Tinubu on Tuesday met with the Governor of the Central Bank of Nigeria at the Presidential Villa in Abuja.&lt;/p&gt;</description>
+      <pubDate>Tue, 03 Nov 2026 09:30:00 +0100</pubDate>
+      <dc:creator>John Doe</dc:creator>
+      <category>Politics</category>
+      <category>Economy</category>
+      <media:content url="https://punchng.com/images/tinubu_cbn.jpg" type="image/jpeg" medium="image" />
+    </item>
+    <item>
+      <title>Super Eagles begin training camp ahead of AFCON qualifier</title>
+      <link>https://punchng.com/super-eagles-training-camp/</link>
+      <guid isPermaLink="false">punch-1002</guid>
+      <description>The Nigerian national football team opened their training session in Uyo today.</description>
+      <pubDate>Tue, 03 Nov 2026 10:15:00 +0100</pubDate>
+      <category>Sports</category>
+      <enclosure url="https://punchng.com/images/eagles.jpg" type="image/jpeg" length="54321" />
+    </item>
+    <item>
+      <title>Tech summit opens in Lagos showcasing Nigerian AI startups</title>
+      <link>https://punchng.com/tech-summit-lagos-ai/</link>
+      <guid isPermaLink="false">punch-1003</guid>
+      <description>&lt;img src="https://punchng.com/images/tech_lagos.png" /&gt;&lt;p&gt;Hundreds of founders gathered in Victoria Island for the annual innovation summit.&lt;/p&gt;</description>
+      <pubDate>Tue, 03 Nov 2026 11:00:00 +0100</pubDate>
+      <category>Technology</category>
+      <media:thumbnail url="https://punchng.com/images/tech_thumb.png" />
+    </item>
+  </channel>
+</rss>
+

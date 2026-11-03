@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>Premium Times Nigeria</title>
+  <link href="https://premiumtimesng.com"/>
+  <updated>2026-11-03T11:00:00Z</updated>
+  <id>tag:premiumtimesng.com,2026:feed</id>
+  <entry>
+    <title>Senate confirms three new ministerial nominees</title>
+    <link href="https://premiumtimesng.com/news/senate-confirms-nominees/"/>
+    <id>tag:premiumtimesng.com,2026:article-5544</id>
+    <updated>2026-11-03T10:45:00Z</updated>
+    <summary>The Nigerian Senate on Tuesday screened and confirmed three nominees sent by the President.</summary>
+    <author>
+      <name>Jane Reporter</name>
+    </author>
+    <category term="Governance"/>
+  </entry>
+</feed>
+

@@ -1,0 +1,413 @@
+# Initial tag dictionary for NaijaNews (architecture.md D18)
+# Insert-only seed: existing rows are never overwritten by subsequent seed runs.
+
+# --- Places: 36 States + FCT ---
+- slug: abia
+  name: Abia State
+  kind: place
+  aliases: ["abia", "abia state", "umuahia", "aba"]
+
+- slug: adamawa
+  name: Adamawa State
+  kind: place
+  aliases: ["adamawa", "adamawa state", "yola"]
+
+- slug: akwa-ibom
+  name: Akwa Ibom State
+  kind: place
+  aliases: ["akwa ibom", "akwa ibom state", "uyo"]
+
+- slug: anambra
+  name: Anambra State
+  kind: place
+  aliases: ["anambra", "anambra state", "awka", "onitsha"]
+
+- slug: bauchi
+  name: Bauchi State
+  kind: place
+  aliases: ["bauchi", "bauchi state"]
+
+- slug: bayelsa
+  name: Bayelsa State
+  kind: place
+  aliases: ["bayelsa", "bayelsa state", "yenagoa"]
+
+- slug: benue
+  name: Benue State
+  kind: place
+  aliases: ["benue", "benue state", "makurdi"]
+
+- slug: borno
+  name: Borno State
+  kind: place
+  aliases: ["borno", "borno state", "maiduguri"]
+
+- slug: cross-river
+  name: Cross River State
+  kind: place
+  aliases: ["cross river", "cross river state", "calabar"]
+
+- slug: delta
+  name: Delta State
+  kind: place
+  aliases: ["delta state", "asaba", "warri"]
+
+- slug: ebonyi
+  name: Ebonyi State
+  kind: place
+  aliases: ["ebonyi", "ebonyi state", "abakaliki"]
+
+- slug: edo
+  name: Edo State
+  kind: place
+  aliases: ["edo state", "benin city"]
+
+- slug: ekiti
+  name: Ekiti State
+  kind: place
+  aliases: ["ekiti", "ekiti state", "ado ekiti"]
+
+- slug: enugu
+  name: Enugu State
+  kind: place
+  aliases: ["enugu", "enugu state", "nsukka"]
+
+- slug: fct-abuja
+  name: FCT Abuja
+  kind: place
+  aliases: ["abuja", "fct", "federal capital territory"]
+
+- slug: gombe
+  name: Gombe State
+  kind: place
+  aliases: ["gombe", "gombe state"]
+
+- slug: imo
+  name: Imo State
+  kind: place
+  aliases: ["imo state", "owerri"]
+
+- slug: jigawa
+  name: Jigawa State
+  kind: place
+  aliases: ["jigawa", "jigawa state", "dutse"]
+
+- slug: kaduna
+  name: Kaduna State
+  kind: place
+  aliases: ["kaduna", "kaduna state", "zaria"]
+
+- slug: kano
+  name: Kano State
+  kind: place
+  aliases: ["kano", "kano state"]
+
+- slug: katsina
+  name: Katsina State
+  kind: place
+  aliases: ["katsina", "katsina state", "daura"]
+
+- slug: kebbi
+  name: Kebbi State
+  kind: place
+  aliases: ["kebbi", "kebbi state", "birnin kebbi"]
+
+- slug: kogi
+  name: Kogi State
+  kind: place
+  aliases: ["kogi", "kogi state", "lokoja"]
+
+- slug: kwara
+  name: Kwara State
+  kind: place
+  aliases: ["kwara", "kwara state", "ilorin"]
+
+- slug: lagos
+  name: Lagos State
+  kind: place
+  aliases: ["lagos", "lagos state", "ikeja", "eko"]
+
+- slug: nasarawa
+  name: Nasarawa State
+  kind: place
+  aliases: ["nasarawa", "nasarawa state", "lafia"]
+
+- slug: niger
+  name: Niger State
+  kind: place
+  aliases: ["niger state", "minna"]
+
+- slug: ogun
+  name: Ogun State
+  kind: place
+  aliases: ["ogun", "ogun state", "abeokuta"]
+
+- slug: ondo
+  name: Ondo State
+  kind: place
+  aliases: ["ondo", "ondo state", "akure"]
+
+- slug: osun
+  name: Osun State
+  kind: place
+  aliases: ["osun", "osun state", "osogbo"]
+
+- slug: oyo
+  name: Oyo State
+  kind: place
+  aliases: ["oyo state", "ibadan", "ogbomoso"]
+
+- slug: plateau
+  name: Plateau State
+  kind: place
+  aliases: ["plateau", "plateau state", "jos"]
+
+- slug: rivers
+  name: Rivers State
+  kind: place
+  aliases: ["rivers state", "port harcourt"]
+
+- slug: sokoto
+  name: Sokoto State
+  kind: place
+  aliases: ["sokoto", "sokoto state"]
+
+- slug: taraba
+  name: Taraba State
+  kind: place
+  aliases: ["taraba", "taraba state", "jalingo"]
+
+- slug: yobe
+  name: Yobe State
+  kind: place
+  aliases: ["yobe", "yobe state", "damaturu"]
+
+- slug: zamfara
+  name: Zamfara State
+  kind: place
+  aliases: ["zamfara", "zamfara state", "gusau"]
+
+# --- Key Public Figures ---
+- slug: bola-tinubu
+  name: Bola Tinubu
+  kind: person
+  aliases: ["bola tinubu", "president tinubu", "asiwaju", "tinubu"]
+
+- slug: kashim-shettima
+  name: Kashim Shettima
+  kind: person
+  aliases: ["kashim shettima", "vice president shettima", "shettima"]
+
+- slug: godswill-akpabio
+  name: Godswill Akpabio
+  kind: person
+  aliases: ["godswill akpabio", "senate president akpabio", "akpabio"]
+
+- slug: tajudeen-abbas
+  name: Tajudeen Abbas
+  kind: person
+  aliases: ["tajudeen abbas", "speaker abbas", "abbas"]
+
+- slug: nyesom-wike
+  name: Nyesom Wike
+  kind: person
+  aliases: ["nyesom wike", "minister wike", "wike"]
+
+- slug: babajide-sanwo-olu
+  name: Babajide Sanwo-Olu
+  kind: person
+  aliases: ["babajide sanwo-olu", "governor sanwo-olu", "sanwo-olu"]
+
+- slug: siminalayi-fubara
+  name: Siminalayi Fubara
+  kind: person
+  aliases: ["siminalayi fubara", "governor fubara", "fubara"]
+
+- slug: seyi-makinde
+  name: Seyi Makinde
+  kind: person
+  aliases: ["seyi makinde", "governor makinde", "makinde"]
+
+- slug: pete-obi
+  name: Peter Obi
+  kind: person
+  aliases: ["peter obi", "obi"]
+
+- slug: atiku-abubakar
+  name: Atiku Abubakar
+  kind: person
+  aliases: ["atiku abubakar", "waziri adamawa", "atiku"]
+
+- slug: yemi-cardoso
+  name: Olayemi Cardoso
+  kind: person
+  aliases: ["olayemi cardoso", "yemi cardoso", "cbn governor cardoso", "cardoso"]
+
+- slug: wale-edun
+  name: Wale Edun
+  kind: person
+  aliases: ["wale edun", "finance minister edun", "edun"]
+
+- slug: aliko-dangote
+  name: Aliko Dangote
+  kind: person
+  aliases: ["aliko dangote", "dangote"]
+
+- slug: femi-otedola
+  name: Femi Otedola
+  kind: person
+  aliases: ["femi otedola", "otedola"]
+
+- slug: abdul-samad-rabiu
+  name: Abdul Samad Rabiu
+  kind: person
+  aliases: ["abdul samad rabiu", "samad rabiu", "bua chairman"]
+
+- slug: tony-elumelu
+  name: Tony Elumelu
+  kind: person
+  aliases: ["tony elumelu", "elumelu"]
+
+# --- Major Institutions & Regulators ---
+- slug: cbn
+  name: Central Bank of Nigeria
+  kind: organisation
+  aliases: ["central bank of nigeria", "cbn", "apex bank"]
+
+- slug: inec
+  name: Independent National Electoral Commission
+  kind: organisation
+  aliases: ["independent national electoral commission", "inec"]
+
+- slug: efcc
+  name: Economic and Financial Crimes Commission
+  kind: organisation
+  aliases: ["economic and financial crimes commission", "efcc"]
+
+- slug: nnpc
+  name: Nigerian National Petroleum Company
+  kind: organisation
+  aliases: ["nigerian national petroleum company", "nnpc", "nnpcl"]
+
+- slug: firs
+  name: Federal Inland Revenue Service
+  kind: organisation
+  aliases: ["federal inland revenue service", "firs"]
+
+- slug: nafdac
+  name: NAFDAC
+  kind: organisation
+  aliases: ["nafdac", "national agency for food and drug administration and control"]
+
+- slug: ncdc
+  name: Nigeria Centre for Disease Control
+  kind: organisation
+  aliases: ["ncdc", "nigeria centre for disease control"]
+
+- slug: icpc
+  name: ICPC
+  kind: organisation
+  aliases: ["icpc", "independent corrupt practices commission"]
+
+- slug: nigerian-army
+  name: Nigerian Army
+  kind: organisation
+  aliases: ["nigerian army", "armed forces of nigeria"]
+
+- slug: nigeria-police-force
+  name: Nigeria Police Force
+  kind: organisation
+  aliases: ["nigeria police", "nigeria police force", "npf"]
+
+- slug: nigeria-customs-service
+  name: Nigeria Customs Service
+  kind: organisation
+  aliases: ["nigeria customs", "nigeria customs service", "ncs"]
+
+- slug: national-assembly
+  name: National Assembly
+  kind: organisation
+  aliases: ["national assembly", "nass", "senate", "house of representatives"]
+
+- slug: supreme-court-nigeria
+  name: Supreme Court of Nigeria
+  kind: organisation
+  aliases: ["supreme court of nigeria", "supreme court"]
+
+- slug: dangote-refinery
+  name: Dangote Refinery
+  kind: organisation
+  aliases: ["dangote refinery", "dangote petroleum refinery"]
+
+- slug: nlc
+  name: Nigeria Labour Congress
+  kind: organisation
+  aliases: ["nigeria labour congress", "nlc"]
+
+- slug: tuc
+  name: Trade Union Congress
+  kind: organisation
+  aliases: ["trade union congress", "tuc"]
+
+# --- Major Political Parties ---
+- slug: apc
+  name: All Progressives Congress
+  kind: organisation
+  aliases: ["all progressives congress", "apc", "ruling party"]
+
+- slug: pdp
+  name: Peoples Democratic Party
+  kind: organisation
+  aliases: ["peoples democratic party", "pdp"]
+
+- slug: labour-party
+  name: Labour Party
+  kind: organisation
+  aliases: ["labour party", "lp"]
+
+- slug: nnpp
+  name: New Nigeria Peoples Party
+  kind: organisation
+  aliases: ["new nigeria peoples party", "nnpp"]
+
+# --- Recurrent National Topics ---
+- slug: fuel-subsidy
+  name: Fuel Subsidy
+  kind: topic
+  aliases: ["fuel subsidy", "petrol subsidy", "subsidy removal"]
+
+- slug: minimum-wage
+  name: Minimum Wage
+  kind: topic
+  aliases: ["minimum wage", "new minimum wage", "national minimum wage"]
+
+- slug: naira-float
+  name: Naira Float & Foreign Exchange
+  kind: topic
+  aliases: ["naira float", "fx market", "foreign exchange", "naira depreciation"]
+
+- slug: crude-oil-theft
+  name: Crude Oil Theft
+  kind: topic
+  aliases: ["crude oil theft", "oil bunkering", "pipeline vandalism"]
+
+- slug: tax-reform
+  name: Tax Reform
+  kind: topic
+  aliases: ["tax reform", "tax bills", "fiscal reform"]
+
+- slug: national-grid-collapse
+  name: National Grid Collapse
+  kind: topic
+  aliases: ["national grid", "grid collapse", "power blackout", "tcn"]
+
+- slug: food-inflation
+  name: Food Inflation
+  kind: topic
+  aliases: ["food inflation", "cost of living", "food prices"]
+
+- slug: insecurity
+  name: Insecurity & Banditry
+  kind: topic
+  aliases: ["insecurity", "banditry", "kidnapping", "boko haram", "iswap"]
+

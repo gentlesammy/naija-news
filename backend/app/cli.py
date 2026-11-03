@@ -1,0 +1,75 @@
+"""Command line interface commands for NaijaNews."""
+
+from __future__ import annotations
+
+import click
+from flask import Flask
+
+from app.ingestion.pipeline import run_pipeline
+from app.ingestion.retention import prune_expired_data
+from app.services.seed import seed_all
+
+
+def register_cli(app: Flask) -> None:
+    """Register custom CLI commands with the Flask application."""
+
+    @app.cli.command("seed")
+    @click.option(
+        "--dry-run",
+        is_flag=True,
+        default=False,
+        help="Simulate the seed run without committing changes.",
+    )
+    def seed_command(dry_run: bool) -> None:
+        """Seed launch publishers, categories, and tags."""
+        click.echo(f"Seeding database{' (dry run)' if dry_run else ''}...")
+        results = seed_all(dry_run=dry_run)
+        for entity, count in results.items():
+            click.echo(f"  - {entity}: {count} inserted")
+        if dry_run:
+            click.echo("Dry run complete. No changes were committed.")
+        else:
+            click.echo("Seeding complete.")
+
+    @app.cli.group("feeds")
+    def feeds_group() -> None:
+        """Feed management and execution commands."""
+
+    @feeds_group.command("fetch")
+    @click.argument("feed_id", type=int)
+    def fetch_feed_command(feed_id: int) -> None:
+        """Run ingestion synchronously for a single feed."""
+        click.echo(f"Fetching feed {feed_id}...")
+        result = run_pipeline(feed_id)
+        click.echo(f"Status: {result.status}")
+        click.echo(f"  - items seen: {result.items_seen}")
+        click.echo(f"  - items new: {result.items_new}")
+        click.echo(f"  - items duplicate: {result.items_duplicate}")
+        click.echo(f"  - items rejected: {result.items_rejected}")
+        if result.error:
+            click.echo(f"  - error: {result.error}")
+
+    @app.cli.group("retention")
+    def retention_group() -> None:
+        """Data retention management commands."""
+
+    @retention_group.command("run")
+    @click.option(
+        "--dry-run",
+        is_flag=True,
+        default=False,
+        help="Simulate the retention pruning run without committing changes.",
+    )
+    def retention_run_command(dry_run: bool) -> None:
+        """Prune expired articles (>180d), orphaned clusters, and old logs (>30d)."""
+        click.echo(f"Running data retention pruning{' (dry run)' if dry_run else ''}...")
+        result = prune_expired_data(dry_run=dry_run)
+        click.echo(f"  - articles pruned: {result.articles_pruned}")
+        click.echo(f"  - orphaned clusters pruned: {result.clusters_pruned}")
+        click.echo(f"  - orphaned images pruned: {result.images_pruned}")
+        click.echo(f"  - fetch runs pruned: {result.fetch_runs_pruned}")
+        click.echo(f"  - rejected items pruned: {result.rejected_items_pruned}")
+        if dry_run:
+            click.echo("Dry run complete. No rows were deleted.")
+        else:
+            click.echo("Retention pruning complete.")

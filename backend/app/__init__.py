@@ -33,11 +33,24 @@ def create_app(config_name: str | None = None, overrides: Mapping[str, Any] | No
     from app.errors import register_error_handlers
     from app.extensions import api, init_extensions
     from app.logging_config import configure_logging
+    from app.schemas.common import ProblemSchema
 
     configure_logging(app)
     init_extensions(app)
+    api.ERROR_SCHEMA = ProblemSchema
+    api.spec.components.response(
+        "DEFAULT_PROBLEM",
+        {
+            "description": "Problem details",
+            "content": {"application/problem+json": {"schema": ProblemSchema}},
+        },
+    )
     register_error_handlers(app)  # after api.init_app(): replaces Smorest's handler
     register_blueprints(api)
+
+    from app.cli import register_cli
+
+    register_cli(app)
 
     from app import models  # noqa: F401  (registers tables with the metadata for migrations)
 

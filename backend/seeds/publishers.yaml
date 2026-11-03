@@ -1,0 +1,133 @@
+# Initial launch publishers and approved feeds for NaijaNews (architecture.md D8)
+# Insert-only seed: existing rows are never overwritten by subsequent seed runs.
+
+- slug: punch
+  name: Punch
+  website_url: https://punchng.com
+  logo_url: null
+  allowed_domains:
+    - punchng.com
+  country: NG
+  feeds:
+    - url: https://punchng.com/feed/
+      source_type: rss
+      default_category_slug: top-stories
+      fetch_interval_seconds: 600
+
+- slug: vanguard
+  name: Vanguard
+  website_url: https://www.vanguardngr.com
+  logo_url: null
+  allowed_domains:
+    - vanguardngr.com
+  country: NG
+  feeds:
+    - url: https://www.vanguardngr.com/feed/
+      source_type: rss
+      default_category_slug: top-stories
+      fetch_interval_seconds: 600
+
+- slug: premium-times
+  name: Premium Times
+  website_url: https://www.premiumtimesng.com
+  logo_url: null
+  allowed_domains:
+    - premiumtimesng.com
+  country: NG
+  feeds:
+    - url: https://www.premiumtimesng.com/feed
+      source_type: rss
+      default_category_slug: top-stories
+      fetch_interval_seconds: 600
+
+- slug: channels-tv
+  name: Channels TV
+  website_url: https://www.channelstv.com
+  logo_url: null
+  allowed_domains:
+    - channelstv.com
+  country: NG
+  feeds:
+    - url: https://www.channelstv.com/feed/
+      source_type: rss
+      default_category_slug: top-stories
+      fetch_interval_seconds: 600
+
+- slug: thisday
+  name: ThisDay
+  website_url: https://www.thisdaylive.com
+  logo_url: null
+  allowed_domains:
+    - thisdaylive.com
+  country: NG
+  feeds:
+    - url: https://www.thisdaylive.com/feed/
+      source_type: rss
+      default_category_slug: top-stories
+      fetch_interval_seconds: 600
+
+- slug: tribune
+  name: Tribune Online
+  website_url: https://tribuneonlineng.com
+  logo_url: null
+  allowed_domains:
+    - tribuneonlineng.com
+  country: NG
+  feeds:
+    - url: https://tribuneonlineng.com/feed/
+      source_type: rss
+      default_category_slug: top-stories
+      fetch_interval_seconds: 600
+
+- slug: daily-trust
+  name: Daily Trust
+  website_url: https://dailytrust.com
+  logo_url: null
+  allowed_domains:
+    - dailytrust.com
+  country: NG
+  feeds:
+    - url: https://dailytrust.com/feed/
+      source_type: rss
+      default_category_slug: top-stories
+      fetch_interval_seconds: 600
+
+- slug: businessday
+  name: BusinessDay
+  website_url: https://businessday.ng
+  logo_url: null
+  allowed_domains:
+    - businessday.ng
+  country: NG
+  feeds:
+    - url: https://businessday.ng/feed/
+      source_type: rss
+      default_category_slug: business
+      fetch_interval_seconds: 600
+
+- slug: nairametrics
+  name: Nairametrics
+  website_url: https://nairametrics.com
+  logo_url: null
+  allowed_domains:
+    - nairametrics.com
+  country: NG
+  feeds:
+    - url: https://nairametrics.com/feed/
+      source_type: rss
+      default_category_slug: business
+      fetch_interval_seconds: 600
+
+- slug: leadership
+  name: Leadership
+  website_url: https://leadership.ng
+  logo_url: null
+  allowed_domains:
+    - leadership.ng
+  country: NG
+  feeds:
+    - url: https://leadership.ng/feed/
+      source_type: rss
+      default_category_slug: top-stories
+      fetch_interval_seconds: 600
+

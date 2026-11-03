@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:news="http://www.google.com/schemas/sitemap-news/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://thecable.ng/tinubu-returns-to-abuja-after-state-visit/</loc>
+    <lastmod>2026-11-03T11:30:00+01:00</lastmod>
+    <news:news>
+      <news:publication>
+        <news:name>TheCable</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-11-03T11:25:00+01:00</news:publication_date>
+      <news:title>Tinubu returns to Abuja after two-day state visit</news:title>
+    </news:news>
+    <image:image>
+      <image:loc>https://thecable.ng/wp-content/uploads/tinubu_plane.jpg</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://thecable.ng/naira-appreciates-at-official-market/</loc>
+    <lastmod>2026-11-03T12:00:00+01:00</lastmod>
+    <news:news>
+      <news:publication>
+        <news:name>TheCable</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-11-03T11:55:00+01:00</news:publication_date>
+      <news:title>Naira gains 1.5% against dollar at official window</news:title>
+    </news:news>
+  </url>
+</urlset>
+

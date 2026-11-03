@@ -11,12 +11,20 @@ __pycache__/
 .ruff_cache/
 .mypy_cache/
 .coverage
+.coverage.*
 htmlcov/
 celerybeat-schedule*
+*.log
+*.sqlite
+*.sqlite3
+.python-version
+.import_linter_cache/
 
-# Node (frontend, Milestone 2)
+# Node (frontend)
 node_modules/
 .next/
+frontend/coverage/
+frontend/.pnpm-store/
 
 # OS / editors
 .DS_Store

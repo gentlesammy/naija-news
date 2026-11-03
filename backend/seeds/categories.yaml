@@ -1,0 +1,156 @@
+# Initial category taxonomy for NaijaNews (architecture.md D13)
+# Insert-only seed: existing rows are never overwritten by subsequent seed runs.
+
+- slug: top-stories
+  name: Top Stories
+  sort_order: 1
+  keywords:
+    - breaking
+    - headline
+    - bulletin
+    - alert
+
+- slug: politics
+  name: Politics
+  sort_order: 2
+  keywords:
+    - election
+    - senate
+    - reps
+    - presidency
+    - governor
+    - minister
+    - apc
+    - pdp
+    - lp
+    - nass
+    - inec
+    - tribunal
+
+- slug: business
+  name: Business
+  sort_order: 3
+  keywords:
+    - company
+    - revenue
+    - earnings
+    - acquisition
+    - merger
+    - banking
+    - fintech
+    - corporate
+    - ngx
+
+- slug: economy
+  name: Economy
+  sort_order: 4
+  keywords:
+    - inflation
+    - gdp
+    - naira
+    - cbn
+    - fx
+    - monetary
+    - fiscal
+    - budget
+    - debt
+    - subsidy
+    - interest rate
+
+- slug: tech
+  name: Tech
+  sort_order: 5
+  keywords:
+    - technology
+    - startup
+    - ai
+    - software
+    - telecoms
+    - mtn
+    - airtel
+    - cyber
+    - data
+    - digital
+
+- slug: sports
+  name: Sports
+  sort_order: 6
+  keywords:
+    - football
+    - soccer
+    - super eagles
+    - premier league
+    - champions league
+    - nff
+    - afcon
+    - basketball
+    - athletics
+    - boxing
+
+- slug: entertainment
+  name: Entertainment
+  sort_order: 7
+  keywords:
+    - nollywood
+    - afrobeats
+    - music
+    - movie
+    - celebrity
+    - grammy
+    - davido
+    - burna boy
+    - wizkid
+    - cinema
+
+- slug: lifestyle
+  name: Lifestyle
+  sort_order: 8
+  keywords:
+    - fashion
+    - culture
+    - travel
+    - food
+    - living
+    - relationship
+    - beauty
+    - wellness
+
+- slug: health
+  name: Health
+  sort_order: 9
+  keywords:
+    - hospital
+    - disease
+    - medicine
+    - doctors
+    - nafdac
+    - ncdc
+    - who
+    - vaccine
+    - cholera
+    - malaria
+
+- slug: world
+  name: World
+  sort_order: 10
+  keywords:
+    - international
+    - global
+    - us
+    - uk
+    - un
+    - ecowas
+    - foreign
+    - diplomacy
+    - conflict
+
+- slug: opinion
+  name: Opinion
+  sort_order: 11
+  keywords:
+    - editorial
+    - column
+    - commentary
+    - viewpoint
+    - perspective
+

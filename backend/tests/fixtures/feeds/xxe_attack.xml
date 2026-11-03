@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE test [
+  <!ENTITY xxe SYSTEM "file:///etc/passwd">
+]>
+<rss version="2.0">
+  <channel>
+    <title>XXE Probe Feed</title>
+    <link>https://example.com</link>
+    <item>
+      <title>&xxe;</title>
+      <link>https://example.com/exploit</link>
+      <description>&xxe;</description>
+    </item>
+  </channel>
+</rss>
+

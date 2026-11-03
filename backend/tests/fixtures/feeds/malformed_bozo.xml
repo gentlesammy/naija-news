@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+  <channel>
+    <title>Malformed Daily News</title>
+    <link>https://example.com</link>
+    <item>
+      <title>Article with unclosed paragraph tag</title>
+      <link>https://example.com/article-1</link>
+      <description><p>This paragraph is unclosed and malformed XML.
+      <pubDate>Tue, 03 Nov 2026 08:00:00 +0100</pubDate>
+    </item>
+  </channel>
+</rss>
+

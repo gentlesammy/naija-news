@@ -1,6 +1,6 @@
 # NaijaNews Architecture
 
-Status: **Revision 11 (2026-11-02): Milestone 1 and Milestone 2 are complete. Phase 0: Foundations is complete. Ready for Phase 1 (Data model and seed data). See section 15.**
+Status: **Revision 12 (2026-11-03): Phase 0 (Foundations), Phase 1 (Data model and seed data), and Phase 2 (Ingestion pipeline) are complete. 176 tests passing, strict mypy passing across 46 files, 6 import contracts kept, 10 launch publishers verified against live stack with 169+ articles ingested. Ready for Phase 3 (Stages 5, 6 and 7: Categorise and tag, story clustering, cache invalidation). See section 15.**
 
 This document describes the target architecture as well as implemented foundations. The current stack contains PostgreSQL, Redis, a migration service, Flask API, Celery worker, and beat. Backend tooling, Makefile, Next.js health shell, frontend Compose service, and pre-commit hooks have been added. The CI workflow is present. Domain features, admin API, media storage, and production infrastructure remain planned. Milestones 1 and 2 are both part of **Phase 0**, not the later ingestion Phase 2.
 

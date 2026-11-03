@@ -19,8 +19,6 @@ from flask_sqlalchemy import SQLAlchemy
 from redis import Redis
 from sqlalchemy import MetaData
 
-from app.schemas.common import ProblemSchema
-
 # Deterministic constraint names so Alembic autogenerate produces stable,
 # reviewable migrations (and downgrades can drop constraints by name).
 NAMING_CONVENTION = {
@@ -35,7 +33,6 @@ NAMING_CONVENTION = {
 class NaijaNewsApi(Api):
     """Flask-Smorest Api whose documented error body matches our problem+json format."""
 
-    ERROR_SCHEMA = ProblemSchema
     DEFAULT_ERROR_RESPONSE_NAME = "DEFAULT_PROBLEM"
 
 
@@ -67,6 +64,11 @@ class _RedisHolder:
     def client(self) -> Redis:
         # current_app.extensions is dict[str, t.Any]; the value is set in init_app.
         return current_app.extensions["redis"]  # type: ignore[no-any-return]
+
+    def __getattr__(self, name: str) -> Any:
+        if name.startswith("_"):
+            raise AttributeError(name)
+        return getattr(self.client, name)
 
     def close_app(self, app: Flask) -> None:
         """Dispose a retired app once, AFTER all its requests/tasks have finished.
@@ -105,13 +107,6 @@ def init_extensions(app: Flask) -> None:
     db.init_app(app)
     migrate.init_app(app, db, directory=str(app.config["MIGRATIONS_DIR"]))
     api.init_app(app)
-    api.spec.components.response(
-        "DEFAULT_PROBLEM",
-        {
-            "description": "Problem details",
-            "content": {"application/problem+json": {"schema": ProblemSchema}},
-        },
-    )
     # Restrict CORS to the public API and to allowlisted origins only. No cookies
     # are sent cross-origin; the admin API (later) is same-origin and gets no CORS.
     cors.init_app(

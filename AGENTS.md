@@ -2,16 +2,20 @@
 
 Conventions for anyone (human or AI agent) working in this repository. Read [architecture.md](architecture.md) first. If this file and the architecture disagree, stop and ask.
 
-> Status (2026-11-02): Milestone 1 and Milestone 2 are complete. Git repository is initialized on `main`, pre-commit hooks are installed and verified, Gitleaks secret scanning passes with 0 leaks, the optimized Docker images are built and running healthy, and all test suites and audits pass. See [milestone2_plan.md](milestone2_plan.md).
+> Status (2026-11-03): Phase 0 (Foundations), Phase 1 (Data model and seed data), and Phase 2 (Ingestion pipeline: Milestones 2.1 to 2.6) are complete. 176 backend tests pass, strict mypy passes on 46 files, 6 import contracts kept, 10 launch publishers verified against live stack with 169+ articles ingested, pre-commit hooks pass, and 0 secret leaks. Ready for Phase 3.
 
 ## Current milestone checkpoint
 
-- Both milestones belong to architecture.md **Phase 0: Foundations**. Milestone 2 is not Phase 2 (ingestion).
-- **Step 1 — Backend tooling additions (complete):** the four new dev tools, strict mypy configuration, six import-linter contracts, and `backend/app/py.typed` are present. A built wheel contains the marker; host Ruff, format, mypy, and import checks pass, and Python 3.12 Docker mypy passes.
-- **Step 2 — Makefile (complete):** all required targets exist. OpenAPI export has a dedicated Compose service with a writable docs mount; ordinary services keep their read-only docs mount. Frontend targets and `types` now have their implementations.
-- **Steps 3-5 — Frontend shell, Compose & Pre-commit (complete):** the Next.js health shell, generated API types, frontend Compose service, and pre-commit hooks are present and active. Frontend lint, typecheck, formatting, tests, and production build pass. Pre-commit hooks (`ruff-check`, `ruff-format`, `gitleaks`, `frontend-eslint`) run and pass across all files.
-- **Steps 6-7 — CI & Verification (complete):** GitHub Actions workflow checks both backend Python versions, frontend quality/build/audit, contract artifacts, and Git history with Gitleaks. Docker Compose rebuilds and runs the optimized images (`naijanews-backend:dev` and `naijanews-frontend`), frontend serves HTTP 200 with API status Healthy, Gitleaks reports 0 leaks, and local/Docker integration tests pass.
-- [milestone2_plan.md](milestone2_plan.md) tracks the completed implementation sequence. `docs/milestone-1-review.md` is historical evidence from before Milestone 2 began.
+- **Phase 0 — Foundations (complete):** Milestone 1 (core stack) and Milestone 2 (tooling, frontend shell, CI pipeline, pre-commit hooks) are complete.
+- **Phase 1 — Data model and seed data (complete):** Core SQLAlchemy models, Alembic migration with round-trip test, launch seed YAMLs, and idempotent `flask seed` CLI command are implemented and tested.
+- **Phase 2 — Ingestion stages 1–4 and 6 (complete):**
+  - **Milestone 2.1:** SSRF guard (`safe_fetch`, IP validator), text sanitization with `nh3`, and dependency pinning.
+  - **Milestone 2.2:** Source adapters (`rss`, `news_sitemap`), conditional GET (ETag / Last-Modified), Stage 1 fetch & Stage 2 parse.
+  - **Milestone 2.3:** Stage 3 validation (domain allowlist, 7-day staleness, review flags), Stage 4 deduplication (guid, url_hash with category merge, content_hash), Stage 6 atomic save (`begin_nested()`), and 7-stage pipeline orchestrator with exponential backoff.
+  - **Milestone 2.4:** Distributed Redis mutex locking (`DistributedLock`, `redis_lock`), Celery worker/beat scheduling (`schedule_due_feeds`, `fetch_feed`).
+  - **Milestone 2.5:** 180-day article retention pruning, orphan cluster/image cleanup, 30-day log pruning, zero-mutation dry run, and CLI operations (`flask feeds fetch <id>`, `flask retention run --dry-run`).
+  - **Milestone 2.6:** Live publisher smoke test against live web (10 out of 10 launch publishers verified: Punch, Vanguard, Premium Times, Channels TV, Daily Trust, BusinessDay, Nairametrics, ThisDay, Tribune Online, Leadership; 169+ articles ingested; Cloudflare 403 on TheCable/Guardian and 404 on Pulse documented and replaced).
+- [milestone2_plan.md](milestone2_plan.md) tracks the completed Milestone 2 implementation sequence. Ready for Phase 3.
 
 ## Project at a glance
 
