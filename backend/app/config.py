@@ -88,7 +88,8 @@ class BaseConfig:
         "broker_connection_retry_on_startup": True,
         "task_routes": {
             "ingestion.*": {"queue": "ingestion"},
-            "images.*": {"queue": "images"},
+            "media.*": {"queue": "media"},
+            "images.*": {"queue": "media"},
             "clustering.*": {"queue": "clustering"},
             "maintenance.*": {"queue": "maintenance"},
         },

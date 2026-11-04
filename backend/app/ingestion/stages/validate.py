@@ -91,10 +91,12 @@ def normalise_title(title: str) -> str:
     return " ".join(cleaned.split())
 
 
-def compute_content_hash(title_normalised: str, summary: str | None) -> str:
-    """Compute 64-char SHA256 content hash from normalised title and summary."""
-    clean_summary = normalise_title(summary or "")
-    payload = f"{title_normalised}\n{clean_summary}".encode()
+def compute_content_hash(publisher_identifier: int | str, title_normalised: str) -> str:
+    """Compute 64-char SHA256 content hash from publisher and normalised title.
+
+    Per architecture.md §6 line 354: SHA-256 of publisher + normalised title, indexed.
+    """
+    payload = f"{publisher_identifier}:{title_normalised}".encode()
     return hashlib.sha256(payload).hexdigest()
 
 
@@ -175,7 +177,8 @@ def validate_entry(
 
     title_normalised = normalise_title(title_clean)
     url_hash = compute_url_hash(canonical_url)
-    content_hash = compute_content_hash(title_normalised, summary_clean)
+    pub_id: int | str = publisher.id if publisher.id is not None else (publisher.slug or "default")
+    content_hash = compute_content_hash(pub_id, title_normalised)
 
     return ValidatedEntry(
         raw_url=raw.link.strip(),

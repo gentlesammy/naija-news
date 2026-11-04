@@ -49,6 +49,31 @@ def register_cli(app: Flask) -> None:
         if result.error:
             click.echo(f"  - error: {result.error}")
 
+    @feeds_group.command("status")
+    def feeds_status_command() -> None:
+        """Summarise feed health, active counts, and recent failures."""
+        from app.services.publishers import get_feed_status_summary
+
+        summary = get_feed_status_summary()
+
+        click.echo("=== Feed Status Overview ===")
+        click.echo(f"Total Feeds:    {summary.total_feeds}")
+        click.echo(f"Active Feeds:   {summary.active_feeds}")
+        click.echo(f"Approved Feeds: {summary.approved_feeds}")
+        rate_str = f"{summary.success_rate_24h:.1f}%"
+        click.echo(f"24h Runs:       {summary.total_runs_24h} (Success Rate: {rate_str})")
+
+        if summary.failing_feeds:
+            click.echo("\n--- Failing / Inactive Feeds ---")
+            for f in summary.failing_feeds:
+                status_str = "ACTIVE" if f.is_active else "DISABLED"
+                click.echo(
+                    f"  Feed #{f.feed_id} [{status_str}] ({f.publisher_name}): "
+                    f"{f.consecutive_failures} failures | Error: {f.last_error or 'None'}"
+                )
+        else:
+            click.echo("\nAll feeds are healthy with 0 consecutive failures.")
+
     @app.cli.group("retention")
     def retention_group() -> None:
         """Data retention management commands."""

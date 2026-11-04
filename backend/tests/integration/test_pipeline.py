@@ -376,6 +376,17 @@ def test_pipeline_unapproved_or_inactive_feed_skipped(
     assert res_inactive.status == "skipped"
     assert "inactive" in (res_inactive.error or "")
 
+    # Inactive publisher skips feed even if feed is approved and active
+    pub_inactive = create_publisher(is_active=False)
+    feed_pub_inactive = create_feed(
+        publisher=pub_inactive, approval_status="approved", is_active=True
+    )
+    db.session.commit()
+
+    res_pub_inactive = run_pipeline(feed_pub_inactive.id)
+    assert res_pub_inactive.status == "skipped"
+    assert "Publisher is inactive" in (res_pub_inactive.error or "")
+
 
 @respx.mock
 def test_pipeline_consecutive_failure_and_backoff(
@@ -399,7 +410,13 @@ def test_pipeline_consecutive_failure_and_backoff(
     respx.get(feed.url).respond(status_code=500)
 
     res = run_pipeline(feed.id)
-    assert res.status == "failed"
+    assert res.status == "error"
+
+    runs = (
+        db.session.execute(db.select(FetchRun).where(FetchRun.feed_id == feed.id)).scalars().all()
+    )
+    assert len(runs) == 1
+    assert runs[0].status == "error"
 
     db.session.refresh(feed)
     assert feed.consecutive_failures == 20

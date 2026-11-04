@@ -154,8 +154,11 @@ def create_article(
         story_cluster = create_story_cluster()
 
     article_url = url or f"https://example.com/articles/article-{uid}"
-    url_hash = hashlib.sha256(article_url.encode("utf-8")).hexdigest()
-    content_hash = hashlib.sha256(f"content-{uid}".encode()).hexdigest()
+    default_url_hash = hashlib.sha256(article_url.encode("utf-8")).hexdigest()
+    default_content_hash = hashlib.sha256(f"content-{uid}".encode()).hexdigest()
+    calc_url_hash = kwargs.pop("url_hash", default_url_hash)
+    calc_content_hash = kwargs.pop("content_hash", default_content_hash)
+    calc_title_norm = kwargs.pop("title_normalised", f"{title.lower()} {uid}")
     now = datetime.now(UTC)
 
     article = Article(
@@ -165,10 +168,10 @@ def create_article(
         guid=guid if guid is not None else f"guid-{uid}",
         url=article_url,
         canonical_url=article_url,
-        url_hash=url_hash,
-        content_hash=content_hash,
+        url_hash=calc_url_hash,
+        content_hash=calc_content_hash,
         title=f"{title} {uid}",
-        title_normalised=f"{title.lower()} {uid}",
+        title_normalised=calc_title_norm,
         published_at=published_at or now,
         fetched_at=now,
         **kwargs,

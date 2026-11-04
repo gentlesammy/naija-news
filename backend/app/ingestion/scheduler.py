@@ -3,36 +3,24 @@
 from __future__ import annotations
 
 import logging
-from datetime import UTC, datetime
 
 from app.core.lock import redis_lock
-from app.extensions import db, redis_client
+from app.extensions import redis_client
 from app.ingestion.pipeline import PipelineResult, run_pipeline
-from app.models.publishers import Feed
+from app.services.publishers import get_due_feed_ids
 
 logger = logging.getLogger(__name__)
 
 # Lock duration: 5 minutes (exceeds 20s fetch timeout + processing)
 FEED_LOCK_TIMEOUT_SECONDS = 300
 
-
-def get_due_feed_ids(*, reference_time: datetime | None = None) -> list[int]:
-    """Retrieve IDs of active, approved feeds that are due for fetching."""
-    now = reference_time or datetime.now(UTC)
-
-    query = (
-        db.select(Feed.id)
-        .where(
-            Feed.is_active.is_(True),
-            Feed.approval_status == "approved",
-            (Feed.next_fetch_at.is_(None) | (Feed.next_fetch_at <= now)),
-        )
-        .order_by(Feed.next_fetch_at.asc().nulls_first())
-    )
-
-    feed_ids: list[int] = list(db.session.execute(query).scalars().all())
-    logger.info("scheduled_due_feeds_checked", extra={"count": len(feed_ids)})
-    return feed_ids
+__all__ = [
+    "FEED_LOCK_TIMEOUT_SECONDS",
+    "PipelineResult",
+    "fetch_feed_with_lock",
+    "get_due_feed_ids",
+    "run_pipeline",
+]
 
 
 def fetch_feed_with_lock(feed_id: int) -> PipelineResult:

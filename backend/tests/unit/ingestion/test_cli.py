@@ -93,3 +93,33 @@ def test_cli_retention_run_committed(app: Flask) -> None:
         mock_prune.assert_called_once_with(dry_run=False)
         assert "articles pruned: 25" in result.output
         assert "Retention pruning complete." in result.output
+
+
+def test_cli_feeds_status(app: Flask) -> None:
+    from app.services.publishers import FeedFailureInfo, FeedStatusSummary
+
+    mock_summary = FeedStatusSummary(
+        total_feeds=10,
+        active_feeds=8,
+        approved_feeds=9,
+        total_runs_24h=100,
+        success_rate_24h=95.0,
+        failing_feeds=[
+            FeedFailureInfo(
+                feed_id=5,
+                publisher_name="Sample",
+                is_active=False,
+                consecutive_failures=20,
+                last_error="HTTP 403 Forbidden",
+            )
+        ],
+    )
+    runner = app.test_cli_runner()
+    with patch("app.services.publishers.get_feed_status_summary", return_value=mock_summary):
+        result = runner.invoke(args=["feeds", "status"])
+        assert result.exit_code == 0
+        assert "=== Feed Status Overview ===" in result.output
+        assert "Total Feeds:    10" in result.output
+        assert "Active Feeds:   8" in result.output
+        assert "Success Rate: 95.0%" in result.output
+        assert "Feed #5 [DISABLED] (Sample): 20 failures" in result.output

@@ -110,7 +110,7 @@ services:
 
   worker:
     <<: *backend
-    command: ["celery", "-A", "celery_app", "worker", "--loglevel=INFO", "--concurrency=2", "-Q", "celery,ingestion,images,clustering,maintenance"]
+    command: ["celery", "-A", "celery_app", "worker", "--loglevel=INFO", "--concurrency=2", "-Q", "celery,ingestion,media,images,clustering,maintenance"]
     depends_on:
       postgres:
         condition: service_healthy

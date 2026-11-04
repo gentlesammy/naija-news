@@ -68,6 +68,22 @@ def test_get_due_feed_ids_query(integration_app: object, clean_database: None) -
         is_active=True,
         next_fetch_at=now - timedelta(minutes=5),
     )
+    # 6. Not due: publisher is inactive
+    pub_inactive = create_publisher(
+        slug="inactive-pub",
+        name="Inactive Pub",
+        website_url="https://inactive.ng",
+        allowed_domains=["inactive.ng"],
+        is_active=False,
+    )
+    f_inactive_pub = create_feed(
+        publisher=pub_inactive,
+        url="https://inactive.ng/feed.xml",
+        default_category=cat,
+        approval_status="approved",
+        is_active=True,
+        next_fetch_at=now - timedelta(minutes=5),
+    )
     db.session.commit()
 
     due_ids = get_due_feed_ids(reference_time=now)
@@ -77,6 +93,7 @@ def test_get_due_feed_ids_query(integration_app: object, clean_database: None) -
     assert f_future.id not in due_ids
     assert f_inactive.id not in due_ids
     assert f_pending.id not in due_ids
+    assert f_inactive_pub.id not in due_ids
 
 
 def test_fetch_feed_with_lock_respects_existing_redis_lock(

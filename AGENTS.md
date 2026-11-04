@@ -2,7 +2,7 @@
 
 Conventions for anyone (human or AI agent) working in this repository. Read [architecture.md](architecture.md) first. If this file and the architecture disagree, stop and ask.
 
-> Status (2026-11-03): Phase 0 (Foundations), Phase 1 (Data model and seed data), and Phase 2 (Ingestion pipeline: Milestones 2.1 to 2.6) are complete. 176 backend tests pass, strict mypy passes on 46 files, 6 import contracts kept, 10 launch publishers verified against live stack with 169+ articles ingested, pre-commit hooks pass, and 0 secret leaks. Ready for Phase 3.
+> Status (2026-11-04): Phase 0 (Foundations), Phase 1 (Data model and seed data), and Phase 2 (Ingestion pipeline: Milestones 2.1 to 2.6) are complete and audited. 189 backend tests pass, strict mypy passes on 48 files, 6 import contracts kept, 10 launch publishers verified against live stack with 169+ articles ingested, pre-commit hooks pass, and 0 secret leaks. Ready for Phase 3.
 
 ## Current milestone checkpoint
 

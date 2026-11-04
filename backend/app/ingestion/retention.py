@@ -60,6 +60,32 @@ def _prune_expired_articles(cutoff: datetime, batch_size: int = BATCH_SIZE) -> i
     return deleted_total
 
 
+def _repair_surviving_clusters() -> None:
+    """Reassign lead article and recalculate counts for surviving clusters missing leads."""
+    orphaned_clusters = (
+        db.session.execute(db.select(StoryCluster).where(StoryCluster.lead_article_id.is_(None)))
+        .scalars()
+        .all()
+    )
+    for cluster in orphaned_clusters:
+        earliest_art = (
+            db.session.execute(
+                db.select(Article)
+                .where(Article.story_cluster_id == cluster.id)
+                .order_by(Article.published_at.asc(), Article.id.asc())
+            )
+            .scalars()
+            .first()
+        )
+        if earliest_art is not None:
+            cluster.lead_article_id = earliest_art.id
+            count = db.session.execute(
+                db.select(func.count(Article.id)).where(Article.story_cluster_id == cluster.id)
+            ).scalar_one()
+            cluster.article_count = count
+            db.session.flush()
+
+
 def _prune_empty_clusters(batch_size: int = BATCH_SIZE) -> int:
     """Delete story clusters that have no articles attached."""
     deleted_total = 0
@@ -154,13 +180,16 @@ def prune_expired_data(
     log_cutoff = now - timedelta(days=log_retention_days)
 
     if dry_run:
-        with db.session.begin_nested():
+        savepoint = db.session.begin_nested()
+        try:
             articles_count = _prune_expired_articles(article_cutoff, batch_size)
+            _repair_surviving_clusters()
             clusters_count = _prune_empty_clusters(batch_size)
             images_count = _prune_orphaned_images(batch_size)
             fetch_runs_count = _prune_old_fetch_runs(log_cutoff, batch_size)
             rejected_items_count = _prune_old_rejected_items(log_cutoff, batch_size)
-            db.session.rollback()
+        finally:
+            savepoint.rollback()
 
         logger.info(
             "retention_prune_dry_run_completed",
@@ -182,6 +211,7 @@ def prune_expired_data(
         )
 
     articles_count = _prune_expired_articles(article_cutoff, batch_size)
+    _repair_surviving_clusters()
     clusters_count = _prune_empty_clusters(batch_size)
     images_count = _prune_orphaned_images(batch_size)
     fetch_runs_count = _prune_old_fetch_runs(log_cutoff, batch_size)

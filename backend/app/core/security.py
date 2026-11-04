@@ -216,11 +216,12 @@ def safe_fetch(
             validate_target_url(current_url)
 
             try:
-                response = client.request(
+                request = client.build_request(
                     method=method,
                     url=current_url,
                     headers=req_headers,
                 )
+                response = client.send(request, stream=True)
             except httpx.TimeoutException as exc:
                 raise SecurityError(f"HTTP request timed out: {exc}") from exc
             except httpx.RequestError as exc:
@@ -228,6 +229,7 @@ def safe_fetch(
 
             # Handle redirects (301, 302, 303, 307, 308; note 304 is Not Modified, not a redirect)
             if response.status_code in (301, 302, 303, 307, 308):
+                response.close()
                 redirect_count += 1
                 if redirect_count > max_redirects:
                     raise TooManyRedirectsError(
@@ -248,18 +250,26 @@ def safe_fetch(
                 and content_length_str.isdigit()
                 and int(content_length_str) > max_bytes
             ):
+                response.close()
                 msg = (
                     f"Content-Length ({content_length_str} bytes) "
                     f"exceeds limit of {max_bytes} bytes"
                 )
                 raise TooLargeError(msg)
 
-            # Enforce body size cap on read content
-            content = response.content
-            if len(content) > max_bytes:
-                raise TooLargeError(
-                    f"Response body ({len(content)} bytes) exceeds limit of {max_bytes} bytes"
-                )
+            # Enforce body size cap on streamed content
+            chunks: list[bytes] = []
+            total_bytes = 0
+            try:
+                for chunk in response.iter_bytes(chunk_size=65536):
+                    total_bytes += len(chunk)
+                    if total_bytes > max_bytes:
+                        raise TooLargeError(f"Response body exceeds limit of {max_bytes} bytes")
+                    chunks.append(chunk)
+            finally:
+                response.close()
+
+            content = b"".join(chunks)
 
             return SafeFetchResponse(
                 status_code=response.status_code,

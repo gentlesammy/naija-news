@@ -30,7 +30,7 @@ AUTO_DISABLE_FAILURES_THRESHOLD = 20
 class PipelineResult:
     """Summary of a feed ingestion pipeline execution."""
 
-    status: str  # "ok" | "not_modified" | "failed" | "skipped"
+    status: str  # "ok" | "not_modified" | "error" | "skipped"
     items_seen: int = 0
     items_new: int = 0
     items_rejected: int = 0
@@ -56,6 +56,13 @@ def run_pipeline(feed_id: int) -> PipelineResult:
     if not feed.is_active:
         logger.info("pipeline_feed_inactive", extra={"feed_id": feed_id})
         return PipelineResult(status="skipped", error="Feed is inactive")
+
+    if not feed.publisher.is_active:
+        logger.info(
+            "pipeline_publisher_inactive",
+            extra={"feed_id": feed_id, "publisher_id": feed.publisher_id},
+        )
+        return PipelineResult(status="skipped", error="Publisher is inactive")
 
     if feed.approval_status != "approved":
         logger.warning(
@@ -102,7 +109,7 @@ def run_pipeline(feed_id: int) -> PipelineResult:
 
     # Handle Fetch Failure
     if not fetch_res.is_success:
-        fetch_run.status = "failed"
+        fetch_run.status = "error"
         fetch_run.http_status = fetch_res.http_status
         fetch_run.error = fetch_res.error
         fetch_run.finished_at = now
@@ -121,7 +128,7 @@ def run_pipeline(feed_id: int) -> PipelineResult:
             )
 
         db.session.commit()
-        return PipelineResult(status="failed", error=fetch_res.error)
+        return PipelineResult(status="error", error=fetch_res.error)
 
     # --- Stage 2: Parse ---
     try:
@@ -131,7 +138,7 @@ def run_pipeline(feed_id: int) -> PipelineResult:
             feed_url=feed.url,
         )
     except Exception as exc:
-        fetch_run.status = "failed"
+        fetch_run.status = "error"
         fetch_run.http_status = fetch_res.http_status
         fetch_run.error = f"Parse failure: {exc}"
         fetch_run.finished_at = datetime.now(UTC)
@@ -141,7 +148,7 @@ def run_pipeline(feed_id: int) -> PipelineResult:
         delay = compute_backoff_delay(feed.fetch_interval_seconds, feed.consecutive_failures)
         feed.next_fetch_at = started_at + timedelta(seconds=delay)
         db.session.commit()
-        return PipelineResult(status="failed", error=fetch_run.error)
+        return PipelineResult(status="error", error=fetch_run.error)
 
     items_seen = 0
     items_new = 0
@@ -175,9 +182,11 @@ def run_pipeline(feed_id: int) -> PipelineResult:
             continue
 
         # Stage 6: Save article
-        saved_art = save_article(val_res, feed=feed, fetched_at=started_at)
-        if saved_art is not None:
+        save_res = save_article(val_res, feed=feed, fetched_at=started_at)
+        if save_res.saved:
             items_new += 1
+        else:
+            items_duplicate += 1
 
     # --- Finalize Pipeline Run ---
     completed_at = datetime.now(UTC)
