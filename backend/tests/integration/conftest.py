@@ -12,6 +12,8 @@ from app import create_app
 from app.extensions import db
 
 _TABLES_TO_TRUNCATE = (
+    "review_items",
+    "unmapped_label_observations",
     "article_flags",
     "article_tags",
     "article_categories",

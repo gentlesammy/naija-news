@@ -69,6 +69,7 @@ Debounce per frontend tag across workers for 10 seconds, accumulate late commits
 ## Consequences and boundaries
 
 - Stage 3.1 needs new reviewed migrations for alias metadata, minimal reviews, observations, and mapping constraints; the initial merged migration is unchanged.
+- Implemented mapping constraints use `NULLS NOT DISTINCT` for global-label uniqueness, valid scope/target checks, and a category FK with `RESTRICT` deletion so a category deletion cannot create an invalid nonignored mapping. Remove or reassign its mappings explicitly first. Migration `c31a001` refuses normalization collisions without deleting editorial rows; normalized spellings remain normalized on downgrade.
 - Stage 3.0 adds isolated test tooling and records evidence. Classification, clustering, hooks, sender, and transaction refactors remain future work.
 - Public endpoints, Next.js receiver, image processing/storage, historical backfills, and admin workflows stay in their assigned later phases.
 - Architecture and agent instructions must describe the same transport and cache contracts. No publisher SSRF, authentication, session, audit, or admin security default is weakened.

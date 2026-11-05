@@ -1,0 +1,347 @@
+# D18 REVIEW DRAFT: 69 additions to the existing 81 tags = 150 tags.
+# Not loaded by flask seed. Review before merging into tags.yaml.
+# Existing people/organisation entries are preserved; this draft adds stable topics.
+- slug: agriculture
+  name: "Agriculture"
+  kind: topic
+  aliases: ["agriculture","agricultural production"]
+
+- slug: rice-production
+  name: "Rice Production"
+  kind: topic
+  aliases: ["rice production","rice farmers"]
+
+- slug: food-security
+  name: "Food Security"
+  kind: topic
+  aliases: ["food security","food shortage"]
+
+- slug: fertiliser
+  name: "Fertiliser"
+  kind: topic
+  aliases: ["fertiliser","fertilizer"]
+
+- slug: livestock
+  name: "Livestock"
+  kind: topic
+  aliases: ["livestock","cattle farming"]
+
+- slug: fisheries
+  name: "Fisheries"
+  kind: topic
+  aliases: ["fisheries","fish farming"]
+
+- slug: climate-change
+  name: "Climate Change"
+  kind: topic
+  aliases: ["climate change","global warming"]
+
+- slug: flooding
+  name: "Flooding"
+  kind: topic
+  aliases: ["flooding","flood disaster"]
+
+- slug: erosion
+  name: "Erosion"
+  kind: topic
+  aliases: ["gully erosion","coastal erosion"]
+
+- slug: deforestation
+  name: "Deforestation"
+  kind: topic
+  aliases: ["deforestation","forest conservation"]
+
+- slug: oil-production
+  name: "Oil Production"
+  kind: topic
+  aliases: ["oil production","crude production"]
+
+- slug: gas-supply
+  name: "Gas Supply"
+  kind: topic
+  aliases: ["gas supply","natural gas"]
+
+- slug: renewable-energy
+  name: "Renewable Energy"
+  kind: topic
+  aliases: ["renewable energy","solar power"]
+
+- slug: electricity-tariffs
+  name: "Electricity Tariffs"
+  kind: topic
+  aliases: ["electricity tariff","electricity tariffs"]
+
+- slug: metering
+  name: "Electricity Metering"
+  kind: topic
+  aliases: ["prepaid meters","electricity metering"]
+
+- slug: education
+  name: "Education"
+  kind: topic
+  aliases: ["education","school funding"]
+
+- slug: university-funding
+  name: "University Funding"
+  kind: topic
+  aliases: ["university funding","university autonomy"]
+
+- slug: student-loans
+  name: "Student Loans"
+  kind: topic
+  aliases: ["student loans","student loan"]
+
+- slug: teachers
+  name: "Teachers"
+  kind: topic
+  aliases: ["teachers","teacher training"]
+
+- slug: school-safety
+  name: "School Safety"
+  kind: topic
+  aliases: ["school safety","school security"]
+
+- slug: public-health
+  name: "Public Health"
+  kind: topic
+  aliases: ["public health"]
+
+- slug: health-insurance
+  name: "Health Insurance"
+  kind: topic
+  aliases: ["health insurance"]
+
+- slug: maternal-health
+  name: "Maternal Health"
+  kind: topic
+  aliases: ["maternal health","maternal mortality"]
+
+- slug: vaccination
+  name: "Vaccination"
+  kind: topic
+  aliases: ["vaccination","immunisation"]
+
+- slug: malaria
+  name: "Malaria"
+  kind: topic
+  aliases: ["malaria"]
+
+- slug: cholera
+  name: "Cholera"
+  kind: topic
+  aliases: ["cholera"]
+
+- slug: mental-health
+  name: "Mental Health"
+  kind: topic
+  aliases: ["mental health"]
+
+- slug: housing
+  name: "Housing"
+  kind: topic
+  aliases: ["affordable housing","housing deficit"]
+
+- slug: roads
+  name: "Road Infrastructure"
+  kind: topic
+  aliases: ["road construction","road rehabilitation"]
+
+- slug: railways
+  name: "Railways"
+  kind: topic
+  aliases: ["rail transport","railway"]
+
+- slug: aviation
+  name: "Aviation"
+  kind: topic
+  aliases: ["aviation","air transport"]
+
+- slug: maritime
+  name: "Maritime Transport"
+  kind: topic
+  aliases: ["maritime","port congestion"]
+
+- slug: road-safety
+  name: "Road Safety"
+  kind: topic
+  aliases: ["road safety","road accident"]
+
+- slug: water-supply
+  name: "Water Supply"
+  kind: topic
+  aliases: ["water supply","drinking water"]
+
+- slug: sanitation
+  name: "Sanitation"
+  kind: topic
+  aliases: ["sanitation","waste management"]
+
+- slug: unemployment
+  name: "Unemployment"
+  kind: topic
+  aliases: ["unemployment","job creation"]
+
+- slug: youth-development
+  name: "Youth Development"
+  kind: topic
+  aliases: ["youth development","youth empowerment"]
+
+- slug: pensions
+  name: "Pensions"
+  kind: topic
+  aliases: ["pensions","pension reform"]
+
+- slug: labour-disputes
+  name: "Labour Disputes"
+  kind: topic
+  aliases: ["industrial action","labour dispute"]
+
+- slug: social-protection
+  name: "Social Protection"
+  kind: topic
+  aliases: ["social protection","cash transfer"]
+
+- slug: gender-equality
+  name: "Gender Equality"
+  kind: topic
+  aliases: ["gender equality","women empowerment"]
+
+- slug: disability-rights
+  name: "Disability Rights"
+  kind: topic
+  aliases: ["disability rights","persons with disabilities"]
+
+- slug: human-rights
+  name: "Human Rights"
+  kind: topic
+  aliases: ["human rights","civil liberties"]
+
+- slug: electoral-reform
+  name: "Electoral Reform"
+  kind: topic
+  aliases: ["electoral reform","electoral act"]
+
+- slug: voter-registration
+  name: "Voter Registration"
+  kind: topic
+  aliases: ["voter registration","voter register"]
+
+- slug: constitutional-reform
+  name: "Constitutional Reform"
+  kind: topic
+  aliases: ["constitutional reform","constitutional amendment"]
+
+- slug: local-government
+  name: "Local Government"
+  kind: topic
+  aliases: ["local government","council election"]
+
+- slug: federalism
+  name: "Federalism"
+  kind: topic
+  aliases: ["federalism","restructuring"]
+
+- slug: judicial-reform
+  name: "Judicial Reform"
+  kind: topic
+  aliases: ["judicial reform","judicial independence"]
+
+- slug: police-reform
+  name: "Police Reform"
+  kind: topic
+  aliases: ["police reform","state police"]
+
+- slug: anti-corruption
+  name: "Anti-Corruption"
+  kind: topic
+  aliases: ["anti corruption","corruption trial"]
+
+- slug: cybercrime
+  name: "Cybercrime"
+  kind: topic
+  aliases: ["cybercrime","internet fraud"]
+
+- slug: data-protection
+  name: "Data Protection"
+  kind: topic
+  aliases: ["data protection","data privacy"]
+
+- slug: broadband
+  name: "Broadband"
+  kind: topic
+  aliases: ["broadband","internet access"]
+
+- slug: artificial-intelligence
+  name: "Artificial Intelligence"
+  kind: topic
+  aliases: ["artificial intelligence"]
+
+- slug: digital-payments
+  name: "Digital Payments"
+  kind: topic
+  aliases: ["digital payments","cashless payments"]
+
+- slug: financial-inclusion
+  name: "Financial Inclusion"
+  kind: topic
+  aliases: ["financial inclusion","banking access"]
+
+- slug: capital-markets
+  name: "Capital Markets"
+  kind: topic
+  aliases: ["capital market","stock market"]
+
+- slug: public-debt
+  name: "Public Debt"
+  kind: topic
+  aliases: ["public debt","debt servicing"]
+
+- slug: government-budget
+  name: "Government Budget"
+  kind: topic
+  aliases: ["national budget","budget deficit"]
+
+- slug: trade
+  name: "Trade"
+  kind: topic
+  aliases: ["trade policy","trade deficit"]
+
+- slug: small-business
+  name: "Small Businesses"
+  kind: topic
+  aliases: ["small businesses","small business"]
+
+- slug: manufacturing
+  name: "Manufacturing"
+  kind: topic
+  aliases: ["manufacturing","industrial production"]
+
+- slug: mining
+  name: "Mining"
+  kind: topic
+  aliases: ["solid minerals","illegal mining"]
+
+- slug: tourism
+  name: "Tourism"
+  kind: topic
+  aliases: ["tourism","tourist attraction"]
+
+- slug: football
+  name: "Football"
+  kind: topic
+  aliases: ["football","super eagles"]
+
+- slug: athletics
+  name: "Athletics"
+  kind: topic
+  aliases: ["athletics","track and field"]
+
+- slug: film
+  name: "Film"
+  kind: topic
+  aliases: ["nollywood","film industry"]
+
+- slug: music
+  name: "Music"
+  kind: topic
+  aliases: ["afrobeats","music industry"]

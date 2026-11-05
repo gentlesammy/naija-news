@@ -1,0 +1,73 @@
+# D18 REVIEW DRAFT: proposed annotations for EXISTING aliases.
+# Not automatically applied. Regular insert-only seeds preserve existing metadata.
+# Approval must be followed by an explicit, reviewed update of selected aliases.
+- slug: fct-abuja
+  aliases:
+    - alias: "fct"
+      is_acronym: true
+      is_ambiguous: false
+- slug: cbn
+  aliases:
+    - alias: "cbn"
+      is_acronym: true
+      is_ambiguous: false
+- slug: nlc
+  aliases:
+    - alias: "nlc"
+      is_acronym: true
+      is_ambiguous: false
+- slug: tuc
+  aliases:
+    - alias: "tuc"
+      is_acronym: true
+      is_ambiguous: false
+- slug: nigeria-police-force
+  aliases:
+    - alias: "npf"
+      is_acronym: true
+      is_ambiguous: false
+- slug: nigeria-customs-service
+  aliases:
+    - alias: "ncs"
+      is_acronym: true
+      is_ambiguous: false
+- slug: apc
+  aliases:
+    - alias: "apc"
+      is_acronym: true
+      is_ambiguous: false
+- slug: pdp
+  aliases:
+    - alias: "pdp"
+      is_acronym: true
+      is_ambiguous: false
+- slug: labour-party
+  aliases:
+    - alias: "lp"
+      is_acronym: true
+      is_ambiguous: true
+- slug: pete-obi
+  aliases:
+    - alias: "obi"
+      is_acronym: false
+      is_ambiguous: true
+- slug: apc
+  aliases:
+    - alias: "ruling party"
+      is_acronym: false
+      is_ambiguous: true
+- slug: national-assembly
+  aliases:
+    - alias: "senate"
+      is_acronym: false
+      is_ambiguous: true
+- slug: supreme-court-nigeria
+  aliases:
+    - alias: "supreme court"
+      is_acronym: false
+      is_ambiguous: true
+- slug: cbn
+  aliases:
+    - alias: "apex bank"
+      is_acronym: false
+      is_ambiguous: true

@@ -8,16 +8,17 @@ Separates hard failures (recorded in rejected_items) from soft problems
 from __future__ import annotations
 
 import hashlib
-import re
-import unicodedata
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 from datetime import UTC, datetime
 from urllib.parse import urlsplit
 
+from app.core.entries import HOLD_FLAGS as HOLD_FLAGS
+from app.core.entries import ValidatedEntry as ValidatedEntry
 from app.core.text import (
     canonicalise_url,
     clean_html_text,
     is_stale_date,
+    normalise_text,
     parse_datetime_wat,
     truncate_on_word_boundary,
 )
@@ -32,28 +33,6 @@ _SPONSORED_KEYWORDS = (
     "promoted",
     "paid post",
 )
-
-# Soft hold flags that set article visibility to 'held'
-HOLD_FLAGS = frozenset({"sponsored_suspect", "spam_suspect"})
-
-
-@dataclass(frozen=True)
-class ValidatedEntry:
-    """Fully validated, normalised entry ready for deduplication and persistence."""
-
-    raw_url: str
-    canonical_url: str
-    url_hash: str
-    content_hash: str
-    title: str
-    title_normalised: str
-    summary: str | None
-    published_at: datetime
-    guid: str | None
-    author: str | None
-    image_url: str | None
-    feed_categories: list[str] = field(default_factory=list)
-    flags: list[str] = field(default_factory=list)
 
 
 @dataclass(frozen=True)
@@ -81,14 +60,8 @@ def is_domain_allowed(host: str, allowed_domains: list[str]) -> bool:
 
 
 def normalise_title(title: str) -> str:
-    """Normalise title for hashing and trigram matching (lowercase, unaccent, strip punctuation)."""
-    # Decompose unicode to remove accents/diacritics
-    nfkd = unicodedata.normalize("NFKD", title.lower())
-    unaccented = "".join(c for c in nfkd if not unicodedata.combining(c))
-    # Replace non-alphanumeric with spaces
-    cleaned = re.sub(r"[^\w\s]", " ", unaccented)
-    # Collapse whitespace
-    return " ".join(cleaned.split())
+    """Compatibility entry point for the unchanged title/hash normalization."""
+    return normalise_text(title)
 
 
 def compute_content_hash(publisher_identifier: int | str, title_normalised: str) -> str:

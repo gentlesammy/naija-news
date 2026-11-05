@@ -1,6 +1,6 @@
 # NaijaNews Architecture
 
-Status: **Revision 13 (2026-11-05): Phases 0–2 are complete. Phase 3 Stage 3.0 verifies the baseline and records implementation contracts: 189 backend tests pass (36 integration), strict mypy passes on 48 files, and six import contracts are kept. Later Phase 3 implementation remains planned. See [milestone3_plan.md](milestone3_plan.md), [baseline evidence](docs/phase-3-stage-3.0-baseline.md), and [ADR 0002](docs/adr/0002-phase-3-implementation-contracts.md). Phase 2 live-publisher evidence is historical, not a new live fetch.**
+Status: **Revision 15 (2026-11-05): Phases 0–2 are complete. Phase 3 Stages 3.0–3.3 are verified: shared inputs/schema, category resolution, alias tagging, and a read-only Stage 5 function. 261 backend tests pass (66 integration), strict mypy passes on 54 files, and six import contracts are kept. D18 seed activation awaits owner review. Stages 3.4–3.10 remain planned; pipeline wiring remains Stage 3.8. See [milestone3_plan.md](milestone3_plan.md), [Stages 3.2–3.3 evidence](docs/phase-3-stages-3.2-3.3.md), and [ADR 0002](docs/adr/0002-phase-3-implementation-contracts.md). Earlier baseline/live-publisher evidence is historical.**
 
 This document describes the target architecture as well as implemented foundations, core models, seeds, and Phase 2 ingestion. The stack contains PostgreSQL, Redis, a migration service, Flask API, Celery worker, beat, and a Next.js health shell. Backend tooling, Makefile, pre-commit hooks, and CI exist. Public news endpoints, full classification/clustering, admin API, media storage, and production infrastructure remain planned. Milestones 1 and 2 are both part of **Phase 0**, not the later ingestion Phase 2.
 
@@ -610,7 +610,9 @@ The dashboard can make the server fetch URLs, hide anyone's content, and run del
 
 ## 7d. Categorising and tagging (stage 5)
 
-Phase 3 details are settled in [ADR 0002](docs/adr/0002-phase-3-implementation-contracts.md): two automatic categories per classification result, stable ordering, additive cross-feed merges, explicit acronym/ambiguity metadata, minimal reviews, and 30-day label observations. Their migrations and services start in Stage 3.1.
+Phase 3 details are settled in [ADR 0002](docs/adr/0002-phase-3-implementation-contracts.md). Stage 3.1 supplies types/schema via migration `c31a001`. Stages 3.2–3.3 implement category resolution and alias tagging behind the read-only `ingestion.classifier.classify_entry` function; persistence, review writes, observation maintenance, and pipeline activation follow later. The default 81-tag dictionary is preserved; the 150-tag proposal and annotations are review drafts.
+
+`services/categories.py` loads rules in two queries with autoflush disabled. `services/tags.py` caches immutable active-alias rules per Flask app, using a separate read connection to exclude uncommitted caller edits. Its reader protocol is `v:tag_dictionary`; a changed/missing prior version reloads immediately, with a hard 60 s dictionary age and a 5 s Redis-error retry backoff. Stage 3.6 will publish committed version bumps. Stage 5 returns additional flags and normalized unmapped labels along with ordered assignments; it neither commits nor mutates the input. Existing manual assignments can be passed explicitly and retain provenance; negative manual exclusions still require later storage design.
 
 Categories and tags are both rule-based in v1: deterministic, explainable, and testable. No ML.
 

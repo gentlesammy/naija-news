@@ -37,5 +37,7 @@ class TagAlias(db.Model):  # type: ignore[name-defined]
         BigInteger, ForeignKey("tags.id", ondelete="CASCADE"), nullable=False, index=True
     )
     alias: Mapped[str] = mapped_column(String(150), unique=True, nullable=False)
+    is_acronym: Mapped[bool] = mapped_column(Boolean, nullable=False, server_default="false")
+    is_ambiguous: Mapped[bool] = mapped_column(Boolean, nullable=False, server_default="false")
 
     tag: Mapped[Tag] = relationship("Tag", back_populates="aliases")

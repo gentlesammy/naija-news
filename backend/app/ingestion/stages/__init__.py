@@ -1,5 +1,6 @@
 """Pipeline stage functions."""
 
+from app.ingestion.stages.classify import classify_entry
 from app.ingestion.stages.dedup import DedupResult, check_duplicate
 from app.ingestion.stages.fetch import FetchResult, fetch_source
 from app.ingestion.stages.parse import parse_source
@@ -20,6 +21,7 @@ __all__ = [
     "Rejection",
     "ValidatedEntry",
     "check_duplicate",
+    "classify_entry",
     "fetch_source",
     "is_domain_allowed",
     "normalise_title",

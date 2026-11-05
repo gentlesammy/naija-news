@@ -2,7 +2,7 @@
 
 Conventions for anyone (human or AI agent) working in this repository. Read [architecture.md](architecture.md) first. If this file and the architecture disagree, stop and ask.
 
-> Status (2026-11-05): Phases 0–2 are complete. Phase 3 Stage 3.0 verifies the baseline and records implementation contracts in [ADR 0002](docs/adr/0002-phase-3-implementation-contracts.md). Fresh backend evidence: 189 tests pass (36 integration), strict mypy passes on 48 files, and six import contracts are kept. See [the baseline report](docs/phase-3-stage-3.0-baseline.md) for verification limits. Phase 2 live-publisher, hooks, and secret-scan evidence is historical. Classification/clustering/cache implementation starts in Stage 3.1.
+> Status (2026-11-05): Phases 0–2 are complete. Phase 3 Stages 3.0–3.3 are verified: shared schema/types plus category resolution, alias tagging, and read-only Stage 5 classification. Fresh backend evidence: 261 tests pass (66 integration), strict mypy passes on 54 files, and six import contracts are kept. See [Stages 3.2–3.3 evidence](docs/phase-3-stages-3.2-3.3.md) and [ADR 0002](docs/adr/0002-phase-3-implementation-contracts.md). D18 seed activation awaits owner review. Clustering, commit hooks, and pipeline wiring remain later work. Phase 2 live-publisher, hooks, and secret-scan evidence is historical.
 
 ## Current milestone checkpoint
 
@@ -16,6 +16,8 @@ Conventions for anyone (human or AI agent) working in this repository. Read [arc
   - **Milestone 2.5:** 180-day article retention pruning, orphan cluster/image cleanup, 30-day log pruning, zero-mutation dry run, and CLI operations (`flask feeds fetch <id>`, `flask retention run --dry-run`).
   - **Milestone 2.6:** Live publisher smoke test against live web (10 out of 10 launch publishers verified: Punch, Vanguard, Premium Times, Channels TV, Daily Trust, BusinessDay, Nairametrics, ThisDay, Tribune Online, Leadership; 169+ articles ingested; Cloudflare 403 on TheCable/Guardian and 404 on Pulse documented and replaced).
 - [milestone2_plan.md](milestone2_plan.md) tracks the completed Phase 0 tooling milestone. [milestone3_plan.md](milestone3_plan.md) tracks Phase 3, with Stage 3.0 evidence and decisions recorded separately from later implementation.
+- **Stage 3.1 (verified):** `core/entries.py` holds primitive classification/validation values; `core/text.py` supplies shared matching normalization. New models are `ReviewItem` and `UnmappedLabelObservation`, with alias metadata and mapping constraints in migration `c31a001`. Apply the migration before running updated models on an existing database. Seed review drafts under `backend/seeds/review/` are never loaded by the default seed command; existing editorial values are preserved.
+- **Stages 3.2–3.3 (verified):** Category/tag service functions and `ingestion.classifier.classify_entry` return proposals without commits or implicit autoflush. Pass existing manual assignments explicitly when classifying existing articles. The app-owned tag dictionary reads only committed rules and the Redis protocol key `v:tag_dictionary`; Stage 3.6 will add version publication after commit. Stage 3.8 will activate the classifier in the full pipeline.
 
 ## Project at a glance
 

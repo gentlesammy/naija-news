@@ -1,5 +1,8 @@
 # Initial tag dictionary for NaijaNews (architecture.md D18)
 # Insert-only seed: existing rows are never overwritten by subsequent seed runs.
+# Stage 3.1 keeps these 81 tags active. D18 additions and alias annotations are
+# review drafts in seeds/review/ and are not loaded by the normal seed command.
+# Reviewed aliases may also use {alias: CBN, is_acronym: true, is_ambiguous: false}.
 
 # --- Places: 36 States + FCT ---
 - slug: abia

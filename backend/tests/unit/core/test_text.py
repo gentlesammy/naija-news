@@ -4,13 +4,32 @@ from __future__ import annotations
 
 from datetime import UTC, datetime, timedelta
 
+import pytest
+
 from app.core.text import (
     canonicalise_url,
     clean_html_text,
     is_stale_date,
+    normalise_text,
     parse_datetime_wat,
     truncate_on_word_boundary,
 )
+
+
+@pytest.mark.parametrize(
+    ("raw", "expected"),
+    [
+        ("  Ọ̀yọ́\tSTATE!\n", "oyo state"),
+        ("Bábájídé Sanwo-Olu", "babajide sanwo olu"),
+        ("CBN / I.N.E.C.", "cbn i n e c"),
+        ("\uff21\uff22\uff35\uff2a\uff21", "abuja"),  # Fullwidth ABUJA compatibility fold.
+        ("Lagos_state 2026", "lagos_state 2026"),
+        ("---", ""),
+    ],
+)
+def test_normalise_text(raw: str, expected: str) -> None:
+    assert normalise_text(raw) == expected
+    assert normalise_text(expected) == expected
 
 
 def test_canonicalise_url_removes_www_and_lowercases_host() -> None:

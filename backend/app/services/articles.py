@@ -13,8 +13,8 @@ from datetime import UTC, datetime, timedelta
 
 from sqlalchemy.exc import IntegrityError
 
+from app.core.entries import HOLD_FLAGS, ValidatedEntry
 from app.extensions import db
-from app.ingestion.stages.validate import HOLD_FLAGS, ValidatedEntry
 from app.models.articles import Article, ArticleCategory, ArticleFlag
 from app.models.media import Image
 from app.models.publishers import Feed

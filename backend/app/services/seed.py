@@ -3,11 +3,13 @@
 from __future__ import annotations
 
 import logging
+from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, cast
 
 import yaml
 
+from app.core.text import normalise_text
 from app.extensions import db
 from app.models.categories import Category
 from app.models.publishers import Feed, Publisher
@@ -54,6 +56,32 @@ def seed_categories(path: Path | None = None) -> int:
     return created
 
 
+@dataclass(frozen=True)
+class _SeedAlias:
+    alias: str
+    is_acronym: bool = False
+    is_ambiguous: bool = False
+
+
+def _parse_alias(raw: object) -> _SeedAlias:
+    """Support legacy strings and explicit reviewed alias metadata."""
+    if isinstance(raw, str):
+        result = _SeedAlias(normalise_text(raw))
+    elif isinstance(raw, dict) and isinstance(raw.get("alias"), str):
+        if set(raw) - {"alias", "is_acronym", "is_ambiguous"}:
+            raise ValueError("unknown alias metadata field")
+        acronym = raw.get("is_acronym", False)
+        ambiguous = raw.get("is_ambiguous", False)
+        if not isinstance(acronym, bool) or not isinstance(ambiguous, bool):
+            raise ValueError("alias flags must be YAML booleans")
+        result = _SeedAlias(normalise_text(raw["alias"]), acronym, ambiguous)
+    else:
+        raise ValueError("alias must be a string or mapping with an alias string")
+    if not result.alias or len(result.alias) > 150:
+        raise ValueError("normalized alias must contain 1-150 characters")
+    return result
+
+
 def seed_tags_and_aliases(path: Path | None = None) -> tuple[int, int]:
     """Insert missing tags and aliases. Never overwrites existing rows."""
     file_path = path or (_DEFAULT_SEEDS_DIR / "tags.yaml")
@@ -62,7 +90,31 @@ def seed_tags_and_aliases(path: Path | None = None) -> tuple[int, int]:
     created_aliases = 0
 
     existing_tag_slugs = set(db.session.execute(db.select(Tag.slug)).scalars().all())
-    existing_aliases = set(db.session.execute(db.select(TagAlias.alias)).scalars().all())
+    existing_aliases = {
+        normalise_text(alias): slug
+        for alias, slug in db.session.execute(
+            db.select(TagAlias.alias, Tag.slug).join(TagAlias.tag)
+        ).all()
+    }
+
+    # Validate the complete input before adding rows; never silently assign a
+    # normalized alias to the first of two competing tag identities.
+    parsed_aliases: dict[str, dict[str, _SeedAlias]] = {}
+    owners = dict(existing_aliases)
+    for item in items:
+        slug = str(item["slug"])
+        aliases = parsed_aliases.setdefault(slug, {})
+        raw_aliases = item.get("aliases", [])
+        if not isinstance(raw_aliases, list):
+            raise ValueError("aliases must be a YAML list")
+        for raw in raw_aliases:
+            parsed = _parse_alias(raw)
+            if parsed.alias in owners and owners[parsed.alias] != slug:
+                raise ValueError(f"normalized alias {parsed.alias!r} belongs to another tag")
+            if parsed.alias in aliases and aliases[parsed.alias] != parsed:
+                raise ValueError(f"conflicting metadata for alias {parsed.alias!r}")
+            owners[parsed.alias] = slug
+            aliases[parsed.alias] = parsed
 
     # Build a slug -> Tag map for linking aliases
     tag_map: dict[str, Tag] = {
@@ -84,12 +136,16 @@ def seed_tags_and_aliases(path: Path | None = None) -> tuple[int, int]:
             created_tags += 1
 
         if tag is not None:
-            for raw_alias in item.get("aliases", []):
-                alias_clean = str(raw_alias).strip().lower()
-                if alias_clean and alias_clean not in existing_aliases:
-                    tag_alias = TagAlias(tag=tag, alias=alias_clean)
+            for alias_clean, parsed in parsed_aliases[slug].items():
+                if alias_clean not in existing_aliases:
+                    tag_alias = TagAlias(
+                        tag=tag,
+                        alias=alias_clean,
+                        is_acronym=parsed.is_acronym,
+                        is_ambiguous=parsed.is_ambiguous,
+                    )
                     db.session.add(tag_alias)
-                    existing_aliases.add(alias_clean)
+                    existing_aliases[alias_clean] = slug
                     created_aliases += 1
 
     logger.info(

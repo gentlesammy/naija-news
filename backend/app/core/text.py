@@ -8,6 +8,7 @@ from __future__ import annotations
 import contextlib
 import html
 import re
+import unicodedata
 from datetime import UTC, datetime, timedelta, timezone
 from email.utils import parsedate_to_datetime
 from typing import Any
@@ -19,6 +20,24 @@ import nh3
 # West Africa Time (WAT) has no daylight saving; fixed UTC+1.
 WAT_TZ = ZoneInfo("Africa/Lagos")
 WAT_OFFSET = timezone(timedelta(hours=1))
+
+
+def normalise_text(value: str) -> str:
+    """Shared matching form, preserving the original title/hash normalization.
+
+    NFKD removes accents and folds compatibility characters; punctuation becomes
+    spaces and whitespace collapses. Underscores remain word characters to keep
+    existing content hashes stable.
+    """
+    nfkd = unicodedata.normalize("NFKD", value.lower())
+    unaccented = "".join(c for c in nfkd if not unicodedata.combining(c))
+    return " ".join(re.sub(r"[^\w\s]", " ", unaccented).split())
+
+
+def contains_phrase(normalised_text: str, normalised_phrase: str) -> bool:
+    """Match literal normalized tokens/phrases without interpreting rule text."""
+    return bool(normalised_phrase) and f" {normalised_phrase} " in f" {normalised_text} "
+
 
 # Tracking query parameter prefixes and exact keys to remove.
 _TRACKING_EXACT = {

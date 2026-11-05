@@ -1,6 +1,6 @@
 # Milestone 3 — Phase 3 implementation plan
 
-> **Status (2026-11-05):** Stage 3.0 baseline and implementation contracts completed. Stages 3.1–3.10 remain planned; feature implementation has not started. See [baseline evidence](docs/phase-3-stage-3.0-baseline.md) and [ADR 0002](docs/adr/0002-phase-3-implementation-contracts.md).
+> **Status (2026-11-05):** Stages 3.0–3.3 are verified: category resolution, alias tagging, and the read-only Stage 5 entry point are implemented on the Stage 3.1 schema. D18 seed drafts await owner review before activation. Stages 3.4–3.10 remain planned; full pipeline wiring remains Stage 3.8. See [Stages 3.2–3.3 evidence](docs/phase-3-stages-3.2-3.3.md), [Stage 3.1 evidence](docs/phase-3-stage-3.1.md), and [ADR 0002](docs/adr/0002-phase-3-implementation-contracts.md).
 > **Scope:** Phase 3 in [architecture.md](architecture.md), especially §§5, 7, 7d, 8a, 10a, 13, and 15.
 > **Starting point:** The latest [AGENTS.md](AGENTS.md) checkpoint records Phases 0–2 as complete. Historical test counts are not a fresh verification.
 
@@ -28,7 +28,7 @@ The phase includes the backend revalidation sender and its tests. The public new
 
 ## Existing implementation to build on
 
-These observations come from reading the repository while preparing this plan.
+These historical observations describe the repository before Stage 3.1. The completion notes below describe the shared types/schema and the classification functions now implemented.
 
 | Existing file or feature | Current behaviour | Phase 3 change |
 |---|---|---|
@@ -50,9 +50,9 @@ The current pipeline and retention code commit outside the service layer in plac
 | Stage | Deliverable | Depends on |
 |---|---|---|
 | 3.0 (complete) | Baseline, implementation contracts, and isolated test setup | Existing Phase 2 |
-| 3.1 | Shared inputs, required data changes, and reviewed seeds | 3.0 |
-| 3.2 | Category resolution | 3.1 |
-| 3.3 | Alias tagging and complete ingestion stage 5 | 3.2 |
+| 3.1 (implementation verified; D18 activation pending review) | Shared inputs, required data changes, and seed review drafts | 3.0 |
+| 3.2 (verified) | Category resolution | 3.1 |
+| 3.3 (verified) | Alias tagging and read-only ingestion stage 5 | 3.2 |
 | 3.4 | Clustering candidates, scoring, and labelled fixtures | 3.3 |
 | 3.5 | Atomic cluster assignment and article persistence | 3.4 |
 | 3.6 | Cache scope versions and transaction hooks | 3.5 |
@@ -63,7 +63,7 @@ The current pipeline and retention code commit outside the service layer in plac
 
 ## Stage 3.0 — Establish the baseline and resolve implementation contracts
 
-**Completion (2026-11-05):** 189 backend tests pass, including all 36 integration tests on disposable PostgreSQL/Redis; strict mypy passes on 48 files and all six import contracts pass. Backend/frontend quality checks, builds, and configured audit thresholds pass; frontend audit reports one moderate advisory. The transaction ownership map and all seven decision outcomes are recorded in the [baseline handoff](docs/phase-3-stage-3.0-baseline.md) and [ADR 0002](docs/adr/0002-phase-3-implementation-contracts.md). Hosted CI and a fresh history secret scan are not claimed. Stage 3.1 has not started.
+**Historical Stage 3.0 completion (2026-11-05):** 189 backend tests passed, including all 36 integration tests on disposable PostgreSQL/Redis; strict mypy passed on 48 files and all six import contracts passed. Backend/frontend quality checks, builds, and configured audit thresholds passed; frontend audit reported one moderate advisory. The transaction ownership map and seven decision outcomes are recorded in the [baseline handoff](docs/phase-3-stage-3.0-baseline.md) and [ADR 0002](docs/adr/0002-phase-3-implementation-contracts.md). Hosted CI and a fresh history secret scan were not claimed. Stage 3.1 followed this baseline; its current completion evidence is below.
 
 The isolated runner was verified on success and on an intentional missing-test-path failure: it propagated pytest exit 4 and removed its uniquely named containers/network in both cases. No application feature code or migration was changed for Stage 3.0.
 
@@ -93,6 +93,8 @@ The table above preserves the questions used for this stage. ADR 0002 resolves t
 
 ## Stage 3.1 — Prepare shared inputs, data, and seeds
 
+**Stage 3.1 completion checkpoint (2026-11-05):** Shared primitive classification values, compatible text/type extraction, alias flags, review/observation models, strengthened mapping constraints, and migration `c31a001` were implemented. The seed loader rejects normalized identity conflicts and preserves existing editorial changes. Its checkpoint passed 222 tests (63 integration), mypy on 50 files, and six import contracts. Migration round trips and schema comparison passed. [Stage 3.1 evidence](docs/phase-3-stage-3.1.md) documents rollback behavior and the reviewable 69-tag expansion/14-alias annotations. The default dictionary stays at 81 tags pending D18 owner review. Stages 3.2–3.3 followed this checkpoint; current evidence is below.
+
 **Goal:** Supply the later stages with clear typed inputs and any missing persistence.
 
 **Primary files:** `core/text.py`, relevant `models/*.py`, `models/__init__.py`, `services/seed.py`, `seeds/tags.yaml`, and a new Alembic revision if needed.
@@ -119,6 +121,8 @@ The table above preserves the questions used for this stage. ADR 0002 resolves t
 
 ## Stage 3.2 — Implement category resolution
 
+**Completion (2026-11-05):** `services/categories.py` implements pure selection plus a two-query rule loader with scoped/ignored mappings, normalized slug fallback, literal title keywords, stable two-category selection, fallback flags, unmapped labels, and preserved manual provenance. Its 18 unit cases pass. A real-service test verifies two queries with 200 unknown labels. See the [Stages 3.2–3.3 report](docs/phase-3-stages-3.2-3.3.md).
+
 **Goal:** Replace default-category-only behaviour with deterministic category selection.
 
 **Primary files:** new `services/categories.py`; tests in `tests/unit/ingestion/` and `tests/integration/`.
@@ -140,6 +144,8 @@ Cover default-only, each mapping scope, ignored mappings, slug fallback, keyword
 **Done when:** Category selection is separately tested and returns a typed result without committing article changes.
 
 ## Stage 3.3 — Implement alias tagging and ingestion stage 5
+
+**Completion (2026-11-05):** `services/tags.py` implements active-tag alias matching, explicit acronym eligibility, independent ambiguity evidence, manual provenance, and an app-local committed-data dictionary. It reads `v:tag_dictionary`, reloads on version changes, and has a 60-second fallback age with Redis retry backoff. `ingestion/classifier.py` composes read-only Stage 5 and is exported through the stage package. The combined targeted unit check passed 36 tests; the full backend suite passed 261 (66 integration), mypy on 54 files, and six import contracts. D18 review, version-writing hooks (3.6), and pipeline/persistence wiring (3.5/3.8) remain separate. See the [implementation evidence](docs/phase-3-stages-3.2-3.3.md).
 
 **Goal:** Classify an entry with categories and entity tags using one explicit stage function.
 
@@ -229,7 +235,7 @@ Test candidate exclusions, exact window boundaries, no tags, matching categories
 5. Install listeners once per intended lifecycle. Test repeated app creation and session reuse; stale pending callbacks must never leak into the next transaction or another app.
 6. After commit, increment versions and pass affected frontend tags to an injected dispatcher. Register task dispatch at application composition time; core, services, and ingestion must not import `tasks/`.
 7. Log Redis/dispatch failures without undoing an already committed article or reporting that it failed to save. No database queries should be needed inside the post-commit callback; capture the required scalar values beforehand.
-8. Add a separate dictionary version for tag/alias changes and connect the Stage 3.3 loader. Invalidate it only after a committed dictionary mutation, including applicable seed additions.
+8. Publish committed tag/alias changes to the existing Stage 3.3 reader protocol, `v:tag_dictionary`. Increment it only after a committed dictionary mutation, including applicable seed additions. Reuse this key instead of creating a second dictionary-version namespace; preserve the loader's bounded-age fallback.
 
 ### Tests and completion
 
