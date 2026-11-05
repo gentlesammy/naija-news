@@ -2,7 +2,7 @@
 
 A Nigerian news aggregator: headlines from approved publishers, grouped by category and story, always linking back to the source. Design: [architecture.md](architecture.md). Conventions: [AGENTS.md](AGENTS.md).
 
-**Status:** Milestone 1 is complete. Milestone 2 steps 1-7 are implemented and locally verified; the first hosted CI run remains. There are no news features yet.
+**Status:** Phases 0–2 are complete (foundations, core models/seeds, and ingestion). Phase 3 Stage 3.0 establishes the verified baseline and implementation contracts; classification, clustering, and refresh implementation follows. See [milestone3_plan.md](milestone3_plan.md), [baseline evidence](docs/phase-3-stage-3.0-baseline.md), and [ADR 0002](docs/adr/0002-phase-3-implementation-contracts.md). The public frontend remains a health shell.
 
 ## Run with Docker (recommended)
 
@@ -47,6 +47,15 @@ docker compose run --rm api pytest   # same suite inside the container
 ```
 
 Integration tests (marked `integration`) run against real services when `TEST_DATABASE_URL` and `TEST_REDIS_URL` are set. Otherwise they are skipped.
+
+On Windows, prefer the isolated runner from the repository root (requires the existing `naijanews-backend:dev` image; build it with `docker compose build api`):
+
+```powershell
+./infra/scripts/test-backend.ps1
+./infra/scripts/test-backend.ps1 -PytestArgs @('-m', 'integration')
+```
+
+It creates a unique test-only Compose project, PostgreSQL/Redis in memory-backed storage, and temporary credentials, applies migrations, runs pytest, and removes its test containers afterward. It publishes no ports and mounts no development data volumes. Do not combine `docker-compose.test.yml` with the development Compose file. Manual integration targets must be disposable: fixtures truncate tables and reset identities.
 
 ## Milestone 1 verification
 

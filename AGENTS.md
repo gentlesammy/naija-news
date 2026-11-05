@@ -2,7 +2,7 @@
 
 Conventions for anyone (human or AI agent) working in this repository. Read [architecture.md](architecture.md) first. If this file and the architecture disagree, stop and ask.
 
-> Status (2026-11-04): Phase 0 (Foundations), Phase 1 (Data model and seed data), and Phase 2 (Ingestion pipeline: Milestones 2.1 to 2.6) are complete and audited. 189 backend tests pass, strict mypy passes on 48 files, 6 import contracts kept, 10 launch publishers verified against live stack with 169+ articles ingested, pre-commit hooks pass, and 0 secret leaks. Ready for Phase 3.
+> Status (2026-11-05): Phases 0–2 are complete. Phase 3 Stage 3.0 verifies the baseline and records implementation contracts in [ADR 0002](docs/adr/0002-phase-3-implementation-contracts.md). Fresh backend evidence: 189 tests pass (36 integration), strict mypy passes on 48 files, and six import contracts are kept. See [the baseline report](docs/phase-3-stage-3.0-baseline.md) for verification limits. Phase 2 live-publisher, hooks, and secret-scan evidence is historical. Classification/clustering/cache implementation starts in Stage 3.1.
 
 ## Current milestone checkpoint
 
@@ -15,7 +15,7 @@ Conventions for anyone (human or AI agent) working in this repository. Read [arc
   - **Milestone 2.4:** Distributed Redis mutex locking (`DistributedLock`, `redis_lock`), Celery worker/beat scheduling (`schedule_due_feeds`, `fetch_feed`).
   - **Milestone 2.5:** 180-day article retention pruning, orphan cluster/image cleanup, 30-day log pruning, zero-mutation dry run, and CLI operations (`flask feeds fetch <id>`, `flask retention run --dry-run`).
   - **Milestone 2.6:** Live publisher smoke test against live web (10 out of 10 launch publishers verified: Punch, Vanguard, Premium Times, Channels TV, Daily Trust, BusinessDay, Nairametrics, ThisDay, Tribune Online, Leadership; 169+ articles ingested; Cloudflare 403 on TheCable/Guardian and 404 on Pulse documented and replaced).
-- [milestone2_plan.md](milestone2_plan.md) tracks the completed Milestone 2 implementation sequence. Ready for Phase 3.
+- [milestone2_plan.md](milestone2_plan.md) tracks the completed Phase 0 tooling milestone. [milestone3_plan.md](milestone3_plan.md) tracks Phase 3, with Stage 3.0 evidence and decisions recorded separately from later implementation.
 
 ## Project at a glance
 
@@ -75,7 +75,7 @@ Backend layout (architecture.md §5): `app/models/`, `app/schemas/`, `app/servic
 
 ## Security rules (non-negotiable)
 
-- All outbound HTTP from ingestion goes through `app/core/security.py`, which provides the SSRF guard. Never call `httpx` directly elsewhere.
+- All outbound HTTP from ingestion goes through `app/core/security.py`, which provides the SSRF guard. Never call `httpx` directly elsewhere. ADR 0002 defines a separate future helper in that same module for the single configured internal revalidation destination; it must not accept caller-supplied URLs, follow redirects, or weaken the publisher `safe_fetch` guard.
 - Feed content is stored as plain text (sanitised with nh3). URLs must be http(s).
 - Never commit secrets. Add new env vars to `.env.example` with a placeholder value.
 - No raw SQL string building. Use bound parameters only.
@@ -101,6 +101,8 @@ Backend layout (architecture.md §5): `app/models/`, `app/schemas/`, `app/servic
 ## Commands
 
 The Makefile now exists. Backend and stack targets wrap Docker Compose; frontend targets call host `pnpm`. On Windows without GNU Make, run the equivalent commands below. Run `pnpm install --frozen-lockfile` before frontend targets.
+
+For real-service tests on Windows, prefer `./infra/scripts/test-backend.ps1` from the repository root (requires the built backend dev image). It uses `docker-compose.test.yml` as a standalone file, creates uniquely named disposable PostgreSQL/Redis services, applies migrations, runs pytest, and cleans up. Never combine that file with the development Compose file. Existing integration fixtures truncate tables; manual test URLs must target disposable test services. See the Stage 3.0 baseline report for isolation details.
 
 ### Available now (completed foundation and started tooling)
 ```bash

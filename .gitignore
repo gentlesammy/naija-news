@@ -19,6 +19,8 @@ celerybeat-schedule*
 *.sqlite3
 .python-version
 .import_linter_cache/
+# pip-audit's container cache when the checkout is bind-mounted.
+/backend/.cache/
 
 # Node (frontend)
 node_modules/

@@ -1,8 +1,8 @@
 # NaijaNews Architecture
 
-Status: **Revision 12 (2026-11-03): Phase 0 (Foundations), Phase 1 (Data model and seed data), and Phase 2 (Ingestion pipeline) are complete. 176 tests passing, strict mypy passing across 46 files, 6 import contracts kept, 10 launch publishers verified against live stack with 169+ articles ingested. Ready for Phase 3 (Stages 5, 6 and 7: Categorise and tag, story clustering, cache invalidation). See section 15.**
+Status: **Revision 13 (2026-11-05): Phases 0–2 are complete. Phase 3 Stage 3.0 verifies the baseline and records implementation contracts: 189 backend tests pass (36 integration), strict mypy passes on 48 files, and six import contracts are kept. Later Phase 3 implementation remains planned. See [milestone3_plan.md](milestone3_plan.md), [baseline evidence](docs/phase-3-stage-3.0-baseline.md), and [ADR 0002](docs/adr/0002-phase-3-implementation-contracts.md). Phase 2 live-publisher evidence is historical, not a new live fetch.**
 
-This document describes the target architecture as well as implemented foundations. The current stack contains PostgreSQL, Redis, a migration service, Flask API, Celery worker, and beat. Backend tooling, Makefile, Next.js health shell, frontend Compose service, and pre-commit hooks have been added. The CI workflow is present. Domain features, admin API, media storage, and production infrastructure remain planned. Milestones 1 and 2 are both part of **Phase 0**, not the later ingestion Phase 2.
+This document describes the target architecture as well as implemented foundations, core models, seeds, and Phase 2 ingestion. The stack contains PostgreSQL, Redis, a migration service, Flask API, Celery worker, beat, and a Next.js health shell. Backend tooling, Makefile, pre-commit hooks, and CI exist. Public news endpoints, full classification/clustering, admin API, media storage, and production infrastructure remain planned. Milestones 1 and 2 are both part of **Phase 0**, not the later ingestion Phase 2.
 
 ## 1. Overview
 
@@ -67,7 +67,7 @@ These are target choices. Current dependency installation uses pinned `requireme
 
 ## 4. Folder structure
 
-Target layout, not a list of existing files. The backend foundation, public health OpenAPI spec, Postgres init script, Makefile, frontend health shell, and pre-commit hooks exist. Domain modules and `uv.lock` are not yet implemented; the CI workflow is present. See section 15.
+Target layout, not a list of existing files. Foundations, core domain models/seeds, Phase 2 ingestion, and CI exist. Later public/admin services, media storage, and `uv.lock` remain planned. See section 15 and the Phase 3 plan for the current file inventory.
 
 ```
 naijanews/
@@ -415,7 +415,7 @@ beat (every 60s) ─► schedule_due_feeds ─► fetch_feed(feed_id) × N      
  7. Invalidate cache and refresh feeds          (after commit, never before)
       bump cache versions: global, category:*, tag:*, publisher:*, story:*  (§10a)
       enqueue process_image(image_id) for new images                        [queue: media]
-      enqueue debounced Next.js revalidation for affected paths             [queue: default]
+      enqueue debounced Next.js revalidation for affected paths             [queue: celery]
 
  finally: write fetch_runs row; update etag, next_fetch_at, consecutive_failures
 ```
@@ -610,9 +610,11 @@ The dashboard can make the server fetch URLs, hide anyone's content, and run del
 
 ## 7d. Categorising and tagging (stage 5)
 
+Phase 3 details are settled in [ADR 0002](docs/adr/0002-phase-3-implementation-contracts.md): two automatic categories per classification result, stable ordering, additive cross-feed merges, explicit acronym/ambiguity metadata, minimal reviews, and 30-day label observations. Their migrations and services start in Stage 3.1.
+
 Categories and tags are both rule-based in v1: deterministic, explainable, and testable. No ML.
 
-- **Categories (1–2 per article):** the feed's `default_category_id` comes first. Next, the feed's own `<category>` labels are resolved through `category_mappings` (feed scope, then publisher scope, then global, with labels marked `is_ignored` skipped). Then keyword rules on the title. Unmapped labels are counted for the dashboard's "Unmapped labels" view (§7b, workflow 3). If nothing matches, the article goes into "Top Stories" only and gets the `uncategorised` flag.
+- **Categories (1–2 automatic categories per classification result):** the feed's `default_category_id` comes first. Next, feed labels resolve through `category_mappings` (feed, then publisher, then global); an ignored mapping stops lookup for that label. Then apply title keywords, with stable ties defined by ADR 0002. Unmapped labels are observed for the future dashboard. With no match, use Top Stories and `uncategorised`. Additive cross-feed merges and manual categories may leave an article with more than two categories; never delete links just to enforce the per-entry cap.
 - **Tags (0–n per article):** the title and summary are normalised the same way as aliases, then matched against `tag_aliases` using whole-word matching. The alias set is loaded into memory per worker and refreshed when its cache version changes. Seed data: about 150 tags (federal and state officials, all 36 states + FCT, major organisations such as CBN, INEC, NNPC, EFCC, and recurring topics).
 - **Editorial control:** admins manage tags and aliases in the dashboard, and can add or remove tags on an article (`source = manual`; automatic re-tagging never overwrites manual tags).
 - **Future:** named-entity recognition (NER) can propose new tags into a review queue. That is post-v1 and needs an ADR.
@@ -650,6 +652,8 @@ Thresholds and weights live in config and are tuned against a labelled fixture s
 
 **Future (post-v1):** replace trigram scoring with sentence embeddings (pgvector) behind the same `stories.assign` interface.
 
+ADR 0002 restricts automatic assignment to publicly eligible articles (visible, nonduplicate, active publisher/feed); held/hidden entries retain isolated membership. Public counts, lead, category, and score derive only from eligible members. Zero-eligible-member stories have zero counts/score and no lead, and Phase 4 omits them. Locked clusters are excluded from assignment; retention may repair aggregates without altering membership or a still-valid manual lead. ADR 0002 defines deterministic category/lead ties and current-time decay at read time.
+
 ## 9. Search
 
 Version 1 uses PostgreSQL full-text search. No extra infrastructure is needed.
@@ -670,7 +674,7 @@ Conventions:
 - **Pagination:** an opaque cursor encoding `(published_at, id)`, passed as `?cursor=…&limit=…` (limit ≤ 100). Offset pagination is not used: rows are inserted constantly and offsets would shift.
 - **Docs:** Swagger UI at `/docs`, and the live spec at `/api/v1/openapi.json`. Both are disabled in production unless `API_DOCS_ENABLED=true`.
 - **Contract:** the OpenAPI document is generated by Flask-Smorest and committed to `docs/openapi/v1.json`. CI fails if it changes without being regenerated. Frontend types are generated from it.
-- **Caching:** `Cache-Control: public, max-age=60, stale-while-revalidate=300` and `ETag` on list endpoints.
+- **Caching (Phase 4 contract, ADR 0002):** `Cache-Control: public, max-age=60, must-revalidate` and `ETag` on list endpoints. The five-minute stale serving allowance is removed to match the 60-second failure fallback.
 - **Rate limits:** per IP, for example 120 req/min, with a lower limit on `/search`.
 - **CORS:** explicit allowlist from config for the public read endpoints. No wildcard. **No CORS at all on `/api/v1/admin/*`**: the admin API is same-origin only.
 
@@ -751,8 +755,8 @@ There are three cache layers. Stage 7 keeps all of them fresh without scanning o
 
 | Layer | What | Freshness mechanism |
 |---|---|---|
-| API response cache (Redis) | Serialised list responses, keyed by endpoint + query + **scope version** | Version bump → new key. Old keys expire after their TTL (5 min). |
-| HTTP caches (browser, nginx micro-cache) | `Cache-Control: max-age=60, stale-while-revalidate=300` + `ETag` | ETag is derived from scope versions, so a revalidation is a cheap 304 until something actually changes. |
+| API response cache (Redis) | Serialised list responses, keyed by endpoint + query + **scope version** | Version bump → new key. Old keys have a hard 60 s freshness lifetime (ADR 0002). |
+| HTTP caches (browser, nginx micro-cache) | `Cache-Control: public, max-age=60, must-revalidate` + `ETag` | ETag is derived from scope versions; clients revalidate when stale. |
 | Next.js data cache | Server Component fetches tagged with `articles`, `category:<slug>`, `story:<id>`, etc. | Signed webhook → `revalidateTag()` |
 
 **Scope versions:** Redis integers such as `v:global`, `v:category:politics`, `v:tag:tinubu`, `v:publisher:punch`, `v:story:812`. A cache key includes the versions of every scope it depends on. Bumping a version makes dependent keys unreachable, so there is no `KEYS`/`SCAN`, no deletion storm, and no race where a stale write repopulates a deleted key.
@@ -766,7 +770,7 @@ There are three cache layers. Stage 7 keeps all of them fresh without scanning o
 | Admin hides or approves a held article, disables a publisher or feed, edits categories, mappings, or tags, merges or splits stories, executes a removal | All affected scopes (disabling a publisher or executing a removal bumps `global`). A removal also issues a CloudFront invalidation for the purged images. |
 | Retention prune | `global` (once per run) |
 
-**Next.js revalidation:** after commit, a Celery task `POST`s to the frontend at `http://frontend:3000/internal/revalidate` (the internal Docker network) with the affected tags. Requests are HMAC-signed with a shared secret and a timestamp, and rejected if older than 60 s. Tasks are debounced per tag with a 10 s Redis lock, so a 30-item fetch causes one revalidation, not 30. nginx denies `/internal/*` from outside.
+**Next.js revalidation:** after commit, a Celery task `POST`s to the configured frontend at `http://frontend:3000/internal/revalidate` (the internal Docker network) with affected tags. Requests are HMAC-signed with a shared secret and timestamp; the receiver rejects timestamps outside the 60 s past/future window. Per ADR 0002, `core/revalidate.py` signs and calls a separate fixed-destination transport helper inside `core/security.py`; publisher `safe_fetch` is unchanged and no caller URL or redirect is permitted. A 10 s Redis debounce accumulates commits before sending and preserves arrivals during dispatch. The task uses the consumed `celery` queue. Delivery remains disabled until the Phase 7 receiver exists. nginx denies `/internal/*` from outside.
 
 **"Refresh feeds" for readers:** the home and category pages poll `GET /api/v1/updates?since=<version>` every 60 s while the tab is visible, using the Page Visibility API so hidden tabs stop polling. When `new_count > 0` they show an accessible "N new headlines" button (an `aria-live="polite"` region) instead of reshuffling the list under the reader. Push (SSE or WebSockets) is deferred. Polling a 304-friendly endpoint is cheaper to run on one server.
 
@@ -908,7 +912,7 @@ The step sequence and verification are tracked in [milestone2_plan.md](milestone
 | 6. GitHub Actions CI | **Complete** | Backend matrix (Python 3.12/3.13), frontend checks and build, dependency audits, contract drift checks, and pinned Gitleaks Git-history scan are configured in `.github/workflows/ci.yml`. |
 | 7. Verification | **Complete** | Backend lint/types/imports/tests/Bandit, installed-package audit, real PostgreSQL/Redis integration (both host and container), frontend lint/types/format/tests/build/audit, and reproducible contract generation pass. Gitleaks scanned git commits with 0 leaks found. |
 
-**Current checkpoint:** Milestone 2 is complete. Phase 0: Foundations is complete. The repository is ready for Phase 1 (Data model and seed data).
+**Historical Phase 0 checkpoint (2026-11-02):** Milestone 2 and Phase 0 were complete; Phase 1 was next then. Checks below preserve that checkpoint. Current status is in this document's opening status and the Stage 3.0 baseline report.
 
 Current checks:
 
