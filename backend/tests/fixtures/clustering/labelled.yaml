@@ -1,0 +1,3361 @@
+schema_version: 1
+corpus_sha256: d83d610d104a191d434bccf388eb3eb4b9c325ef2d25db444263b4c7081606ba
+label_method: Explicit first-pass event groups; not independently human-adjudicated.
+tag_method: Fixed literal entity/topic lexicon over titles; preclassified component
+  inputs, not the production seed dictionary.
+split_method: Event/article-disjoint; 200 development and 100 holdout pairs. No model
+  scores used for pair selection.
+lexicon:
+  atiku:
+  - atiku
+  adc:
+  - adc
+  apc:
+  - apc
+  david-mark:
+  - david mark
+  - mark led
+  court:
+  - court
+  - judgment
+  - judgement
+  - ruling
+  inec:
+  - inec
+  wike:
+  - wike
+  abuja:
+  - abuja
+  - fct
+  rivers:
+  - rivers
+  tinubu:
+  - tinubu
+  akwa-ibom:
+  - akwa ibom
+  - land of promise
+  university:
+  - university
+  - uniabuja
+  - universities
+  strike:
+  - strike
+  - strike threat
+  advertising:
+  - billboard
+  - billboards
+  pdp:
+  - pdp
+  ronaldo:
+  - ronaldo
+  portugal:
+  - portugal
+  barcelona:
+  - barcelona
+  raphinha:
+  - raphinha
+  kane:
+  - kane
+  bayern:
+  - bayern
+  israel:
+  - israel
+  netanyahu:
+  - netanyahu
+  eisenkot:
+  - eisenkot
+  mc-oluomo:
+  - mc oluomo
+  english-lessons:
+  - english lessons
+  - english classes
+  nile-university:
+  - nile university
+  police:
+  - police
+  cybersecurity:
+  - cybersecurity
+  adamawa:
+  - adamawa
+  kebbi:
+  - kebbi
+  livestock:
+  - livestock
+  army:
+  - army
+  - troops
+  delta:
+  - delta
+  kaduna:
+  - kaduna
+  kano:
+  - kano
+  france:
+  - france
+  labour:
+  - workers
+  - trade unions
+  peter-obi:
+  - obi
+  bassey-otu:
+  - otu
+  cross-river:
+  - cross river
+  ndc:
+  - ndc
+  europe:
+  - europe
+  - european
+  aviation:
+  - aviation
+  - airline
+  - airlines
+  - flights
+  bomb-alerts:
+  - bomb alerts
+  - bomb threats
+  ubec:
+  - ubec
+  school-access:
+  - out of school children
+  nnpp:
+  - nnpp
+  oyo:
+  - oyo
+  adedapo:
+  - adedapo
+  wema:
+  - wema bank
+  hackaholics:
+  - hackaholics
+  usa:
+  - us
+  - america
+  lagos:
+  - lagos
+  flooding:
+  - flood
+  - flooding
+  - floods
+  ogun:
+  - ogun
+  kwara:
+  - kwara
+  osun:
+  - osun
+articles:
+- id: h0001
+  publisher: punch
+  title: Wike defends high Abuja billboard rates, says ‘politics is expensive’
+  url: https://punchng.com/wike-defends-high-abuja-billboard-rates-says-politics-is-expensive/?utm_source=rss.punchng.com&utm_medium=web
+  published_at: '2026-11-05T13:40:53.853500+00:00'
+  event: wike-billboard-prices
+  split: holdout
+  timestamp_precision: feed-or-capture-fallback
+  primary_category: top-stories
+  tags:
+  - abuja
+  - advertising
+  - wike
+- id: h0002
+  publisher: punch
+  title: Atiku vows to appeal judgment nullifying Mark-led ADC leadership
+  url: https://punchng.com/atiku-vows-to-appeal-judgment-nullifying-mark-led-adc-leadership/?utm_source=rss.punchng.com&utm_medium=web
+  published_at: '2026-11-05T13:40:53.853500+00:00'
+  event: adc-court-verdict
+  split: development
+  timestamp_precision: feed-or-capture-fallback
+  primary_category: top-stories
+  tags:
+  - adc
+  - atiku
+  - court
+  - david-mark
+- id: h0003
+  publisher: punch
+  title: Raphinha extends Barcelona deal by two years
+  url: https://punchng.com/raphinha-extends-barcelona-deal-by-two-years/?utm_source=rss.punchng.com&utm_medium=web
+  published_at: '2026-11-05T13:40:53.853500+00:00'
+  event: single-h0003
+  split: holdout
+  timestamp_precision: feed-or-capture-fallback
+  primary_category: top-stories
+  tags:
+  - barcelona
+  - raphinha
+- id: h0004
+  publisher: punch
+  title: 'FULL TEXT: Ronaldo’s retirement letter to Portugal fans'
+  url: https://punchng.com/full-text-ronaldos-retirement-letter-to-portugal-fans/?utm_source=rss.punchng.com&utm_medium=web
+  published_at: '2026-11-05T13:40:53.853500+00:00'
+  event: ronaldo-portugal-retirement
+  split: development
+  timestamp_precision: feed-or-capture-fallback
+  primary_category: top-stories
+  tags:
+  - portugal
+  - ronaldo
+- id: h0005
+  publisher: punch
+  title: ADC rejects ruling nullifying Atiku’s candidacy, vows appeal
+  url: https://punchng.com/adc-rejects-ruling-nullifying-atikus-candidacy-vows-appeal/?utm_source=rss.punchng.com&utm_medium=web
+  published_at: '2026-11-05T13:40:53.853500+00:00'
+  event: adc-court-verdict
+  split: development
+  timestamp_precision: feed-or-capture-fallback
+  primary_category: top-stories
+  tags:
+  - adc
+  - atiku
+  - court
+- id: h0006
+  publisher: punch
+  title: Guinness World Records hails Ronaldo after Portugal retirement
+  url: https://punchng.com/guinness-world-records-hails-ronaldo-after-portugal-retirement/?utm_source=rss.punchng.com&utm_medium=web
+  published_at: '2026-11-05T13:40:53.853500+00:00'
+  event: ronaldo-portugal-retirement
+  split: development
+  timestamp_precision: feed-or-capture-fallback
+  primary_category: top-stories
+  tags:
+  - portugal
+  - ronaldo
+- id: h0007
+  publisher: punch
+  title: Portugal plans special farewell for Ronaldo
+  url: https://punchng.com/portugal-plans-special-farewell-for-ronaldo/?utm_source=rss.punchng.com&utm_medium=web
+  published_at: '2026-11-05T13:40:53.853500+00:00'
+  event: ronaldo-portugal-retirement
+  split: development
+  timestamp_precision: feed-or-capture-fallback
+  primary_category: top-stories
+  tags:
+  - portugal
+  - ronaldo
+- id: h0008
+  publisher: punch
+  title: Ondo agency warns businesses against exploiting consumers
+  url: https://punchng.com/ondo-agency-warns-businesses-against-exploiting-consumers/?utm_source=rss.punchng.com&utm_medium=web
+  published_at: '2026-11-05T13:49:38+00:00'
+  event: single-h0008
+  split: holdout
+  timestamp_precision: feed-or-capture-fallback
+  primary_category: top-stories
+  tags: []
+- id: h0009
+  publisher: punch
+  title: 'VIDEO: Davido, Chioma add glamour to Zlatan’s Morocco wedding'
+  url: https://punchng.com/video-davido-chioma-add-glamour-to-zlatans-morocco-wedding/?utm_source=rss.punchng.com&utm_medium=web
+  published_at: '2026-11-05T13:47:00+00:00'
+  event: single-h0009
+  split: development
+  timestamp_precision: feed-or-capture-fallback
+  primary_category: top-stories
+  tags: []
+- id: h0010
+  publisher: punch
+  title: Eisenkot favoured as Netanyahu ally withholds endorsement
+  url: https://punchng.com/eisenkot-favoured-as-netanyahu-ally-withholds-endorsement/?utm_source=rss.punchng.com&utm_medium=web
+  published_at: '2026-11-05T13:39:58+00:00'
+  event: eisenkot-netanyahu-endorsement
+  split: holdout
+  timestamp_precision: feed-or-capture-fallback
+  primary_category: top-stories
+  tags:
+  - eisenkot
+  - netanyahu
+- id: h0011
+  publisher: punch
+  title: 'VIDEO: Brazilian referee issues 51 red cards after 40-minute football brawl'
+  url: https://punchng.com/video-brazilian-referee-issues-51-red-cards-after-40-minute-football-brawl/?utm_source=rss.punchng.com&utm_medium=web
+  published_at: '2026-11-05T13:36:04+00:00'
+  event: single-h0011
+  split: holdout
+  timestamp_precision: feed-or-capture-fallback
+  primary_category: top-stories
+  tags: []
+- id: h0012
+  publisher: punch
+  title: Makinde not anti-Islam, built mosque, Oyo replies MURIC
+  url: https://punchng.com/makinde-not-anti-islam-built-mosque-oyo-replies-muric/?utm_source=rss.punchng.com&utm_medium=web
+  published_at: '2026-11-05T13:34:24+00:00'
+  event: single-h0012
+  split: holdout
+  timestamp_precision: feed-or-capture-fallback
+  primary_category: top-stories
+  tags:
+  - oyo
+- id: h0013
+  publisher: punch
+  title: 'VIDEO: Alaafin receives colourful welcome from Nigerians in Australia'
+  url: https://punchng.com/video-alaafin-receives-colourful-welcome-from-nigerians-in-australia/?utm_source=rss.punchng.com&utm_medium=web
+  published_at: '2026-11-05T13:33:22+00:00'
+  event: single-h0013
+  split: development
+  timestamp_precision: feed-or-capture-fallback
+  primary_category: top-stories
+  tags: []
+- id: h0014
+  publisher: punch
+  title: Nasarawa gov orders probe into APC presidential rally disruption
+  url: https://punchng.com/nasarawa-gov-orders-probe-into-apc-presidential-rally-disruption/?utm_source=rss.punchng.com&utm_medium=web
+  published_at: '2026-11-05T13:26:31+00:00'
+  event: single-h0014
+  split: development
+  timestamp_precision: feed-or-capture-fallback
+  primary_category: top-stories
+  tags:
+  - apc
+- id: h0015
+  publisher: punch
+  title: I’m taking English lessons to speak fluently — MC Oluomo
+  url: https://punchng.com/im-taking-english-lessons-to-speak-fluently-mc-oluomo/?utm_source=rss.punchng.com&utm_medium=web
+  published_at: '2026-11-05T13:25:17+00:00'
+  event: mc-oluomo-english-lessons
+  split: development
+  timestamp_precision: feed-or-capture-fallback
+  primary_category: top-stories
+  tags:
+  - english-lessons
+  - mc-oluomo
+- id: h0016
+  publisher: punch
+  title: 'From Sporting to Al Nassr: Ronaldo’s greatest moments in football'
+  url: https://punchng.com/from-sporting-to-al-nassr-ronaldos-greatest-moments-in-football/?utm_source=rss.punchng.com&utm_medium=web
+  published_at: '2026-11-05T13:19:33+00:00'
+  event: ronaldo-portugal-retirement
+  split: development
+  timestamp_precision: feed-or-capture-fallback
+  primary_category: top-stories
+  tags:
+  - ronaldo
+- id: h0017
+  publisher: punch
+  title: Wiseman Daniel Makes Global Impact Through Charity as ELOHIM Outreach Expands
+    from Nigeria to Canada
+  url: https://punchng.com/wiseman-daniel-makes-global-impact-through-charity-as-elohim-outreach-expands-from-nigeria-to-canada/?utm_source=rss.punchng.com&utm_medium=web
+  published_at: '2026-11-05T13:18:28+00:00'
+  event: single-h0017
+  split: development
+  timestamp_precision: feed-or-capture-fallback
+  primary_category: top-stories
+  tags: []
+- id: h0018
+  publisher: punch
+  title: Plateau LG chairmen to establish security outfits in 17 councils
+  url: https://punchng.com/plateau-lg-chairmen-to-establish-security-outfits-in-17-councils/?utm_source=rss.punchng.com&utm_medium=web
+  published_at: '2026-11-05T13:14:52+00:00'
+  event: single-h0018
+  split: development
+  timestamp_precision: feed-or-capture-fallback
+  primary_category: top-stories
+  tags: []
+- id: h0019
+  publisher: punch
+  title: AIG frees Osun student after viral assault video, orders probe
+  url: https://punchng.com/aig-frees-osun-student-after-viral-assault-video-orders-probe/?utm_source=rss.punchng.com&utm_medium=web
+  published_at: '2026-11-05T13:12:58+00:00'
+  event: single-h0019
+  split: development
+  timestamp_precision: feed-or-capture-fallback
+  primary_category: top-stories
+  tags:
+  - osun
+- id: h0020
+  publisher: punch
+  title: Kwara seeks private-sector collaboration to boost livestock production
+  url: https://punchng.com/kwara-seeks-private-sector-collaboration-to-boost-livestock-production/?utm_source=rss.punchng.com&utm_medium=web
+  published_at: '2026-11-05T12:50:00+00:00'
+  event: single-h0020
+  split: development
+  timestamp_precision: feed-or-capture-fallback
+  primary_category: top-stories
+  tags:
+  - kwara
+  - livestock
+- id: h0021
+  publisher: punch
+  title: Nile University Of Nigeria And The Nigeria Police Force Explore Partnership
+    In Cybersecurity, Research And Professional Development
+  url: https://punchng.com/nile-university-of-nigeria-and-the-nigeria-police-force-explore-partnership-in-cybersecurity-research-and-professional-development/?utm_source=rss.punchng.com&utm_medium=web
+  published_at: '2026-11-05T12:49:56+00:00'
+  event: nile-police-partnership
+  split: development
+  timestamp_precision: feed-or-capture-fallback
+  primary_category: top-stories
+  tags:
+  - cybersecurity
+  - nile-university
+  - police
+  - university
+- id: h0022
+  publisher: punch
+  title: Ogun poly lecturers threaten strike over allowances, demand N100m subvention
+  url: https://punchng.com/ogun-poly-lecturers-threaten-strike-over-allowances-demand-n100m-subvention/?utm_source=rss.punchng.com&utm_medium=web
+  published_at: '2026-11-05T12:49:42+00:00'
+  event: single-h0022
+  split: holdout
+  timestamp_precision: feed-or-capture-fallback
+  primary_category: top-stories
+  tags:
+  - ogun
+  - strike
+- id: h0023
+  publisher: punch
+  title: Two feared killed, 20 abducted in fresh Kaduna community attack
+  url: https://punchng.com/two-feared-killed-20-abducted-in-fresh-kaduna-community-attack/?utm_source=rss.punchng.com&utm_medium=web
+  published_at: '2026-11-05T12:44:14+00:00'
+  event: single-h0023
+  split: holdout
+  timestamp_precision: feed-or-capture-fallback
+  primary_category: top-stories
+  tags:
+  - kaduna
+- id: h0024
+  publisher: punch
+  title: Wike dismisses UniAbuja ASUU strike threat over land allocation
+  url: https://punchng.com/wike-dismisses-uniabuja-asuu-strike-threat-over-land-allocation/?utm_source=rss.punchng.com&utm_medium=web
+  published_at: '2026-11-05T12:43:05+00:00'
+  event: single-h0024
+  split: holdout
+  timestamp_precision: feed-or-capture-fallback
+  primary_category: top-stories
+  tags:
+  - strike
+  - university
+  - wike
+- id: h0025
+  publisher: punch
+  title: Lagos LG chairman denies erecting disputed boundary signboard
+  url: https://punchng.com/lagos-lg-chairman-denies-erecting-disputed-boundary-signboard/?utm_source=rss.punchng.com&utm_medium=web
+  published_at: '2026-11-05T12:35:08+00:00'
+  event: single-h0025
+  split: development
+  timestamp_precision: feed-or-capture-fallback
+  primary_category: top-stories
+  tags:
+  - lagos
+- id: h0026
+  publisher: punch
+  title: Zamfara, REA to power 125,000 homes with solar mini-grids
+  url: https://punchng.com/zamfara-rea-to-power-125000-homes-with-solar-mini-grids/?utm_source=rss.punchng.com&utm_medium=web
+  published_at: '2026-11-05T12:33:37+00:00'
+  event: single-h0026
+  split: development
+  timestamp_precision: feed-or-capture-fallback
+  primary_category: top-stories
+  tags: []
+- id: h0027
+  publisher: punch
+  title: Army denies extortion allegations over Delta checkpoint incident
+  url: https://punchng.com/army-denies-extortion-allegations-over-delta-checkpoint-incident/?utm_source=rss.punchng.com&utm_medium=web
+  published_at: '2026-11-05T12:27:40+00:00'
+  event: single-h0027
+  split: development
+  timestamp_precision: feed-or-capture-fallback
+  primary_category: top-stories
+  tags:
+  - army
+  - delta
+- id: h0028
+  publisher: punch
+  title: 'VIDEO: Oshoala gifts ex-coach brand new car'
+  url: https://punchng.com/video-oshoala-gifts-ex-coach-brand-new-car/?utm_source=rss.punchng.com&utm_medium=web
+  published_at: '2026-11-05T12:18:52+00:00'
+  event: single-h0028
+  split: development
+  timestamp_precision: feed-or-capture-fallback
+  primary_category: top-stories
+  tags: []
+- id: h0029
+  publisher: punch
+  title: Man stabs neighbour to death over roasted meat
+  url: https://punchng.com/man-stabs-neighbour-to-death-over-roasted-meat/?utm_source=rss.punchng.com&utm_medium=web
+  published_at: '2026-11-05T11:58:12+00:00'
+  event: adamawa-roasted-meat-killing
+  split: development
+  timestamp_precision: feed-or-capture-fallback
+  primary_category: top-stories
+  tags: []
+- id: h0030
+  publisher: punch
+  title: Ikeja Electric apologises for failing 20-hour power supply target
+  url: https://punchng.com/ikeja-electric-apologises-for-failing-20-hour-power-supply-target/?utm_source=rss.punchng.com&utm_medium=web
+  published_at: '2026-11-05T11:49:47+00:00'
+  event: single-h0030
+  split: holdout
+  timestamp_precision: feed-or-capture-fallback
+  primary_category: top-stories
+  tags: []
+- id: h0031
+  publisher: vanguard
+  title: 'NYSC members’ kidnap: Two suspects deny involvement in court'
+  url: https://www.vanguardngr.com/2026/11/nysc-members-kidnap-two-suspects-deny-involvement-in-court/
+  published_at: '2026-11-05T13:39:38+00:00'
+  event: single-h0031
+  split: development
+  timestamp_precision: feed-or-capture-fallback
+  primary_category: top-stories
+  tags:
+  - court
+- id: h0032
+  publisher: vanguard
+  title: ‘Justice well served’, Keyamo lauds court ruling against Atiku, ADC
+  url: https://www.vanguardngr.com/2026/11/justice-well-served-keyamo-lauds-court-ruling-against-atiku-adc/
+  published_at: '2026-11-05T13:27:17+00:00'
+  event: adc-court-verdict
+  split: development
+  timestamp_precision: feed-or-capture-fallback
+  primary_category: top-stories
+  tags:
+  - adc
+  - atiku
+  - court
+- id: h0033
+  publisher: vanguard
+  title: '2027: Court ruling strategy to weaken my support in north – Atiku'
+  url: https://www.vanguardngr.com/2026/11/2027-court-ruling-strategy-to-weaken-my-support-in-north-atiku/
+  published_at: '2026-11-05T13:16:35+00:00'
+  event: adc-court-verdict
+  split: development
+  timestamp_precision: feed-or-capture-fallback
+  primary_category: top-stories
+  tags:
+  - atiku
+  - court
+- id: h0034
+  publisher: vanguard
+  title: 'Court ruling: Don’t set Nigeria on fire over 2027 – ADC to APC'
+  url: https://www.vanguardngr.com/2026/11/court-ruling-dont-set-nigeria-on-fire-over-2027-adc-to-apc/
+  published_at: '2026-11-05T13:10:35+00:00'
+  event: adc-court-verdict
+  split: development
+  timestamp_precision: feed-or-capture-fallback
+  primary_category: top-stories
+  tags:
+  - adc
+  - apc
+  - court
+- id: h0035
+  publisher: vanguard
+  title: Cristiano Ronaldo’s five great moments with Portugal
+  url: https://www.vanguardngr.com/2026/11/cristiano-ronaldos-five-great-moments-with-portugal/
+  published_at: '2026-11-05T13:09:18+00:00'
+  event: ronaldo-portugal-retirement
+  split: development
+  timestamp_precision: feed-or-capture-fallback
+  primary_category: top-stories
+  tags:
+  - portugal
+  - ronaldo
+- id: h0036
+  publisher: vanguard
+  title: LASCOPA recovers N759m for consumers in six years
+  url: https://www.vanguardngr.com/2026/11/lascopa-recovers-n759m-for-consumers-in-six-years/
+  published_at: '2026-11-05T12:49:33+00:00'
+  event: single-h0036
+  split: holdout
+  timestamp_precision: feed-or-capture-fallback
+  primary_category: top-stories
+  tags: []
+- id: h0037
+  publisher: vanguard
+  title: Troops rescue nine kidnapped victims, recover 108 livestock in Kebbi
+  url: https://www.vanguardngr.com/2026/11/troops-rescue-nine-kidnapped-victims-recover-108-livestock-in-kebbi/
+  published_at: '2026-11-05T12:44:43+00:00'
+  event: kebbi-rescue-livestock
+  split: development
+  timestamp_precision: feed-or-capture-fallback
+  primary_category: top-stories
+  tags:
+  - army
+  - kebbi
+  - livestock
+- id: h0038
+  publisher: vanguard
+  title: I now take English classes to speak fluently – MC Oluomo
+  url: https://www.vanguardngr.com/2026/11/i-now-take-english-classes-to-speak-fluently-mc-oluomo/
+  published_at: '2026-11-05T12:40:31+00:00'
+  event: mc-oluomo-english-lessons
+  split: development
+  timestamp_precision: feed-or-capture-fallback
+  primary_category: top-stories
+  tags:
+  - english-lessons
+  - mc-oluomo
+- id: h0039
+  publisher: vanguard
+  title: '2027: Opposition coalition demands audit of voter register'
+  url: https://www.vanguardngr.com/2026/11/2027-opposition-coalition-demands-audit-of-voter-register/
+  published_at: '2026-11-05T12:37:40+00:00'
+  event: single-h0039
+  split: development
+  timestamp_precision: feed-or-capture-fallback
+  primary_category: top-stories
+  tags: []
+- id: h0040
+  publisher: vanguard
+  title: FG seeks global investment to develop blue economy
+  url: https://www.vanguardngr.com/2026/11/fg-seeks-global-investment-to-develop-blue-economy/
+  published_at: '2026-11-05T12:36:16+00:00'
+  event: single-h0040
+  split: development
+  timestamp_precision: feed-or-capture-fallback
+  primary_category: top-stories
+  tags: []
+- id: h0041
+  publisher: vanguard
+  title: '2027: NDC chairman urges grassroots mobilisation'
+  url: https://www.vanguardngr.com/2026/11/2027-ndc-chairman-urges-grassroots-mobilisation/
+  published_at: '2026-11-05T12:16:20+00:00'
+  event: single-h0041
+  split: development
+  timestamp_precision: feed-or-capture-fallback
+  primary_category: top-stories
+  tags:
+  - ndc
+- id: h0042
+  publisher: vanguard
+  title: France workers strike, march for ‘dignified wage’
+  url: https://www.vanguardngr.com/2026/11/france-workers-strike-march-for-dignified-wage/
+  published_at: '2026-11-05T12:15:28+00:00'
+  event: france-union-strike
+  split: holdout
+  timestamp_precision: feed-or-capture-fallback
+  primary_category: top-stories
+  tags:
+  - france
+  - labour
+  - strike
+- id: h0043
+  publisher: vanguard
+  title: Otu condemns attack on Obi’s convoy, orders arrests
+  url: https://www.vanguardngr.com/2026/11/otu-condemns-attack-on-obis-convoy-orders-arrests/
+  published_at: '2026-11-05T12:13:32+00:00'
+  event: otu-obi-convoy-attack
+  split: holdout
+  timestamp_precision: feed-or-capture-fallback
+  primary_category: top-stories
+  tags:
+  - bassey-otu
+  - peter-obi
+- id: h0044
+  publisher: vanguard
+  title: FCT residents seek update on Gwagwa-Airport rail project
+  url: https://www.vanguardngr.com/2026/11/fct-residents-seek-update-on-gwagwa-airport-rail-project/
+  published_at: '2026-11-05T12:07:18+00:00'
+  event: single-h0044
+  split: holdout
+  timestamp_precision: feed-or-capture-fallback
+  primary_category: top-stories
+  tags:
+  - abuja
+- id: h0045
+  publisher: vanguard
+  title: Eisenkot tipped to seek Israel government as religious party drops Netanyahu
+  url: https://www.vanguardngr.com/2026/11/eisenkot-tipped-to-seek-israel-government-as-religious-party-drops-netanyahu/
+  published_at: '2026-11-05T11:59:06+00:00'
+  event: eisenkot-netanyahu-endorsement
+  split: holdout
+  timestamp_precision: feed-or-capture-fallback
+  primary_category: top-stories
+  tags:
+  - eisenkot
+  - israel
+  - netanyahu
+- id: h0046
+  publisher: vanguard
+  title: Leave EFCC out of politics, Kogi group warns Obi-Kwankwaso Movement
+  url: https://www.vanguardngr.com/2026/11/leave-efcc-out-of-politics-kogi-group-warns-obi-kwankwaso-movement/
+  published_at: '2026-11-05T11:49:30+00:00'
+  event: single-h0046
+  split: holdout
+  timestamp_precision: feed-or-capture-fallback
+  primary_category: top-stories
+  tags:
+  - peter-obi
+- id: h0047
+  publisher: vanguard
+  title: Kidnappers demand N25m for nine corps members, driver abducted in Ogun
+  url: https://www.vanguardngr.com/2026/11/kidnappers-demand-n25m-for-nine-corps-members-driver-abducted-in-ogun/
+  published_at: '2026-11-05T11:47:53+00:00'
+  event: single-h0047
+  split: development
+  timestamp_precision: feed-or-capture-fallback
+  primary_category: top-stories
+  tags:
+  - ogun
+- id: h0048
+  publisher: vanguard
+  title: Playing Mines games online for free at Stake
+  url: https://www.vanguardngr.com/2026/11/playing-mines-games-online-for-free-at-stake-2/
+  published_at: '2026-11-05T11:39:41+00:00'
+  event: single-h0048
+  split: development
+  timestamp_precision: feed-or-capture-fallback
+  primary_category: top-stories
+  tags: []
+- id: h0049
+  publisher: vanguard
+  title: UK to hold talks on harms of slave trade
+  url: https://www.vanguardngr.com/2026/11/uk-to-hold-talks-on-harms-of-slave-trade/
+  published_at: '2026-11-05T11:22:59+00:00'
+  event: single-h0049
+  split: development
+  timestamp_precision: feed-or-capture-fallback
+  primary_category: top-stories
+  tags: []
+- id: h0050
+  publisher: vanguard
+  title: KEDI Healthcare Celebrates 20 Years in Nigeria with 8th Car Award Ceremony
+    and Major Announcements
+  url: https://www.vanguardngr.com/2026/11/kedi-healthcare-celebrates-20-years-in-nigeria-with-8th-car-award-ceremony-and-major-announcements/
+  published_at: '2026-11-05T11:22:27+00:00'
+  event: single-h0050
+  split: development
+  timestamp_precision: feed-or-capture-fallback
+  primary_category: top-stories
+  tags: []
+- id: h0051
+  publisher: premium-times
+  title: ADC rejects judgement sacking Mark, Atiku, blames APC
+  url: https://www.premiumtimesng.com/news/headlines/922961-adc-rejects-judgement-sacking-mark-atiku-blames-apc.html
+  published_at: '2026-11-05T13:27:09+00:00'
+  event: adc-court-verdict
+  split: development
+  timestamp_precision: feed-or-capture-fallback
+  primary_category: top-stories
+  tags:
+  - adc
+  - apc
+  - atiku
+  - court
+- id: h0052
+  publisher: premium-times
+  title: Driving Beyond the Ember Months, By Osondu Ohaeri
+  url: https://www.premiumtimesng.com/features-and-interviews/922906-driving-beyond-the-ember-months-by-osondu-ohaeri.html
+  published_at: '2026-11-05T12:19:31+00:00'
+  event: single-h0052
+  split: development
+  timestamp_precision: feed-or-capture-fallback
+  primary_category: top-stories
+  tags: []
+- id: h0053
+  publisher: premium-times
+  title: Supreme Court bench shrinks as NJC receives notices of deaths, retirements
+    from various courts
+  url: https://www.premiumtimesng.com/news/top-news/922935-supreme-court-bench-shrinks-as-njc-receives-notices-of-deaths-retirements-from-various-courts.html
+  published_at: '2026-11-05T12:02:59+00:00'
+  event: single-h0053
+  split: holdout
+  timestamp_precision: feed-or-capture-fallback
+  primary_category: top-stories
+  tags:
+  - court
+- id: h0054
+  publisher: premium-times
+  title: How Sundiata Post is redefining African media’s role in global research,
+    By Max Amuchie
+  url: https://www.premiumtimesng.com/opinion/922931-how-sundiata-post-is-redefining-african-medias-role-in-global-research-by-max-amuchie.html
+  published_at: '2026-11-05T11:23:48+00:00'
+  event: single-h0054
+  split: holdout
+  timestamp_precision: feed-or-capture-fallback
+  primary_category: top-stories
+  tags: []
+- id: h0055
+  publisher: premium-times
+  title: 'UPDATED: Court nullifies Atiku’s candidacy, sacks all ADC candidates, party
+    leadership'
+  url: https://www.premiumtimesng.com/news/headlines/922934-updated-court-nullifies-atikus-candidacy-sacks-all-adc-candidates-party-leadership.html
+  published_at: '2026-11-05T11:22:00+00:00'
+  event: adc-court-verdict
+  split: development
+  timestamp_precision: feed-or-capture-fallback
+  primary_category: top-stories
+  tags:
+  - adc
+  - atiku
+  - court
+- id: h0056
+  publisher: premium-times
+  title: British national tests positive for Ebola in DRC
+  url: https://www.premiumtimesng.com/news/top-news/922907-british-national-tests-positive-for-ebola-in-drc.html
+  published_at: '2026-11-05T10:54:15+00:00'
+  event: single-h0056
+  split: holdout
+  timestamp_precision: feed-or-capture-fallback
+  primary_category: top-stories
+  tags: []
+- id: h0057
+  publisher: premium-times
+  title: At 45th convention, ANA tackles financial mismanagement, writers’ rights
+  url: https://www.premiumtimesng.com/entertainment/artsbooks/922919-at-45th-convention-ana-tackles-financial-mismanagement-writers-rights.html
+  published_at: '2026-11-05T10:52:13+00:00'
+  event: single-h0057
+  split: development
+  timestamp_precision: feed-or-capture-fallback
+  primary_category: top-stories
+  tags: []
+- id: h0058
+  publisher: premium-times
+  title: 'The war on survival: How Tinubu’s elite economy is suffocating Nigeria’s
+    majority, By Ayodele Adio'
+  url: https://www.premiumtimesng.com/opinion/922927-the-war-on-survival-how-tinubus-elite-economy-is-suffocating-nigerias-majority-by-ayodele-adio.html
+  published_at: '2026-11-05T10:45:35+00:00'
+  event: single-h0058
+  split: holdout
+  timestamp_precision: feed-or-capture-fallback
+  primary_category: top-stories
+  tags:
+  - tinubu
+- id: h0059
+  publisher: premium-times
+  title: '“Ba A Gudu Ba A Bar Gida”: Fifth Chukker, photography, cultural memory,
+    and the responsibility of belonging, By Mudi Yahaya'
+  url: https://www.premiumtimesng.com/opinion/922874-ba-a-gudu-ba-a-bar-gida-fifth-chukker-photography-cultural-memory-and-the-responsibility-of-belonging-by-mudi-yahaya.html
+  published_at: '2026-11-05T09:50:12+00:00'
+  event: single-h0059
+  split: development
+  timestamp_precision: feed-or-capture-fallback
+  primary_category: top-stories
+  tags: []
+- id: h0060
+  publisher: premium-times
+  title: Nigerian Law School denies barring hijab-wearing candidates from Bar exams
+  url: https://www.premiumtimesng.com/news/top-news/922916-nigerian-law-school-denies-barring-hijab-wearing-candidates-from-bar-exams.html
+  published_at: '2026-11-05T09:35:05+00:00'
+  event: single-h0060
+  split: holdout
+  timestamp_precision: feed-or-capture-fallback
+  primary_category: top-stories
+  tags: []
+- id: h0061
+  publisher: premium-times
+  title: NJC rejects exclusion of Imo acting chief judge from shortlist for substantive
+    appointment
+  url: https://www.premiumtimesng.com/news/top-news/922908-njc-rejects-exclusion-of-imo-acting-chief-judge-from-shortlist-for-substantive-appointment.html
+  published_at: '2026-11-05T09:11:59+00:00'
+  event: single-h0061
+  split: development
+  timestamp_precision: feed-or-capture-fallback
+  primary_category: top-stories
+  tags: []
+- id: h0062
+  publisher: premium-times
+  title: 'U17 WWC: Busari hails Flamingos’ bravery as Nigeria eye historic title'
+  url: https://www.premiumtimesng.com/news/more-news/922905-u17-wwc-busari-hails-flamingos-bravery-as-nigeria-eye-historic-title.html
+  published_at: '2026-11-05T09:02:51+00:00'
+  event: single-h0062
+  split: development
+  timestamp_precision: feed-or-capture-fallback
+  primary_category: top-stories
+  tags: []
+- id: h0063
+  publisher: premium-times
+  title: Osun govt warns Oluwo over alleged ‘inflammatory’ remarks, fears religious,
+    communal conflicts
+  url: https://www.premiumtimesng.com/news/top-news/922903-osun-govt-warns-oluwo-over-alleged-inflammatory-remarks-fears-religious-communal-conflicts.html
+  published_at: '2026-11-05T08:49:12+00:00'
+  event: single-h0063
+  split: development
+  timestamp_precision: feed-or-capture-fallback
+  primary_category: top-stories
+  tags:
+  - osun
+- id: h0064
+  publisher: premium-times
+  title: Tomi Falade leads Nigerian writers to 2026 Helsinki Book Fair
+  url: https://www.premiumtimesng.com/entertainment/artsbooks/922900-tomi-falade-leads-nigerian-writers-to-2026-helsinki-book-fair.html
+  published_at: '2026-11-05T08:39:02+00:00'
+  event: single-h0064
+  split: holdout
+  timestamp_precision: feed-or-capture-fallback
+  primary_category: top-stories
+  tags: []
+- id: h0065
+  publisher: premium-times
+  title: '2027 Politics Watch: From Atiku’s Sokoto rally to Obi’s convoy attack'
+  url: https://www.premiumtimesng.com/news/top-news/922892-2027-politics-watch-from-atikus-sokoto-rally-to-obis-convoy-attack.html
+  published_at: '2026-11-05T08:25:58+00:00'
+  event: single-h0065
+  split: development
+  timestamp_precision: feed-or-capture-fallback
+  primary_category: top-stories
+  tags:
+  - atiku
+  - peter-obi
+- id: h0066
+  publisher: channels-tv
+  title: NSCDC Smashes Border Gang Hideout In Ebonyi
+  url: https://www.channelstv.com/2026/11/05/nscdc-smashes-border-gang-hideout-in-ebonyi/
+  published_at: '2026-11-05T13:24:06+00:00'
+  event: single-h0066
+  split: development
+  timestamp_precision: feed-or-capture-fallback
+  primary_category: top-stories
+  tags: []
+- id: h0067
+  publisher: channels-tv
+  title: ADC Rejects Judgment Voiding Atiku’s Candidacy, Accuses APC Of Desperation
+    To Cripple Opposition
+  url: https://www.channelstv.com/2026/11/05/adc-rejects-judgment-voiding-atikus-candidacy-accuses-apc-of-desperation-to-cripple-opposition/
+  published_at: '2026-11-05T13:22:36+00:00'
+  event: adc-court-verdict
+  split: development
+  timestamp_precision: feed-or-capture-fallback
+  primary_category: top-stories
+  tags:
+  - adc
+  - apc
+  - atiku
+  - court
+- id: h0068
+  publisher: channels-tv
+  title: Bomb Alerts Reported On 12 European Flights — Airlines
+  url: https://www.channelstv.com/2026/11/05/bomb-alerts-reported-on-12-european-flights-airlines/
+  published_at: '2026-11-05T13:03:25+00:00'
+  event: europe-flight-bomb-alerts
+  split: holdout
+  timestamp_precision: feed-or-capture-fallback
+  primary_category: top-stories
+  tags:
+  - aviation
+  - bomb-alerts
+  - europe
+- id: h0069
+  publisher: channels-tv
+  title: Bank of England Lifts Rate For First Time Since 2023 To Fight Inflation
+  url: https://www.channelstv.com/2026/11/05/bank-of-england-lifts-rate-for-first-time-since-2023-to-fight-inflation/
+  published_at: '2026-11-05T12:59:57+00:00'
+  event: single-h0069
+  split: holdout
+  timestamp_precision: feed-or-capture-fallback
+  primary_category: top-stories
+  tags: []
+- id: h0070
+  publisher: channels-tv
+  title: Emirates Profits Slump 66% On War, Fuel Costs
+  url: https://www.channelstv.com/2026/11/05/emirates-profits-slump-66-on-war-fuel-costs/
+  published_at: '2026-11-05T12:48:52+00:00'
+  event: single-h0070
+  split: holdout
+  timestamp_precision: feed-or-capture-fallback
+  primary_category: top-stories
+  tags: []
+- id: h0071
+  publisher: channels-tv
+  title: ‘Politics Is Expensive All Over The World’, Wike Defends High Billboard Prices
+    In Abuja
+  url: https://www.channelstv.com/2026/11/05/politics-is-expensive-all-over-the-world-wike-defends-high-billboard-prices-in-abuja/
+  published_at: '2026-11-05T12:32:12+00:00'
+  event: wike-billboard-prices
+  split: holdout
+  timestamp_precision: feed-or-capture-fallback
+  primary_category: top-stories
+  tags:
+  - abuja
+  - advertising
+  - wike
+- id: h0072
+  publisher: channels-tv
+  title: Katsina Targets 2.7 Million Children In Fresh Polio Vaccination Drive
+  url: https://www.channelstv.com/2026/11/05/katsina-targets-2-7-million-children-in-fresh-polio-vaccination-drive/
+  published_at: '2026-11-05T12:00:53+00:00'
+  event: single-h0072
+  split: holdout
+  timestamp_precision: feed-or-capture-fallback
+  primary_category: top-stories
+  tags: []
+- id: h0073
+  publisher: channels-tv
+  title: Edo Moves To Launch State-Owned Airline As Okpebholo Signs MoU
+  url: https://www.channelstv.com/2026/11/05/edo-moves-to-launch-state-owned-airline-as-okpebholo-signs-mou/
+  published_at: '2026-11-05T11:52:55+00:00'
+  event: single-h0073
+  split: development
+  timestamp_precision: feed-or-capture-fallback
+  primary_category: top-stories
+  tags:
+  - aviation
+- id: h0074
+  publisher: channels-tv
+  title: Gov Eno Declares Friday Work-Free Ahead Of Tinubu’s Akwa Ibom Visit
+  url: https://www.channelstv.com/2026/11/05/gov-eno-declares-friday-work-free-ahead-of-tinubus-akwa-ibom-visit/
+  published_at: '2026-11-05T11:38:37+00:00'
+  event: tinubu-akwa-ibom-visit
+  split: holdout
+  timestamp_precision: feed-or-capture-fallback
+  primary_category: top-stories
+  tags:
+  - akwa-ibom
+  - tinubu
+- id: h0075
+  publisher: channels-tv
+  title: France Braces For Demonstrations As Trade Unions Strike
+  url: https://www.channelstv.com/2026/11/05/france-braces-for-demonstrations-as-trade-unions-strike/
+  published_at: '2026-11-05T11:14:59+00:00'
+  event: france-union-strike
+  split: holdout
+  timestamp_precision: feed-or-capture-fallback
+  primary_category: top-stories
+  tags:
+  - france
+  - labour
+  - strike
+- id: h0076
+  publisher: thisday
+  title: Atiku Reacts to Court Judgement, Accuses APC of Plotting to Weaken ADC, Frustrate
+    His Candidacy
+  url: https://www.thisdaylive.com/2026/11/05/atiku-reacts-to-court-judgement-accuses-apc-of-plotting-to-weaken-adc-frustrate-his-candidacy/
+  published_at: '2026-11-05T13:28:40+00:00'
+  event: adc-court-verdict
+  split: development
+  timestamp_precision: feed-or-capture-fallback
+  primary_category: top-stories
+  tags:
+  - adc
+  - apc
+  - atiku
+  - court
+- id: h0077
+  publisher: thisday
+  title: 'Lifu Judgement: Don’t Set Nigeria on Fire Over Political Ambition, ADC Warns
+    APC, Heads to Appeal Court'
+  url: https://www.thisdaylive.com/2026/11/05/lifu-judgement-dont-set-nigeria-on-fire-over-political-ambition-adc-warns-apc-heads-to-appeal-court/
+  published_at: '2026-11-05T13:14:00+00:00'
+  event: adc-court-verdict
+  split: development
+  timestamp_precision: feed-or-capture-fallback
+  primary_category: top-stories
+  tags:
+  - adc
+  - apc
+  - court
+- id: h0078
+  publisher: thisday
+  title: TETFund Raises Concern Over Poor Adoption of Digital Learning Resources in
+    Tertiary Institutions
+  url: https://www.thisdaylive.com/2026/11/05/tetfund-raises-concern-over-poor-adoption-of-digital-learning-resources-in-tertiary-institutions/
+  published_at: '2026-11-05T12:58:47+00:00'
+  event: single-h0078
+  split: development
+  timestamp_precision: feed-or-capture-fallback
+  primary_category: top-stories
+  tags: []
+- id: h0079
+  publisher: thisday
+  title: UBEC Partners Sultan Foundation to Tackle Out-of-School Children
+  url: https://www.thisdaylive.com/2026/11/05/ubec-partners-sultan-foundation-to-tackle-out-of-school-children/
+  published_at: '2026-11-05T12:55:54+00:00'
+  event: ubec-out-of-school-children
+  split: holdout
+  timestamp_precision: feed-or-capture-fallback
+  primary_category: top-stories
+  tags:
+  - school-access
+  - ubec
+- id: h0080
+  publisher: thisday
+  title: As Tinubu Visits the Land of Promise…
+  url: https://www.thisdaylive.com/2026/11/05/as-tinubu-visits-the-land-of-promise/
+  published_at: '2026-11-05T12:54:46+00:00'
+  event: tinubu-akwa-ibom-visit
+  split: holdout
+  timestamp_precision: feed-or-capture-fallback
+  primary_category: top-stories
+  tags:
+  - akwa-ibom
+  - tinubu
+- id: h0081
+  publisher: thisday
+  title: NNPP Disowns Alleged Withdrawal of Oyo Guber Candidate, Insists on Adedapo
+    as Flagbearer
+  url: https://www.thisdaylive.com/2026/11/05/nnpp-disowns-alleged-withdrawal-of-oyo-guber-candidate-insists-on-adedapo-as-flagbearer/
+  published_at: '2026-11-05T12:54:38+00:00'
+  event: nnpp-oyo-candidate
+  split: holdout
+  timestamp_precision: feed-or-capture-fallback
+  primary_category: top-stories
+  tags:
+  - adedapo
+  - nnpp
+  - oyo
+- id: h0082
+  publisher: thisday
+  title: Osun’s 32nd Position in Fiscal Ranking Shows Adeleke’s Economic Failure,
+    Says DLA
+  url: https://www.thisdaylive.com/2026/11/05/osuns-32nd-position-in-fiscal-ranking-shows-adelekes-economic-failure-says-dla/
+  published_at: '2026-11-05T12:53:43+00:00'
+  event: single-h0082
+  split: holdout
+  timestamp_precision: feed-or-capture-fallback
+  primary_category: top-stories
+  tags:
+  - osun
+- id: h0083
+  publisher: thisday
+  title: 'Olaopa: How Delta Icons Shaped My Intellectual, Career Devt'
+  url: https://www.thisdaylive.com/2026/11/05/olaopa-how-delta-icons-shaped-my-intellectual-career-devt/
+  published_at: '2026-11-05T12:53:30+00:00'
+  event: single-h0083
+  split: holdout
+  timestamp_precision: feed-or-capture-fallback
+  primary_category: top-stories
+  tags:
+  - delta
+- id: h0084
+  publisher: thisday
+  title: Bomb Threats Reported on Multiple Flights Across Europe
+  url: https://www.thisdaylive.com/2026/11/05/bomb-threats-reported-on-multiple-flights-across-europe/
+  published_at: '2026-11-05T12:52:55+00:00'
+  event: europe-flight-bomb-alerts
+  split: holdout
+  timestamp_precision: feed-or-capture-fallback
+  primary_category: top-stories
+  tags:
+  - aviation
+  - bomb-alerts
+  - europe
+- id: h0085
+  publisher: thisday
+  title: Atiku’s 2027 Presidential Bid Faces Uncertainty as Court Invalidates ADC
+    Leadership
+  url: https://www.thisdaylive.com/2026/11/05/atikus-2027-presidential-bid-faces-uncertainty-as-court-invalidates-adc-leadership/
+  published_at: '2026-11-05T12:10:30+00:00'
+  event: adc-court-verdict
+  split: development
+  timestamp_precision: feed-or-capture-fallback
+  primary_category: top-stories
+  tags:
+  - adc
+  - atiku
+  - court
+- id: h0086
+  publisher: thisday
+  title: AbdulRazaq Harps on Tax Education to Boost Revenue Generation, Infrastructural
+    Devt in Kwara
+  url: https://www.thisdaylive.com/2026/11/05/abdulrazaq-harps-on-tax-education-to-boost-revenue-generation-infrastructural-devt-in-kwara/
+  published_at: '2026-11-05T11:28:21+00:00'
+  event: single-h0086
+  split: holdout
+  timestamp_precision: feed-or-capture-fallback
+  primary_category: top-stories
+  tags:
+  - kwara
+- id: h0087
+  publisher: thisday
+  title: President Obasanjo Congratulates Oyo Governor Makinde for Resolving 8years
+    Deadlocked Aresa-Adu Throne
+  url: https://www.thisdaylive.com/2026/11/05/president-obasanjo-congratulates-oyo-governor-makinde-for-resolving-8years-deadlocked-aresa-adu-throne/
+  published_at: '2026-11-05T11:20:00+00:00'
+  event: single-h0087
+  split: development
+  timestamp_precision: feed-or-capture-fallback
+  primary_category: top-stories
+  tags:
+  - oyo
+- id: h0088
+  publisher: thisday
+  title: ALTON, Telecom Giants Drag Reps to Court Over Alleged Unconstitutional Summons
+  url: https://www.thisdaylive.com/2026/11/05/alton-telecom-giants-drag-reps-to-court-over-alleged-unconstitutional-summons/
+  published_at: '2026-11-05T11:15:00+00:00'
+  event: single-h0088
+  split: holdout
+  timestamp_precision: feed-or-capture-fallback
+  primary_category: top-stories
+  tags:
+  - court
+- id: h0089
+  publisher: thisday
+  title: Wema Bank Unveils Top 21 Finalists for Hackaholics 7.0 Grand Finale
+  url: https://www.thisdaylive.com/2026/11/05/wema-bank-unveils-top-21-finalists-for-hackaholics-7-0-grand-finale/
+  published_at: '2026-11-05T11:10:00+00:00'
+  event: wema-hackaholics-finalists
+  split: development
+  timestamp_precision: feed-or-capture-fallback
+  primary_category: top-stories
+  tags:
+  - hackaholics
+  - wema
+- id: h0090
+  publisher: thisday
+  title: Otu Decries Obi Convoy’s Attack, Calls on Security Agencies to Fish Out Perpetrators
+  url: https://www.thisdaylive.com/2026/11/05/otu-decries-obi-convoys-attack-calls-on-security-agencies-to-fish-out-perpetrators/
+  published_at: '2026-11-05T10:56:55+00:00'
+  event: otu-obi-convoy-attack
+  split: holdout
+  timestamp_precision: feed-or-capture-fallback
+  primary_category: top-stories
+  tags:
+  - bassey-otu
+  - peter-obi
+- id: h0091
+  publisher: thisday
+  title: 'Access Holdings’ 9 Months 2026 Results: Building Stronger Foundation for
+    Sustainable Shareholder Returns'
+  url: https://www.thisdaylive.com/2026/11/05/access-holdings-9-months-2026-results-building-stronger-foundation-for-sustainable-shareholder-returns/
+  published_at: '2026-11-05T10:54:16+00:00'
+  event: single-h0091
+  split: development
+  timestamp_precision: feed-or-capture-fallback
+  primary_category: top-stories
+  tags: []
+- id: h0092
+  publisher: thisday
+  title: 'Breaking: Court Sacks David Mark-led ADC Leadership, Recognises Nafiu Bala
+    Gombe as Party Leader'
+  url: https://www.thisdaylive.com/2026/11/05/breaking-court-sacks-david-mark-led-adc-leadership-recognises-nafiu-bala-gombe-as-party-leader/
+  published_at: '2026-11-05T10:37:33+00:00'
+  event: adc-court-verdict
+  split: development
+  timestamp_precision: feed-or-capture-fallback
+  primary_category: top-stories
+  tags:
+  - adc
+  - court
+  - david-mark
+- id: h0093
+  publisher: thisday
+  title: 'Funding: EFInA CEO Tasks SMEs to Look beyond Conventional Loans'
+  url: https://www.thisdaylive.com/2026/11/05/funding-efina-ceo-tasks-smes-to-look-beyond-conventional-loans-2/
+  published_at: '2026-11-05T10:30:54+00:00'
+  event: single-h0093
+  split: development
+  timestamp_precision: feed-or-capture-fallback
+  primary_category: top-stories
+  tags: []
+- id: h0094
+  publisher: thisday
+  title: '2027: I’ll Pick Competence over Politics in Cabinet Formation, Says Donald
+    Duke Declares'
+  url: https://www.thisdaylive.com/2026/11/05/2027-ill-pick-competence-over-politics-in-cabinet-formation-says-donald-duke-declares/
+  published_at: '2026-11-05T10:22:48+00:00'
+  event: single-h0094
+  split: development
+  timestamp_precision: feed-or-capture-fallback
+  primary_category: top-stories
+  tags: []
+- id: h0095
+  publisher: thisday
+  title: Benue, Oyo, Abia, Other States Yet to Approve State Police Bill as Senate
+    Sets Nov 15 Deadline
+  url: https://www.thisdaylive.com/2026/11/05/benue-oyo-abia-other-states-yet-to-approve-state-police-bill-as-senate-sets-nov-15-deadline/
+  published_at: '2026-11-05T10:21:17+00:00'
+  event: single-h0095
+  split: development
+  timestamp_precision: feed-or-capture-fallback
+  primary_category: top-stories
+  tags:
+  - oyo
+  - police
+- id: h0096
+  publisher: thisday
+  title: Press Week:  Abia Correspondents Chapel Trains 50 Journalists
+  url: https://www.thisdaylive.com/2026/11/05/press-week-abia-correspondents-chapel-trains-50-journalists/
+  published_at: '2026-11-05T10:17:55+00:00'
+  event: single-h0096
+  split: development
+  timestamp_precision: feed-or-capture-fallback
+  primary_category: top-stories
+  tags: []
+- id: h0097
+  publisher: thisday
+  title: 'Hamzat: The Man, His Vision and Agenda for Lagos'
+  url: https://www.thisdaylive.com/2026/11/05/hamzat-the-man-his-vision-and-agenda-for-lagos/
+  published_at: '2026-11-05T06:16:29+00:00'
+  event: single-h0097
+  split: holdout
+  timestamp_precision: feed-or-capture-fallback
+  primary_category: top-stories
+  tags:
+  - lagos
+- id: h0098
+  publisher: thisday
+  title: 'Tinubu in Akwa Ibom: Lessons from History'
+  url: https://www.thisdaylive.com/2026/11/05/tinubu-in-akwa-ibom-lessons-from-history/
+  published_at: '2026-11-05T06:16:12+00:00'
+  event: tinubu-akwa-ibom-visit
+  split: holdout
+  timestamp_precision: feed-or-capture-fallback
+  primary_category: top-stories
+  tags:
+  - akwa-ibom
+  - tinubu
+- id: h0099
+  publisher: thisday
+  title: 'Tinubu: I Drove Taxi, Did Different Odd Jobs to Survive at the University
+    in America'
+  url: https://www.thisdaylive.com/2026/11/05/tinubu-i-drove-taxi-did-different-odd-jobs-to-survive-at-the-university-in-america/
+  published_at: '2026-11-05T04:05:03+00:00'
+  event: tinubu-us-taxi-claim
+  split: development
+  timestamp_precision: feed-or-capture-fallback
+  primary_category: top-stories
+  tags:
+  - tinubu
+  - university
+  - usa
+- id: h0100
+  publisher: thisday
+  title: 'ADC: Learn from Americans, Reject APC; Atiku Overwhelmed by Massive Crowd
+    at Sokoto Rally'
+  url: https://www.thisdaylive.com/2026/11/05/adc-learn-from-americans-reject-apc-atiku-overwhelmed-by-massive-crowd-at-sokoto-rally/
+  published_at: '2026-11-05T04:05:00+00:00'
+  event: single-h0100
+  split: development
+  timestamp_precision: feed-or-capture-fallback
+  primary_category: top-stories
+  tags:
+  - adc
+  - apc
+  - atiku
+- id: h0101
+  publisher: tribune
+  title: 'FULL TEXT: Ronaldo’s farewell letter to fans'
+  url: https://tribuneonlineng.com/full-text-ronaldos-farewell-letter-to-fans/
+  published_at: '2026-11-05T12:49:51+00:00'
+  event: ronaldo-portugal-retirement
+  split: development
+  timestamp_precision: feed-or-capture-fallback
+  primary_category: top-stories
+  tags:
+  - ronaldo
+- id: h0102
+  publisher: tribune
+  title: ADC rejects Court judgment sacking Mark-led NWC
+  url: https://tribuneonlineng.com/adc-rejects-court-judgment-sacking-mark-led-nwc/
+  published_at: '2026-11-05T12:44:51+00:00'
+  event: adc-court-verdict
+  split: development
+  timestamp_precision: feed-or-capture-fallback
+  primary_category: top-stories
+  tags:
+  - adc
+  - court
+  - david-mark
+- id: h0103
+  publisher: tribune
+  title: Katsina govt introduces entrepreneurship courses in 100 secondary schools
+  url: https://tribuneonlineng.com/katsina-govt-introduces-entrepreneurship-courses-in-100-secondary-schools/
+  published_at: '2026-11-05T12:30:20+00:00'
+  event: single-h0103
+  split: development
+  timestamp_precision: feed-or-capture-fallback
+  primary_category: top-stories
+  tags: []
+- id: h0104
+  publisher: tribune
+  title: Troops rescue nine kidnap victims, recover 108 livestock in Kebbi
+  url: https://tribuneonlineng.com/troops-rescue-nine-kidnap-victims-recover-108-livestock-in-kebbi/
+  published_at: '2026-11-05T12:21:19+00:00'
+  event: kebbi-rescue-livestock
+  split: development
+  timestamp_precision: feed-or-capture-fallback
+  primary_category: top-stories
+  tags:
+  - army
+  - kebbi
+  - livestock
+- id: h0105
+  publisher: tribune
+  title: NNPP disowns Oyo guber candidates’ withdrawal, insists on Adedapo
+  url: https://tribuneonlineng.com/nnpp-disowns-oyo-guber-candidates-withdrawal-insists-on-adedapo/
+  published_at: '2026-11-05T12:05:20+00:00'
+  event: nnpp-oyo-candidate
+  split: holdout
+  timestamp_precision: feed-or-capture-fallback
+  primary_category: top-stories
+  tags:
+  - adedapo
+  - nnpp
+  - oyo
+- id: h0106
+  publisher: tribune
+  title: NJC suspends three judges for one year without pay
+  url: https://tribuneonlineng.com/njc-suspends-three-judges-for-one-year-without-pay/
+  published_at: '2026-11-05T12:05:08+00:00'
+  event: single-h0106
+  split: development
+  timestamp_precision: feed-or-capture-fallback
+  primary_category: top-stories
+  tags: []
+- id: h0107
+  publisher: tribune
+  title: Atiku’s aide questions Tinubu’s US visa status over taxi driver claim
+  url: https://tribuneonlineng.com/atikus-aide-questions-tinubus-us-visa-status-over-taxi-driver-claim/
+  published_at: '2026-11-05T11:52:58+00:00'
+  event: tinubu-us-taxi-claim
+  split: development
+  timestamp_precision: feed-or-capture-fallback
+  primary_category: top-stories
+  tags:
+  - atiku
+  - tinubu
+  - usa
+- id: h0108
+  publisher: tribune
+  title: Kane signs new Bayern Munich contract
+  url: https://tribuneonlineng.com/kane-signs-new-bayern-munich-contract/
+  published_at: '2026-11-05T11:50:58+00:00'
+  event: single-h0108
+  split: development
+  timestamp_precision: feed-or-capture-fallback
+  primary_category: top-stories
+  tags:
+  - bayern
+  - kane
+- id: h0109
+  publisher: tribune
+  title: UBEC partners traditional rulers to address out-of-school children crisis
+  url: https://tribuneonlineng.com/ubec-partners-traditional-rulers-to-address-out-of-school-children-crisis/
+  published_at: '2026-11-05T11:48:31+00:00'
+  event: ubec-out-of-school-children
+  split: holdout
+  timestamp_precision: feed-or-capture-fallback
+  primary_category: top-stories
+  tags:
+  - school-access
+  - ubec
+- id: h0110
+  publisher: tribune
+  title: 'Food packaging: 8 ways small businesses can reduce spoilage, cut losses'
+  url: https://tribuneonlineng.com/food-packaging-8-ways-small-businesses-can-reduce-spoilage-cut-losses/
+  published_at: '2026-11-05T11:37:18+00:00'
+  event: single-h0110
+  split: development
+  timestamp_precision: feed-or-capture-fallback
+  primary_category: top-stories
+  tags: []
+- id: h0111
+  publisher: tribune
+  title: Police deny AIG’s involvement in alleged Lekki property demolition
+  url: https://tribuneonlineng.com/police-deny-aigs-involvement-in-alleged-lekki-property-demolition/
+  published_at: '2026-11-05T11:21:08+00:00'
+  event: single-h0111
+  split: holdout
+  timestamp_precision: feed-or-capture-fallback
+  primary_category: top-stories
+  tags:
+  - police
+- id: h0112
+  publisher: tribune
+  title: '2027: Court nullifies Atiku’s emergence as ADC presidential candidate'
+  url: https://tribuneonlineng.com/2027-court-nullifies-atikus-emergence-as-adc-presidential-candidate/
+  published_at: '2026-11-05T11:15:46+00:00'
+  event: adc-court-verdict
+  split: development
+  timestamp_precision: feed-or-capture-fallback
+  primary_category: top-stories
+  tags:
+  - adc
+  - atiku
+  - court
+- id: h0113
+  publisher: tribune
+  title: Army releases shortlist for 2027 short service course
+  url: https://tribuneonlineng.com/army-releases-shortlist-for-2027-short-service-course/
+  published_at: '2026-11-05T11:09:11+00:00'
+  event: single-h0113
+  split: holdout
+  timestamp_precision: feed-or-capture-fallback
+  primary_category: top-stories
+  tags:
+  - army
+- id: h0114
+  publisher: tribune
+  title: Ronaldo retires from international football
+  url: https://tribuneonlineng.com/ronaldo-retires-from-international-football/
+  published_at: '2026-11-05T11:08:53+00:00'
+  event: ronaldo-portugal-retirement
+  split: development
+  timestamp_precision: feed-or-capture-fallback
+  primary_category: top-stories
+  tags:
+  - ronaldo
+- id: h0115
+  publisher: tribune
+  title: FCSC boss seeks states’ collaboration to build future-ready civil service
+  url: https://tribuneonlineng.com/fcsc-boss-seeks-states-collaboration-to-build-future-ready-civil-service/
+  published_at: '2026-11-05T11:04:17+00:00'
+  event: single-h0115
+  split: development
+  timestamp_precision: feed-or-capture-fallback
+  primary_category: top-stories
+  tags: []
+- id: h0116
+  publisher: tribune
+  title: NAE demands review of national policy on education
+  url: https://tribuneonlineng.com/nae-demands-review-of-national-policy-on-education/
+  published_at: '2026-11-05T10:54:53+00:00'
+  event: single-h0116
+  split: holdout
+  timestamp_precision: feed-or-capture-fallback
+  primary_category: top-stories
+  tags: []
+- id: h0117
+  publisher: tribune
+  title: Customs generates N302bn from Apapa Port in October
+  url: https://tribuneonlineng.com/customs-generates-n302bn-from-apapa-port-in-october/
+  published_at: '2026-11-05T10:27:13+00:00'
+  event: single-h0117
+  split: development
+  timestamp_precision: feed-or-capture-fallback
+  primary_category: top-stories
+  tags: []
+- id: h0118
+  publisher: tribune
+  title: Bauchi gov commended for implementing salary grade for engineers, nurses
+  url: https://tribuneonlineng.com/bauchi-gov-commended-for-implementing-salary-grade-for-engineers-nurses/
+  published_at: '2026-11-05T10:16:36+00:00'
+  event: single-h0118
+  split: development
+  timestamp_precision: feed-or-capture-fallback
+  primary_category: top-stories
+  tags: []
+- id: h0119
+  publisher: tribune
+  title: 'Global Tech Africa 2026: Nigerians urged to invest in youths to drive digital
+    economy'
+  url: https://tribuneonlineng.com/global-tech-africa-2026-nigerians-urged-to-invest-in-youths-to-drive-digital-economy/
+  published_at: '2026-11-05T10:14:42+00:00'
+  event: single-h0119
+  split: holdout
+  timestamp_precision: feed-or-capture-fallback
+  primary_category: top-stories
+  tags: []
+- id: h0120
+  publisher: tribune
+  title: Nigeria secures first-ever elective position in African Public Accounts
+  url: https://tribuneonlineng.com/nigeria-secures-first-ever-elective-position-in-african-public-accounts/
+  published_at: '2026-11-05T10:00:14+00:00'
+  event: single-h0120
+  split: development
+  timestamp_precision: feed-or-capture-fallback
+  primary_category: top-stories
+  tags: []
+- id: h0121
+  publisher: daily-trust
+  title: ‘He’s My Boy’, Oyinlola Rejects Wike’s Leadership of PDP
+  url: https://dailytrust.com/hes-my-boy-oyinlola-rejects-wikes-leadership-of-pdp/
+  published_at: '2026-11-05T13:00:39+00:00'
+  event: single-h0121
+  split: holdout
+  timestamp_precision: feed-or-capture-fallback
+  primary_category: top-stories
+  tags:
+  - pdp
+  - wike
+- id: h0122
+  publisher: daily-trust
+  title: ‘No shaking’, Atiku shrugs off court ruling on candidacy
+  url: https://dailytrust.com/no-shaking-atiku-shrugs-off-court-ruling-on-candidacy/
+  published_at: '2026-11-05T12:53:02+00:00'
+  event: adc-court-verdict
+  split: development
+  timestamp_precision: feed-or-capture-fallback
+  primary_category: top-stories
+  tags:
+  - atiku
+  - court
+- id: h0123
+  publisher: daily-trust
+  title: Don’t play with fire, ADC warns APC over court ruling
+  url: https://dailytrust.com/just-in-dont-play-with-fire-adc-warns-apc-over-court-ruling/
+  published_at: '2026-11-05T12:41:58+00:00'
+  event: adc-court-verdict
+  split: development
+  timestamp_precision: feed-or-capture-fallback
+  primary_category: top-stories
+  tags:
+  - adc
+  - apc
+  - court
+- id: h0124
+  publisher: daily-trust
+  title: '2027: Gombe Pilgrims Board Chair to Lead 25-Member APC Campaign Directorate'
+  url: https://dailytrust.com/2027-gombe-pilgrims-board-chair-to-lead-25-member-apc-campaign-directorate/
+  published_at: '2026-11-05T12:07:14+00:00'
+  event: single-h0124
+  split: development
+  timestamp_precision: feed-or-capture-fallback
+  primary_category: top-stories
+  tags:
+  - apc
+- id: h0125
+  publisher: daily-trust
+  title: Vigilantes allegedly kill man over dog in Kano
+  url: https://dailytrust.com/vigilantes-allegedly-kill-man-over-dog-in-kano/
+  published_at: '2026-11-05T12:02:55+00:00'
+  event: single-h0125
+  split: holdout
+  timestamp_precision: feed-or-capture-fallback
+  primary_category: top-stories
+  tags:
+  - kano
+- id: h0126
+  publisher: daily-trust
+  title: 'Adamawa: Man stabs neighbor to death over roasted meat'
+  url: https://dailytrust.com/adamawa-man-stabs-neighbor-to-death-over-roasted-meat/
+  published_at: '2026-11-05T11:56:02+00:00'
+  event: adamawa-roasted-meat-killing
+  split: development
+  timestamp_precision: feed-or-capture-fallback
+  primary_category: top-stories
+  tags:
+  - adamawa
+- id: h0127
+  publisher: daily-trust
+  title: 'Tambuwal: Tinubu Has No Business Remaining In Power'
+  url: https://dailytrust.com/tambuwal-tinubu-has-no-business-remaining-in-power/
+  published_at: '2026-11-05T11:28:23+00:00'
+  event: single-h0127
+  split: development
+  timestamp_precision: feed-or-capture-fallback
+  primary_category: top-stories
+  tags:
+  - tinubu
+- id: h0128
+  publisher: daily-trust
+  title: Ronaldo retires from Portugal national team
+  url: https://dailytrust.com/ronaldo-retires-from-portugal-national-team/
+  published_at: '2026-11-05T11:15:13+00:00'
+  event: ronaldo-portugal-retirement
+  split: development
+  timestamp_precision: feed-or-capture-fallback
+  primary_category: top-stories
+  tags:
+  - portugal
+  - ronaldo
+- id: h0129
+  publisher: daily-trust
+  title: 'EL-NINO ALERT: What you need to do to stay safe'
+  url: https://dailytrust.com/el-nino-alert-what-you-need-to-do-to-stay-safe/
+  published_at: '2026-11-05T11:14:43+00:00'
+  event: single-h0129
+  split: holdout
+  timestamp_precision: feed-or-capture-fallback
+  primary_category: top-stories
+  tags: []
+- id: h0130
+  publisher: daily-trust
+  title: Court sacks David Mark, voids Atiku’s candidacy
+  url: https://dailytrust.com/breaking-court-sacks-david-mark-voids-atikus-candidacy/
+  published_at: '2026-11-05T10:45:24+00:00'
+  event: adc-court-verdict
+  split: development
+  timestamp_precision: feed-or-capture-fallback
+  primary_category: top-stories
+  tags:
+  - atiku
+  - court
+  - david-mark
+- id: h0131
+  publisher: daily-trust
+  title: 'Revenue: Gov Lawal Approves recruitment of technical staff for Zamfara IRS'
+  url: https://dailytrust.com/revenue-gov-lawal-approves-recruitment-of-technical-staff-for-zamfara-irs/
+  published_at: '2026-11-05T09:50:16+00:00'
+  event: single-h0131
+  split: development
+  timestamp_precision: feed-or-capture-fallback
+  primary_category: top-stories
+  tags: []
+- id: h0132
+  publisher: daily-trust
+  title: Nile University of Nigeria and the Police Explore Partnership in Cybersecurity,
+    research and professional development
+  url: https://dailytrust.com/nile-university-of-nigeria-and-the-police-explore-partnership-in-cybersecurity-research-and-professional-development/
+  published_at: '2026-11-05T08:35:49+00:00'
+  event: nile-police-partnership
+  split: development
+  timestamp_precision: feed-or-capture-fallback
+  primary_category: top-stories
+  tags:
+  - cybersecurity
+  - nile-university
+  - police
+  - university
+- id: h0133
+  publisher: daily-trust
+  title: UNODC demands youth inclusion in policy, elections
+  url: https://dailytrust.com/unodc-demands-youth-inclusion-in-policy-elections/
+  published_at: '2026-11-05T07:38:48+00:00'
+  event: single-h0133
+  split: holdout
+  timestamp_precision: feed-or-capture-fallback
+  primary_category: top-stories
+  tags: []
+- id: h0134
+  publisher: daily-trust
+  title: Why we created new polling units – INEC
+  url: https://dailytrust.com/why-we-created-new-polling-units-inec/
+  published_at: '2026-11-05T05:20:46+00:00'
+  event: single-h0134
+  split: holdout
+  timestamp_precision: feed-or-capture-fallback
+  primary_category: top-stories
+  tags:
+  - inec
+- id: h0135
+  publisher: businessday
+  title: Africa’s $102bn trade deficit with China exposes industrial weakness, says
+    Finance Expert
+  url: https://businessday.ng/news/article/africas-102bn-trade-deficit-with-china-exposes-industrial-weakness-says-finance-expert/
+  published_at: '2026-11-05T12:49:04+00:00'
+  event: single-h0135
+  split: development
+  timestamp_precision: feed-or-capture-fallback
+  primary_category: business
+  tags: []
+- id: h0136
+  publisher: businessday
+  title: '2027: Wike projects Rivers support for Tinubu over fulfilled promises'
+  url: https://businessday.ng/politics/article/2027-wike-projects-rivers-support-for-tinubu-over-fulfilled-promises/
+  published_at: '2026-11-05T12:47:42+00:00'
+  event: single-h0136
+  split: development
+  timestamp_precision: feed-or-capture-fallback
+  primary_category: business
+  tags:
+  - rivers
+  - tinubu
+  - wike
+- id: h0137
+  publisher: businessday
+  title: FCT High Court clears 5,625 cases as new filings rise to 6,727
+  url: https://businessday.ng/news/article/fct-high-court-clears-5625-cases-as-new-filings-rise-to-6727/
+  published_at: '2026-11-05T12:44:35+00:00'
+  event: single-h0137
+  split: holdout
+  timestamp_precision: feed-or-capture-fallback
+  primary_category: business
+  tags:
+  - abuja
+  - court
+- id: h0138
+  publisher: businessday
+  title: Court orders INEC, National Assembly to produce documents in suit challenging
+    Chinda’s candidacy
+  url: https://businessday.ng/politics/article/court-orders-inec-national-assembly-to-produce-documents-in-suit-challenging-chindas-candidacy/
+  published_at: '2026-11-05T12:41:55+00:00'
+  event: single-h0138
+  split: development
+  timestamp_precision: feed-or-capture-fallback
+  primary_category: business
+  tags:
+  - court
+  - inec
+- id: h0139
+  publisher: businessday
+  title: Airtel Africa commences tranche 2 of share buyback programme
+  url: https://businessday.ng/companies/article/airtel-africa-commences-tranche-2-of-share-buyback-programme/
+  published_at: '2026-11-05T12:39:39+00:00'
+  event: single-h0139
+  split: holdout
+  timestamp_precision: feed-or-capture-fallback
+  primary_category: business
+  tags: []
+- id: h0140
+  publisher: nairametrics
+  title: ETFs slump in October as Stanbic IBTC ETF 30 falls 32.66%
+  url: https://nairametrics.com/2026/11/05/etfs-slump-in-october-as-stanbic-ibtc-etf-30-falls-32-66/
+  published_at: '2026-11-05T13:16:24+00:00'
+  event: single-h0140
+  split: development
+  timestamp_precision: feed-or-capture-fallback
+  primary_category: business
+  tags: []
+- id: h0141
+  publisher: nairametrics
+  title: Nigeria records 3.33 million barrels of crude oil theft in 2025 – NUPRC
+  url: https://nairametrics.com/2026/11/05/nigeria-records-3-33-million-barrels-of-crude-oil-theft-in-2025-nuprc/
+  published_at: '2026-11-05T13:09:45+00:00'
+  event: single-h0141
+  split: development
+  timestamp_precision: feed-or-capture-fallback
+  primary_category: business
+  tags: []
+- id: h0142
+  publisher: nairametrics
+  title: Saved2Save International Invites Lagos to “Unplug” at Freedom Experience
+    2.0
+  url: https://nairametrics.com/2026/11/05/saved2save-international-invites-lagos-to-unplug-at-freedom-experience-2-0/
+  published_at: '2026-11-05T13:07:35+00:00'
+  event: single-h0142
+  split: holdout
+  timestamp_precision: feed-or-capture-fallback
+  primary_category: business
+  tags:
+  - lagos
+- id: h0143
+  publisher: nairametrics
+  title: 'NESG: Power shortages, credit squeeze slow Nigeria’s business activity in
+    October'
+  url: https://nairametrics.com/2026/11/05/nesg-power-shortages-credit-squeeze-slow-nigerias-business-activity-in-october/
+  published_at: '2026-11-05T12:44:45+00:00'
+  event: single-h0143
+  split: development
+  timestamp_precision: feed-or-capture-fallback
+  primary_category: business
+  tags: []
+- id: h0144
+  publisher: nairametrics
+  title: How OPay customers can check eligibility for FG’s N50,000 relief
+  url: https://nairametrics.com/2026/11/05/how-opay-customers-can-check-eligibility-for-fgs-n50000-relief/
+  published_at: '2026-11-05T12:12:50+00:00'
+  event: single-h0144
+  split: holdout
+  timestamp_precision: feed-or-capture-fallback
+  primary_category: business
+  tags: []
+- id: h0145
+  publisher: nairametrics
+  title: How Moniepoint customers can check eligibility for FG’s N50,000 relief support
+  url: https://nairametrics.com/2026/11/05/how-moniepoint-customers-can-check-eligibility-for-fgs-n50000-relief-support/
+  published_at: '2026-11-05T11:38:19+00:00'
+  event: single-h0145
+  split: development
+  timestamp_precision: feed-or-capture-fallback
+  primary_category: business
+  tags: []
+- id: h0146
+  publisher: nairametrics
+  title: Top 10 Nigerian insurers that paid the most claims in 9M 2026
+  url: https://nairametrics.com/2026/11/05/top-10-nigerian-insurers-that-paid-the-most-claims-in-9m-2026/
+  published_at: '2026-11-05T11:31:10+00:00'
+  event: single-h0146
+  split: development
+  timestamp_precision: feed-or-capture-fallback
+  primary_category: business
+  tags: []
+- id: h0147
+  publisher: nairametrics
+  title: Wema Bank Unveils Top 21 Finalists for Hackaholics 7.0 Grand Finale
+  url: https://nairametrics.com/2026/11/05/wema-bank-unveils-top-21-finalists-for-hackaholics-7-0-grand-finale/
+  published_at: '2026-11-05T10:30:22+00:00'
+  event: wema-hackaholics-finalists
+  split: development
+  timestamp_precision: feed-or-capture-fallback
+  primary_category: business
+  tags:
+  - hackaholics
+  - wema
+- id: h0148
+  publisher: nairametrics
+  title: Why Prestmit Ranks Best for Gift Card Trading in Nigeria
+  url: https://nairametrics.com/2026/11/05/prestmit-best-gift-card-trading-app-nigeria/
+  published_at: '2026-11-05T10:24:31+00:00'
+  event: single-h0148
+  split: development
+  timestamp_precision: feed-or-capture-fallback
+  primary_category: business
+  tags: []
+- id: h0149
+  publisher: nairametrics
+  title: Chinese regulatory inquiry forced OPay to halt $300 million US IPO – Report
+  url: https://nairametrics.com/2026/11/05/chinese-regulatory-inquiry-forced-opay-to-halt-300-million-us-ipo-report/
+  published_at: '2026-11-05T10:01:43+00:00'
+  event: single-h0149
+  split: holdout
+  timestamp_precision: feed-or-capture-fallback
+  primary_category: business
+  tags:
+  - usa
+- id: h0150
+  publisher: nairametrics
+  title: Portfolio investments provide liquidity, pave way for deeper foreign capital
+    – Oduwole
+  url: https://nairametrics.com/2026/11/05/portfolio-investments-provide-liquidity-pave-way-for-deeper-foreign-capital-oduwole/
+  published_at: '2026-11-05T09:35:07+00:00'
+  event: single-h0150
+  split: holdout
+  timestamp_precision: feed-or-capture-fallback
+  primary_category: business
+  tags: []
+- id: h0151
+  publisher: nairametrics
+  title: AXA Mansard’s profit rises 81% to N10.9 billion on stronger underwriting
+  url: https://nairametrics.com/2026/11/05/axa-mansards-profit-rises-81-to-n10-9-billion-on-stronger-underwriting/
+  published_at: '2026-11-05T08:41:08+00:00'
+  event: single-h0151
+  split: development
+  timestamp_precision: feed-or-capture-fallback
+  primary_category: business
+  tags: []
+- id: h0152
+  publisher: nairametrics
+  title: itel Energy Warns Against Costly Solar Installation Errors as After-Sales
+    Support Takes Centre Stage
+  url: https://nairametrics.com/2026/11/05/itel-energy-warns-against-costly-solar-installation-errors-as-after-sales-support-takes-centre-stage/
+  published_at: '2026-11-05T08:37:02+00:00'
+  event: single-h0152
+  split: holdout
+  timestamp_precision: feed-or-capture-fallback
+  primary_category: business
+  tags: []
+- id: h0153
+  publisher: nairametrics
+  title: IFC and Access Holdings Partner to Expand Trade Finance and Support Enterprise
+    Growth Across Africa
+  url: https://nairametrics.com/2026/11/05/ifc-and-access-holdings-partner-to-expand-trade-finance-and-support-enterprise-growth-across-africa/
+  published_at: '2026-11-05T08:35:33+00:00'
+  event: single-h0153
+  split: holdout
+  timestamp_precision: feed-or-capture-fallback
+  primary_category: business
+  tags: []
+- id: h0154
+  publisher: nairametrics
+  title: World Bank flags unpaid NIN agents as 59 million Nigerians remain unenrolled
+  url: https://nairametrics.com/2026/11/05/world-bank-flags-unpaid-nin-agents-as-59-million-nigerians-remain-unenrolled/
+  published_at: '2026-11-05T08:35:14+00:00'
+  event: single-h0154
+  split: holdout
+  timestamp_precision: feed-or-capture-fallback
+  primary_category: business
+  tags: []
+- id: h0155
+  publisher: nairametrics
+  title: 'Access Holdings: Buy, Sell or Hold?'
+  url: https://nairametrics.com/2026/11/05/access-holdings-buy-sell-or-hold/
+  published_at: '2026-11-05T08:32:09+00:00'
+  event: single-h0155
+  split: development
+  timestamp_precision: feed-or-capture-fallback
+  primary_category: business
+  tags: []
+- id: h0156
+  publisher: nairametrics
+  title: Nigeria’s domestic airline capacity falls to 978,000 seats after October’s
+    milestone
+  url: https://nairametrics.com/2026/11/05/nigerias-domestic-airline-capacity-falls-to-978000-seats-after-octobers-milestone/
+  published_at: '2026-11-05T08:07:42+00:00'
+  event: single-h0156
+  split: development
+  timestamp_precision: feed-or-capture-fallback
+  primary_category: business
+  tags:
+  - aviation
+- id: h0157
+  publisher: nairametrics
+  title: Ireland extends UK short-stay visa waiver programme until December 31, 2026
+  url: https://nairametrics.com/2026/11/05/ireland-extends-uk-short-stay-visa-waiver-programme-until-december-31-2026/
+  published_at: '2026-11-05T07:53:54+00:00'
+  event: single-h0157
+  split: holdout
+  timestamp_precision: feed-or-capture-fallback
+  primary_category: business
+  tags: []
+- id: h0158
+  publisher: nairametrics
+  title: UK to deploy facial recognition technology in major immigration crackdown
+  url: https://nairametrics.com/2026/11/05/uk-to-deploy-facial-recognition-technology-in-major-immigration-crackdown/
+  published_at: '2026-11-05T07:48:53+00:00'
+  event: single-h0158
+  split: holdout
+  timestamp_precision: feed-or-capture-fallback
+  primary_category: business
+  tags: []
+- id: h0159
+  publisher: nairametrics
+  title: AFD signs $60 million loan deals with BOI, Sterling Bank to support Nigerian
+    businesses
+  url: https://nairametrics.com/2026/11/05/afd-signs-60-million-loan-deals-with-boi-sterling-bank-to-support-nigerian-businesses/
+  published_at: '2026-11-05T07:47:26+00:00'
+  event: single-h0159
+  split: development
+  timestamp_precision: feed-or-capture-fallback
+  primary_category: business
+  tags: []
+- id: h0160
+  publisher: leadership
+  title: Bandits Kidnap Family Of 7 In Fresh Kaduna Attack
+  url: https://leadership.ng/bandits-kidnap-family-of-7-in-fresh-kaduna-attack/
+  published_at: '2026-11-05T13:22:59+00:00'
+  event: single-h0160
+  split: holdout
+  timestamp_precision: feed-or-capture-fallback
+  primary_category: top-stories
+  tags:
+  - kaduna
+- id: h0161
+  publisher: leadership
+  title: Nicki Minaj’s Legal Team Shakeup Amid Ongoing Expenses Lawsuit
+  url: https://leadership.ng/nicki-minajs-legal-team-shakeup-amid-ongoing-expenses-lawsuit/
+  published_at: '2026-11-05T13:17:02+00:00'
+  event: single-h0161
+  split: development
+  timestamp_precision: feed-or-capture-fallback
+  primary_category: top-stories
+  tags: []
+- id: h0162
+  publisher: leadership
+  title: Firm Records N540.87m Profit After Tax In 9 Months
+  url: https://leadership.ng/firm-records-n540-87m-profit-after-tax-in-9-months/
+  published_at: '2026-11-05T13:13:29+00:00'
+  event: single-h0162
+  split: development
+  timestamp_precision: feed-or-capture-fallback
+  primary_category: top-stories
+  tags: []
+- id: h0163
+  publisher: leadership
+  title: 'Court Verdict On Mark-Led ADC: Atiku Says Plot To Derail His Presidential
+    Bid Has Failed'
+  url: https://leadership.ng/court-verdict-on-mark-led-adc-atiku-says-plot-to-derail-his-presidential-bid-has-failed/
+  published_at: '2026-11-05T13:05:09+00:00'
+  event: adc-court-verdict
+  split: development
+  timestamp_precision: feed-or-capture-fallback
+  primary_category: top-stories
+  tags:
+  - adc
+  - atiku
+  - court
+  - david-mark
+- id: h0164
+  publisher: leadership
+  title: Cross River NDC Plays Down Attack On Obi After Governor’s Apology
+  url: https://leadership.ng/cross-river-ndc-plays-down-attack-on-obi-after-governors-apology/
+  published_at: '2026-11-05T12:54:12+00:00'
+  event: otu-obi-convoy-attack
+  split: holdout
+  timestamp_precision: feed-or-capture-fallback
+  primary_category: top-stories
+  tags:
+  - cross-river
+  - ndc
+  - peter-obi
+- id: h0165
+  publisher: leadership
+  title: NISO Blames Gas Shortage, Low Water Levels for Drop in Power Generation
+  url: https://leadership.ng/niso-blames-gas-shortage-low-water-levels-for-drop-in-power-generation/
+  published_at: '2026-11-05T12:52:51+00:00'
+  event: single-h0165
+  split: development
+  timestamp_precision: feed-or-capture-fallback
+  primary_category: top-stories
+  tags: []
+- id: h0166
+  publisher: leadership
+  title: 'Court Judgment On Mark, Atiku: Don’t Set Nigeria On Fire, ADC Warns APC'
+  url: https://leadership.ng/court-judgment-on-mark-atiku-dont-set-nigeria-on-fire-adc-warns-apc/
+  published_at: '2026-11-05T12:51:18+00:00'
+  event: adc-court-verdict
+  split: development
+  timestamp_precision: feed-or-capture-fallback
+  primary_category: top-stories
+  tags:
+  - adc
+  - apc
+  - atiku
+  - court
+- id: h0167
+  publisher: leadership
+  title: Ronaldo Calls Time On Portugal Career As 5-Time World Cup Dream Ends
+  url: https://leadership.ng/ronaldo-calls-time-on-portugal-career-as-5-time-world-cup-dream-ends/
+  published_at: '2026-11-05T12:34:06+00:00'
+  event: ronaldo-portugal-retirement
+  split: development
+  timestamp_precision: feed-or-capture-fallback
+  primary_category: top-stories
+  tags:
+  - portugal
+  - ronaldo
+- id: h0168
+  publisher: leadership
+  title: 'Inside ADC’s Turmoil: From Coalition Takeover to Atiku’s 2027 Setback'
+  url: https://leadership.ng/inside-adcs-turmoil-from-coalition-takeover-to-atikus-2027-setback/
+  published_at: '2026-11-05T12:28:59+00:00'
+  event: adc-court-verdict
+  split: development
+  timestamp_precision: feed-or-capture-fallback
+  primary_category: top-stories
+  tags:
+  - adc
+  - atiku
+- id: h0169
+  publisher: leadership
+  title: Aviation University Staff Awarded PhD Scholarship In China
+  url: https://leadership.ng/aviation-university-staff-awarded-phd-scholarship-in-china/
+  published_at: '2026-11-05T12:02:20+00:00'
+  event: single-h0169
+  split: development
+  timestamp_precision: feed-or-capture-fallback
+  primary_category: top-stories
+  tags:
+  - aviation
+  - university
+- id: a001
+  publisher: punch
+  title: Motorists, residents stranded as flood overruns Lagos, Ogun roadways
+  url: https://punchng.com/motorists-residents-stranded-as-flood-overruns-lagos-ogun-roadways/
+  published_at: '2024-04-22T00:00:00+01:00'
+  event: lagos-flood-april-2024
+  split: holdout
+  timestamp_precision: day; normalized to midnight WAT
+  primary_category: top-stories
+  tags:
+  - flooding
+  - lagos
+  - ogun
+- id: a002
+  publisher: channels-tv
+  title: Gridlock As Flood Takes Over Long Bridge On Lagos-Ibadan Expressway
+  url: https://www.channelstv.com/2024/06/06/gridlock-as-flood-takes-over-long-bridge-on-lagos-ibadan-expressway/
+  published_at: '2024-06-06T00:00:00+01:00'
+  event: lagos-flood-june-2024
+  split: holdout
+  timestamp_precision: day; normalized to midnight WAT
+  primary_category: top-stories
+  tags:
+  - flooding
+  - lagos
+- id: a003
+  publisher: punch
+  title: Flood sacks Lagos schools, homes
+  url: https://punchng.com/flood-sacks-lagos-schools-homes/
+  published_at: '2024-07-03T00:00:00+01:00'
+  event: lagos-flood-july-2024
+  split: holdout
+  timestamp_precision: day; normalized to midnight WAT
+  primary_category: top-stories
+  tags:
+  - flooding
+  - lagos
+- id: a004
+  publisher: businessday
+  title: Lamentations as flood disrupts business activities across Lagos
+  url: https://businessday.ng/news/article/lamentations-as-flood-disrupts-business-activities-across-lagos/
+  published_at: '2024-07-03T00:00:00+01:00'
+  event: lagos-flood-july-2024
+  split: holdout
+  timestamp_precision: day; normalized to midnight WAT
+  primary_category: business
+  tags:
+  - flooding
+  - lagos
+- id: a005
+  publisher: thecable
+  title: 'PHOTOS: Commuters stranded, homes submerged as flood ravages Lagos'
+  url: https://www.thecable.ng/photos-commuters-stranded-homes-submerged-as-flood-ravages-lagos/
+  published_at: '2024-07-03T00:00:00+01:00'
+  event: lagos-flood-july-2024
+  split: holdout
+  timestamp_precision: day; normalized to midnight WAT
+  primary_category: top-stories
+  tags:
+  - flooding
+  - lagos
+- id: a006
+  publisher: guardian
+  title: Ajah, Ijede, Lekki, others submerged after downpour in Lagos
+  url: https://guardian.ng/news/nigeria/metro/ajah-ijede-lekki-others-submerged-after-downpour-in-lagos/
+  published_at: '2025-08-05T00:00:00+01:00'
+  event: lagos-flood-august-2025
+  split: holdout
+  timestamp_precision: day; normalized to midnight WAT
+  primary_category: top-stories
+  tags:
+  - lagos
+pairs:
+- left: h0035
+  right: h0114
+  same_story: true
+  split: development
+- left: h0006
+  right: h0167
+  same_story: true
+  split: development
+- left: h0092
+  right: h0163
+  same_story: true
+  split: development
+- left: h0051
+  right: h0102
+  same_story: true
+  split: development
+- left: h0005
+  right: h0122
+  same_story: true
+  split: development
+- left: h0004
+  right: h0114
+  same_story: true
+  split: development
+- left: h0033
+  right: h0102
+  same_story: true
+  split: development
+- left: h0130
+  right: h0166
+  same_story: true
+  split: development
+- left: h0004
+  right: h0167
+  same_story: true
+  split: development
+- left: h0002
+  right: h0092
+  same_story: true
+  split: development
+- left: h0005
+  right: h0034
+  same_story: true
+  split: development
+- left: h0051
+  right: h0123
+  same_story: true
+  split: development
+- left: h0033
+  right: h0076
+  same_story: true
+  split: development
+- left: h0130
+  right: h0163
+  same_story: true
+  split: development
+- left: h0016
+  right: h0035
+  same_story: true
+  split: development
+- left: h0055
+  right: h0112
+  same_story: true
+  split: development
+- left: h0099
+  right: h0107
+  same_story: true
+  split: development
+- left: h0033
+  right: h0130
+  same_story: true
+  split: development
+- left: h0033
+  right: h0112
+  same_story: true
+  split: development
+- left: h0076
+  right: h0130
+  same_story: true
+  split: development
+- left: h0112
+  right: h0130
+  same_story: true
+  split: development
+- left: h0112
+  right: h0166
+  same_story: true
+  split: development
+- left: h0067
+  right: h0085
+  same_story: true
+  split: development
+- left: h0032
+  right: h0085
+  same_story: true
+  split: development
+- left: h0055
+  right: h0077
+  same_story: true
+  split: development
+- left: h0005
+  right: h0166
+  same_story: true
+  split: development
+- left: h0033
+  right: h0055
+  same_story: true
+  split: development
+- left: h0055
+  right: h0123
+  same_story: true
+  split: development
+- left: h0032
+  right: h0112
+  same_story: true
+  split: development
+- left: h0123
+  right: h0163
+  same_story: true
+  split: development
+- left: h0067
+  right: h0168
+  same_story: true
+  split: development
+- left: h0005
+  right: h0076
+  same_story: true
+  split: development
+- left: h0032
+  right: h0077
+  same_story: true
+  split: development
+- left: h0032
+  right: h0076
+  same_story: true
+  split: development
+- left: h0032
+  right: h0051
+  same_story: true
+  split: development
+- left: h0032
+  right: h0123
+  same_story: true
+  split: development
+- left: h0002
+  right: h0034
+  same_story: true
+  split: development
+- left: h0067
+  right: h0122
+  same_story: true
+  split: development
+- left: h0002
+  right: h0122
+  same_story: true
+  split: development
+- left: h0032
+  right: h0055
+  same_story: true
+  split: development
+- left: h0032
+  right: h0168
+  same_story: true
+  split: development
+- left: h0032
+  right: h0163
+  same_story: true
+  split: development
+- left: h0005
+  right: h0092
+  same_story: true
+  split: development
+- left: h0055
+  right: h0076
+  same_story: true
+  split: development
+- left: h0032
+  right: h0130
+  same_story: true
+  split: development
+- left: h0002
+  right: h0076
+  same_story: true
+  split: development
+- left: h0004
+  right: h0101
+  same_story: true
+  split: development
+- left: h0006
+  right: h0035
+  same_story: true
+  split: development
+- left: h0089
+  right: h0147
+  same_story: true
+  split: development
+- left: h0004
+  right: h0035
+  same_story: true
+  split: development
+- left: h0101
+  right: h0128
+  same_story: true
+  split: development
+- left: h0035
+  right: h0128
+  same_story: true
+  split: development
+- left: h0035
+  right: h0101
+  same_story: true
+  split: development
+- left: h0128
+  right: h0167
+  same_story: true
+  split: development
+- left: h0015
+  right: h0038
+  same_story: true
+  split: development
+- left: h0016
+  right: h0101
+  same_story: true
+  split: development
+- left: h0016
+  right: h0128
+  same_story: true
+  split: development
+- left: h0006
+  right: h0101
+  same_story: true
+  split: development
+- left: h0114
+  right: h0167
+  same_story: true
+  split: development
+- left: h0029
+  right: h0126
+  same_story: true
+  split: development
+- left: h0114
+  right: h0128
+  same_story: true
+  split: development
+- left: h0007
+  right: h0035
+  same_story: true
+  split: development
+- left: h0021
+  right: h0132
+  same_story: true
+  split: development
+- left: h0007
+  right: h0128
+  same_story: true
+  split: development
+- left: h0007
+  right: h0167
+  same_story: true
+  split: development
+- left: h0037
+  right: h0104
+  same_story: true
+  split: development
+- left: h0006
+  right: h0128
+  same_story: true
+  split: development
+- left: h0016
+  right: h0114
+  same_story: true
+  split: development
+- left: h0035
+  right: h0167
+  same_story: true
+  split: development
+- left: h0006
+  right: h0114
+  same_story: true
+  split: development
+- left: h0016
+  right: h0167
+  same_story: true
+  split: development
+- left: h0101
+  right: h0167
+  same_story: true
+  split: development
+- left: h0007
+  right: h0114
+  same_story: true
+  split: development
+- left: h0007
+  right: h0101
+  same_story: true
+  split: development
+- left: h0004
+  right: h0128
+  same_story: true
+  split: development
+- left: h0065
+  right: h0168
+  same_story: false
+  split: development
+- left: h0100
+  right: h0130
+  same_story: false
+  split: development
+- left: h0100
+  right: h0102
+  same_story: false
+  split: development
+- left: h0076
+  right: h0124
+  same_story: false
+  split: development
+- left: h0051
+  right: h0124
+  same_story: false
+  split: development
+- left: h0014
+  right: h0166
+  same_story: false
+  split: development
+- left: h0099
+  right: h0169
+  same_story: false
+  split: development
+- left: h0031
+  right: h0051
+  same_story: false
+  split: development
+- left: h0107
+  right: h0163
+  same_story: false
+  split: development
+- left: h0033
+  right: h0065
+  same_story: false
+  split: development
+- left: h0032
+  right: h0100
+  same_story: false
+  split: development
+- left: h0092
+  right: h0138
+  same_story: false
+  split: development
+- left: h0031
+  right: h0123
+  same_story: false
+  split: development
+- left: h0032
+  right: h0107
+  same_story: false
+  split: development
+- left: h0005
+  right: h0031
+  same_story: false
+  split: development
+- left: h0005
+  right: h0065
+  same_story: false
+  split: development
+- left: h0065
+  right: h0163
+  same_story: false
+  split: development
+- left: h0032
+  right: h0138
+  same_story: false
+  split: development
+- left: h0122
+  right: h0138
+  same_story: false
+  split: development
+- left: h0005
+  right: h0138
+  same_story: false
+  split: development
+- left: h0156
+  right: h0169
+  same_story: false
+  split: development
+- left: h0100
+  right: h0124
+  same_story: false
+  split: development
+- left: h0014
+  right: h0100
+  same_story: false
+  split: development
+- left: h0112
+  right: h0138
+  same_story: false
+  split: development
+- left: h0076
+  right: h0107
+  same_story: false
+  split: development
+- left: h0014
+  right: h0123
+  same_story: false
+  split: development
+- left: h0065
+  right: h0085
+  same_story: false
+  split: development
+- left: h0021
+  right: h0095
+  same_story: false
+  split: development
+- left: h0020
+  right: h0104
+  same_story: false
+  split: development
+- left: h0065
+  right: h0112
+  same_story: false
+  split: development
+- left: h0005
+  right: h0100
+  same_story: false
+  split: development
+- left: h0100
+  right: h0168
+  same_story: false
+  split: development
+- left: h0100
+  right: h0166
+  same_story: false
+  split: development
+- left: h0031
+  right: h0166
+  same_story: false
+  split: development
+- left: h0027
+  right: h0037
+  same_story: false
+  split: development
+- left: h0051
+  right: h0138
+  same_story: false
+  split: development
+- left: h0014
+  right: h0076
+  same_story: false
+  split: development
+- left: h0067
+  right: h0100
+  same_story: false
+  split: development
+- left: h0085
+  right: h0138
+  same_story: false
+  split: development
+- left: h0107
+  right: h0136
+  same_story: false
+  split: development
+- left: h0100
+  right: h0122
+  same_story: false
+  split: development
+- left: h0031
+  right: h0077
+  same_story: false
+  split: development
+- left: h0065
+  right: h0067
+  same_story: false
+  split: development
+- left: h0065
+  right: h0122
+  same_story: false
+  split: development
+- left: h0124
+  right: h0166
+  same_story: false
+  split: development
+- left: h0077
+  right: h0138
+  same_story: false
+  split: development
+- left: h0014
+  right: h0051
+  same_story: false
+  split: development
+- left: h0031
+  right: h0122
+  same_story: false
+  split: development
+- left: h0055
+  right: h0138
+  same_story: false
+  split: development
+- left: h0102
+  right: h0138
+  same_story: false
+  split: development
+- left: h0107
+  right: h0127
+  same_story: false
+  split: development
+- left: h0033
+  right: h0107
+  same_story: false
+  split: development
+- left: h0027
+  right: h0104
+  same_story: false
+  split: development
+- left: h0076
+  right: h0138
+  same_story: false
+  split: development
+- left: h0002
+  right: h0031
+  same_story: false
+  split: development
+- left: h0031
+  right: h0138
+  same_story: false
+  split: development
+- left: h0002
+  right: h0100
+  same_story: false
+  split: development
+- left: h0123
+  right: h0138
+  same_story: false
+  split: development
+- left: h0021
+  right: h0169
+  same_story: false
+  split: development
+- left: h0100
+  right: h0107
+  same_story: false
+  split: development
+- left: h0077
+  right: h0124
+  same_story: false
+  split: development
+- left: h0002
+  right: h0138
+  same_story: false
+  split: development
+- left: h0014
+  right: h0034
+  same_story: false
+  split: development
+- left: h0014
+  right: h0146
+  same_story: false
+  split: development
+- left: h0009
+  right: h0055
+  same_story: false
+  split: development
+- left: h0047
+  right: h0162
+  same_story: false
+  split: development
+- left: h0101
+  right: h0159
+  same_story: false
+  split: development
+- left: h0004
+  right: h0055
+  same_story: false
+  split: development
+- left: h0040
+  right: h0102
+  same_story: false
+  split: development
+- left: h0032
+  right: h0066
+  same_story: false
+  split: development
+- left: h0048
+  right: h0078
+  same_story: false
+  split: development
+- left: h0004
+  right: h0169
+  same_story: false
+  split: development
+- left: h0104
+  right: h0132
+  same_story: false
+  split: development
+- left: h0117
+  right: h0167
+  same_story: false
+  split: development
+- left: h0099
+  right: h0114
+  same_story: false
+  split: development
+- left: h0096
+  right: h0132
+  same_story: false
+  split: development
+- left: h0104
+  right: h0141
+  same_story: false
+  split: development
+- left: h0136
+  right: h0155
+  same_story: false
+  split: development
+- left: h0014
+  right: h0143
+  same_story: false
+  split: development
+- left: h0126
+  right: h0143
+  same_story: false
+  split: development
+- left: h0136
+  right: h0163
+  same_story: false
+  split: development
+- left: h0038
+  right: h0057
+  same_story: false
+  split: development
+- left: h0118
+  right: h0162
+  same_story: false
+  split: development
+- left: h0089
+  right: h0166
+  same_story: false
+  split: development
+- left: h0027
+  right: h0041
+  same_story: false
+  split: development
+- left: h0065
+  right: h0104
+  same_story: false
+  split: development
+- left: h0006
+  right: h0037
+  same_story: false
+  split: development
+- left: h0055
+  right: h0136
+  same_story: false
+  split: development
+- left: h0093
+  right: h0124
+  same_story: false
+  split: development
+- left: h0095
+  right: h0123
+  same_story: false
+  split: development
+- left: h0029
+  right: h0065
+  same_story: false
+  split: development
+- left: h0015
+  right: h0077
+  same_story: false
+  split: development
+- left: h0073
+  right: h0124
+  same_story: false
+  split: development
+- left: h0059
+  right: h0112
+  same_story: false
+  split: development
+- left: h0033
+  right: h0148
+  same_story: false
+  split: development
+- left: h0035
+  right: h0093
+  same_story: false
+  split: development
+- left: h0026
+  right: h0148
+  same_story: false
+  split: development
+- left: h0063
+  right: h0156
+  same_story: false
+  split: development
+- left: h0093
+  right: h0120
+  same_story: false
+  split: development
+- left: h0061
+  right: h0095
+  same_story: false
+  split: development
+- left: h0037
+  right: h0169
+  same_story: false
+  split: development
+- left: h0037
+  right: h0092
+  same_story: false
+  split: development
+- left: h0108
+  right: h0165
+  same_story: false
+  split: development
+- left: h0007
+  right: h0094
+  same_story: false
+  split: development
+- left: h0050
+  right: h0110
+  same_story: false
+  split: development
+- left: h0092
+  right: h0126
+  same_story: false
+  split: development
+- left: h0089
+  right: h0162
+  same_story: false
+  split: development
+- left: h0016
+  right: h0115
+  same_story: false
+  split: development
+- left: h0092
+  right: h0159
+  same_story: false
+  split: development
+- left: h0025
+  right: h0122
+  same_story: false
+  split: development
+- left: h0038
+  right: h0159
+  same_story: false
+  split: development
+- left: h0049
+  right: h0051
+  same_story: false
+  split: development
+- left: h0114
+  right: h0127
+  same_story: false
+  split: development
+- left: h0061
+  right: h0078
+  same_story: false
+  split: development
+- left: h0019
+  right: h0151
+  same_story: false
+  split: development
+- left: h0089
+  right: h0136
+  same_story: false
+  split: development
+- left: h0015
+  right: h0047
+  same_story: false
+  split: development
+- left: h0005
+  right: h0161
+  same_story: false
+  split: development
+- left: h0004
+  right: h0100
+  same_story: false
+  split: development
+- left: h0020
+  right: h0048
+  same_story: false
+  split: development
+- left: h0015
+  right: h0126
+  same_story: false
+  split: development
+- left: h0002
+  right: h0087
+  same_story: false
+  split: development
+- left: h0026
+  right: h0167
+  same_story: false
+  split: development
+- left: h0035
+  right: h0085
+  same_story: false
+  split: development
+- left: h0050
+  right: h0147
+  same_story: false
+  split: development
+- left: h0043
+  right: h0090
+  same_story: true
+  split: holdout
+- left: h0043
+  right: h0164
+  same_story: true
+  split: holdout
+- left: h0001
+  right: h0071
+  same_story: true
+  split: holdout
+- left: h0074
+  right: h0098
+  same_story: true
+  split: holdout
+- left: h0074
+  right: h0080
+  same_story: true
+  split: holdout
+- left: h0079
+  right: h0109
+  same_story: true
+  split: holdout
+- left: a003
+  right: a005
+  same_story: true
+  split: holdout
+- left: h0068
+  right: h0084
+  same_story: true
+  split: holdout
+- left: a004
+  right: a005
+  same_story: true
+  split: holdout
+- left: a003
+  right: a004
+  same_story: true
+  split: holdout
+- left: h0042
+  right: h0075
+  same_story: true
+  split: holdout
+- left: h0081
+  right: h0105
+  same_story: true
+  split: holdout
+- left: h0010
+  right: h0045
+  same_story: true
+  split: holdout
+- left: h0090
+  right: h0164
+  same_story: true
+  split: holdout
+- left: h0024
+  right: h0071
+  same_story: false
+  split: holdout
+- left: h0071
+  right: h0121
+  same_story: false
+  split: holdout
+- left: a001
+  right: a004
+  same_story: false
+  split: holdout
+- left: a002
+  right: a003
+  same_story: false
+  split: holdout
+- left: a003
+  right: a006
+  same_story: false
+  split: holdout
+- left: a005
+  right: a006
+  same_story: false
+  split: holdout
+- left: h0097
+  right: a001
+  same_story: false
+  split: holdout
+- left: h0142
+  right: a002
+  same_story: false
+  split: holdout
+- left: h0053
+  right: h0137
+  same_story: false
+  split: holdout
+- left: a001
+  right: a002
+  same_story: false
+  split: holdout
+- left: h0071
+  right: h0137
+  same_story: false
+  split: holdout
+- left: h0097
+  right: a005
+  same_story: false
+  split: holdout
+- left: h0024
+  right: h0042
+  same_story: false
+  split: holdout
+- left: a004
+  right: a006
+  same_story: false
+  split: holdout
+- left: a002
+  right: a004
+  same_story: false
+  split: holdout
+- left: a002
+  right: a006
+  same_story: false
+  split: holdout
+- left: h0097
+  right: a002
+  same_story: false
+  split: holdout
+- left: h0044
+  right: h0137
+  same_story: false
+  split: holdout
+- left: a001
+  right: a005
+  same_story: false
+  split: holdout
+- left: h0022
+  right: h0042
+  same_story: false
+  split: holdout
+- left: h0046
+  right: h0090
+  same_story: false
+  split: holdout
+- left: h0053
+  right: h0088
+  same_story: false
+  split: holdout
+- left: h0022
+  right: h0075
+  same_story: false
+  split: holdout
+- left: h0142
+  right: a005
+  same_story: false
+  split: holdout
+- left: h0044
+  right: h0071
+  same_story: false
+  split: holdout
+- left: h0058
+  right: h0080
+  same_story: false
+  split: holdout
+- left: h0142
+  right: a001
+  same_story: false
+  split: holdout
+- left: h0097
+  right: h0142
+  same_story: false
+  split: holdout
+- left: h0024
+  right: h0121
+  same_story: false
+  split: holdout
+- left: h0012
+  right: h0081
+  same_story: false
+  split: holdout
+- left: h0088
+  right: h0137
+  same_story: false
+  split: holdout
+- left: h0058
+  right: h0074
+  same_story: false
+  split: holdout
+- left: h0046
+  right: h0164
+  same_story: false
+  split: holdout
+- left: h0001
+  right: h0137
+  same_story: false
+  split: holdout
+- left: a001
+  right: a006
+  same_story: false
+  split: holdout
+- left: h0001
+  right: h0121
+  same_story: false
+  split: holdout
+- left: h0097
+  right: a006
+  same_story: false
+  split: holdout
+- left: h0097
+  right: a003
+  same_story: false
+  split: holdout
+- left: a002
+  right: a005
+  same_story: false
+  split: holdout
+- left: h0142
+  right: a003
+  same_story: false
+  split: holdout
+- left: h0142
+  right: a004
+  same_story: false
+  split: holdout
+- left: h0097
+  right: a004
+  same_story: false
+  split: holdout
+- left: h0024
+  right: h0075
+  same_story: false
+  split: holdout
+- left: h0012
+  right: h0105
+  same_story: false
+  split: holdout
+- left: h0001
+  right: h0044
+  same_story: false
+  split: holdout
+- left: h0072
+  right: h0088
+  same_story: false
+  split: holdout
+- left: h0010
+  right: h0125
+  same_story: false
+  split: holdout
+- left: h0058
+  right: h0072
+  same_story: false
+  split: holdout
+- left: h0081
+  right: h0164
+  same_story: false
+  split: holdout
+- left: h0056
+  right: h0154
+  same_story: false
+  split: holdout
+- left: h0054
+  right: h0080
+  same_story: false
+  split: holdout
+- left: h0072
+  right: h0086
+  same_story: false
+  split: holdout
+- left: h0125
+  right: a005
+  same_story: false
+  split: holdout
+- left: h0075
+  right: h0079
+  same_story: false
+  split: holdout
+- left: h0042
+  right: h0158
+  same_story: false
+  split: holdout
+- left: h0137
+  right: a006
+  same_story: false
+  split: holdout
+- left: h0069
+  right: h0088
+  same_story: false
+  split: holdout
+- left: h0042
+  right: h0071
+  same_story: false
+  split: holdout
+- left: h0134
+  right: a005
+  same_story: false
+  split: holdout
+- left: h0068
+  right: h0149
+  same_story: false
+  split: holdout
+- left: h0044
+  right: h0150
+  same_story: false
+  split: holdout
+- left: h0042
+  right: h0137
+  same_story: false
+  split: holdout
+- left: h0045
+  right: h0157
+  same_story: false
+  split: holdout
+- left: h0082
+  right: h0142
+  same_story: false
+  split: holdout
+- left: h0024
+  right: h0079
+  same_story: false
+  split: holdout
+- left: h0056
+  right: h0121
+  same_story: false
+  split: holdout
+- left: h0036
+  right: h0157
+  same_story: false
+  split: holdout
+- left: h0012
+  right: h0090
+  same_story: false
+  split: holdout
+- left: h0022
+  right: h0134
+  same_story: false
+  split: holdout
+- left: h0042
+  right: h0134
+  same_story: false
+  split: holdout
+- left: h0090
+  right: h0152
+  same_story: false
+  split: holdout
+- left: h0024
+  right: h0054
+  same_story: false
+  split: holdout
+- left: h0116
+  right: h0154
+  same_story: false
+  split: holdout
+- left: h0137
+  right: h0144
+  same_story: false
+  split: holdout
+- left: h0045
+  right: h0054
+  same_story: false
+  split: holdout
+- left: h0046
+  right: a004
+  same_story: false
+  split: holdout
+- left: h0069
+  right: h0081
+  same_story: false
+  split: holdout
+- left: h0010
+  right: h0144
+  same_story: false
+  split: holdout
+- left: h0056
+  right: h0098
+  same_story: false
+  split: holdout
+- left: h0008
+  right: h0137
+  same_story: false
+  split: holdout
+- left: h0082
+  right: h0129
+  same_story: false
+  split: holdout
+- left: h0058
+  right: h0119
+  same_story: false
+  split: holdout
+- left: h0022
+  right: h0045
+  same_story: false
+  split: holdout
+- left: h0030
+  right: h0090
+  same_story: false
+  split: holdout
+- left: h0133
+  right: h0149
+  same_story: false
+  split: holdout
+- left: h0064
+  right: h0164
+  same_story: false
+  split: holdout

@@ -2,7 +2,7 @@
 
 A Nigerian news aggregator: headlines from approved publishers, grouped by category and story, always linking back to the source. Design: [architecture.md](architecture.md). Conventions: [AGENTS.md](AGENTS.md).
 
-**Status:** Phases 0–2 are complete (foundations, core models/seeds, and ingestion). Phase 3 Stages 3.0–3.3 add shared schema/types, category resolution, alias tagging, and the read-only Stage 5 classifier. Clustering, refresh, and full pipeline wiring follow in later stages. See [milestone3_plan.md](milestone3_plan.md), [Stages 3.2–3.3 evidence](docs/phase-3-stages-3.2-3.3.md), and [ADR 0002](docs/adr/0002-phase-3-implementation-contracts.md). The public frontend remains a health shell.
+**Status:** Phases 0–2 are complete (foundations, core models/seeds, and ingestion). Phase 3 Stages 3.0–3.4 add shared schema/types, category resolution, alias tagging, the read-only Stage 5 classifier, and clustering proposals. All 302 backend tests pass, including 93 integration tests. The 300-pair clustering fixture meets its quality gates; default join/suggestion thresholds are 0.30/0.25. Atomic assignment, refresh, and full pipeline wiring follow in later stages. See [milestone3_plan.md](milestone3_plan.md), [Stage 3.4 evidence and fixture limitations](docs/phase-3-stage-3.4.md), and [ADR 0002](docs/adr/0002-phase-3-implementation-contracts.md). The public frontend remains a health shell.
 
 Stage 3.1 adds migration `c31a001`; apply it before using the updated models on an existing database. It stops on conflicting normalized aliases/mappings for explicit resolution. Dictionary expansion and acronym/ambiguity annotations remain review drafts; normal seeding preserves the current 81 tags and existing editorial edits.
 

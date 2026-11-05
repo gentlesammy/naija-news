@@ -1,6 +1,6 @@
 # NaijaNews Architecture
 
-Status: **Revision 15 (2026-11-05): Phases 0–2 are complete. Phase 3 Stages 3.0–3.3 are verified: shared inputs/schema, category resolution, alias tagging, and a read-only Stage 5 function. 261 backend tests pass (66 integration), strict mypy passes on 54 files, and six import contracts are kept. D18 seed activation awaits owner review. Stages 3.4–3.10 remain planned; pipeline wiring remains Stage 3.8. See [milestone3_plan.md](milestone3_plan.md), [Stages 3.2–3.3 evidence](docs/phase-3-stages-3.2-3.3.md), and [ADR 0002](docs/adr/0002-phase-3-implementation-contracts.md). Earlier baseline/live-publisher evidence is historical.**
+Status: **Revision 16 (2026-11-05): Phases 0–2 are complete. Phase 3 Stages 3.0–3.4 are verified: shared inputs/schema, category resolution, alias tagging, a read-only Stage 5 function, and clustering proposals. 302 backend tests pass (93 integration), strict mypy passes on 55 files, and six import contracts are kept. The 300-pair component fixture passes precision/recall gates; current join/suggestion defaults are 0.30/0.25. D18 seed activation awaits owner review. Stages 3.5–3.10 remain planned; pipeline wiring remains Stage 3.8. See [milestone3_plan.md](milestone3_plan.md), [Stage 3.4 evidence and fixture limitations](docs/phase-3-stage-3.4.md), and [ADR 0002](docs/adr/0002-phase-3-implementation-contracts.md). Earlier baseline/live-publisher evidence is historical.**
 
 This document describes the target architecture as well as implemented foundations, core models, seeds, and Phase 2 ingestion. The stack contains PostgreSQL, Redis, a migration service, Flask API, Celery worker, beat, and a Next.js health shell. Backend tooling, Makefile, pre-commit hooks, and CI exist. Public news endpoints, full classification/clustering, admin API, media storage, and production infrastructure remain planned. Milestones 1 and 2 are both part of **Phase 0**, not the later ingestion Phase 2.
 
@@ -524,7 +524,7 @@ Below the cards: the top 5 failing feeds, ingestion lag (time since the last new
 - Bulk actions are capped at 500 items and run as background jobs.
 
 **5. Resolve duplicate clusters**
-- **Cluster suggestions:** stage 6 raises a `cluster_suggestion` review item when a clustering score lands in the grey zone (0.35–0.45, just below the join threshold). The admin sees both stories side by side and can **merge** them or confirm they are **distinct**.
+- **Cluster suggestions:** stage 6 raises a `cluster_suggestion` review item when a clustering score lands in the grey zone (currently 0.25 <= score < 0.30, just below the join threshold). The admin sees both stories side by side and can **merge** them or confirm they are **distinct**. Stage 3.4 returns suggestions only; persistence follows in Stage 3.5.
 - A "distinct" decision is stored in `cluster_decisions`, so the same pair is never suggested again.
 - Large-cluster check: a cluster that reaches more than 15 articles, or spans more than 48 h, raises a review item, because it may have absorbed an unrelated story.
 - Story page actions: merge, split selected articles out, change the lead article, lock or unlock. Every edit locks the cluster (§8a).
@@ -642,11 +642,13 @@ Deduplication answers "have we already stored this exact article?". Clustering a
 
 1. Candidates: articles from **other** publishers published within ±36 h, in a cluster not marked `is_locked`, and either sharing at least one primary category or at least 2 tags.
 2. Score each candidate: `0.6 × trigram_similarity(title_normalised) + 0.4 × tag_jaccard`.
-3. If the best score ≥ 0.45, join that article's cluster. Otherwise create a new cluster of one.
+3. If the best score ≥ 0.30, join that article's cluster. Otherwise create a new cluster of one; scores from 0.25 up to, but excluding, 0.30 also propose a review suggestion. These defaults were selected on development pairs in Stage 3.4, replacing the initial 0.45/0.35 values.
 4. Recompute the cluster: `article_count`, `publisher_count`, `last_updated_at`, `primary_category_id` (most common), and `lead_article_id` (earliest article from the publisher with the highest-quality signal: has an image, has a summary).
 5. `score = publisher_count^0.8 × recency_decay(last_updated_at, half-life 6 h)`. This drives the "Top stories" ordering.
 
 Thresholds and weights live in config and are tuned against a labelled fixture set of real Nigerian headlines (target: precision ≥ 0.9, recall ≥ 0.7). **Precision matters more than recall:** wrongly merging two different stories is worse than showing one story twice.
+
+Stage 3.4 implements steps 1–3 as read-only proposals in `services/clustering.py`, with deterministic score/article-ID ties and complete streamed candidate scoring. For primary-category matching, the incoming classification's first ordered category is compared with the candidate cluster's primary category. Both sides exclude inactive tags when calculating overlap. Candidate reads do not reserve membership or acquire the assignment advisory lock; Stage 3.5 must acquire that lock before invoking them. The 300-pair component fixture meets the quality gates; its first-pass labels, preclassified inputs, corrected feed-default metadata, and exposed holdout limitations are recorded in [Stage 3.4 evidence](docs/phase-3-stage-3.4.md). Aggregate mutation and pipeline activation remain later stages.
 
 **Concurrency:** two workers ingesting related articles at the same moment could each create a separate cluster. Stage 6 takes a transaction-scoped Postgres advisory lock (`pg_advisory_xact_lock` on a fixed key) for clustering, so assignments are serialised. At about 25 articles/minute peak, the lock is held for milliseconds. If that ever becomes a bottleneck, the fix is a single-concurrency `clustering` queue, with no schema change.
 

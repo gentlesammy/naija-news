@@ -1,6 +1,6 @@
 # Milestone 3 — Phase 3 implementation plan
 
-> **Status (2026-11-05):** Stages 3.0–3.3 are verified: category resolution, alias tagging, and the read-only Stage 5 entry point are implemented on the Stage 3.1 schema. D18 seed drafts await owner review before activation. Stages 3.4–3.10 remain planned; full pipeline wiring remains Stage 3.8. See [Stages 3.2–3.3 evidence](docs/phase-3-stages-3.2-3.3.md), [Stage 3.1 evidence](docs/phase-3-stage-3.1.md), and [ADR 0002](docs/adr/0002-phase-3-implementation-contracts.md).
+> **Status (2026-11-05):** Stages 3.0–3.4 are verified: category resolution, alias tagging, the read-only Stage 5 entry point, and clustering proposals are implemented on the Stage 3.1 schema. D18 seed drafts await owner review before activation. Stages 3.5–3.10 remain planned; full pipeline wiring remains Stage 3.8. See [Stage 3.4 evidence and fixture limitations](docs/phase-3-stage-3.4.md), [Stages 3.2–3.3 evidence](docs/phase-3-stages-3.2-3.3.md), and [ADR 0002](docs/adr/0002-phase-3-implementation-contracts.md).
 > **Scope:** Phase 3 in [architecture.md](architecture.md), especially §§5, 7, 7d, 8a, 10a, 13, and 15.
 > **Starting point:** The latest [AGENTS.md](AGENTS.md) checkpoint records Phases 0–2 as complete. Historical test counts are not a fresh verification.
 
@@ -53,7 +53,7 @@ The current pipeline and retention code commit outside the service layer in plac
 | 3.1 (implementation verified; D18 activation pending review) | Shared inputs, required data changes, and seed review drafts | 3.0 |
 | 3.2 (verified) | Category resolution | 3.1 |
 | 3.3 (verified) | Alias tagging and read-only ingestion stage 5 | 3.2 |
-| 3.4 | Clustering candidates, scoring, and labelled fixtures | 3.3 |
+| 3.4 (verified) | Clustering candidates, scoring, and labelled fixtures | 3.3 |
 | 3.5 | Atomic cluster assignment and article persistence | 3.4 |
 | 3.6 | Cache scope versions and transaction hooks | 3.5 |
 | 3.7 | Signed, debounced revalidation sender | 3.6 |
@@ -170,6 +170,8 @@ Cover default-only, each mapping scope, ignored mappings, slug fallback, keyword
 **Done when:** Stage 5 has its own tests and no branch depends on source type.
 
 ## Stage 3.4 — Implement clustering candidates and scoring
+
+**Stage 3.4 completion checkpoint (2026-11-05):** Read-only PostgreSQL candidate selection and deterministic weighted scoring are implemented. The 300 real-headline pairs use article/event-disjoint development and holdout splits. Current thresholds are join 0.30 and suggestion 0.25, selected on development without changing the 0.6/0.4 weights. Development precision/recall is 0.9483/0.7333; the corrected held-out regression is 0.9231/0.8571. The initial failed holdout and subsequent seed-default fixture correction are disclosed in [Stage 3.4 evidence](docs/phase-3-stage-3.4.md); labels were unchanged. All 302 backend tests pass (93 integration), mypy passes on 55 files, and six import contracts pass. The actual candidate query was profiled over 6,020 rows and uses existing publication/tag indexes. Atomic assignment remains Stage 3.5; pipeline wiring remains Stage 3.8.
 
 **Goal:** Decide which existing story, if any, is a reasonable match before adding persistence complexity.
 

@@ -2,7 +2,7 @@
 
 Conventions for anyone (human or AI agent) working in this repository. Read [architecture.md](architecture.md) first. If this file and the architecture disagree, stop and ask.
 
-> Status (2026-11-05): Phases 0–2 are complete. Phase 3 Stages 3.0–3.3 are verified: shared schema/types plus category resolution, alias tagging, and read-only Stage 5 classification. Fresh backend evidence: 261 tests pass (66 integration), strict mypy passes on 54 files, and six import contracts are kept. See [Stages 3.2–3.3 evidence](docs/phase-3-stages-3.2-3.3.md) and [ADR 0002](docs/adr/0002-phase-3-implementation-contracts.md). D18 seed activation awaits owner review. Clustering, commit hooks, and pipeline wiring remain later work. Phase 2 live-publisher, hooks, and secret-scan evidence is historical.
+> Status (2026-11-05): Phases 0–2 are complete. Phase 3 Stages 3.0–3.4 are verified: shared schema/types, category resolution, alias tagging, read-only Stage 5 classification, and clustering proposals. Fresh backend evidence: 302 tests pass (93 integration), strict mypy passes on 55 files, and six import contracts are kept. See [Stage 3.4 evidence and fixture limitations](docs/phase-3-stage-3.4.md) and [ADR 0002](docs/adr/0002-phase-3-implementation-contracts.md). D18 seed activation awaits owner review. Atomic assignment, commit hooks, and pipeline wiring remain later work. Phase 2 live-publisher, hooks, and secret-scan evidence is historical.
 
 ## Current milestone checkpoint
 
@@ -18,6 +18,7 @@ Conventions for anyone (human or AI agent) working in this repository. Read [arc
 - [milestone2_plan.md](milestone2_plan.md) tracks the completed Phase 0 tooling milestone. [milestone3_plan.md](milestone3_plan.md) tracks Phase 3, with Stage 3.0 evidence and decisions recorded separately from later implementation.
 - **Stage 3.1 (verified):** `core/entries.py` holds primitive classification/validation values; `core/text.py` supplies shared matching normalization. New models are `ReviewItem` and `UnmappedLabelObservation`, with alias metadata and mapping constraints in migration `c31a001`. Apply the migration before running updated models on an existing database. Seed review drafts under `backend/seeds/review/` are never loaded by the default seed command; existing editorial values are preserved.
 - **Stages 3.2–3.3 (verified):** Category/tag service functions and `ingestion.classifier.classify_entry` return proposals without commits or implicit autoflush. Pass existing manual assignments explicitly when classifying existing articles. The app-owned tag dictionary reads only committed rules and the Redis protocol key `v:tag_dictionary`; Stage 3.6 will add version publication after commit. Stage 3.8 will activate the classifier in the full pipeline.
+- **Stage 3.4 (verified):** `services.clustering.propose_cluster` and `propose_for_entry` stream eligible PostgreSQL candidates and return read-only join/suggest/new proposals. Current join/suggestion thresholds are 0.30/0.25, selected on development pairs; the 300-pair component fixture passes its gates. Stage 3.5 must acquire its transaction-scoped advisory lock before proposal reads and own atomic persistence. The proposer does not reserve membership. See the evidence for first-pass labels, feed-default corrections, and exposed holdout limitations.
 
 ## Project at a glance
 

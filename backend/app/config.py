@@ -1,6 +1,7 @@
 """Application configuration.
 
-All settings come from environment variables. In development, a ``.env`` file at
+Environment-backed settings are read here; quality-gated settings are code constants.
+In development, a ``.env`` file at
 the repository root (or ``backend/``) is loaded by python-dotenv before these
 classes are read. Real environment variables always take precedence over ``.env``.
 
@@ -9,6 +10,7 @@ Select a config with ``APP_ENV`` (``development`` | ``testing`` | ``production``
 
 from __future__ import annotations
 
+import math
 import os
 from pathlib import Path
 from typing import Any
@@ -60,6 +62,17 @@ class BaseConfig:
     SECRET_KEY = _env("SECRET_KEY", INSECURE_SECRET_KEY)
     APP_VERSION = _env("APP_VERSION", "0.1.0-dev")
     MIGRATIONS_DIR = _BACKEND_DIR / "migrations"
+
+    # Quality-gated clustering settings. Changes must pass the labelled gate;
+    # these are code-reviewed settings, not env/dashboard operational controls.
+    CLUSTERING_TITLE_WEIGHT = 0.6
+    CLUSTERING_TAG_WEIGHT = 0.4
+    # Development-only selection: precision 55/58, recall 55/75; see Stage 3.4 evidence.
+    CLUSTERING_JOIN_THRESHOLD = 0.30
+    CLUSTERING_SUGGESTION_THRESHOLD = 0.25
+    CLUSTERING_WINDOW_HOURS = 36.0
+    CLUSTERING_SCORE_HALF_LIFE_HOURS = 6.0
+    CLUSTERING_BATCH_SIZE = 500
 
     # --- Database (Flask-SQLAlchemy) -------------------------------------------------
     SQLALCHEMY_DATABASE_URI = _env("DATABASE_URL")
@@ -181,6 +194,44 @@ def validate_config(config: dict[str, Any]) -> None:
     """Fail fast on unsafe or incomplete settings. Called by create_app()."""
     if not config.get("SQLALCHEMY_DATABASE_URI"):
         raise ConfigError("DATABASE_URL is not set.")
+
+    clustering = (
+        "CLUSTERING_TITLE_WEIGHT",
+        "CLUSTERING_TAG_WEIGHT",
+        "CLUSTERING_JOIN_THRESHOLD",
+        "CLUSTERING_SUGGESTION_THRESHOLD",
+        "CLUSTERING_WINDOW_HOURS",
+        "CLUSTERING_SCORE_HALF_LIFE_HOURS",
+    )
+    for key in clustering:
+        value = config.get(key)
+        if (
+            isinstance(value, bool)
+            or not isinstance(value, (int, float))
+            or not math.isfinite(value)
+        ):
+            raise ConfigError(f"{key} must be a finite number.")
+    if (
+        not 0 <= config["CLUSTERING_TITLE_WEIGHT"] <= 1
+        or not 0 <= config["CLUSTERING_TAG_WEIGHT"] <= 1
+        or not math.isclose(
+            config["CLUSTERING_TITLE_WEIGHT"] + config["CLUSTERING_TAG_WEIGHT"], 1.0
+        )
+        or not 0
+        <= config["CLUSTERING_SUGGESTION_THRESHOLD"]
+        < config["CLUSTERING_JOIN_THRESHOLD"]
+        <= 1
+        or config["CLUSTERING_WINDOW_HOURS"] <= 0
+        or config["CLUSTERING_SCORE_HALF_LIFE_HOURS"] <= 0
+    ):
+        raise ConfigError("Invalid clustering weights, thresholds, or time window.")
+    batch_size = config.get("CLUSTERING_BATCH_SIZE")
+    if (
+        isinstance(batch_size, bool)
+        or not isinstance(batch_size, int)
+        or not 1 <= batch_size <= 1000
+    ):
+        raise ConfigError("CLUSTERING_BATCH_SIZE must be an integer between 1 and 1000.")
 
     origins = config.get("CORS_ORIGINS") or []
     if "*" in origins:
