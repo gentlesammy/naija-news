@@ -27,6 +27,12 @@ def create_app(config_name: str | None = None, overrides: Mapping[str, Any] | No
         app.config["OPENAPI_URL_PREFIX"] = None
 
     validate_config(app.config)
+    # Copy the schedule per app; disabled delivery must not publish no-op jobs.
+    celery_config = app.config["CELERY"]
+    beat_schedule = dict(celery_config.get("beat_schedule", {}))
+    if not app.config["REVALIDATION_ENABLED"]:
+        beat_schedule.pop("recover-pending-revalidation", None)
+    app.config["CELERY"] = {**celery_config, "beat_schedule": beat_schedule}
 
     # Imported here so config (and python-dotenv) is loaded before extensions.
     from app.api.v1 import register_blueprints
@@ -53,5 +59,21 @@ def create_app(config_name: str | None = None, overrides: Mapping[str, Any] | No
     register_cli(app)
 
     from app import models  # noqa: F401  (registers tables with the metadata for migrations)
+    from app.core.cache import init_cache
+    from app.services.revalidation import queue_revalidation
+    from app.services.tags import init_dictionary_invalidation
+
+    def schedule_revalidation(delay: float, ticket: str) -> None:
+        # Eager Celery ignores countdown; never recursively deliver a future job
+        # inline in an after-commit callback. Tests inject a scheduling spy.
+        if app.config["CELERY"].get("task_always_eager", False):
+            raise RuntimeError("Revalidation delivery requires an asynchronous worker")
+        app.extensions["celery"].send_task(
+            "revalidation.flush_pending", args=[ticket], countdown=delay, queue="celery"
+        )
+
+    app.extensions["revalidation_schedule"] = schedule_revalidation
+    init_cache(app, queue_revalidation)
+    init_dictionary_invalidation()
 
     return app

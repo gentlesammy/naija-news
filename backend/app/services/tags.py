@@ -6,9 +6,12 @@ from dataclasses import dataclass
 from threading import Lock
 from time import monotonic
 
-from flask import current_app
+from flask import current_app, has_app_context
 from redis.exceptions import RedisError
+from sqlalchemy import event
+from sqlalchemy.orm import ORMExecuteState, Session
 
+from app.core.cache import DICTIONARY_SCOPE, invalidate_after_commit
 from app.core.entries import TagAssignment
 from app.core.text import contains_phrase, normalise_text
 from app.extensions import db, redis_client
@@ -20,6 +23,38 @@ logger = logging.getLogger(__name__)
 DICTIONARY_VERSION_KEY = "v:tag_dictionary"
 DICTIONARY_MAX_AGE_SECONDS = 60.0
 VERSION_RETRY_SECONDS = 5.0
+_LISTENER_LOCK = Lock()
+
+
+def _dictionary_flush(session: Session, flush_context: object, instances: object) -> None:
+    if not has_app_context():
+        return
+    if any(isinstance(value, (Tag, TagAlias)) for value in session.new | session.deleted) or any(
+        isinstance(value, (Tag, TagAlias)) and session.is_modified(value, include_collections=False)
+        for value in session.dirty
+    ):
+        invalidate_after_commit([DICTIONARY_SCOPE], session=session)
+
+
+def _dictionary_dml(state: ORMExecuteState) -> None:
+    if (
+        has_app_context()
+        and (state.is_update or state.is_delete or state.is_insert)
+        and state.bind_mapper is not None
+        and state.bind_mapper.class_ in (Tag, TagAlias)
+    ):
+        invalidate_after_commit([DICTIONARY_SCOPE], session=state.session)
+
+
+def init_dictionary_invalidation() -> None:
+    """Track ORM writes and ORM DML, including seed flushes, once per process."""
+    with _LISTENER_LOCK:
+        for name, callback in (
+            ("before_flush", _dictionary_flush),
+            ("do_orm_execute", _dictionary_dml),
+        ):
+            if not event.contains(Session, name, callback):
+                event.listen(Session, name, callback)
 
 
 @dataclass(frozen=True)

@@ -15,14 +15,16 @@ from psycopg.errors import UniqueViolation
 from sqlalchemy.dialects.postgresql import insert
 from sqlalchemy.exc import IntegrityError
 
+from app.core.cache import invalidate_after_commit
 from app.core.entries import HOLD_FLAGS, CategoryAssignment, ClassificationResult, ValidatedEntry
 from app.core.text import normalise_text
 from app.errors import Conflict, ValidationFailed
 from app.extensions import db
 from app.models.articles import Article, ArticleCategory, ArticleFlag, ArticleTag
-from app.models.categories import UnmappedLabelObservation
+from app.models.categories import Category, UnmappedLabelObservation
 from app.models.media import Image
 from app.models.publishers import Feed, Publisher
+from app.models.tags import Tag
 from app.services import stories
 from app.services.reviews import raise_item
 
@@ -243,6 +245,13 @@ def save_article(
             db.session.flush()
             stories.recompute_cluster(assignment.cluster.id, reference_time=score_time)
             stories.record_assignment_reviews(assignment)
+            invalidate_after_commit(_article_scopes(assignment.cluster.id))
+            saved_metadata = {
+                "article_id": article.id,
+                "feed_id": feed_id,
+                "cluster_id": article.story_cluster_id,
+                "visibility": article.visibility,
+            }
         db.session.commit()
     except IntegrityError as exc:
         db.session.rollback()
@@ -266,16 +275,34 @@ def save_article(
         db.session.rollback()
         logger.exception("article_save_failed", extra={"feed_id": feed_id})
         raise
-    logger.info(
-        "article_saved_successfully",
-        extra={
-            "article_id": article.id,
-            "feed_id": feed_id,
-            "cluster_id": article.story_cluster_id,
-            "visibility": article.visibility,
-        },
-    )
+    logger.info("article_saved_successfully", extra=saved_metadata)
     return SaveResult(saved=True, article=article)
+
+
+def _article_scopes(cluster_id: int) -> set[str]:
+    """All member scopes: a new lead/count can affect existing members' lists too."""
+    scopes = {"global", f"story:{cluster_id}"}
+    categories = db.session.execute(
+        db.select(Category.slug)
+        .join(ArticleCategory, ArticleCategory.category_id == Category.id)
+        .join(Article, Article.id == ArticleCategory.article_id)
+        .where(Article.story_cluster_id == cluster_id)
+    ).scalars()
+    scopes.update(f"category:{slug}" for slug in categories)
+    tags = db.session.execute(
+        db.select(Tag.slug)
+        .join(ArticleTag, ArticleTag.tag_id == Tag.id)
+        .join(Article, Article.id == ArticleTag.article_id)
+        .where(Article.story_cluster_id == cluster_id)
+    ).scalars()
+    scopes.update(f"tag:{slug}" for slug in tags)
+    publishers = db.session.execute(
+        db.select(Publisher.slug)
+        .join(Article, Article.publisher_id == Publisher.id)
+        .where(Article.story_cluster_id == cluster_id)
+    ).scalars()
+    scopes.update(f"publisher:{slug}" for slug in publishers)
+    return scopes
 
 
 def _existing_article(

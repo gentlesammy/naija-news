@@ -1,6 +1,6 @@
 # Milestone 3 — Phase 3 implementation plan
 
-> **Status (2026-11-06):** Stages 3.0–3.5 are verified: classification, clustering proposals, atomic classified saves, public aggregate maintenance, and ingestion reviews are implemented on the Stage 3.1 schema. D18 seed drafts await owner review before activation. Stages 3.6–3.10 remain planned; full pipeline activation remains Stage 3.8. See [Stage 3.5 contracts and evidence](docs/phase-3-stage-3.5.md), [Stage 3.4 fixture limitations](docs/phase-3-stage-3.4.md), and [ADR 0002](docs/adr/0002-phase-3-implementation-contracts.md).
+> **Status (2026-11-06):** Stages 3.0–3.7 implement classification, clustering proposals, atomic classified saves, public aggregates/reviews, commit-only cache hooks, and optional signed refresh delivery on the Stage 3.1 schema. See [Stages 3.6–3.7 verification](docs/phase-3-stages-3.6-3.7.md). D18 seed drafts await owner review before activation. Stages 3.8–3.10 remain planned; full pipeline activation remains Stage 3.8 and refresh delivery stays disabled until the Phase 7 receiver exists. See [Stage 3.5 contracts](docs/phase-3-stage-3.5.md), [Stage 3.4 fixture limitations](docs/phase-3-stage-3.4.md), and [ADR 0002](docs/adr/0002-phase-3-implementation-contracts.md).
 > **Scope:** Phase 3 in [architecture.md](architecture.md), especially §§5, 7, 7d, 8a, 10a, 13, and 15.
 > **Starting point:** The latest [AGENTS.md](AGENTS.md) checkpoint records Phases 0–2 as complete. Historical test counts are not a fresh verification.
 
@@ -55,11 +55,13 @@ The current pipeline and retention code commit outside the service layer in plac
 | 3.3 (verified) | Alias tagging and read-only ingestion stage 5 | 3.2 |
 | 3.4 (verified) | Clustering candidates, scoring, and labelled fixtures | 3.3 |
 | 3.5 (verified) | Atomic cluster assignment and article persistence | 3.4 |
-| 3.6 | Cache scope versions and transaction hooks | 3.5 |
-| 3.7 | Signed, debounced revalidation sender | 3.6 |
+| 3.6 (verified) | Cache scope versions and transaction hooks | 3.5 |
+| 3.7 (verified; delivery disabled pending Phase 7) | Signed, debounced revalidation sender | 3.6 |
 | 3.8 | Complete pipeline, duplicate updates, and retention integration | 3.7 |
 | 3.9 | Quality, concurrency, failure, and CI verification | 3.8 |
 | 3.10 | Documentation, final checks, and handoff | 3.9 |
+
+**Current Stages 3.6–3.7 verification:** 401 backend tests pass (150 integration, no skips), strict mypy passes on 61 files, and six import contracts are kept. See [the current report](docs/phase-3-stages-3.6-3.7.md). The baseline below is historical.
 
 ## Stage 3.0 — Establish the baseline and resolve implementation contracts
 
@@ -226,6 +228,8 @@ Test candidate exclusions, exact window boundaries, no tags, matching categories
 
 ## Stage 3.6 — Implement cache versions and after-commit hooks
 
+**Completion (2026-11-06):** Scalar scope versions and transaction-local intent now publish only after successful outer commit. Savepoint rollback, failed flush/commit, close/reuse, app lifecycle, and Redis/dispatcher failure are covered. Opaque version identities include runtime Redis identity, generation, epochs, and counters to survive reset/eviction/restart safely. Article saves capture affected member scopes before commit; Tag/TagAlias ORM mutations and seed additions use the existing dictionary protocol. The post-commit path performs no SQL. See [verification and contracts](docs/phase-3-stages-3.6-3.7.md).
+
 **Goal:** Invalidate only committed changes, without importing business layers into core.
 
 **Primary files:** new `core/cache.py`, initialization in `extensions.py` or `__init__.py`, and cache unit/integration tests.
@@ -248,6 +252,8 @@ Cover commit, outer rollback, nested success, nested rollback, failed flush/comm
 **Done when:** Nothing publishes on savepoint release or rollback, and successful article commits invalidate precisely their affected scopes.
 
 ## Stage 3.7 — Add signed, debounced revalidation
+
+**Completion (2026-11-06):** Exact-byte HMAC signing and bounded fixed-origin HTTP are implemented with a thin Celery wrapper. Redis tracks per-tag revisions, ten-second debounce/cooldown, bounded batches, owner leases, retry budgets, and lost-publication/worker recovery. Tests cover concurrent producers/consumers and arrivals during delivery with mocked HTTP and real Redis/PostgreSQL. `.env.example` documents validated configuration; delivery and recovery scheduling default to disabled pending the Phase 7 receiver. Full pipeline integration remains Stage 3.8 and real cross-process broker/hosted CI verification remains Stage 3.9. See [verification and protocol](docs/phase-3-stages-3.6-3.7.md).
 
 **Goal:** Prepare the backend to refresh tagged Next.js data without sending one request per article.
 

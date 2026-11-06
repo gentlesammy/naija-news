@@ -14,6 +14,7 @@ import math
 import os
 from pathlib import Path
 from typing import Any
+from urllib.parse import urlsplit
 
 from celery.schedules import crontab
 from dotenv import load_dotenv
@@ -74,6 +75,11 @@ class BaseConfig:
     CLUSTERING_SCORE_HALF_LIFE_HOURS = 6.0
     CLUSTERING_BATCH_SIZE = 500
 
+    # Security-gated internal delivery; keep off until the Phase 7 receiver exists.
+    REVALIDATION_ENABLED = _env_bool("REVALIDATION_ENABLED", False)
+    REVALIDATION_FRONTEND_ORIGIN = _env("REVALIDATION_FRONTEND_ORIGIN", "http://frontend:3000")
+    REVALIDATION_SECRET = _env("REVALIDATION_SECRET", "")
+
     # --- Database (Flask-SQLAlchemy) -------------------------------------------------
     SQLALCHEMY_DATABASE_URI = _env("DATABASE_URL")
     SQLALCHEMY_TRACK_MODIFICATIONS = False
@@ -115,12 +121,18 @@ class BaseConfig:
                 "task": "maintenance.prune_expired_data",
                 "schedule": crontab(hour=2, minute=0),  # 03:00 WAT (UTC+1)
             },
+            "recover-pending-revalidation": {
+                "task": "revalidation.flush_pending",
+                "schedule": 5.0,
+                "options": {"queue": "celery"},
+            },
         },
     }
     CELERY_TASK_MODULES = (
         "app.tasks.health",
         "app.tasks.ingestion",
         "app.tasks.maintenance",
+        "app.tasks.revalidate",
     )
 
     # --- API / OpenAPI (Flask-Smorest) -------------------------------------------------
@@ -194,6 +206,15 @@ def validate_config(config: dict[str, Any]) -> None:
     """Fail fast on unsafe or incomplete settings. Called by create_app()."""
     if not config.get("SQLALCHEMY_DATABASE_URI"):
         raise ConfigError("DATABASE_URL is not set.")
+    validate_revalidation_origin(config.get("REVALIDATION_FRONTEND_ORIGIN"))
+    if not isinstance(config.get("REVALIDATION_ENABLED"), bool):
+        raise ConfigError("REVALIDATION_ENABLED must be a boolean.")
+    if config["REVALIDATION_ENABLED"]:
+        secret = config.get("REVALIDATION_SECRET")
+        if not isinstance(secret, str) or len(secret) < 32 or secret.startswith("change-me"):
+            raise ConfigError(
+                "Enabled revalidation requires a non-placeholder secret of at least 32 characters."
+            )
 
     clustering = (
         "CLUSTERING_TITLE_WEIGHT",
@@ -251,3 +272,34 @@ def validate_config(config: dict[str, Any]) -> None:
         insecure = [o for o in origins if o.startswith("http://")]
         if insecure:
             raise ConfigError(f"Production CORS origins must use https: {insecure}")
+
+
+def validate_revalidation_origin(value: object) -> str:
+    """Only a deployment-configured HTTP(S) origin; the transport fixes its path."""
+    if (
+        not isinstance(value, str)
+        or len(value) > 2000
+        or "\\" in value
+        or any(ord(c) <= 32 for c in value)
+    ):
+        raise ConfigError("Invalid internal revalidation origin.")
+    try:
+        parts = urlsplit(value)
+        port = parts.port
+        valid = (
+            parts.scheme in {"http", "https"}
+            and parts.hostname
+            and parts.username is None
+            and parts.password is None
+            and not parts.query
+            and not parts.fragment
+            and parts.path in {"", "/"}
+            and (port is None or 1 <= port <= 65535)
+        )
+    except ValueError as exc:
+        raise ConfigError("Invalid internal revalidation origin.") from exc
+    if not valid:
+        raise ConfigError(
+            "Revalidation requires an origin without credentials, path, query, or fragment."
+        )
+    return value.rstrip("/")

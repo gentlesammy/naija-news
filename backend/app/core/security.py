@@ -12,9 +12,13 @@ import logging
 import socket
 from collections.abc import Mapping
 from dataclasses import dataclass
+from time import monotonic
 from urllib.parse import urljoin, urlsplit
 
 import httpx
+from flask import current_app
+
+from app.config import validate_revalidation_origin
 
 logger = logging.getLogger(__name__)
 
@@ -23,6 +27,61 @@ MAX_BODY_BYTES = 5 * 1024 * 1024  # 5 MB
 DEFAULT_CONNECT_TIMEOUT = 5.0
 DEFAULT_READ_TIMEOUT = 15.0
 MAX_REDIRECTS = 3
+
+INTERNAL_REQUEST_LIMIT = 128 * 1024
+INTERNAL_RESPONSE_LIMIT = 64 * 1024
+
+
+def post_internal_revalidation(body: bytes, *, timestamp: str, signature: str) -> bool:
+    """Fixed configured origin/path only; private networking never reaches safe_fetch.
+
+    No caller URL, redirect, proxy environment, or unbounded body/stream is allowed.
+    """
+    if not current_app.config["REVALIDATION_ENABLED"]:
+        return False
+    origin = validate_revalidation_origin(current_app.config["REVALIDATION_FRONTEND_ORIGIN"])
+    if len(body) > INTERNAL_REQUEST_LIMIT:
+        raise TooLargeError("Internal request exceeds its size bound")
+    if (
+        not timestamp.isascii()
+        or not timestamp.isdigit()
+        or len(timestamp) > 20
+        or not signature.startswith("sha256=")
+        or len(signature) != 71
+        or any(c not in "0123456789abcdef" for c in signature[7:])
+    ):
+        raise SecurityError("Invalid internal signing headers")
+    headers = {
+        "Content-Type": "application/json",
+        "X-Revalidation-Timestamp": timestamp,
+        "X-Revalidation-Signature": signature,
+    }
+    deadline = monotonic() + 5
+    try:
+        with (
+            httpx.Client(timeout=3.0, follow_redirects=False, trust_env=False) as client,
+            client.stream(
+                "POST", origin + "/internal/revalidate", content=body, headers=headers
+            ) as response,
+        ):
+            length = response.headers.get("content-length", "")
+            if length.isdigit() and int(length) > INTERNAL_RESPONSE_LIMIT:
+                return False
+            received = 0
+            # The acknowledgement body is ignored. Bound raw bytes without
+            # expanding compressed responses; preloaded transports are bounded too.
+            chunks = (response.content,) if response.is_stream_consumed else response.iter_raw()
+            for chunk in chunks:
+                received += len(chunk)
+                if received > INTERNAL_RESPONSE_LIMIT or monotonic() > deadline:
+                    return False
+            return 200 <= response.status_code < 300 and monotonic() <= deadline
+    except httpx.HTTPError as exc:
+        logger.warning(
+            "internal_revalidation_transport_failed", extra={"error_type": type(exc).__name__}
+        )
+        return False
+
 
 # CGNAT: 100.64.0.0/10
 _CGNAT_NETWORK = ipaddress.ip_network("100.64.0.0/10")
