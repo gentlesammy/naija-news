@@ -1,4 +1,4 @@
-"""Read-only Stage 6 assignment proposals; atomic mutation follows in Stage 3.5."""
+"""Read-only Stage 6 proposals consumed by the atomic article save service."""
 
 from dataclasses import dataclass
 from datetime import datetime, timedelta

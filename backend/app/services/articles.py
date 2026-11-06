@@ -11,14 +11,20 @@ import logging
 from dataclasses import dataclass
 from datetime import UTC, datetime, timedelta
 
+from psycopg.errors import UniqueViolation
+from sqlalchemy.dialects.postgresql import insert
 from sqlalchemy.exc import IntegrityError
 
-from app.core.entries import HOLD_FLAGS, ValidatedEntry
+from app.core.entries import HOLD_FLAGS, CategoryAssignment, ClassificationResult, ValidatedEntry
+from app.core.text import normalise_text
+from app.errors import Conflict, ValidationFailed
 from app.extensions import db
-from app.models.articles import Article, ArticleCategory, ArticleFlag
+from app.models.articles import Article, ArticleCategory, ArticleFlag, ArticleTag
+from app.models.categories import UnmappedLabelObservation
 from app.models.media import Image
-from app.models.publishers import Feed
-from app.models.stories import StoryCluster
+from app.models.publishers import Feed, Publisher
+from app.services import stories
+from app.services.reviews import raise_item
 
 logger = logging.getLogger(__name__)
 
@@ -147,127 +153,200 @@ def save_article(
     entry: ValidatedEntry,
     feed: Feed,
     *,
+    classification: ClassificationResult | None = None,
     fetched_at: datetime | None = None,
+    reference_time: datetime | None = None,
 ) -> SaveResult:
-    """Execute Stage 6: save article atomically in its own transaction/savepoint.
+    """Own the outer transaction for one article and all of its associations.
 
-    Creates a 1-article StoryCluster, registers pending images, links default
-    categories, and records any soft flags.
-
-    Returns SaveResult(saved=True, article=...) on new save, or
-    SaveResult(saved=False, article=existing) on concurrent conflict.
+    Explicit classification activates cluster proposals. None retains singleton
+    assignment and the feed default for callers awaiting Stage 3.8 wiring.
+    Call with a clean owning session, never inside another service's savepoint.
+    Failures roll back this transaction; callers may reuse the session afterward.
     """
     now = fetched_at or datetime.now(UTC)
-    visibility = "held" if any(f in HOLD_FLAGS for f in entry.flags) else "visible"
-    hidden_reason = (
-        f"held_by_flag:{','.join(f for f in entry.flags if f in HOLD_FLAGS)}"
-        if visibility == "held"
-        else None
+    score_time = reference_time or now
+    feed_id, publisher_id = feed.id, feed.publisher_id
+    default_category_id = feed.default_category_id
+    selected = (
+        classification
+        if classification is not None
+        else ClassificationResult(
+            categories=(CategoryAssignment(default_category_id, "feed"),)
+            if default_category_id is not None
+            else ()
+        )
+    )
+    flags = sorted(set(entry.flags).union(selected.flags))
+    if db.session().in_nested_transaction():
+        raise Conflict("Article save must own the outer transaction.")
+    try:
+        stories.require_aware(entry.published_at)
+        stories.require_aware(now)
+        stories.require_aware(score_time)
+        if any(not flag or len(flag) > 64 for flag in flags):
+            raise ValidationFailed("Article flags must be nonempty codes of at most 64 characters.")
+        if db.session.connection().get_isolation_level() != "READ COMMITTED":
+            raise Conflict("Automatic assignment requires READ COMMITTED isolation.")
+        stories.acquire_assignment_lock()
+        # Protect source eligibility from disable/delete updates through commit.
+        source = db.session.execute(
+            db.select(Feed.id)
+            .join(Publisher, Publisher.id == Feed.publisher_id)
+            .where(Feed.id == feed_id, Publisher.id == publisher_id)
+            .with_for_update(read=True, of=(Feed, Publisher))
+        ).first()
+        if source is None:
+            raise Conflict("Article feed and publisher no longer match.")
+        existing = _existing_article(entry, feed_id)
+        if existing is not None:
+            db.session.commit()
+            return SaveResult(saved=False, article=existing)
+        with db.session.begin_nested():
+            assignment = stories.choose_cluster(
+                entry, classification, feed_id=feed_id, publisher_id=publisher_id
+            )
+            held_flags = [flag for flag in flags if flag in HOLD_FLAGS]
+            article = Article(
+                publisher_id=publisher_id,
+                feed_id=feed_id,
+                guid=entry.guid,
+                url=entry.raw_url,
+                canonical_url=entry.canonical_url,
+                url_hash=entry.url_hash,
+                content_hash=entry.content_hash,
+                title=entry.title,
+                title_normalised=entry.title_normalised,
+                summary=entry.summary,
+                image_id=_register_image(entry.image_url),
+                author=entry.author,
+                visibility="held" if held_flags else "visible",
+                hidden_reason=f"held_by_flag:{','.join(held_flags)}" if held_flags else None,
+                published_at=entry.published_at,
+                fetched_at=now,
+                story_cluster_id=assignment.cluster.id,
+            )
+            db.session.add(article)
+            db.session.flush()
+            _persist_classification(article.id, selected)
+            db.session.add_all(ArticleFlag(article_id=article.id, flag=f) for f in flags)
+            if flags:
+                raise_item(
+                    "article_flag",
+                    "article",
+                    article.id,
+                    reason="Article has ingestion review flags.",
+                    details={"flags": flags},
+                    priority=int(bool(held_flags)),
+                )
+            _record_observations(entry, selected, feed_id=feed_id, observed_at=now)
+            db.session.flush()
+            stories.recompute_cluster(assignment.cluster.id, reference_time=score_time)
+            stories.record_assignment_reviews(assignment)
+        db.session.commit()
+    except IntegrityError as exc:
+        db.session.rollback()
+        constraint = (
+            exc.orig.diag.constraint_name if isinstance(exc.orig, UniqueViolation) else None
+        )
+        if constraint in {"uq_articles_url_hash", "uq_articles_feed_id_guid"}:
+            try:
+                existing = _existing_article(entry, feed_id, constraint=constraint)
+                if existing is not None:
+                    db.session.commit()
+                    return SaveResult(saved=False, article=existing)
+            except Exception:
+                db.session.rollback()
+                logger.exception("article_duplicate_recovery_failed", extra={"feed_id": feed_id})
+                raise
+        db.session.rollback()
+        logger.exception("article_save_integrity_failure", extra={"feed_id": feed_id})
+        raise
+    except Exception:
+        db.session.rollback()
+        logger.exception("article_save_failed", extra={"feed_id": feed_id})
+        raise
+    logger.info(
+        "article_saved_successfully",
+        extra={
+            "article_id": article.id,
+            "feed_id": feed_id,
+            "cluster_id": article.story_cluster_id,
+            "visibility": article.visibility,
+        },
+    )
+    return SaveResult(saved=True, article=article)
+
+
+def _existing_article(
+    entry: ValidatedEntry, feed_id: int, *, constraint: str | None = None
+) -> Article | None:
+    if entry.guid is not None and constraint != "uq_articles_url_hash":
+        existing: Article | None = db.session.execute(
+            db.select(Article).where(Article.feed_id == feed_id, Article.guid == entry.guid)
+        ).scalar_one_or_none()
+        if existing is not None:
+            return existing
+    if constraint == "uq_articles_feed_id_guid":
+        return None
+    result: Article | None = db.session.execute(
+        db.select(Article).where(Article.url_hash == entry.url_hash)
+    ).scalar_one_or_none()
+    return result
+
+
+def _register_image(source_url: str | None) -> int | None:
+    if not source_url:
+        return None
+    url_hash = hashlib.sha256(source_url.encode("utf-8")).hexdigest()
+    image_id = db.session.execute(
+        insert(Image)
+        .values(source_url=source_url, source_url_hash=url_hash, status="pending")
+        .on_conflict_do_nothing(index_elements=[Image.source_url_hash])
+        .returning(Image.id)
+    ).scalar_one_or_none()
+    if image_id is None:
+        image_id = db.session.execute(
+            db.select(Image.id).where(Image.source_url_hash == url_hash)
+        ).scalar_one()
+    return int(image_id)
+
+
+def _persist_classification(article_id: int, classification: ClassificationResult) -> None:
+    categories: dict[int, str] = {}
+    tags: dict[int, str] = {}
+    for category in classification.categories:
+        if category.category_id not in categories or category.source == "manual":
+            categories[category.category_id] = category.source
+    for tag in classification.tags:
+        if tag.tag_id not in tags or tag.source == "manual":
+            tags[tag.tag_id] = tag.source
+    db.session.add_all(
+        ArticleCategory(article_id=article_id, category_id=k, source=v)
+        for k, v in categories.items()
+    )
+    db.session.add_all(
+        ArticleTag(article_id=article_id, tag_id=k, source=v) for k, v in tags.items()
     )
 
-    savepoint = db.session.begin_nested()
-    try:
-        # 1. Image record registration
-        image_id: int | None = None
-        if entry.image_url:
-            img_hash = hashlib.sha256(entry.image_url.encode("utf-8")).hexdigest()
-            existing_img = (
-                db.session.execute(db.select(Image).where(Image.source_url_hash == img_hash))
-                .scalars()
-                .first()
+
+def _record_observations(
+    entry: ValidatedEntry,
+    classification: ClassificationResult,
+    *,
+    feed_id: int,
+    observed_at: datetime,
+) -> None:
+    labels = {normalise_text(label)[:100].strip() for label in classification.unmapped_labels}
+    for label in sorted(labels - {""}):
+        db.session.execute(
+            insert(UnmappedLabelObservation)
+            .values(
+                feed_id=feed_id,
+                source_label_normalised=label,
+                article_url_hash=entry.url_hash,
+                observed_day=observed_at.astimezone(UTC).date(),
+                sample_title=entry.title[:500],
             )
-            if existing_img is not None:
-                image_id = existing_img.id
-            else:
-                new_img = Image(
-                    source_url=entry.image_url,
-                    source_url_hash=img_hash,
-                    status="pending",
-                )
-                db.session.add(new_img)
-                db.session.flush()
-                image_id = new_img.id
-
-        # 2. Single-article StoryCluster
-        cluster = StoryCluster(
-            first_seen_at=entry.published_at,
-            last_updated_at=entry.published_at,
-            article_count=1,
-            publisher_count=1,
-            primary_category_id=feed.default_category_id,
-            score=1.0,
-            is_locked=False,
+            .on_conflict_do_nothing(constraint="uq_unmapped_label_article_day")
         )
-        db.session.add(cluster)
-        db.session.flush()
-
-        # 3. Article record
-        article = Article(
-            publisher_id=feed.publisher_id,
-            feed_id=feed.id,
-            guid=entry.guid,
-            url=entry.raw_url,
-            canonical_url=entry.canonical_url,
-            url_hash=entry.url_hash,
-            content_hash=entry.content_hash,
-            title=entry.title,
-            title_normalised=entry.title_normalised,
-            summary=entry.summary,
-            image_id=image_id,
-            visibility=visibility,
-            hidden_reason=hidden_reason,
-            author=entry.author,
-            published_at=entry.published_at,
-            fetched_at=now,
-            story_cluster_id=cluster.id,
-        )
-        db.session.add(article)
-        db.session.flush()
-
-        # 4. Set lead article on cluster
-        cluster.lead_article_id = article.id
-
-        # 5. Link default feed category
-        if feed.default_category_id:
-            art_cat = ArticleCategory(
-                article_id=article.id,
-                category_id=feed.default_category_id,
-                source="feed",
-            )
-            db.session.add(art_cat)
-
-        # 6. Record soft flags
-        for flag in entry.flags:
-            flag_row = ArticleFlag(
-                article_id=article.id,
-                flag=flag,
-                details=None,
-            )
-            db.session.add(flag_row)
-
-        savepoint.commit()
-        db.session.commit()
-
-        logger.info(
-            "article_saved_successfully",
-            extra={
-                "article_id": article.id,
-                "feed_id": feed.id,
-                "cluster_id": cluster.id,
-                "visibility": visibility,
-            },
-        )
-        return SaveResult(saved=True, article=article)
-
-    except IntegrityError as exc:
-        savepoint.rollback()
-        logger.warning(
-            "save_article_integrity_conflict",
-            extra={"url_hash": entry.url_hash, "error": str(exc)},
-        )
-        existing = (
-            db.session.execute(db.select(Article).where(Article.url_hash == entry.url_hash))
-            .scalars()
-            .first()
-        )
-        return SaveResult(saved=False, article=existing)

@@ -1,6 +1,6 @@
 # Milestone 3 — Phase 3 implementation plan
 
-> **Status (2026-11-05):** Stages 3.0–3.4 are verified: category resolution, alias tagging, the read-only Stage 5 entry point, and clustering proposals are implemented on the Stage 3.1 schema. D18 seed drafts await owner review before activation. Stages 3.5–3.10 remain planned; full pipeline wiring remains Stage 3.8. See [Stage 3.4 evidence and fixture limitations](docs/phase-3-stage-3.4.md), [Stages 3.2–3.3 evidence](docs/phase-3-stages-3.2-3.3.md), and [ADR 0002](docs/adr/0002-phase-3-implementation-contracts.md).
+> **Status (2026-11-06):** Stages 3.0–3.5 are verified: classification, clustering proposals, atomic classified saves, public aggregate maintenance, and ingestion reviews are implemented on the Stage 3.1 schema. D18 seed drafts await owner review before activation. Stages 3.6–3.10 remain planned; full pipeline activation remains Stage 3.8. See [Stage 3.5 contracts and evidence](docs/phase-3-stage-3.5.md), [Stage 3.4 fixture limitations](docs/phase-3-stage-3.4.md), and [ADR 0002](docs/adr/0002-phase-3-implementation-contracts.md).
 > **Scope:** Phase 3 in [architecture.md](architecture.md), especially §§5, 7, 7d, 8a, 10a, 13, and 15.
 > **Starting point:** The latest [AGENTS.md](AGENTS.md) checkpoint records Phases 0–2 as complete. Historical test counts are not a fresh verification.
 
@@ -54,7 +54,7 @@ The current pipeline and retention code commit outside the service layer in plac
 | 3.2 (verified) | Category resolution | 3.1 |
 | 3.3 (verified) | Alias tagging and read-only ingestion stage 5 | 3.2 |
 | 3.4 (verified) | Clustering candidates, scoring, and labelled fixtures | 3.3 |
-| 3.5 | Atomic cluster assignment and article persistence | 3.4 |
+| 3.5 (verified) | Atomic cluster assignment and article persistence | 3.4 |
 | 3.6 | Cache scope versions and transaction hooks | 3.5 |
 | 3.7 | Signed, debounced revalidation sender | 3.6 |
 | 3.8 | Complete pipeline, duplicate updates, and retention integration | 3.7 |
@@ -194,6 +194,8 @@ Test candidate exclusions, exact window boundaries, no tags, matching categories
 **Done when:** Candidate/scoring tests pass and the labelled evaluation reports its measurements. If the required precision/recall gate fails, improve the implementation or reviewed configuration; do not relabel failures merely to pass.
 
 ## Stage 3.5 — Make save and story assignment atomic
+
+**Stage 3.5 completion checkpoint (2026-11-06):** Explicit classification now enables advisory-locked assignment and atomic persistence of article links, flags, pending images, observations, reviews, and public story aggregates. URL/GUID races recover only their named uniqueness constraints; other failures roll back and propagate. Two independent PostgreSQL connections verify actual lock blocking for related and identical articles. Locked manual leads, public eligibility, deterministic ties, review boundaries, shared images, and post-write/commit failures are covered. All 334 backend tests pass (119 integration), mypy passes on 57 files, and six import contracts pass. [Stage 3.5 evidence](docs/phase-3-stage-3.5.md) records the contracts and measurements. Existing pipeline callers retain singleton assignment until Stage 3.8; cache hooks and refresh remain Stages 3.6–3.7.
 
 **Goal:** Persist a classified article and its cluster consistently, including concurrent ingestion.
 
