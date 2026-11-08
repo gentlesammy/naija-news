@@ -1,12 +1,12 @@
 # NaijaNews Architecture
 
-Status: **Revision 19 (2026-11-07): Phases 0–2 are complete. Phase 3 Stages 3.0–3.8 implement classification/clustering, atomic classified saves, public aggregates/reviews, commit-only cache hooks, optional signed refresh delivery, and full pipeline/duplicate/retention integration. Strict mypy passes on 64 files and six import contracts are kept; current evidence is in [Stage 3.8 verification](docs/phase-3-stage-3.8.md). The unchanged 300-pair component fixture and 0.30/0.25 join/suggestion thresholds remain. D18 seed activation awaits owner review. Stages 3.9–3.10 remain planned, including hosted integration CI and real cross-process dispatch verification. Refresh delivery stays disabled until the Phase 7 receiver exists. See [milestone3_plan.md](milestone3_plan.md), [Stage 3.5 contracts](docs/phase-3-stage-3.5.md), [Stage 3.4 fixture limitations](docs/phase-3-stage-3.4.md), and [ADR 0002](docs/adr/0002-phase-3-implementation-contracts.md). Earlier baseline/live-publisher evidence is historical.**
+Status: **Revision 20 (2026-11-08): Phases 0–2 are complete. Phase 3 implementation through Stages 3.0–3.10 is ready for review, including mandatory integration CI, persisted quality evidence, and real cross-process refresh verification. Local results and operational contracts are in the [Phase 3 handoff](docs/phase-3-handoff.md). Phase acceptance still requires a green hosted CI run and owner sign-off; this checkout has no Git remote, so no hosted result is claimed. Phase 4 has not started. The unchanged 300-pair fixture and 0.30/0.25 thresholds remain. D18 seed activation awaits owner review, and refresh delivery stays disabled until the Phase 7 receiver exists. Earlier baseline/live-publisher evidence is historical.**
 
 This document describes the target architecture and implemented foundations, core models/seeds, seven-stage ingestion, maintenance, and cache/refresh producers. The stack contains PostgreSQL, Redis, a migration service, Flask API, Celery worker, beat, and a Next.js health shell. Backend tooling, Makefile, pre-commit hooks, and CI exist. Public news endpoints, the frontend refresh receiver, admin API, media storage, and production infrastructure remain planned. Milestones 1 and 2 are both part of **Phase 0**, not the later ingestion Phase 2.
 
 ## 1. Overview
 
-**Stage 3.8 verification (2026-11-08):** 423 backend tests pass (172 integration, no skips), strict mypy passes on 64 files, and six import contracts are kept. See [the current verification report](docs/phase-3-stage-3.8.md) for full check results and [Stages 3.6–3.7](docs/phase-3-stages-3.6-3.7.md) for the signing protocol and delivery bounds.
+**Current local verification:** 432 backend tests pass (173 integration, no skips), strict mypy passes on 64 files, and six import contracts are kept. The [current handoff](docs/phase-3-handoff.md) records metrics, cross-process proof, deterministic contract generation, and outstanding hosted acceptance. [Stage 3.8](docs/phase-3-stage-3.8.md) preserves its 423-test historical checkpoint; [Stages 3.6–3.7](docs/phase-3-stages-3.6-3.7.md) define the signing protocol and delivery bounds.
 
 NaijaNews aggregates headlines from admin-approved Nigerian news sources (RSS/Atom first, with other source types added through adapters). It presents them NewsNow-style: fast-updating headline lists by category, tag, and story, each linking out to the original publisher. Coverage of the same event from different outlets is grouped into story clusters, so readers see who is reporting on what. We store metadata, short excerpts, and resized thumbnails served from our own storage. We never store full article bodies. Administrators run the platform from a secured operations dashboard without code changes. They register and disable sources, inspect feed failures, change category mappings, review questionable articles, resolve duplicate clusters, and process publisher removal requests.
 
@@ -977,6 +977,14 @@ Source adapters (`rss`, `news_sitemap`), fetcher with SSRF guard, normaliser, va
 - The 180-day retention job deletes expired articles, their links, and empty clusters, and prunes `fetch_runs` and `rejected_items` older than 30 days. Tested with frozen time.
 
 ### Phase 3: Stages 5, 6 and 7 (categorise and tag, story clustering, cache invalidation)
+
+Implementation is ready for review through Stage 3.10. The dedicated integration
+job provisions PostgreSQL 16/Redis 7, initializes extensions, applies migrations,
+and requires the quality, concurrency, cache, retention, and cross-process gates
+without skips/xfails. It uploads JUnit and JSON quality/dispatch artifacts. Local
+proof uses two spawned Celery workers and the real Redis broker; 30 commits produce
+one signed request observing all committed rows. See the handoff for measured
+quality limitations and the pending hosted run/owner sign-off. Phase 4 remains gated.
 `classifier.py` (categories + alias tagging), `services/clustering.py` + `services/stories.py` with the advisory lock, `core/cache.py` scope versions with after-commit hooks, revalidation task with debounce.
 - Tagging: "President Bola Tinubu meets CBN governor in Abuja" gets the tags Tinubu, CBN, and Abuja (FCT). Whole-word matching means "Edo" does not match inside "Credo".
 - Clustering meets precision ≥ 0.9 and recall ≥ 0.7 on the labelled fixture set, enforced as a test.

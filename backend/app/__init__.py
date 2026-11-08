@@ -42,8 +42,10 @@ def create_app(config_name: str | None = None, overrides: Mapping[str, Any] | No
     from app.schemas.common import ProblemSchema
 
     configure_logging(app)
-    init_extensions(app)
+    # Smorest registers this schema during init_app; setting it afterward makes
+    # the first process export differ from later factory-created applications.
     api.ERROR_SCHEMA = ProblemSchema
+    init_extensions(app)
     api.spec.components.response(
         "DEFAULT_PROBLEM",
         {

@@ -2,10 +2,12 @@
 
 from __future__ import annotations
 
+from collections.abc import Generator
 from pathlib import Path
 
 import pytest
 import respx
+from freezegun import freeze_time
 
 from app.extensions import db
 from app.ingestion.pipeline import run_pipeline
@@ -15,6 +17,14 @@ from app.models.stories import StoryCluster
 from tests.factories import create_category, create_feed, create_publisher
 
 pytestmark = [pytest.mark.integration]
+
+
+@pytest.fixture(autouse=True)
+def fixture_clock() -> Generator[None, None, None]:
+    # Recorded publisher dates must not expire when the hosted gate runs later.
+    with freeze_time("2026-11-06 12:00:00"):
+        yield
+
 
 _FIXTURES_DIR = Path(__file__).resolve().parent.parent / "fixtures" / "feeds"
 

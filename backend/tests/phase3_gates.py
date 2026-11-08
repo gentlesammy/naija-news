@@ -1,0 +1,88 @@
+"""Opt-in acceptance gate: missing services, missing cases, and skips cannot pass CI."""
+
+import os
+from collections.abc import Generator
+from pathlib import Path
+
+import pytest
+from pluggy import Result
+
+REQUIRED_MODULES = frozenset(
+    {
+        "test_atomic_assignment.py",
+        "test_cache_transactions.py",
+        "test_classification.py",
+        "test_clustering_quality.py",
+        "test_revalidation.py",
+        "test_revalidation_process.py",
+        "test_stage38_pipeline.py",
+        "test_stage38_retention.py",
+        "test_phase31_migration.py",
+    }
+)
+REQUIRED_CASES = frozenset(
+    {
+        "test_clustering_quality[development]",
+        "test_clustering_quality[holdout]",
+        "test_two_independent_connections_serialize_assignment[False]",
+        "test_two_independent_connections_serialize_assignment[True]",
+        "test_thirty_commits_dispatch_to_independent_workers",
+    }
+)
+
+
+def pytest_addoption(parser: pytest.Parser) -> None:
+    group = parser.getgroup("phase3")
+    group.addoption(
+        "--require-integration",
+        action="store_true",
+        help="Require all Phase 3 gates, without skips/xfails.",
+    )
+    group.addoption(
+        "--phase3-evidence-dir",
+        type=Path,
+        help="Write quality and cross-process JSON evidence here.",
+    )
+
+
+def pytest_configure(config: pytest.Config) -> None:
+    if config.getoption("--require-integration"):
+        if not all(os.environ.get(key) for key in ("TEST_DATABASE_URL", "TEST_REDIS_URL")):
+            raise pytest.UsageError(
+                "--require-integration needs TEST_DATABASE_URL and TEST_REDIS_URL "
+                "pointing to disposable services"
+            )
+        config.pluginmanager.register(Phase3Gates(), "phase3-required-gates")
+
+
+class Phase3Gates:
+    def pytest_collection_finish(self, session: pytest.Session) -> None:
+        selected = [item for item in session.items if "integration" in item.keywords]
+        if not selected:
+            raise pytest.UsageError("No integration tests selected for required Phase 3 gates")
+        modules = {item.path.name for item in selected}
+        cases = {item.name for item in selected}
+        missing = sorted(REQUIRED_MODULES - modules)
+        missing.extend(
+            sorted(
+                case
+                for case in REQUIRED_CASES
+                if not any(name == case or name.startswith(case + "[") for name in cases)
+            )
+        )
+        if missing:
+            raise pytest.UsageError("Missing required Phase 3 gates: " + ", ".join(missing))
+
+    @pytest.hookimpl(hookwrapper=True)
+    def pytest_runtest_makereport(
+        self,
+        item: pytest.Item,
+        call: pytest.CallInfo[None],
+    ) -> Generator[None, Result[pytest.TestReport], None]:
+        outcome = yield
+        report = outcome.get_result()
+        if "integration" in item.keywords and (report.skipped or hasattr(report, "wasxfail")):
+            report.outcome = "failed"
+            report.longrepr = f"Required integration gate skipped or xfailed: {item.nodeid}"
+            if hasattr(report, "wasxfail"):
+                del report.wasxfail

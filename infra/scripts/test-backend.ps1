@@ -7,6 +7,10 @@ param(
 )
 
 $ErrorActionPreference = 'Stop'
+if ($PytestArgs.Count -eq 0) {
+    # Full regression runs must not silently omit any Phase 3 acceptance gate.
+    $PytestArgs = @('--require-integration')
+}
 $repoRoot = (Resolve-Path (Join-Path $PSScriptRoot '../..')).Path
 $composeFile = Join-Path $repoRoot 'docker-compose.test.yml'
 # Unique project per invocation; parallel runs cannot truncate each other's DBs.

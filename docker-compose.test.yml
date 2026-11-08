@@ -44,7 +44,7 @@ services:
         condition: service_healthy
       redis-test:
         condition: service_healthy
-    entrypoint: ["sh", "-c", "flask --app wsgi db upgrade && exec python -m pytest \"$$@\"", "--"]
+    entrypoint: ["sh", "-c", "python -m tests.prepare_database && flask --app wsgi db upgrade && exec python -m pytest \"$$@\"", "--"]
     command: []
 
 networks:

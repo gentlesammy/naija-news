@@ -199,10 +199,16 @@ def test_clustering_quality(
     split: str,
     record_property: Callable[[str, object], None],
     tmp_path: Path,
+    pytestconfig: pytest.Config,
 ) -> None:
     results = evaluate(split)
     record_property("clustering_quality", json.dumps(results))
     (tmp_path / "quality.json").write_text(json.dumps(results, indent=2), encoding="utf-8")
+    if evidence := pytestconfig.getoption("--phase3-evidence-dir"):
+        evidence.mkdir(parents=True, exist_ok=True)
+        (evidence / f"clustering-{split}.json").write_text(
+            json.dumps(results, indent=2) + "\n", encoding="utf-8"
+        )
     logger.warning(
         "clustering_quality %s", json.dumps({k: v for k, v in results.items() if k != "scored"})
     )

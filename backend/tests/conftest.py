@@ -15,6 +15,8 @@ from flask.testing import FlaskClient
 
 from app import create_app
 
+pytest_plugins = ("tests.phase3_gates",)
+
 
 @pytest.fixture
 def app() -> Flask:

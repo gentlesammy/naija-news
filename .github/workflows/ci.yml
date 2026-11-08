@@ -43,7 +43,7 @@ jobs:
           python -m mypy app
           lint-imports
       - name: Backend tests
-        run: pytest
+        run: pytest -m "not integration"
       - name: Backend dependency and security audit
         run: |
           pip-audit -r requirements.txt -r requirements-dev.txt
@@ -53,6 +53,68 @@ jobs:
         run: |
           python export_openapi.py
           git diff --exit-code -- ../docs/openapi/v1.json
+
+  integration:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    defaults:
+      run:
+        working-directory: backend
+    env:
+      APP_ENV: testing
+      TEST_DATABASE_URL: postgresql+psycopg://naijanews_test:test-only-ci@127.0.0.1:5432/naijanews_test
+      TEST_REDIS_URL: redis://127.0.0.1:6379/15
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: naijanews_test
+          POSTGRES_DB: naijanews_test
+          POSTGRES_PASSWORD: test-only-ci # Ephemeral CI service; never production credentials.
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U naijanews_test -d naijanews_test"
+          --health-interval 2s --health-timeout 3s --health-retries 30
+      redis:
+        image: redis:7-alpine
+        ports:
+          - 6379:6379
+        options: >-
+          --health-cmd "redis-cli ping"
+          --health-interval 2s --health-timeout 3s --health-retries 30
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: |
+            backend/requirements.txt
+            backend/requirements-dev.txt
+      - name: Install backend and test tools
+        run: |
+          python -m pip install -r requirements.txt -r requirements-dev.txt
+          python -m pip install --no-deps -e .
+      - name: Prepare disposable PostgreSQL and apply migrations
+        run: |
+          python -m tests.prepare_database
+          flask --app wsgi db upgrade
+      - name: Required integration, quality, and asynchronous dispatch gates
+        run: >-
+          python -m pytest tests/integration --require-integration
+          --phase3-evidence-dir=test-results --junitxml=test-results/integration.xml
+          -o junit_family=xunit1 --log-cli-level=WARNING --tb=short --show-capture=no
+      - name: Publish test and quality evidence
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: phase-3-integration
+          path: backend/test-results/
+          if-no-files-found: error
+          retention-days: 14
 
   frontend:
     runs-on: ubuntu-latest

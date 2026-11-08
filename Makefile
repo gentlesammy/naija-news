@@ -21,10 +21,13 @@ migrate:
 	$(COMPOSE) run --rm api flask --app wsgi db upgrade
 
 # ── Backend quality ──────────────────────────────────────────────────────────
-.PHONY: test-backend lint-backend audit-backend
+.PHONY: test-backend test-integration lint-backend audit-backend
 
 test-backend:
-	$(COMPOSE) run --rm api pytest
+	$(COMPOSE) run --rm api pytest -m "not integration"
+
+test-integration:
+	bash ./infra/scripts/test-backend.sh --require-integration -m integration
 
 lint-backend:
 	$(COMPOSE) run --rm api sh -c "ruff check . && ruff format --check . && python -m mypy app && lint-imports"
@@ -72,4 +75,4 @@ types:
 # ── Local CI aggregate; Git history scan runs in GitHub Actions ─────────────
 .PHONY: ci
 
-ci: lint-backend test-backend audit-backend lint-frontend typecheck-frontend format-frontend test-frontend build-frontend audit-frontend
+ci: lint-backend test-backend test-integration audit-backend lint-frontend typecheck-frontend format-frontend test-frontend build-frontend audit-frontend

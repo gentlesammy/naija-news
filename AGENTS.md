@@ -2,11 +2,12 @@
 
 Conventions for anyone (human or AI agent) working in this repository. Read [architecture.md](architecture.md) first. If this file and the architecture disagree, stop and ask.
 
-> Status (2026-11-07): Phases 0–2 are complete. Phase 3 Stages 3.0–3.8 implement classification/clustering, atomic classified saves, public aggregates/reviews, commit-only cache hooks, optional signed refresh delivery, and complete pipeline/duplicate/retention integration. Strict mypy passes on 64 files and six import contracts are kept. See [Stage 3.8 verification](docs/phase-3-stage-3.8.md), [Stages 3.6–3.7 protocol](docs/phase-3-stages-3.6-3.7.md), and [ADR 0002](docs/adr/0002-phase-3-implementation-contracts.md). D18 seed activation awaits owner review. Stages 3.9–3.10 remain; delivery stays disabled until the Phase 7 receiver exists. Earlier live-publisher, hooks, and secret-scan evidence is historical.
+> Status (2026-11-08): Phases 0–2 are complete. Phase 3 implementation through Stages 3.0–3.10 is ready for review, including mandatory integration CI, quality artifacts, and real cross-process refresh proof. See [the current handoff](docs/phase-3-handoff.md) for local results and limits. Hosted acceptance and owner phase sign-off remain pending: this checkout has no Git remote. Phase 4 has not started. Strict mypy passes on 64 files and six import contracts are kept. D18 seed activation awaits owner review; delivery stays disabled until the Phase 7 receiver exists. Earlier live-publisher evidence is historical.
 
 ## Current milestone checkpoint
 
-- **Stage 3.8 (verified 2026-11-08):** 423 backend tests pass (172 integration, no skips), strict mypy passes on 64 files, and six import contracts are kept. See [the current report](docs/phase-3-stage-3.8.md) for full local test/check results and outstanding hosted verification.
+- **Stages 3.9–3.10 local verification:** 432 backend tests pass (173 integration, no skips), mypy passes on 64 files, and six import contracts are kept. Required CI gates reject missing services/cases and skipped/expected-failure integration tests. A two-process worker test verifies 30 commits → one broker message → one signed refresh. Cold and repeated factory exports now match the committed contract. The handoff records quality metrics and operational limits. First green hosted CI and owner sign-off remain pending; see [the current report](docs/phase-3-handoff.md).
+- **Historical Stage 3.8 checkpoint (2026-11-08):** 423 backend tests passed (172 integration, no skips); see [Stage 3.8 evidence](docs/phase-3-stage-3.8.md).
 - **Phase 0 — Foundations (complete):** Milestone 1 (core stack) and Milestone 2 (tooling, frontend shell, CI pipeline, pre-commit hooks) are complete.
 - **Phase 1 — Data model and seed data (complete):** Core SQLAlchemy models, Alembic migration with round-trip test, launch seed YAMLs, and idempotent `flask seed` CLI command are implemented and tested.
 - **Phase 2 — Ingestion stages 1–4 and 6 (complete):**
@@ -119,6 +120,12 @@ The Makefile now exists. Backend and stack targets wrap Docker Compose; frontend
 
 For real-service tests on Windows, prefer `./infra/scripts/test-backend.ps1` from the repository root (requires the built backend dev image). It uses `docker-compose.test.yml` as a standalone file, creates uniquely named disposable PostgreSQL/Redis services, applies migrations, runs pytest, and cleans up. Never combine that file with the development Compose file. Existing integration fixtures truncate tables; manual test URLs must target disposable test services. See the Stage 3.0 baseline report for isolation details.
 
+The full Windows/Bash runners default to `--require-integration`; explicit targeted
+arguments can omit it. The strict option requires both test URLs, core acceptance
+modules, development/holdout quality cases, both assignment races, and the real
+cross-process test; skips/xfails fail the gate. `--phase3-evidence-dir` writes JSON
+evidence. CI also uploads JUnit using `-o junit_family=xunit1`. See the handoff.
+
 ### Available now (completed foundation and started tooling)
 ```bash
 # Stack (from repo root)
@@ -157,14 +164,15 @@ celery -A celery_app beat --loglevel=INFO
 |---|---|
 | `make up`, `make down`, `make logs` | `docker compose up --build -d`, `docker compose down`, `docker compose logs -f api worker beat` |
 | `make migrate` | `docker compose run --rm api flask --app wsgi db upgrade` |
-| `make test-backend` | `docker compose run --rm api pytest`; integration tests need both test dependency URLs |
+| `make test-backend` | `docker compose run --rm api pytest -m "not integration"`; unit/API suite |
+| `make test-integration` | `bash ./infra/scripts/test-backend.sh --require-integration -m integration`; standalone disposable PostgreSQL/Redis; Windows: `./infra/scripts/test-backend.ps1` |
 | `make lint-backend` | `docker compose run --rm api sh -c "ruff check . && ruff format --check . && python -m mypy app && lint-imports"` |
-| `make audit-backend` | `docker compose run --rm api sh -c "pip-audit && bandit -r app -q"`; host audit and Bandit pass, Docker run awaits a responsive engine |
+| `make audit-backend` | `docker compose run --rm api sh -c "pip-audit && bandit -r app -q"`; local Docker checks pass |
 | `make openapi` | `docker compose build api` then `docker compose run --rm --no-deps openapi-export`; the exporter alone mounts `/docs` writable |
 | `make types` | `pnpm --dir frontend types` |
 | `make test-frontend` | `pnpm --dir frontend test` |
 | `make e2e` | Planned Playwright suite; not installed yet |
-| `make ci` | Aggregates backend lint/tests/audits and frontend lint/typecheck/format/tests/build/audit. Git-history scanning runs in the GitHub Actions workflow. |
+| `make ci` | Aggregates backend lint/unit/integration tests/audits and frontend lint/typecheck/format/tests/build/audit. Contract drift and Git-history scanning also run in GitHub Actions. |
 
 Rebuild the backend dev image after dependency changes. `uv.lock` is not present; the current install path uses pinned requirements files. The CI workflow is present; its first hosted run is pending.
 

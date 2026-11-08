@@ -1,6 +1,6 @@
 # Milestone 3 — Phase 3 implementation plan
 
-> **Status (2026-11-07):** Stages 3.0–3.8 implement classification/clustering, atomic saves, public aggregates/reviews, cache/refresh hooks, and complete pipeline/duplicate/retention integration on the Stage 3.1 schema. See [Stage 3.8 verification](docs/phase-3-stage-3.8.md). D18 seed drafts await owner review before activation. Stages 3.9–3.10 remain planned; refresh delivery stays disabled until the Phase 7 receiver exists. See [Stage 3.5 contracts](docs/phase-3-stage-3.5.md), [Stage 3.4 fixture limitations](docs/phase-3-stage-3.4.md), and [ADR 0002](docs/adr/0002-phase-3-implementation-contracts.md).
+> **Status (2026-11-08):** Implementation through Stages 3.0–3.10 is ready for review, including required integration CI, measured quality artifacts, and real cross-process refresh verification. See [the Phase 3 handoff](docs/phase-3-handoff.md). Phase acceptance still requires the first green hosted run and owner sign-off; this checkout has no Git remote, so no hosted result is claimed. Phase 4 has not started. D18 activation remains pending and refresh delivery stays disabled until Phase 7. [Stage 3.4 limitations](docs/phase-3-stage-3.4.md) and [ADR 0002](docs/adr/0002-phase-3-implementation-contracts.md) remain in force.
 > **Scope:** Phase 3 in [architecture.md](architecture.md), especially §§5, 7, 7d, 8a, 10a, 13, and 15.
 > **Starting point:** The latest [AGENTS.md](AGENTS.md) checkpoint records Phases 0–2 as complete. Historical test counts are not a fresh verification.
 
@@ -58,10 +58,10 @@ The current pipeline and retention code commit outside the service layer in plac
 | 3.6 (verified) | Cache scope versions and transaction hooks | 3.5 |
 | 3.7 (verified; delivery disabled pending Phase 7) | Signed, debounced revalidation sender | 3.6 |
 | 3.8 (verified) | Complete pipeline, duplicate updates, and retention integration | 3.7 |
-| 3.9 | Quality, concurrency, failure, and CI verification | 3.8 |
-| 3.10 | Documentation, final checks, and handoff | 3.9 |
+| 3.9 (implemented; hosted acceptance pending) | Quality, concurrency, failure, and CI verification | 3.8 |
+| 3.10 (handoff prepared; phase sign-off pending) | Documentation, final checks, and handoff | 3.9 |
 
-**Current Stage 3.8 verification (2026-11-08):** 423 backend tests pass (172 integration, no skips), strict mypy passes on 64 files, and six import contracts are kept. See [the current report](docs/phase-3-stage-3.8.md) for full check results. The baseline below is historical.
+**Current local verification:** 432 backend tests pass (173 integration, no skips), strict mypy passes on 64 files, and six import contracts are kept. See [the final handoff](docs/phase-3-handoff.md) for measured quality, process proof, contract checks, and outstanding hosted acceptance. Earlier checkpoint counts below are historical.
 
 ## Stage 3.0 — Establish the baseline and resolve implementation contracts
 
@@ -304,6 +304,8 @@ Extend fixture-based RSS and sitemap pipeline tests. Ingest each fixture twice, 
 
 ## Stage 3.9 — Enforce quality and integration gates in CI
 
+**Implementation (2026-11-08):** The dedicated PostgreSQL 16/Redis 7 job initializes extensions, applies migrations, and requires all acceptance cases without skipped/expected-failure gates. JUnit and development/holdout/process JSON evidence are published as workflow artifacts. A real Redis broker and two spawned Celery workers verify 30 article commits produce one signed refresh observing all committed rows. Seven negative guard tests reject false-green configurations. Bash/PowerShell runners use disposable services, and `make ci` includes integration. Local results are in the [handoff](docs/phase-3-handoff.md). The hosted completion criterion below remains pending because this checkout has no Git remote/PR.
+
 **Goal:** Make the acceptance criteria repeatable for every PR.
 
 **Primary files:** `.github/workflows/ci.yml`, integration fixtures, clustering/cache/revalidation tests, and `backend/pyproject.toml` only if test configuration needs updating.
@@ -334,7 +336,15 @@ Extend fixture-based RSS and sitemap pipeline tests. Ingest each fixture twice, 
 
 **Done when:** Required gates execute and pass in hosted CI, with test counts and measurements attached to the PR.
 
+**Local evidence (2026-11-08):** all 432 tests pass with mandatory gates enabled,
+including 173 integration cases, quality precision/recall gates, real cross-process
+dispatch, and migration round trips. Workflow lint, security scans/audits,
+frontend checks, and contract drift checks pass. This does not supersede the
+hosted completion criterion: no remote, PR, or hosted run is configured here.
+
 ## Stage 3.10 — Document and hand off
+
+**Handoff prepared (2026-11-08):** Current configuration, migration/provenance/scoring/cache/dictionary/signing contracts, acceptance evidence, fixture limitations, and local checks are recorded in the [Phase 3 handoff](docs/phase-3-handoff.md). A cold-process regression also protects reproducible OpenAPI generation. Existing ingested data and inactive D18 drafts remain intact; no Phase 4 endpoint or receiver was added. First green hosted CI and owner phase sign-off remain explicit prerequisites before Phase 4.
 
 ### Steps
 

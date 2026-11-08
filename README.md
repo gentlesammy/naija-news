@@ -2,9 +2,9 @@
 
 A Nigerian news aggregator: headlines from approved publishers, grouped by category and story, always linking back to the source. Design: [architecture.md](architecture.md). Conventions: [AGENTS.md](AGENTS.md).
 
-**Status:** Phases 0–2 are complete (foundations, core models/seeds, and ingestion). Phase 3 Stages 3.0–3.8 activate classification/clustering across the seven-stage pipeline, additive URL duplicate updates, service-owned feed/run state, and retention repair with commit-only cache/refresh hooks. Entry failures are isolated and counted separately; retention dry run is SELECT-only. See [Stage 3.8 contracts and verification](docs/phase-3-stage-3.8.md). Refresh delivery defaults to disabled until the Phase 7 receiver exists; cache versions still publish. Stages 3.9–3.10 remain. See [milestone3_plan.md](milestone3_plan.md), [Stage 3.4 fixture limitations](docs/phase-3-stage-3.4.md), and [ADR 0002](docs/adr/0002-phase-3-implementation-contracts.md). The public frontend remains a health shell.
+**Status:** Phases 0–2 are complete. Phase 3 implementation through Stages 3.0–3.10 is ready for review: classified seven-stage ingestion, additive duplicate updates, atomic story maintenance, cache/refresh hooks, mandatory integration CI, and real cross-process delivery verification. See [the Phase 3 handoff](docs/phase-3-handoff.md). Hosted CI and owner phase sign-off remain pending because this checkout has no Git remote; Phase 4 has not started. Refresh delivery stays disabled until the Phase 7 receiver exists. D18 seed drafts remain inactive. The public frontend is still a health shell.
 
-Fresh verification: **423 backend tests pass, including 172 integration tests**, strict mypy passes on 64 files, and all six import contracts pass. Full local check results are recorded in the Stage 3.8 report above.
+Fresh local verification: **432 backend tests pass, including 173 integration tests**, strict mypy passes on 64 files, and all six import contracts pass. The handoff records quality metrics, cross-process proof, and hosted acceptance still required. [Stage 3.8](docs/phase-3-stage-3.8.md) preserves its historical checkpoint.
 
 Stage 3.1 adds migration `c31a001`; apply it before using the updated models on an existing database. It stops on conflicting normalized aliases/mappings for explicit resolution. Dictionary expansion and acronym/ambiguity annotations remain review drafts; normal seeding preserves the current 81 tags and existing editorial edits.
 
@@ -60,6 +60,11 @@ On Windows, prefer the isolated runner from the repository root (requires the ex
 ```
 
 It creates a unique test-only Compose project, PostgreSQL/Redis in memory-backed storage, and temporary credentials, applies migrations, runs pytest, and removes its test containers afterward. It publishes no ports and mounts no development data volumes. Do not combine `docker-compose.test.yml` with the development Compose file. Manual integration targets must be disposable: fixtures truncate tables and reset identities.
+
+Full runs enforce Phase 3 acceptance without skipped gates. Linux/macOS use
+`bash ./infra/scripts/test-backend.sh` or `make test-integration` (Docker Compose
+and OpenSSL required). `make ci` now includes this isolated integration target.
+Explicit targeted runs may omit strict coverage; see the handoff for artifact flags.
 
 ## Milestone 1 verification
 

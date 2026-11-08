@@ -9,6 +9,8 @@ from flask.testing import FlaskClient
 from app.schemas.health import LivenessSchema, ReadinessProblemSchema, ReadinessSchema
 from app.services import health
 
+pytest_plugins = ("pytester",)
+
 
 @pytest.mark.parametrize(
     ("path", "schema", "component"),
@@ -68,6 +70,31 @@ def test_committed_openapi_matches_runtime(client: FlaskClient) -> None:
     assert json.loads(path.read_text(encoding="utf-8")) == (
         client.get("/api/v1/openapi.json").get_json()
     )
+
+
+def test_fresh_process_and_repeated_factories_export_identical_contract(
+    pytester: pytest.Pytester,
+) -> None:
+    # A warmed process hides instance-level schema changes made after init_app.
+    script = pytester.makepyfile(
+        cold_contract="""
+        import json
+        import sys
+        from app import create_app
+
+        specs = []
+        for _ in range(2):
+            app = create_app("testing")
+            specs.append(app.test_client().get("/api/v1/openapi.json").get_json())
+        sys.stdout.write(json.dumps(specs))
+    """
+    )
+    result = pytester.runpython(script)
+    assert result.ret == 0
+    first, second = json.loads(result.stdout.str())
+    assert first == second
+    committed = Path(__file__).resolve().parents[3] / "docs/openapi/v1.json"
+    assert first == json.loads(committed.read_text(encoding="utf-8"))
 
 
 def test_default_error_media_type_matches_runtime(client: FlaskClient) -> None:
