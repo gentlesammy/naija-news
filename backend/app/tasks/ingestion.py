@@ -39,5 +39,6 @@ def fetch_feed_task(feed_id: int) -> dict[str, Any]:
         "items_new": result.items_new,
         "items_rejected": result.items_rejected,
         "items_duplicate": result.items_duplicate,
+        "items_failed": result.items_failed,
         "error": result.error,
     }

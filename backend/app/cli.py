@@ -46,6 +46,7 @@ def register_cli(app: Flask) -> None:
         click.echo(f"  - items new: {result.items_new}")
         click.echo(f"  - items duplicate: {result.items_duplicate}")
         click.echo(f"  - items rejected: {result.items_rejected}")
+        click.echo(f"  - items failed: {result.items_failed}")
         if result.error:
             click.echo(f"  - error: {result.error}")
 

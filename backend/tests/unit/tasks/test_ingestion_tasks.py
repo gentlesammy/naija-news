@@ -54,6 +54,7 @@ def test_fetch_feed_task_success() -> None:
             "items_new": 8,
             "items_rejected": 1,
             "items_duplicate": 1,
+            "items_failed": 0,
             "error": None,
         }
 

@@ -1,8 +1,8 @@
 """Stage 6 of the ingestion pipeline: Save article and update story cluster.
 
 Delegates to services.articles.save_article per architecture.md §5 and §7.
-An explicit ClassificationResult enables atomic assignment; existing callers
-retain singleton assignment until Stage 3.8 supplies Stage 5 output.
+The pipeline supplies Stage 5 classification and its Stage 7 registrar. Explicit
+legacy callers without classification retain singleton assignment.
 """
 
 from __future__ import annotations

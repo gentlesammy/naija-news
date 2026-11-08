@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import hashlib
 import logging
+from collections.abc import Callable
 from dataclasses import dataclass
 from datetime import UTC, datetime, timedelta
 
@@ -16,16 +17,22 @@ from sqlalchemy.dialects.postgresql import insert
 from sqlalchemy.exc import IntegrityError
 
 from app.core.cache import invalidate_after_commit
-from app.core.entries import HOLD_FLAGS, CategoryAssignment, ClassificationResult, ValidatedEntry
+from app.core.entries import (
+    HOLD_FLAGS,
+    CategoryAssignment,
+    ClassificationResult,
+    TagAssignment,
+    ValidatedEntry,
+)
 from app.core.text import normalise_text
 from app.errors import Conflict, ValidationFailed
 from app.extensions import db
 from app.models.articles import Article, ArticleCategory, ArticleFlag, ArticleTag
-from app.models.categories import Category, UnmappedLabelObservation
+from app.models.categories import UnmappedLabelObservation
 from app.models.media import Image
 from app.models.publishers import Feed, Publisher
-from app.models.tags import Tag
 from app.services import stories
+from app.services.cache_scopes import cluster_scopes as _article_scopes
 from app.services.reviews import raise_item
 
 logger = logging.getLogger(__name__)
@@ -51,6 +58,7 @@ class SaveResult:
 
     saved: bool
     article: Article | None = None
+    metadata_updated: bool = False
 
 
 @dataclass(frozen=True)
@@ -63,10 +71,16 @@ class DedupResult:
 
 
 def find_duplicate(entry: ValidatedEntry, feed: Feed) -> DedupResult:
+    """Read-only Stage 4; URL matches require classification and a service save."""
+    with db.session.no_autoflush:
+        return _find_duplicate(entry, feed)
+
+
+def _find_duplicate(entry: ValidatedEntry, feed: Feed) -> DedupResult:
     """Execute Stage 4: check if entry is a duplicate under levels 1, 2, or 3.
 
     Level 1: (feed_id, guid) - Same feed, skip.
-    Level 2: url_hash - Global, merge category, skip.
+    Level 2: url_hash - Global; caller classifies and saves additive metadata.
     Level 3: content_hash within 72 hours for the same publisher - Skip.
     """
     # Level 1: Same feed, same GUID
@@ -91,39 +105,6 @@ def find_duplicate(entry: ValidatedEntry, feed: Feed) -> DedupResult:
         .first()
     )
     if existing_url is not None:
-        # Merge feed's default category if not already linked
-        if feed.default_category_id:
-            already_linked = (
-                db.session.execute(
-                    db.select(ArticleCategory).where(
-                        ArticleCategory.article_id == existing_url.id,
-                        ArticleCategory.category_id == feed.default_category_id,
-                    )
-                )
-                .scalars()
-                .first()
-            )
-            if already_linked is None:
-                savepoint = db.session.begin_nested()
-                try:
-                    new_link = ArticleCategory(
-                        article_id=existing_url.id,
-                        category_id=feed.default_category_id,
-                        source="feed",
-                    )
-                    db.session.add(new_link)
-                    db.session.flush()
-                    savepoint.commit()
-                    logger.info(
-                        "dedup_level2_category_merged",
-                        extra={
-                            "article_id": existing_url.id,
-                            "category_id": feed.default_category_id,
-                        },
-                    )
-                except IntegrityError:
-                    savepoint.rollback()
-
         return DedupResult(is_duplicate=True, level=2, existing_article=existing_url)
 
     # Level 3: content_hash within 72 hours for the same publisher
@@ -158,11 +139,13 @@ def save_article(
     classification: ClassificationResult | None = None,
     fetched_at: datetime | None = None,
     reference_time: datetime | None = None,
+    register_refresh: Callable[[set[str]], None] = invalidate_after_commit,
 ) -> SaveResult:
     """Own the outer transaction for one article and all of its associations.
 
     Explicit classification activates cluster proposals. None retains singleton
-    assignment and the feed default for callers awaiting Stage 3.8 wiring.
+    assignment and the feed default for explicit legacy callers. The pipeline
+    always supplies classification and its separately tested Stage 7 registrar.
     Call with a clean owning session, never inside another service's savepoint.
     Failures roll back this transaction; callers may reuse the session afterward.
     """
@@ -202,8 +185,17 @@ def save_article(
             raise Conflict("Article feed and publisher no longer match.")
         existing = _existing_article(entry, feed_id)
         if existing is not None:
+            updated = _merge_duplicate(
+                existing,
+                entry,
+                selected,
+                feed_id=feed_id,
+                now=now,
+                score_time=score_time,
+                register_refresh=register_refresh,
+            )
             db.session.commit()
-            return SaveResult(saved=False, article=existing)
+            return SaveResult(saved=False, article=existing, metadata_updated=updated)
         with db.session.begin_nested():
             assignment = stories.choose_cluster(
                 entry, classification, feed_id=feed_id, publisher_id=publisher_id
@@ -245,7 +237,7 @@ def save_article(
             db.session.flush()
             stories.recompute_cluster(assignment.cluster.id, reference_time=score_time)
             stories.record_assignment_reviews(assignment)
-            invalidate_after_commit(_article_scopes(assignment.cluster.id))
+            register_refresh(_article_scopes(assignment.cluster.id))
             saved_metadata = {
                 "article_id": article.id,
                 "feed_id": feed_id,
@@ -260,10 +252,20 @@ def save_article(
         )
         if constraint in {"uq_articles_url_hash", "uq_articles_feed_id_guid"}:
             try:
+                stories.acquire_assignment_lock()
                 existing = _existing_article(entry, feed_id, constraint=constraint)
                 if existing is not None:
+                    updated = _merge_duplicate(
+                        existing,
+                        entry,
+                        selected,
+                        feed_id=feed_id,
+                        now=now,
+                        score_time=score_time,
+                        register_refresh=register_refresh,
+                    )
                     db.session.commit()
-                    return SaveResult(saved=False, article=existing)
+                    return SaveResult(saved=False, article=existing, metadata_updated=updated)
             except Exception:
                 db.session.rollback()
                 logger.exception("article_duplicate_recovery_failed", extra={"feed_id": feed_id})
@@ -279,30 +281,82 @@ def save_article(
     return SaveResult(saved=True, article=article)
 
 
-def _article_scopes(cluster_id: int) -> set[str]:
-    """All member scopes: a new lead/count can affect existing members' lists too."""
-    scopes = {"global", f"story:{cluster_id}"}
-    categories = db.session.execute(
-        db.select(Category.slug)
-        .join(ArticleCategory, ArticleCategory.category_id == Category.id)
-        .join(Article, Article.id == ArticleCategory.article_id)
-        .where(Article.story_cluster_id == cluster_id)
-    ).scalars()
-    scopes.update(f"category:{slug}" for slug in categories)
-    tags = db.session.execute(
-        db.select(Tag.slug)
-        .join(ArticleTag, ArticleTag.tag_id == Tag.id)
-        .join(Article, Article.id == ArticleTag.article_id)
-        .where(Article.story_cluster_id == cluster_id)
-    ).scalars()
-    scopes.update(f"tag:{slug}" for slug in tags)
-    publishers = db.session.execute(
-        db.select(Publisher.slug)
-        .join(Article, Article.publisher_id == Publisher.id)
-        .where(Article.story_cluster_id == cluster_id)
-    ).scalars()
-    scopes.update(f"publisher:{slug}" for slug in publishers)
-    return scopes
+def existing_manual_assignments(article_id: int) -> ClassificationResult:
+    """Scalar manual provenance for Stage 5; never retain ORM instances in proposals."""
+    with db.session.no_autoflush:
+        categories = db.session.execute(
+            db.select(ArticleCategory.category_id).where(
+                ArticleCategory.article_id == article_id, ArticleCategory.source == "manual"
+            )
+        ).scalars()
+        tags = db.session.execute(
+            db.select(ArticleTag.tag_id).where(
+                ArticleTag.article_id == article_id, ArticleTag.source == "manual"
+            )
+        ).scalars()
+        return ClassificationResult(
+            categories=tuple(CategoryAssignment(i, "manual") for i in categories),
+            tags=tuple(TagAssignment(i, "manual") for i in tags),
+        )
+
+
+def _merge_duplicate(
+    article: Article,
+    entry: ValidatedEntry,
+    selected: ClassificationResult,
+    *,
+    feed_id: int,
+    now: datetime,
+    score_time: datetime,
+    register_refresh: Callable[[set[str]], None],
+) -> bool:
+    # GUID replay remains a level-1 skip, including named-constraint recovery.
+    if entry.guid is not None and article.feed_id == feed_id and article.guid == entry.guid:
+        return False
+    changed = False
+    categories = {
+        link.category_id: link
+        for link in db.session.execute(
+            db.select(ArticleCategory).where(ArticleCategory.article_id == article.id)
+        ).scalars()
+    }
+    tags = {
+        link.tag_id: link
+        for link in db.session.execute(
+            db.select(ArticleTag).where(ArticleTag.article_id == article.id)
+        ).scalars()
+    }
+    for category in selected.categories:
+        current = categories.get(category.category_id)
+        if current is None:
+            current = ArticleCategory(
+                article_id=article.id, category_id=category.category_id, source=category.source
+            )
+            db.session.add(current)
+            categories[category.category_id] = current
+            changed = True
+        elif current.source != "manual" and (
+            category.source == "manual"
+            or (category.source == "feed" and current.source == "keyword")
+        ):
+            current.source = category.source
+            changed = True
+    for tag in selected.tags:
+        current_tag = tags.get(tag.tag_id)
+        if current_tag is None:
+            current_tag = ArticleTag(article_id=article.id, tag_id=tag.tag_id, source=tag.source)
+            db.session.add(current_tag)
+            tags[tag.tag_id] = current_tag
+            changed = True
+        elif current_tag.source != "manual" and tag.source == "manual":
+            current_tag.source = "manual"
+            changed = True
+    _record_observations(entry, selected, feed_id=feed_id, observed_at=now)
+    if changed:
+        db.session.flush()
+        stories.recompute_cluster(article.story_cluster_id, reference_time=score_time)
+        register_refresh(_article_scopes(article.story_cluster_id))
+    return changed
 
 
 def _existing_article(
@@ -310,14 +364,18 @@ def _existing_article(
 ) -> Article | None:
     if entry.guid is not None and constraint != "uq_articles_url_hash":
         existing: Article | None = db.session.execute(
-            db.select(Article).where(Article.feed_id == feed_id, Article.guid == entry.guid)
+            db.select(Article)
+            .where(Article.feed_id == feed_id, Article.guid == entry.guid)
+            .execution_options(populate_existing=True)
         ).scalar_one_or_none()
         if existing is not None:
             return existing
     if constraint == "uq_articles_feed_id_guid":
         return None
     result: Article | None = db.session.execute(
-        db.select(Article).where(Article.url_hash == entry.url_hash)
+        db.select(Article)
+        .where(Article.url_hash == entry.url_hash)
+        .execution_options(populate_existing=True)
     ).scalar_one_or_none()
     return result
 

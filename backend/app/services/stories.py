@@ -7,7 +7,7 @@ from flask import current_app
 from sqlalchemy import BigInteger, Select, func, literal, select
 
 from app.core.entries import ClassificationResult, ValidatedEntry
-from app.errors import NotFound, ValidationFailed
+from app.errors import Conflict, NotFound, ValidationFailed
 from app.extensions import db
 from app.models.articles import Article, ArticleCategory
 from app.models.categories import Category
@@ -31,6 +31,8 @@ def acquire_assignment_lock() -> None:
     The save service uses PostgreSQL READ COMMITTED so a waiter sees its
     predecessor's committed article on the subsequent candidate SELECT.
     """
+    if db.session.connection().get_isolation_level() != "READ COMMITTED":
+        raise Conflict("Story membership writers require READ COMMITTED isolation.")
     with db.session.no_autoflush:
         db.session.execute(
             select(func.pg_advisory_xact_lock(literal(ASSIGNMENT_LOCK_KEY, type_=BigInteger)))

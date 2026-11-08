@@ -125,7 +125,12 @@ def test_dedup_level2_url_hash_merges_category(
     assert res.existing_article is not None
     assert res.existing_article.id == art.id
 
-    db.session.commit()
+    # Lookup is read-only. The owning save service applies the additive merge.
+    assert db.session.get(ArticleCategory, (art.id, cat2.id)) is None
+    from app.services.articles import save_article
+
+    merged = save_article(entry2, feed2, fetched_at=now)
+    assert not merged.saved and merged.metadata_updated
 
     # Verify cat2 was merged into article_categories
     cats = (

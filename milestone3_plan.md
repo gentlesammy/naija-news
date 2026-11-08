@@ -1,6 +1,6 @@
 # Milestone 3 — Phase 3 implementation plan
 
-> **Status (2026-11-06):** Stages 3.0–3.7 implement classification, clustering proposals, atomic classified saves, public aggregates/reviews, commit-only cache hooks, and optional signed refresh delivery on the Stage 3.1 schema. See [Stages 3.6–3.7 verification](docs/phase-3-stages-3.6-3.7.md). D18 seed drafts await owner review before activation. Stages 3.8–3.10 remain planned; full pipeline activation remains Stage 3.8 and refresh delivery stays disabled until the Phase 7 receiver exists. See [Stage 3.5 contracts](docs/phase-3-stage-3.5.md), [Stage 3.4 fixture limitations](docs/phase-3-stage-3.4.md), and [ADR 0002](docs/adr/0002-phase-3-implementation-contracts.md).
+> **Status (2026-11-07):** Stages 3.0–3.8 implement classification/clustering, atomic saves, public aggregates/reviews, cache/refresh hooks, and complete pipeline/duplicate/retention integration on the Stage 3.1 schema. See [Stage 3.8 verification](docs/phase-3-stage-3.8.md). D18 seed drafts await owner review before activation. Stages 3.9–3.10 remain planned; refresh delivery stays disabled until the Phase 7 receiver exists. See [Stage 3.5 contracts](docs/phase-3-stage-3.5.md), [Stage 3.4 fixture limitations](docs/phase-3-stage-3.4.md), and [ADR 0002](docs/adr/0002-phase-3-implementation-contracts.md).
 > **Scope:** Phase 3 in [architecture.md](architecture.md), especially §§5, 7, 7d, 8a, 10a, 13, and 15.
 > **Starting point:** The latest [AGENTS.md](AGENTS.md) checkpoint records Phases 0–2 as complete. Historical test counts are not a fresh verification.
 
@@ -57,11 +57,11 @@ The current pipeline and retention code commit outside the service layer in plac
 | 3.5 (verified) | Atomic cluster assignment and article persistence | 3.4 |
 | 3.6 (verified) | Cache scope versions and transaction hooks | 3.5 |
 | 3.7 (verified; delivery disabled pending Phase 7) | Signed, debounced revalidation sender | 3.6 |
-| 3.8 | Complete pipeline, duplicate updates, and retention integration | 3.7 |
+| 3.8 (verified) | Complete pipeline, duplicate updates, and retention integration | 3.7 |
 | 3.9 | Quality, concurrency, failure, and CI verification | 3.8 |
 | 3.10 | Documentation, final checks, and handoff | 3.9 |
 
-**Current Stages 3.6–3.7 verification:** 401 backend tests pass (150 integration, no skips), strict mypy passes on 61 files, and six import contracts are kept. See [the current report](docs/phase-3-stages-3.6-3.7.md). The baseline below is historical.
+**Current Stage 3.8 verification (2026-11-08):** 423 backend tests pass (172 integration, no skips), strict mypy passes on 64 files, and six import contracts are kept. See [the current report](docs/phase-3-stage-3.8.md) for full check results. The baseline below is historical.
 
 ## Stage 3.0 — Establish the baseline and resolve implementation contracts
 
@@ -277,6 +277,8 @@ Use fixed time, mocked HTTP, and real Redis where atomic concurrency matters. Ve
 **Done when:** A burst causes at most one successful revalidation request per affected tag in its 10-second debounce window, while pending later changes remain deliverable. Failure is bounded and observable, with no rollback of committed news.
 
 ## Stage 3.8 — Wire the complete pipeline and existing mutations
+
+**Completion (implemented 2026-11-07; verified 2026-11-08):** The pipeline now classifies new entries and URL duplicates, passes the separate Stage 7 registrar into atomic saves, and delegates feed/run/rejection transactions to services. URL merges and named uniqueness recovery preserve manual provenance and refresh only changed dependencies. Entry failures are isolated, counted separately, and retain validators for retry. Retention is service-owned, repairs all affected public stories under the same advisory lock, prunes daily label observations, and provides a SELECT-only dry run. Auto-disable repairs public aggregates too. All 423 backend tests pass (172 integration), strict mypy passes on 64 files, and six import contracts are kept. See [the contracts and verification](docs/phase-3-stage-3.8.md). Real cross-process broker testing and hosted integration CI remain Stage 3.9.
 
 **Goal:** Make the new functions work together without regressing Phase 2.
 
