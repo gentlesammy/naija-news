@@ -13,6 +13,7 @@ REQUIRED_MODULES = frozenset(
         "test_cache_transactions.py",
         "test_classification.py",
         "test_clustering_quality.py",
+        "test_content_dedup_race.py",
         "test_revalidation.py",
         "test_revalidation_process.py",
         "test_stage38_pipeline.py",
@@ -27,6 +28,7 @@ REQUIRED_CASES = frozenset(
         "test_two_independent_connections_serialize_assignment[False]",
         "test_two_independent_connections_serialize_assignment[True]",
         "test_thirty_commits_dispatch_to_independent_workers",
+        "test_concurrent_feeds_recheck_content_after_assignment_lock",
     }
 )
 

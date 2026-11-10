@@ -1,5 +1,10 @@
 # Stage 3.4 clustering fixture
 
+`corpus.json` is UTF-8 with LF line endings, enforced by the root `.gitattributes`.
+`labelled.yaml` records the SHA-256 of those exact committed bytes. Preserve the
+existing digest; do not recalculate it from a CRLF-converted checkout or archive.
+No headline, label, split, or threshold changes are part of this portability fix.
+
 `corpus.json` records 169 real headlines from the ten approved launch RSS feeds,
 captured on 2026-11-05. Each record includes its original title, publisher,
 article URL, feed URL, raw publication timestamp, normalized timestamp, and

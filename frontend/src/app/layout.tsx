@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "NaijaNews",
+  title: "NaijaNews: All Nigerian News In One Place",
   description: "Nigerian news from approved publishers",
 };
 

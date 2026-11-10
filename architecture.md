@@ -1,12 +1,12 @@
 # NaijaNews Architecture
 
-Status: **Revision 20 (2026-11-08): Phases 0–2 are complete. Phase 3 implementation through Stages 3.0–3.10 is ready for review, including mandatory integration CI, persisted quality evidence, and real cross-process refresh verification. Local results and operational contracts are in the [Phase 3 handoff](docs/phase-3-handoff.md). Phase acceptance still requires a green hosted CI run and owner sign-off; this checkout has no Git remote, so no hosted result is claimed. Phase 4 has not started. The unchanged 300-pair fixture and 0.30/0.25 thresholds remain. D18 seed activation awaits owner review, and refresh delivery stays disabled until the Phase 7 receiver exists. Earlier baseline/live-publisher evidence is historical.**
+Status: **Revision 21 (2026-11-09): Phases 0–2 are complete. Phase 3 implementation through Stages 3.0–3.10 is ready for review, including mandatory integration CI, persisted quality evidence, and real cross-process refresh verification. Local results and operational contracts are in the [Phase 3 handoff](docs/phase-3-handoff.md). Phase acceptance still requires a green hosted CI run and owner sign-off; this checkout has no Git remote, so no hosted result is claimed. Stage 4.1 public schema/cursor foundations are implemented at the owner's request; Stage 4.0 local prerequisite fixes and read contracts are implemented; final integration verification awaits an unpaused Docker engine. Hosted CI is deferred by the owner. See [Stage 4.0 evidence](docs/phase-4-stage-4.0.md). See [Stage 4.1 evidence](docs/phase-4-stage-4.1.md) and [ADR 0003](docs/adr/0003-public-contract-foundations.md). The unchanged 300-pair fixture and 0.30/0.25 thresholds remain. D18 seed activation is deferred by the owner, and refresh delivery stays disabled until the Phase 7 receiver exists. Earlier baseline/live-publisher evidence is historical.**
 
 This document describes the target architecture and implemented foundations, core models/seeds, seven-stage ingestion, maintenance, and cache/refresh producers. The stack contains PostgreSQL, Redis, a migration service, Flask API, Celery worker, beat, and a Next.js health shell. Backend tooling, Makefile, pre-commit hooks, and CI exist. Public news endpoints, the frontend refresh receiver, admin API, media storage, and production infrastructure remain planned. Milestones 1 and 2 are both part of **Phase 0**, not the later ingestion Phase 2.
 
 ## 1. Overview
 
-**Current local verification:** 432 backend tests pass (173 integration, no skips), strict mypy passes on 64 files, and six import contracts are kept. The [current handoff](docs/phase-3-handoff.md) records metrics, cross-process proof, deterministic contract generation, and outstanding hosted acceptance. [Stage 3.8](docs/phase-3-stage-3.8.md) preserves its 423-test historical checkpoint; [Stages 3.6–3.7](docs/phase-3-stages-3.6-3.7.md) define the signing protocol and delivery bounds.
+**Current local verification:** 539 backend tests pass (173 integration, no skips) in a byte-verified temporary source/fixture copy; strict mypy passes on 72 files and six import contracts are kept. [Stage 4.1 evidence](docs/phase-4-stage-4.1.md) records the initial workspace worker timeout, fixture portability issue, and remaining acceptance gates. The [Phase 3 handoff](docs/phase-3-handoff.md) records its historical checkpoint, metrics, cross-process proof, deterministic contract generation, and outstanding hosted acceptance. [Stage 3.8](docs/phase-3-stage-3.8.md) preserves its 423-test historical checkpoint; [Stages 3.6–3.7](docs/phase-3-stages-3.6-3.7.md) define the signing protocol and delivery bounds.
 
 NaijaNews aggregates headlines from admin-approved Nigerian news sources (RSS/Atom first, with other source types added through adapters). It presents them NewsNow-style: fast-updating headline lists by category, tag, and story, each linking out to the original publisher. Coverage of the same event from different outlets is grouped into story clusters, so readers see who is reporting on what. We store metadata, short excerpts, and resized thumbnails served from our own storage. We never store full article bodies. Administrators run the platform from a secured operations dashboard without code changes. They register and disable sources, inspect feed failures, change category mappings, review questionable articles, resolve duplicate clusters, and process publisher removal requests.
 
@@ -984,7 +984,7 @@ and requires the quality, concurrency, cache, retention, and cross-process gates
 without skips/xfails. It uploads JUnit and JSON quality/dispatch artifacts. Local
 proof uses two spawned Celery workers and the real Redis broker; 30 commits produce
 one signed request observing all committed rows. See the handoff for measured
-quality limitations and the pending hosted run/owner sign-off. Phase 4 remains gated.
+quality limitations and the pending hosted run/owner sign-off. Phase 4 endpoint delivery remains gated; independent Stage 4.1 foundations were implemented at the owner's request.
 `classifier.py` (categories + alias tagging), `services/clustering.py` + `services/stories.py` with the advisory lock, `core/cache.py` scope versions with after-commit hooks, revalidation task with debounce.
 - Tagging: "President Bola Tinubu meets CBN governor in Abuja" gets the tags Tinubu, CBN, and Abuja (FCT). Whole-word matching means "Edo" does not match inside "Credo".
 - Clustering meets precision ≥ 0.9 and recall ≥ 0.7 on the labelled fixture set, enforced as a test.
@@ -995,6 +995,9 @@ quality limitations and the pending hosted run/owner sign-off. Phase 4 remains g
 - A fetch that adds 30 articles triggers at most one revalidation call per affected tag within the 10 s debounce window.
 
 ### Phase 4: Public read API
+
+Stage 4.1 implements explicit public schemas, strict queries (default limit 20, maximum 100), and signed cursor primitives. Bad cursors return 400; other invalid query values return 422. [ADR 0003](docs/adr/0003-public-contract-foundations.md) defines these contracts and remaining service responsibilities. Public news routes, snapshot storage, and read services are still planned.
+
 Article, story, tag, category, publisher, and updates endpoints. Cursor pagination, problem+json errors, Redis response cache keyed by scope versions, ETag/304, rate limits, CORS, committed OpenAPI.
 - Paging through 500 seeded articles while new rows are inserted yields no duplicates and no gaps.
 - `GET /stories` orders by score: a story covered by 5 outlets in the last hour outranks a single-outlet story from 10 minutes ago.

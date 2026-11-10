@@ -107,18 +107,29 @@ def _find_duplicate(entry: ValidatedEntry, feed: Feed) -> DedupResult:
     if existing_url is not None:
         return DedupResult(is_duplicate=True, level=2, existing_article=existing_url)
 
-    # Level 3: content_hash within 72 hours for the same publisher
+    existing_content = _existing_content(entry, feed.publisher_id)
+    if existing_content is not None:
+        return DedupResult(is_duplicate=True, level=3, existing_article=existing_content)
+
+    return DedupResult(is_duplicate=False)
+
+
+def _existing_content(entry: ValidatedEntry, publisher_id: int) -> Article | None:
+    """Shared Level 3 rule; Stage 6 calls it only after acquiring the writer lock."""
     # Exclude short titles (< 4 words) or generic stoplist titles to avoid false merges
     word_count = len(entry.title_normalised.split())
     if word_count >= 4 and entry.title_normalised not in GENERIC_TITLE_STOPLIST:
         window_start = entry.published_at - timedelta(hours=72)
         window_end = entry.published_at + timedelta(hours=72)
 
-        existing_content = (
+        existing_content: Article | None = (
             db.session.execute(
                 db.select(Article).where(
-                    Article.publisher_id == feed.publisher_id,
+                    Article.publisher_id == publisher_id,
                     Article.content_hash == entry.content_hash,
+                    # A late URL match must still take Level 2 merge/recovery,
+                    # never be downgraded to a content-only skip.
+                    Article.url_hash != entry.url_hash,
                     Article.published_at >= window_start,
                     Article.published_at <= window_end,
                 )
@@ -127,9 +138,9 @@ def _find_duplicate(entry: ValidatedEntry, feed: Feed) -> DedupResult:
             .first()
         )
         if existing_content is not None:
-            return DedupResult(is_duplicate=True, level=3, existing_article=existing_content)
+            return existing_content
 
-    return DedupResult(is_duplicate=False)
+    return None
 
 
 def save_article(
@@ -196,6 +207,13 @@ def save_article(
             )
             db.session.commit()
             return SaveResult(saved=False, article=existing, metadata_updated=updated)
+        # Stage 4 is an optimistic read. A competing feed may have committed a
+        # different URL with the same content while this transaction waited.
+        # Level 3 remains a pure skip: no classification merge, reviews, or hooks.
+        existing_content = _existing_content(entry, publisher_id)
+        if existing_content is not None:
+            db.session.commit()
+            return SaveResult(saved=False, article=existing_content)
         with db.session.begin_nested():
             assignment = stories.choose_cluster(
                 entry, classification, feed_id=feed_id, publisher_id=publisher_id

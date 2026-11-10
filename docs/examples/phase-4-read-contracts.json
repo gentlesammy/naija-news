@@ -1,0 +1,454 @@
+[
+  {
+    "name": "articles",
+    "request": {
+      "method": "GET",
+      "url": "/api/v1/articles?category=politics&limit=20"
+    },
+    "status": 200,
+    "response": {
+      "data": [
+        {
+          "id": 1,
+          "title": "Transport investment announced",
+          "summary": "Coverage from Abuja",
+          "url": "https://example.com/report",
+          "published_at": "2026-11-09T12:00:00Z",
+          "publisher": {
+            "id": 1,
+            "slug": "outlet",
+            "name": "Outlet",
+            "website_url": "https://example.com"
+          },
+          "categories": [
+            {
+              "id": 1,
+              "slug": "politics",
+              "name": "Politics"
+            }
+          ],
+          "tags": [
+            {
+              "id": 1,
+              "slug": "abuja",
+              "name": "Abuja",
+              "kind": "place"
+            }
+          ],
+          "story_id": 1,
+          "image": null
+        }
+      ],
+      "meta": {
+        "next_cursor": null,
+        "has_more": false,
+        "updates_version": "illustrative-opaque-version"
+      }
+    },
+    "error": {
+      "status": 404,
+      "code": "not_found",
+      "type": "about:blank",
+      "title": "Request cannot be completed",
+      "detail": "Correct the request or restart the traversal.",
+      "instance": "/api/v1/articles",
+      "request_id": "example-request-123"
+    }
+  },
+  {
+    "name": "article",
+    "request": {
+      "method": "GET",
+      "url": "/api/v1/articles/1"
+    },
+    "status": 200,
+    "response": {
+      "data": {
+        "id": 1,
+        "title": "Transport investment announced",
+        "summary": "Coverage from Abuja",
+        "url": "https://example.com/report",
+        "published_at": "2026-11-09T12:00:00Z",
+        "publisher": {
+          "id": 1,
+          "slug": "outlet",
+          "name": "Outlet",
+          "website_url": "https://example.com"
+        },
+        "categories": [
+          {
+            "id": 1,
+            "slug": "politics",
+            "name": "Politics"
+          }
+        ],
+        "tags": [
+          {
+            "id": 1,
+            "slug": "abuja",
+            "name": "Abuja",
+            "kind": "place"
+          }
+        ],
+        "story_id": 1,
+        "image": null
+      },
+      "meta": {}
+    },
+    "error": {
+      "status": 404,
+      "code": "not_found",
+      "type": "about:blank",
+      "title": "Request cannot be completed",
+      "detail": "Correct the request or restart the traversal.",
+      "instance": "/api/v1/articles/1",
+      "request_id": "example-request-123"
+    }
+  },
+  {
+    "name": "categories",
+    "request": {
+      "method": "GET",
+      "url": "/api/v1/categories?limit=20"
+    },
+    "status": 200,
+    "response": {
+      "data": [
+        {
+          "id": 1,
+          "slug": "politics",
+          "name": "Politics"
+        }
+      ],
+      "meta": {
+        "next_cursor": null,
+        "has_more": false
+      }
+    },
+    "error": {
+      "status": 400,
+      "code": "invalid_cursor",
+      "type": "about:blank",
+      "title": "Request cannot be completed",
+      "detail": "Correct the request or restart the traversal.",
+      "instance": "/api/v1/categories",
+      "request_id": "example-request-123"
+    }
+  },
+  {
+    "name": "tags",
+    "request": {
+      "method": "GET",
+      "url": "/api/v1/tags?kind=place&q=Abu&limit=20"
+    },
+    "status": 200,
+    "response": {
+      "data": [
+        {
+          "id": 1,
+          "slug": "abuja",
+          "name": "Abuja",
+          "kind": "place"
+        }
+      ],
+      "meta": {
+        "next_cursor": null,
+        "has_more": false
+      }
+    },
+    "error": {
+      "status": 422,
+      "code": "validation_failed",
+      "type": "about:blank",
+      "title": "Request cannot be completed",
+      "detail": "Correct the request or restart the traversal.",
+      "instance": "/api/v1/tags",
+      "request_id": "example-request-123"
+    }
+  },
+  {
+    "name": "tag",
+    "request": {
+      "method": "GET",
+      "url": "/api/v1/tags/abuja"
+    },
+    "status": 200,
+    "response": {
+      "data": {
+        "id": 1,
+        "slug": "abuja",
+        "name": "Abuja",
+        "kind": "place"
+      },
+      "meta": {}
+    },
+    "error": {
+      "status": 404,
+      "code": "not_found",
+      "type": "about:blank",
+      "title": "Request cannot be completed",
+      "detail": "Correct the request or restart the traversal.",
+      "instance": "/api/v1/tags/abuja",
+      "request_id": "example-request-123"
+    }
+  },
+  {
+    "name": "publishers",
+    "request": {
+      "method": "GET",
+      "url": "/api/v1/publishers?limit=20"
+    },
+    "status": 200,
+    "response": {
+      "data": [
+        {
+          "id": 1,
+          "slug": "outlet",
+          "name": "Outlet",
+          "website_url": "https://example.com"
+        }
+      ],
+      "meta": {
+        "next_cursor": null,
+        "has_more": false
+      }
+    },
+    "error": {
+      "status": 400,
+      "code": "invalid_cursor",
+      "type": "about:blank",
+      "title": "Request cannot be completed",
+      "detail": "Correct the request or restart the traversal.",
+      "instance": "/api/v1/publishers",
+      "request_id": "example-request-123"
+    }
+  },
+  {
+    "name": "publisher",
+    "request": {
+      "method": "GET",
+      "url": "/api/v1/publishers/outlet"
+    },
+    "status": 200,
+    "response": {
+      "data": {
+        "id": 1,
+        "slug": "outlet",
+        "name": "Outlet",
+        "website_url": "https://example.com"
+      },
+      "meta": {}
+    },
+    "error": {
+      "status": 404,
+      "code": "not_found",
+      "type": "about:blank",
+      "title": "Request cannot be completed",
+      "detail": "Correct the request or restart the traversal.",
+      "instance": "/api/v1/publishers/outlet",
+      "request_id": "example-request-123"
+    }
+  },
+  {
+    "name": "stories",
+    "request": {
+      "method": "GET",
+      "url": "/api/v1/stories?category=politics&limit=20"
+    },
+    "status": 200,
+    "response": {
+      "data": [
+        {
+          "id": 1,
+          "lead_article": {
+            "id": 1,
+            "title": "Transport investment announced",
+            "summary": "Coverage from Abuja",
+            "url": "https://example.com/report",
+            "published_at": "2026-11-09T12:00:00Z",
+            "publisher": {
+              "id": 1,
+              "slug": "outlet",
+              "name": "Outlet",
+              "website_url": "https://example.com"
+            },
+            "categories": [
+              {
+                "id": 1,
+                "slug": "politics",
+                "name": "Politics"
+              }
+            ],
+            "tags": [
+              {
+                "id": 1,
+                "slug": "abuja",
+                "name": "Abuja",
+                "kind": "place"
+              }
+            ],
+            "story_id": 1,
+            "image": null
+          },
+          "publisher_count": 1,
+          "score": 1.0,
+          "last_updated_at": "2026-11-09T12:00:00Z",
+          "other_outlets": []
+        }
+      ],
+      "meta": {
+        "next_cursor": null,
+        "has_more": false
+      }
+    },
+    "error": {
+      "status": 400,
+      "code": "invalid_cursor",
+      "type": "about:blank",
+      "title": "Request cannot be completed",
+      "detail": "Correct the request or restart the traversal.",
+      "instance": "/api/v1/stories",
+      "request_id": "example-request-123"
+    }
+  },
+  {
+    "name": "story",
+    "request": {
+      "method": "GET",
+      "url": "/api/v1/stories/1?limit=20"
+    },
+    "status": 200,
+    "response": {
+      "data": {
+        "id": 1,
+        "lead_article": {
+          "id": 1,
+          "title": "Transport investment announced",
+          "summary": "Coverage from Abuja",
+          "url": "https://example.com/report",
+          "published_at": "2026-11-09T12:00:00Z",
+          "publisher": {
+            "id": 1,
+            "slug": "outlet",
+            "name": "Outlet",
+            "website_url": "https://example.com"
+          },
+          "categories": [
+            {
+              "id": 1,
+              "slug": "politics",
+              "name": "Politics"
+            }
+          ],
+          "tags": [
+            {
+              "id": 1,
+              "slug": "abuja",
+              "name": "Abuja",
+              "kind": "place"
+            }
+          ],
+          "story_id": 1,
+          "image": null
+        },
+        "publisher_count": 1,
+        "score": 1.0,
+        "last_updated_at": "2026-11-09T12:00:00Z",
+        "other_outlets": [],
+        "articles": [
+          {
+            "id": 1,
+            "title": "Transport investment announced",
+            "summary": "Coverage from Abuja",
+            "url": "https://example.com/report",
+            "published_at": "2026-11-09T12:00:00Z",
+            "publisher": {
+              "id": 1,
+              "slug": "outlet",
+              "name": "Outlet",
+              "website_url": "https://example.com"
+            },
+            "categories": [
+              {
+                "id": 1,
+                "slug": "politics",
+                "name": "Politics"
+              }
+            ],
+            "tags": [
+              {
+                "id": 1,
+                "slug": "abuja",
+                "name": "Abuja",
+                "kind": "place"
+              }
+            ],
+            "story_id": 1,
+            "image": null
+          }
+        ]
+      },
+      "meta": {
+        "next_cursor": null,
+        "has_more": false
+      }
+    },
+    "error": {
+      "status": 404,
+      "code": "not_found",
+      "type": "about:blank",
+      "title": "Request cannot be completed",
+      "detail": "Correct the request or restart the traversal.",
+      "instance": "/api/v1/stories/1",
+      "request_id": "example-request-123"
+    }
+  },
+  {
+    "name": "updates_initial",
+    "request": {
+      "method": "GET",
+      "url": "/api/v1/updates?since=initial"
+    },
+    "status": 200,
+    "response": {
+      "data": {
+        "version": "illustrative-opaque-version",
+        "new_count": 0
+      },
+      "meta": {}
+    },
+    "error": {
+      "status": 422,
+      "code": "validation_failed",
+      "type": "about:blank",
+      "title": "Request cannot be completed",
+      "detail": "Correct the request or restart the traversal.",
+      "instance": "/api/v1/updates",
+      "request_id": "example-request-123"
+    }
+  },
+  {
+    "name": "updates",
+    "request": {
+      "method": "GET",
+      "url": "/api/v1/updates?since=illustrative-opaque-version"
+    },
+    "status": 200,
+    "response": {
+      "data": {
+        "version": "illustrative-next-version",
+        "new_count": 2
+      },
+      "meta": {}
+    },
+    "error": {
+      "status": 400,
+      "code": "invalid_update_version",
+      "type": "about:blank",
+      "title": "Request cannot be completed",
+      "detail": "Correct the request or restart the traversal.",
+      "instance": "/api/v1/updates",
+      "request_id": "example-request-123"
+    }
+  }
+]

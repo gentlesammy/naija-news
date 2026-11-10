@@ -1,0 +1,2 @@
+# The quality fixture has a raw byte digest; preserve LF across checkout/archive.
+backend/tests/fixtures/clustering/corpus.json text eol=lf

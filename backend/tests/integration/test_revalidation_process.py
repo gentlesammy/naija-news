@@ -66,7 +66,10 @@ def test_thirty_commits_dispatch_to_independent_workers(
             expected: set[str] = set()
             assert client.llen("celery") == 0
             for index in range(30):
-                entry = _make_entry(f"https://example.com/async-{index}")
+                entry = _make_entry(
+                    f"https://example.com/async-{index}",
+                    title=f"Independent transport investment report number {index}",
+                )
                 expected.add(entry.url_hash)
                 assert save_article(entry, feed).saved
             assert client.get("v:global") == "30"

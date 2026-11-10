@@ -447,7 +447,14 @@ def test_large_cluster_review_is_bounded_and_idempotent(scene: Scene, reason: st
     cluster_id = None
     for index in range(17 if reason == "count" else 4):
         published = NOW + timedelta(hours=index * 24) if reason == "span" else NOW
-        article = save(scene, f"large-{index}", index % 3, published_at=published)
+        # Distinct reports about the same event, not identical content duplicates.
+        article = save(
+            scene,
+            f"large-{index}",
+            index % 3,
+            title=f"{TITLE} update {index}",
+            published_at=published,
+        )
         cluster_id = cluster_id or article.story_cluster_id
         assert article.story_cluster_id == cluster_id
         below_bound = index < 15 if reason == "count" else index < 3

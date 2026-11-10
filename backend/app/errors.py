@@ -38,6 +38,10 @@ class NotFound(AppError):
     status, code, title = 404, "not_found", "Resource not found"
 
 
+class InvalidCursor(AppError):
+    status, code, title = 400, "invalid_cursor", "Invalid cursor"
+
+
 class ValidationFailed(AppError):
     status, code, title = 422, "validation_failed", "Validation failed"
 
