@@ -30,6 +30,7 @@ def list_articles(
     tag: str | None = None,
     publisher: str | None = None,
     since: datetime | None = None,
+    _story_id: int | None = None,
 ) -> dict[str, Any]:
     if type(limit) is not int or not 1 <= limit <= 100:
         raise ValidationFailed("Limit must be from 1 to 100.")
@@ -47,7 +48,7 @@ def list_articles(
         if v is not None
     }
     options: dict[str, Any] = {
-        "endpoint": "v1.articles.list",
+        "endpoint": "v1.articles.list" if _story_id is None else f"v1.stories.{_story_id}.members",
         "sort": "published_desc",
         "filters": filters,
         "secret": current_app.config["SECRET_KEY"],
@@ -85,6 +86,8 @@ def list_articles(
             .add_columns(Article.published_at)
             .where(Article.public_arrival_seq <= watermark)
         )
+        if _story_id is not None:
+            query = query.where(Article.story_cluster_id == _story_id)
         if continuation is not None:
             stamp, article_id = continuation.position
             query = query.where(

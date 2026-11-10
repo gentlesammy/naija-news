@@ -2,6 +2,7 @@
 
 from dataclasses import dataclass
 from datetime import datetime
+from typing import Any
 
 from flask import current_app
 from sqlalchemy import BigInteger, Select, func, literal, select
@@ -208,3 +209,15 @@ def record_assignment_reviews(assignment: StoryAssignment) -> None:
             details={"article_count": int(count), "span_hours": span},
             priority=1,
         )
+
+
+def list_public_stories(**query: Any) -> dict[str, Any]:
+    from app.services.public_stories import list_stories
+
+    return list_stories(**query)
+
+
+def get_public_story_detail(story_id: int, **query: Any) -> dict[str, Any]:
+    from app.services.public_stories import story_detail
+
+    return story_detail(story_id, **query)

@@ -17,6 +17,7 @@ REQUIRED_MODULES = frozenset(
         "test_public_projections.py",
         "test_public_endpoints.py",
         "test_public_arrivals.py",
+        "test_stories_and_updates.py",
         "test_metadata_versions.py",
         "test_revalidation.py",
         "test_revalidation_process.py",
@@ -39,6 +40,11 @@ REQUIRED_CASES = frozenset(
         "test_arrival_migration_backfills_only_eligible_rows_and_round_trips",
         "test_reference_snapshot_survives_renames_and_skips_inactive_rows",
         "test_metadata_savepoints_and_orm_dml",
+        "test_five_outlets_outrank_singleton_with_live_distinct_counts",
+        "test_rank_snapshot_freezes_order_and_scores_while_hiding_members",
+        "test_coverage_pages_locked_lead_fallback_and_story_cursor_binding",
+        "test_polling_is_one_read_only_sql_statement",
+        "test_polling_count_uses_arrivals_and_surviving_visibility",
     }
 )
 

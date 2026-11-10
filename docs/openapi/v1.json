@@ -503,6 +503,127 @@
         ],
         "type": "object"
       },
+      "Story": {
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "integer"
+          },
+          "last_updated_at": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "lead_article": {
+            "$ref": "#/components/schemas/Article"
+          },
+          "other_outlets": {
+            "items": {
+              "$ref": "#/components/schemas/Publisher"
+            },
+            "maxItems": 3,
+            "type": "array"
+          },
+          "publisher_count": {
+            "type": "integer"
+          },
+          "score": {
+            "description": "List scores are frozen with the ranking snapshot; current counts and lead remain live.",
+            "minimum": 0.0,
+            "type": "number"
+          }
+        },
+        "required": [
+          "id",
+          "last_updated_at",
+          "lead_article",
+          "other_outlets",
+          "publisher_count",
+          "score"
+        ],
+        "type": "object"
+      },
+      "StoryCoverage": {
+        "additionalProperties": false,
+        "properties": {
+          "articles": {
+            "items": {
+              "$ref": "#/components/schemas/Article"
+            },
+            "maxItems": 100,
+            "type": "array"
+          },
+          "id": {
+            "type": "integer"
+          },
+          "last_updated_at": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "lead_article": {
+            "$ref": "#/components/schemas/Article"
+          },
+          "other_outlets": {
+            "items": {
+              "$ref": "#/components/schemas/Publisher"
+            },
+            "maxItems": 3,
+            "type": "array"
+          },
+          "publisher_count": {
+            "type": "integer"
+          },
+          "score": {
+            "description": "List scores are frozen with the ranking snapshot; current counts and lead remain live.",
+            "minimum": 0.0,
+            "type": "number"
+          }
+        },
+        "required": [
+          "articles",
+          "id",
+          "last_updated_at",
+          "lead_article",
+          "other_outlets",
+          "publisher_count",
+          "score"
+        ],
+        "type": "object"
+      },
+      "StoryDetail": {
+        "additionalProperties": false,
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/StoryCoverage"
+          },
+          "meta": {
+            "$ref": "#/components/schemas/PageMeta"
+          }
+        },
+        "required": [
+          "data",
+          "meta"
+        ],
+        "type": "object"
+      },
+      "StoryList": {
+        "additionalProperties": false,
+        "properties": {
+          "data": {
+            "items": {
+              "$ref": "#/components/schemas/Story"
+            },
+            "type": "array"
+          },
+          "meta": {
+            "$ref": "#/components/schemas/PageMeta"
+          }
+        },
+        "required": [
+          "data",
+          "meta"
+        ],
+        "type": "object"
+      },
       "Tag": {
         "additionalProperties": false,
         "properties": {
@@ -568,6 +689,41 @@
         "required": [
           "data",
           "meta"
+        ],
+        "type": "object"
+      },
+      "Updates": {
+        "additionalProperties": false,
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/UpdatesData"
+          },
+          "meta": {
+            "$ref": "#/components/schemas/EmptyMeta"
+          }
+        },
+        "required": [
+          "data",
+          "meta"
+        ],
+        "type": "object"
+      },
+      "UpdatesData": {
+        "additionalProperties": false,
+        "properties": {
+          "new_count": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "version": {
+            "maxLength": 4096,
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "required": [
+          "new_count",
+          "version"
         ],
         "type": "object"
       }
@@ -1135,6 +1291,231 @@
         }
       ]
     },
+    "/api/v1/stories": {
+      "get": {
+        "parameters": [
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 20,
+              "maximum": 100,
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "cursor",
+            "required": false,
+            "schema": {
+              "maxLength": 4096,
+              "type": "string"
+            }
+          },
+          {
+            "description": "Matches an eligible member; combined with tag on that same member.",
+            "in": "query",
+            "name": "category",
+            "required": false,
+            "schema": {
+              "maxLength": 100,
+              "minLength": 1,
+              "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*\\Z",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Active tag on an eligible member; combined with category on that same member.",
+            "in": "query",
+            "name": "tag",
+            "required": false,
+            "schema": {
+              "maxLength": 100,
+              "minLength": 1,
+              "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*\\Z",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StoryList"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "400": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Invalid or expired cursor"
+          },
+          "404": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Resource or filter not found"
+          },
+          "422": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Invalid request arguments"
+          },
+          "503": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Snapshot unavailable",
+            "headers": {
+              "Retry-After": {
+                "description": "Retry delay in seconds",
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/DEFAULT_PROBLEM"
+          }
+        },
+        "tags": [
+          "stories"
+        ]
+      }
+    },
+    "/api/v1/stories/{id}": {
+      "get": {
+        "parameters": [
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 20,
+              "maximum": 100,
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "cursor",
+            "required": false,
+            "schema": {
+              "maxLength": 4096,
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StoryDetail"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "400": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Invalid or expired cursor"
+          },
+          "404": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Resource or filter not found"
+          },
+          "422": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Invalid request arguments"
+          },
+          "503": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Snapshot unavailable",
+            "headers": {
+              "Retry-After": {
+                "description": "Retry delay in seconds",
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/DEFAULT_PROBLEM"
+          }
+        },
+        "tags": [
+          "stories"
+        ]
+      },
+      "parameters": [
+        {
+          "in": "path",
+          "name": "id",
+          "required": true,
+          "schema": {
+            "minLength": 1,
+            "type": "string"
+          }
+        }
+      ]
+    },
     "/api/v1/tags": {
       "get": {
         "parameters": [
@@ -1343,6 +1724,82 @@
           }
         }
       ]
+    },
+    "/api/v1/updates": {
+      "get": {
+        "parameters": [
+          {
+            "description": "Use an article page updates_version or initial to obtain a current zero-count baseline.",
+            "in": "query",
+            "name": "since",
+            "required": true,
+            "schema": {
+              "maxLength": 4096,
+              "minLength": 1,
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Updates"
+                }
+              }
+            },
+            "description": "OK",
+            "headers": {
+              "Cache-Control": {
+                "description": "Polling is never cached",
+                "schema": {
+                  "enum": [
+                    "no-store"
+                  ],
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "400": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Invalid, expired, or reset version; restart with since=initial"
+          },
+          "422": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Missing or invalid query arguments"
+          },
+          "503": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Public read state unavailable"
+          },
+          "default": {
+            "$ref": "#/components/responses/DEFAULT_PROBLEM"
+          }
+        },
+        "tags": [
+          "updates"
+        ]
+      }
     }
   },
   "tags": [
@@ -1365,6 +1822,14 @@
     {
       "description": "Public publishers.",
       "name": "publishers"
+    },
+    {
+      "description": "Public stories.",
+      "name": "stories"
+    },
+    {
+      "description": "New public headline counts.",
+      "name": "updates"
     }
   ]
 }

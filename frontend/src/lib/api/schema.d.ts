@@ -478,6 +478,168 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/stories": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: {
+                    limit?: number;
+                    cursor?: string;
+                    /** @description Matches an eligible member; combined with tag on that same member. */
+                    category?: string;
+                    /** @description Active tag on an eligible member; combined with category on that same member. */
+                    tag?: string;
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["StoryList"];
+                    };
+                };
+                /** @description Invalid or expired cursor */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["Problem"];
+                    };
+                };
+                /** @description Resource or filter not found */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["Problem"];
+                    };
+                };
+                /** @description Invalid request arguments */
+                422: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["Problem"];
+                    };
+                };
+                /** @description Snapshot unavailable */
+                503: {
+                    headers: {
+                        /** @description Retry delay in seconds */
+                        "Retry-After"?: number;
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["Problem"];
+                    };
+                };
+                default: components["responses"]["DEFAULT_PROBLEM"];
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/stories/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: {
+                    limit?: number;
+                    cursor?: string;
+                };
+                header?: never;
+                path: {
+                    id: number;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["StoryDetail"];
+                    };
+                };
+                /** @description Invalid or expired cursor */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["Problem"];
+                    };
+                };
+                /** @description Resource or filter not found */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["Problem"];
+                    };
+                };
+                /** @description Invalid request arguments */
+                422: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["Problem"];
+                    };
+                };
+                /** @description Snapshot unavailable */
+                503: {
+                    headers: {
+                        /** @description Retry delay in seconds */
+                        "Retry-After"?: number;
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["Problem"];
+                    };
+                };
+                default: components["responses"]["DEFAULT_PROBLEM"];
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/tags": {
         parameters: {
             query?: never;
@@ -618,6 +780,74 @@ export interface paths {
                     headers: {
                         /** @description Retry delay in seconds */
                         "Retry-After"?: number;
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["Problem"];
+                    };
+                };
+                default: components["responses"]["DEFAULT_PROBLEM"];
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/updates": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query: {
+                    /** @description Use an article page updates_version or initial to obtain a current zero-count baseline. */
+                    since: string;
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        /** @description Polling is never cached */
+                        "Cache-Control"?: "no-store";
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Updates"];
+                    };
+                };
+                /** @description Invalid, expired, or reset version; restart with since=initial */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["Problem"];
+                    };
+                };
+                /** @description Missing or invalid query arguments */
+                422: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["Problem"];
+                    };
+                };
+                /** @description Public read state unavailable */
+                503: {
+                    headers: {
                         [name: string]: unknown;
                     };
                     content: {
@@ -792,6 +1022,35 @@ export interface components {
             /** @description URI identifying the problem type */
             type?: string;
         };
+        Story: {
+            id: number;
+            /** Format: date-time */
+            last_updated_at: string;
+            lead_article: components["schemas"]["Article"];
+            other_outlets: components["schemas"]["Publisher"][];
+            publisher_count: number;
+            /** @description List scores are frozen with the ranking snapshot; current counts and lead remain live. */
+            score: number;
+        };
+        StoryCoverage: {
+            articles: components["schemas"]["Article"][];
+            id: number;
+            /** Format: date-time */
+            last_updated_at: string;
+            lead_article: components["schemas"]["Article"];
+            other_outlets: components["schemas"]["Publisher"][];
+            publisher_count: number;
+            /** @description List scores are frozen with the ranking snapshot; current counts and lead remain live. */
+            score: number;
+        };
+        StoryDetail: {
+            data: components["schemas"]["StoryCoverage"];
+            meta: components["schemas"]["PageMeta"];
+        };
+        StoryList: {
+            data: components["schemas"]["Story"][];
+            meta: components["schemas"]["PageMeta"];
+        };
         Tag: {
             id: number;
             /** @enum {string} */
@@ -806,6 +1065,14 @@ export interface components {
         TagList: {
             data: components["schemas"]["Tag"][];
             meta: components["schemas"]["PageMeta"];
+        };
+        Updates: {
+            data: components["schemas"]["UpdatesData"];
+            meta: components["schemas"]["EmptyMeta"];
+        };
+        UpdatesData: {
+            new_count: number;
+            version: string;
         };
     };
     responses: {

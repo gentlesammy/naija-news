@@ -1,4 +1,4 @@
-"""Public updates contracts; read endpoints are implemented in later stages."""
+"""Opaque committed-arrival polling requests and response envelopes."""
 
 from marshmallow import Schema, fields, validate
 
@@ -6,7 +6,16 @@ from app.schemas.public import EmptyMetaSchema, QuerySchema
 
 
 class UpdatesQuerySchema(QuerySchema):
-    since = fields.String(required=True, validate=validate.Length(min=1, max=4096))
+    since = fields.String(
+        required=True,
+        validate=validate.Length(min=1, max=4096),
+        metadata={
+            "description": (
+                "Use an article page updates_version or initial "
+                "to obtain a current zero-count baseline."
+            )
+        },
+    )
 
 
 class UpdatesDataSchema(Schema):

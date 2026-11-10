@@ -1,26 +1,15 @@
 """Stable reference discovery backed by immutable, bounded ID snapshots."""
 
-import hashlib
-import json
 from datetime import UTC, datetime
 from typing import Any, Literal
-from typing import cast as typing_cast
 
 from flask import current_app
-from redis.exceptions import RedisError
-from sqlalchemy import BigInteger, cast, func, select
-from sqlalchemy.dialects.postgresql import ARRAY
+from sqlalchemy import func, select
 
-from app.core.cache import read_versions
 from app.core.pagination import Cursor, cursor_binding, decode_cursor, encode_cursor
 from app.core.snapshots import (
-    MAX_SNAPSHOT_BYTES,
-    MAX_SNAPSHOT_ITEMS,
     Snapshot,
-    SnapshotUnavailable,
-    find_snapshot,
     load_snapshot,
-    store_snapshot,
 )
 from app.errors import InvalidCursor, ValidationFailed
 from app.extensions import db
@@ -28,6 +17,7 @@ from app.models.categories import Category
 from app.models.publishers import Publisher
 from app.models.tags import Tag
 from app.services.public_queries import CategoryView, PublisherView, TagView
+from app.services.public_snapshots import capture_snapshot, snapshot_id_rows
 
 ReferenceKind = Literal["categories", "tags", "publishers"]
 
@@ -98,62 +88,13 @@ def list_reference(
             except ValueError as exc:
                 raise InvalidCursor("Position does not belong to this snapshot.") from exc
         else:
-            try:
-                for _ in range(2):
-                    before = read_versions([resource]).identity
-                    reuse = hashlib.sha256(
-                        json.dumps([binding, before, int(now.timestamp()) // 5]).encode()
-                    ).hexdigest()
-                    snapshot = find_snapshot(reuse, binding)
-                    if snapshot is not None:
-                        if read_versions([resource]).identity == before:
-                            break
-                        snapshot = None
-                        continue
-                    positions: list[tuple[str | int, ...]] = []
-                    encoded_size = 256  # Reserve the fixed snapshot envelope.
-                    result = db.session.execute(
-                        positions_query.limit(MAX_SNAPSHOT_ITEMS + 1).execution_options(
-                            yield_per=500
-                        )
-                    )
-                    try:
-                        for row in result:
-                            position = typing_cast(tuple[str | int, ...], tuple(row))
-                            encoded_size += (
-                                len(json.dumps(position, separators=(",", ":")).encode()) + 1
-                            )
-                            if (
-                                len(positions) >= MAX_SNAPSHOT_ITEMS
-                                or encoded_size > MAX_SNAPSHOT_BYTES
-                            ):
-                                raise SnapshotUnavailable(
-                                    "Reference snapshot exceeds its capacity."
-                                )
-                            positions.append(position)
-                    finally:
-                        result.close()
-                    if read_versions([resource]).identity != before:
-                        continue
-                    snapshot = store_snapshot(reuse, binding, positions, now=now)
-                    break
-            except RedisError as exc:
-                raise SnapshotUnavailable(
-                    "Reference discovery requires the snapshot store."
-                ) from exc
-            if snapshot is None:
-                raise SnapshotUnavailable("Metadata changed during capture; retry shortly.")
+            snapshot = capture_snapshot(binding, [resource], positions_query, now=now)
         remaining = snapshot.positions[start:]
         if not remaining:
             return {"data": (), "meta": {"next_cursor": None, "has_more": False}}
         # One bound array and WITH ORDINALITY let SQL skip inactive/deleted rows
         # and fill the page, without per-ID queries or materializing every object.
-        ordered = (
-            func.unnest(cast([p[-1] for p in remaining], ARRAY(BigInteger)))
-            .table_valued("id", with_ordinality="ordinal")
-            .render_derived()
-            .alias("snapshot_ids")
-        )
+        ordered = snapshot_id_rows(snapshot, start)
         query = (
             positions_query.order_by(None)
             .with_only_columns(

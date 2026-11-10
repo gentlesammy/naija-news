@@ -26,13 +26,13 @@ for _,field in ipairs(redis.call('HKEYS',KEYS[1])) do
   if string.sub(field,1,2)=='m:' then
     local id=string.sub(field,3)
     local meta=cjson.decode(redis.call('HGET',KEYS[1],field))
-    local data=redis.call('HGET',KEYS[1],'d:'..id)
-    if meta.expires<=now or not data then
+    local size=redis.call('HSTRLEN',KEYS[1],'d:'..id)
+    if meta.expires<=now or size==0 then
       redis.call('HDEL',KEYS[1],field,'d:'..id)
       if redis.call('HGET',KEYS[1],'i:'..meta.reuse)==id then
         redis.call('HDEL',KEYS[1],'i:'..meta.reuse)
       end
-    else count=count+1; bytes=bytes+#data end
+    else count=count+1; bytes=bytes+size end
   end
 end
 if ARGV[1]=='get' then

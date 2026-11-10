@@ -73,6 +73,8 @@ def test_independent_writers_cannot_publish_out_of_commit_order(
     db.session.commit()
     db.session.remove()
     reserved, first_allocated, second_locked, release = (Event() for _ in range(4))
+    client = integration_app.test_client()
+    baseline = client.get("/api/v1/updates?since=initial").json["data"]["version"]
 
     def second_writer():
         with integration_app.app_context():
@@ -115,12 +117,16 @@ def test_independent_writers_cannot_publish_out_of_commit_order(
             assert read_state().watermark == 0
             response = integration_app.test_client().get("/api/v1/articles")
             assert response.status_code == 200 and response.json["data"] == []
+            poll = client.get("/api/v1/updates", query_string={"since": baseline})
+            assert poll.status_code == 200 and poll.json["data"]["new_count"] == 0
         finally:
             release.set()
         first, second = earlier.result(timeout=120), later.result(timeout=120)
     assert first[0] > second[0]  # ID order is deliberately reversed.
     assert (first[1], second[1]) == (1, 2) and first[2] != second[2]
     assert read_state().watermark == 2
+    poll = client.get("/api/v1/updates", query_string={"since": baseline})
+    assert poll.status_code == 200 and poll.json["data"]["new_count"] == 2
 
 
 def test_arrival_migration_backfills_only_eligible_rows_and_round_trips(

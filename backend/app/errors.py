@@ -42,6 +42,10 @@ class InvalidCursor(AppError):
     status, code, title = 400, "invalid_cursor", "Invalid cursor"
 
 
+class InvalidUpdateVersion(AppError):
+    status, code, title = 400, "invalid_update_version", "Invalid update version"
+
+
 class ValidationFailed(AppError):
     status, code, title = 422, "validation_failed", "Validation failed"
 

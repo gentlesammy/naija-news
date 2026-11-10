@@ -1,10 +1,10 @@
 # NaijaNews
 
-Stages 4.3-4.4 implement article and discovery endpoints with commit-ordered paging and bounded metadata snapshots. Local verification: **599 tests pass (216 integration, no skips)**. See [current evidence](docs/phase-4-stages-4.3-4.4.md). Apply migration **c430001** before using the updated models.
+Stages 4.5-4.6 add ranked story browsing, paginated coverage, and accurate committed-arrival polling to the article/discovery API. See [current evidence](docs/phase-4-stages-4.5-4.6.md) and [ADR 0006](docs/adr/0006-story-ranking-and-update-polling.md). Apply migration **c430001** before using the updated models; this batch adds no migration. Local verification: **642 tests pass (232 integration, no skips)**; strict mypy passes on 90 files and all six import contracts pass.
 
 A Nigerian news aggregator: headlines from approved publishers, grouped by category and story, always linking back to the source. Design: [architecture.md](architecture.md). Conventions: [AGENTS.md](AGENTS.md).
 
-**Status:** Phases 0–2 are complete. Phase 3 implementation through Stages 3.0–3.10 is ready for review: classified seven-stage ingestion, additive duplicate updates, atomic story maintenance, cache/refresh hooks, mandatory integration CI, and real cross-process delivery verification. See [the Phase 3 handoff](docs/phase-3-handoff.md). Hosted CI and owner phase sign-off remain pending because this checkout has no Git remote. Stage 4.1 public schema/cursor foundations are implemented at the owner's request; Stage 4.0 local prerequisite fixes and read contracts are implemented; local verification passes with Stage 4.2 (560 backend tests, including 194 integration). Hosted CI is deferred by the owner. See [Stage 4.0 evidence](docs/phase-4-stage-4.0.md). See [Stage 4.1 evidence](docs/phase-4-stage-4.1.md) and [ADR 0003](docs/adr/0003-public-contract-foundations.md). Refresh delivery stays disabled until the Phase 7 receiver exists. D18 seed drafts remain inactive. The public frontend is still a health shell.
+**Status:** Phases 0–2 are complete. Phase 3 implementation through Stages 3.0–3.10 is ready for review: classified seven-stage ingestion, additive duplicate updates, atomic story maintenance, cache/refresh hooks, mandatory integration CI, and real cross-process delivery verification. See [the Phase 3 handoff](docs/phase-3-handoff.md). Hosted CI and owner phase sign-off remain pending because this checkout has no Git remote. Stage 4.1 public schema/cursor foundations are implemented at the owner's request; Stages 4.0-4.6 are implemented locally, including ranked story coverage and accurate polling. Earlier Stage 4.2 verification passed 560 backend tests (194 integration); the current batch evidence is linked above. Hosted CI is deferred by the owner. See [Stage 4.0 evidence](docs/phase-4-stage-4.0.md). See [Stage 4.1 evidence](docs/phase-4-stage-4.1.md) and [ADR 0003](docs/adr/0003-public-contract-foundations.md). Refresh delivery stays disabled until the Phase 7 receiver exists. D18 seed drafts remain inactive. The public frontend is still a health shell.
 
 Historical Stage 4.1 verification: **539 backend tests pass, including 173 integration tests**, in a byte-verified temporary source/fixture copy. Strict mypy passes on 72 files and all six import contracts pass. [Current evidence](docs/phase-4-stage-4.1.md) records the initial workspace worker timeout, fixture portability issue, and remaining hosted acceptance. The [Phase 3 handoff](docs/phase-3-handoff.md) preserves the earlier checkpoint.
 
@@ -24,12 +24,24 @@ docker compose up --build
 | http://localhost:5000/api/v1/categories | Category discovery |
 | http://localhost:5000/api/v1/tags | Active tag discovery |
 | http://localhost:5000/api/v1/publishers | Active publisher discovery |
+| http://localhost:5000/api/v1/stories | Ranked stories with current public coverage |
+| http://localhost:5000/api/v1/updates?since=initial | Start a global new-headline polling baseline |
 | http://localhost:3000 | Frontend health placeholder |
 | http://localhost:5000/api/v1/health/ready | Readiness (PostgreSQL + Redis) |
 | http://localhost:5000/docs | Swagger UI |
 | http://localhost:5000/api/v1/openapi.json | OpenAPI 3 document |
 
 Postgres and Redis are published on `127.0.0.1` only (ports 5432 and 6380). `migrate` runs `flask db upgrade` once, and `api`, `worker`, and `beat` start after it succeeds. Backend services share one dev image; the frontend image installs only packages needed to run Next.js.
+
+Story lists accept category/tag filters and freeze ranking order/scores for a
+60-second traversal while checking current visibility, leads, and outlet counts.
+Story detail accepts limit/cursor to access all coverage through bounded pages.
+Use an article page's meta.updates_version, or data.version from the initial poll,
+as the next updates since value. Counts include currently public first arrivals;
+metadata edits and re-enabling previously public rows add none. Polling tokens
+expire after 24 hours; HTTP 400 invalid_update_version requires an explicit restart
+with since=initial. Polling is never cached. Response caching and HTTP validators
+remain later milestone stages.
 
 ## Disk space
 
