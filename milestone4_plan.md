@@ -1,6 +1,6 @@
 # Milestone 4 — Phase 4 implementation plan
 
-> **Status (2026-11-09):** Stage 4.1 foundations are implemented at the owner's explicit request; see [ADR 0003](docs/adr/0003-public-contract-foundations.md) and [Stage 4.1 evidence](docs/phase-4-stage-4.1.md). Stage 4.0 prerequisite fixes and read contracts are implemented locally; final integration verification requires Docker to be unpaused. The owner deferred hosted CI and D18 activation. See [Stage 4.0 evidence](docs/phase-4-stage-4.0.md). Phase 3 changes through Stage 3.10 are committed in `d99aa11`; this foundation work does not grant phase acceptance.
+> **Status (2026-11-09):** Stage 4.1 foundations are implemented at the owner's explicit request; see [ADR 0003](docs/adr/0003-public-contract-foundations.md) and [Stage 4.1 evidence](docs/phase-4-stage-4.1.md). Stage 4.0 prerequisite fixes and read contracts are implemented locally; final local verification passes with Stage 4.2 (560 tests, 194 integration). The owner deferred hosted CI and D18 activation. See [Stage 4.0 evidence](docs/phase-4-stage-4.0.md). Phase 3 changes through Stage 3.10 are committed in `d99aa11`; this foundation work does not grant phase acceptance.
 > **Scope:** Phase 4 in [architecture.md](architecture.md), especially §§5, 6, 8a, 10, 10a, 13, and 15. Follow [AGENTS.md](AGENTS.md), [README.md](README.md), and [ADR 0002](docs/adr/0002-phase-3-implementation-contracts.md).
 > **Starting point:** [milestone3_plan.md](milestone3_plan.md) and [the Phase 3 handoff](docs/phase-3-handoff.md). The recorded 432-test checkpoint is historical evidence, not a fresh verification for this milestone.
 
@@ -52,7 +52,7 @@ There is no public response cache, database pagination query implementation, pub
 
 ## Stage overview
 
-Stages **4.0 prerequisite fixes/contracts and 4.1 foundations are implemented locally**. Stage 4.0 final integration verification is pending Docker availability; hosted CI is explicitly deferred. Later stages remain planned.
+Stages **4.0 prerequisite fixes/contracts and 4.1 foundations are implemented locally**. Stage 4.2 is also implemented and verified locally; hosted CI is explicitly deferred. Stages 4.3 onward remain planned.
 
 | Stage | Deliverable | Depends on |
 |---|---|---|
@@ -128,6 +128,8 @@ For each implementation stage: write the failing behavior test where appropriate
 - **Done when:** Schema and codec unit tests pass, strict mypy passes, and existing health/error behavior is unchanged. Generated artifacts describe any newly exposed schema changes.
 
 ## Stage 4.2 — Centralize public eligibility and query projections
+
+**Status:** Implemented locally; [Stage 4.2 evidence](docs/phase-4-stage-4.2.md) records the shared policy, bounded views, and verification. Public routes remain later stages.
 
 **Goal:** Ensure every endpoint and nested resource uses the same visibility rules.
 

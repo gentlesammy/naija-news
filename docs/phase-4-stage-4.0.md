@@ -58,3 +58,13 @@ before declaring Stage 4.0 fully verified or phase acceptance complete.
 - Bandit application scan: passed.
 - Public OpenAPI and frontend types: regenerated; no production news routes are advertised.
 - Git whitespace check: passed.
+
+## Verification completed with Stage 4.2
+
+The Docker blocker is resolved. The mandatory final run passed **560 tests,
+including 194 integration tests, with no skips** on 2026-11-10. This verifies the
+Stage 4.0 corrections alongside the new public projections. The existing spawned
+worker startup fixture was stabilized without changing its refresh assertions;
+[Stage 4.2 evidence](phase-4-stage-4.2.md) records the initial timeout and final run.
+Local implementation/verification is complete. Hosted CI and final phase acceptance
+remain deferred; D18 activation stays inactive per the owner's decision.

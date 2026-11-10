@@ -14,6 +14,7 @@ from app.models.categories import Category
 from app.models.publishers import Feed, Publisher
 from app.models.stories import StoryCluster
 from app.services.clustering import ClusterProposal, propose_for_entry
+from app.services.public_eligibility import eligible_article_ids
 from app.services.reviews import raise_item, suggest_cluster
 
 # Stable signed-bigint key, shared by every cluster-membership writer. Not an env setting.
@@ -102,19 +103,7 @@ def choose_cluster(
 
 
 def eligible_member_ids(cluster_id: int) -> Select[int]:
-    return (
-        select(Article.id)
-        .join(Feed, Feed.id == Article.feed_id)
-        .join(Publisher, Publisher.id == Article.publisher_id)
-        .where(
-            Article.story_cluster_id == cluster_id,
-            Article.visibility == "visible",
-            Article.duplicate_of_id.is_(None),
-            Feed.is_active.is_(True),
-            Publisher.is_active.is_(True),
-            Feed.publisher_id == Article.publisher_id,
-        )
-    )
+    return eligible_article_ids().where(Article.story_cluster_id == cluster_id)
 
 
 def decayed_score(publisher_count: int, updated_at: datetime, reference_time: datetime) -> float:

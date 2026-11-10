@@ -30,6 +30,11 @@ row and 404 on detail. Counts, leads, and other outlets use eligible members onl
 Publisher discovery includes every active publisher, even with no current articles;
 categories include all configured categories; tags include active tags.
 
+Stage 4.2 bounds projection inputs to 100 IDs and each article's public category/tag
+collection to 100 associations. A 101st public association produces 503 rather than
+silent truncation. Windowed association queries read at most 101 rows per article.
+These are output/resource guards, not limits on stored editorial assignments.
+
 Lists use `meta: {next_cursor, has_more}`. Article lists additionally require
 `meta.updates_version`, captured with their traversal boundary, including empty
 pages. Ordinary details and `/updates` use `{}` metadata. Story detail's metadata

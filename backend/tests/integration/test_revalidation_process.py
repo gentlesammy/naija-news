@@ -79,7 +79,12 @@ def test_thirty_commits_dispatch_to_independent_workers(
             for process in workers:
                 process.start()
                 started.append(process)
-            assert all(event.wait(30) for event in readiness), "Test workers did not become ready"
+            # Bind-mounted Windows sources can take more than 30 seconds to import
+            # in spawned processes. Bound startup separately from task delivery.
+            ready_deadline = monotonic() + 90
+            assert all(event.wait(max(0.0, ready_deadline - monotonic())) for event in readiness), (
+                f"Test workers did not become ready: {[(p.pid, p.exitcode) for p in workers]}"
+            )
             deadline = monotonic() + 90
             done = None
             while monotonic() < deadline:
