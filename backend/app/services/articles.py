@@ -11,6 +11,7 @@ import logging
 from collections.abc import Callable
 from dataclasses import dataclass
 from datetime import UTC, datetime, timedelta
+from typing import Any
 
 from psycopg.errors import UniqueViolation
 from sqlalchemy.dialects.postgresql import insert
@@ -32,6 +33,7 @@ from app.models.categories import UnmappedLabelObservation
 from app.models.media import Image
 from app.models.publishers import Feed, Publisher
 from app.services import stories
+from app.services.arrivals import register_public_arrivals
 from app.services.cache_scopes import cluster_scopes as _article_scopes
 from app.services.reviews import raise_item
 
@@ -253,6 +255,7 @@ def save_article(
                 )
             _record_observations(entry, selected, feed_id=feed_id, observed_at=now)
             db.session.flush()
+            register_public_arrivals([article.id])
             stories.recompute_cluster(assignment.cluster.id, reference_time=score_time)
             stories.record_assignment_reviews(assignment)
             register_refresh(_article_scopes(assignment.cluster.id))
@@ -453,3 +456,15 @@ def _record_observations(
             )
             .on_conflict_do_nothing(constraint="uq_unmapped_label_article_day")
         )
+
+
+def list_public_articles(**query: Any) -> dict[str, Any]:
+    from app.services.public_articles import list_articles
+
+    return list_articles(**query)
+
+
+def get_public_article_detail(article_id: int) -> dict[str, Any]:
+    from app.services.public_articles import article_detail
+
+    return article_detail(article_id)

@@ -7,6 +7,7 @@ from typing import TYPE_CHECKING, Any
 
 from sqlalchemy import (
     BigInteger,
+    CheckConstraint,
     DateTime,
     ForeignKey,
     Identity,
@@ -34,6 +35,7 @@ class Article(TimestampMixin, db.Model):  # type: ignore[name-defined]
 
     __tablename__ = "articles"
     __table_args__ = (
+        CheckConstraint("public_arrival_seq > 0", name="positive_arrival"),
         UniqueConstraint("feed_id", "guid", name="uq_articles_feed_id_guid"),
         Index("ix_articles_published_at_id", "published_at", "id"),
         Index(
@@ -51,6 +53,10 @@ class Article(TimestampMixin, db.Model):  # type: ignore[name-defined]
     feed_id: Mapped[int] = mapped_column(
         BigInteger, ForeignKey("feeds.id", ondelete="CASCADE"), nullable=False, index=True
     )
+    public_arrival_seq: Mapped[int | None] = mapped_column(
+        BigInteger, nullable=True, unique=True, index=True
+    )
+
     guid: Mapped[str | None] = mapped_column(String(500), nullable=True)
     url: Mapped[str] = mapped_column(String(2000), nullable=False)
     canonical_url: Mapped[str] = mapped_column(String(2000), nullable=False)

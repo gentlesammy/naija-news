@@ -77,5 +77,8 @@ def create_app(config_name: str | None = None, overrides: Mapping[str, Any] | No
     app.extensions["revalidation_schedule"] = schedule_revalidation
     init_cache(app, queue_revalidation)
     init_dictionary_invalidation()
+    from app.services.metadata import init_metadata_invalidation
+
+    init_metadata_invalidation()
 
     return app

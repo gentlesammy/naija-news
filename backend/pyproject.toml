@@ -149,10 +149,10 @@ module = "app.core.beat"
 disallow_subclassing_any = false
 warn_return_any = false
 
-# api/v1/health.py: flask_smorest decorators (@blp.route, @blp.response,
+# Public API modules: flask_smorest decorators (@blp.route, @blp.response,
 # @blp.alt_response) are untyped and make decorated functions untyped.
 [[tool.mypy.overrides]]
-module = "app.api.v1.health"
+module = ["app.api.v1.health", "app.api.v1.articles", "app.api.v1.categories", "app.api.v1.tags", "app.api.v1.publishers"]
 disallow_untyped_decorators = false
 
 # tasks/health.py: celery @shared_task decorator is untyped.
@@ -173,6 +173,8 @@ root_packages = ["app"]
 name = "api must not import models, ingestion, or tasks"
 type = "forbidden"
 source_modules = ["app.api"]
+# API may reach models through services; forbid direct imports as specified in AGENTS.md.
+allow_indirect_imports = true
 forbidden_modules = ["app.models", "app.ingestion", "app.tasks"]
 
 # Contract 2: services/ must not import api/ or tasks/.

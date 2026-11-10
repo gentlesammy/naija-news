@@ -36,7 +36,7 @@ All paths below are prefixed with `/api/v1`. Every new operation is read-only.
 
 | Existing file or feature | Current behavior | Phase 4 work |
 |---|---|---|
-| `backend/app/api/v1/health.py`, `api/v1/__init__.py` | Flask-Smorest blueprint pattern; health-only registration | Register public domain blueprints using the same pattern |
+| `backend/app/api/v1/health.py`, `api/v1/__init__.py` | Flask-Smorest health, article, and discovery blueprints | Register public domain blueprints using the same pattern |
 | `schemas/common.py`, `schemas/health.py`, `errors.py` | Problem schema, health envelopes, central handlers | Add public resource/query/envelope schemas and a precise cursor error contract |
 | `services/articles.py`, `stories.py` | Ingestion writes and public cluster maintenance | Add read operations without changing transaction ownership |
 | `services/categories.py`, `tags.py`, `publishers.py` | Classification, dictionary, source operations | Add public discovery/detail queries |
@@ -48,11 +48,11 @@ All paths below are prefixed with `/api/v1`. Every new operation is read-only.
 | `docs/openapi/v1.json`, frontend generated types | Health contract only | Regenerate incrementally with every new route/schema |
 | CI, disposable runners, `tests/phase3_gates.py` | Real PostgreSQL/Redis acceptance and artifact upload | Retain Phase 3 gates and add mandatory public-read coverage |
 
-There is no public response cache, database pagination query implementation, public update-count protocol, or installed Flask-Limiter dependency yet. Stage 4.1 supplies cursor values and schemas only. A cache version is an invalidation marker; its numeric difference is not an article count.
+Article pagination, durable arrival allocation, and reference snapshots are implemented. Response caching, update polling consumption, and Flask-Limiter remain later stages. A cache version is an invalidation marker; its numeric difference is not an article count.
 
 ## Stage overview
 
-Stages **4.0 prerequisite fixes/contracts and 4.1 foundations are implemented locally**. Stage 4.2 is also implemented and verified locally; hosted CI is explicitly deferred. Stages 4.3 onward remain planned.
+Stages **4.0 prerequisite fixes/contracts and 4.1 foundations are implemented locally**. Stage 4.2 is also implemented and verified locally; hosted CI is explicitly deferred. Stages 4.3-4.4 are now implemented and verified locally (599 tests, 216 integration). Stages 4.5 onward remain planned.
 
 | Stage | Deliverable | Depends on |
 |---|---|---|
@@ -151,6 +151,8 @@ For each implementation stage: write the failing behavior test where appropriate
 
 ## Stage 4.3 — Implement article list and detail
 
+**Status:** Implemented and verified locally. See [batch evidence](docs/phase-4-stages-4.3-4.4.md) and [ADR 0005](docs/adr/0005-phase-4-public-endpoints.md).
+
 **Goal:** Deliver the first complete public vertical slice with stable chronological pagination.
 
 **Primary files:** `services/articles.py`, `schemas/articles.py`, `api/v1/articles.py`, blueprint registration, and article API/integration tests.
@@ -170,6 +172,8 @@ For each implementation stage: write the failing behavior test where appropriate
 - **Done when:** Article routes pass HTTP/schema tests and real-service pagination tests, and generated contracts are committed with the implementation.
 
 ## Stage 4.4 — Implement category, tag, and publisher discovery
+
+**Status:** Implemented and verified locally. See [batch evidence](docs/phase-4-stages-4.3-4.4.md) and [ADR 0005](docs/adr/0005-phase-4-public-endpoints.md).
 
 **Goal:** Supply safe metadata for navigation and filters.
 

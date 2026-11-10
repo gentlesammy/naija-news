@@ -5,6 +5,7 @@ from collections.abc import Sequence
 from dataclasses import dataclass
 from threading import Lock
 from time import monotonic
+from typing import Any
 
 from flask import current_app, has_app_context
 from redis.exceptions import RedisError
@@ -170,3 +171,15 @@ def match_tags(
     title: str, summary: str | None = None, *, existing_tags: Sequence[TagAssignment] = ()
 ) -> tuple[TagAssignment, ...]:
     return match_aliases(title, summary, get_dictionary(), existing_tags=existing_tags)
+
+
+def list_public_tags(**query: Any) -> dict[str, Any]:
+    from app.services.public_reference import list_reference
+
+    return list_reference("tags", **query)
+
+
+def get_public_tag_detail(slug: str) -> dict[str, Any]:
+    from app.services.public_queries import get_public_tag
+
+    return {"data": get_public_tag(slug), "meta": {}}

@@ -67,7 +67,7 @@ def normalise_scopes(scopes: Iterable[str]) -> tuple[str, ...]:
     for scope in result:
         if not isinstance(scope, str) or len(scope) > 200 or any(ord(c) < 32 for c in scope):
             raise ValueError("Invalid cache scope")
-        if scope in {"global", DICTIONARY_SCOPE}:
+        if scope in {"global", DICTIONARY_SCOPE, "categories", "tags", "publishers"}:
             continue
         kind, sep, value = scope.partition(":")
         if not sep or not value or kind not in {"category", "tag", "publisher", "story"}:
@@ -83,7 +83,7 @@ def frontend_tags(scopes: Iterable[str]) -> tuple[str, ...]:
             {
                 "articles" if s == "global" else s
                 for s in normalise_scopes(scopes)
-                if s != DICTIONARY_SCOPE
+                if s not in {DICTIONARY_SCOPE, "categories", "tags", "publishers"}
             }
         )
     )

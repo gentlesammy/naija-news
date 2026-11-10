@@ -2,11 +2,11 @@
 
 from flask_smorest import Api
 
-from app.api.v1 import health
+from app.api.v1 import articles, categories, health, publishers, tags
 
 API_V1_PREFIX = "/api/v1"
 
-BLUEPRINTS = (health.blp,)
+BLUEPRINTS = (health.blp, articles.blp, categories.blp, tags.blp, publishers.blp)
 
 
 def register_blueprints(api: Api) -> None:

@@ -2,6 +2,7 @@
 
 from collections.abc import Sequence
 from dataclasses import dataclass
+from typing import Any
 
 from sqlalchemy import and_, or_
 
@@ -177,3 +178,9 @@ def resolve_categories(
             ),
             existing_categories=existing_categories,
         )
+
+
+def list_public_categories(**query: Any) -> dict[str, Any]:
+    from app.services.public_reference import list_reference
+
+    return list_reference("categories", **query)

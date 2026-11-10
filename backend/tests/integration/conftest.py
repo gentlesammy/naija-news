@@ -46,6 +46,7 @@ def _truncate_tables() -> None:
     truncate_sql = f"TRUNCATE TABLE {', '.join(_TABLES_TO_TRUNCATE)} RESTART IDENTITY CASCADE;"
     try:
         db.session.execute(text(truncate_sql))
+        db.session.execute(text("UPDATE public_read_state SET last_arrival_seq = 0 WHERE id = 1"))
         db.session.commit()
     except Exception:
         db.session.rollback()

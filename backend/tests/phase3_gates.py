@@ -15,6 +15,9 @@ REQUIRED_MODULES = frozenset(
         "test_clustering_quality.py",
         "test_content_dedup_race.py",
         "test_public_projections.py",
+        "test_public_endpoints.py",
+        "test_public_arrivals.py",
+        "test_metadata_versions.py",
         "test_revalidation.py",
         "test_revalidation_process.py",
         "test_stage38_pipeline.py",
@@ -31,6 +34,11 @@ REQUIRED_CASES = frozenset(
         "test_thirty_commits_dispatch_to_independent_workers",
         "test_concurrent_feeds_recheck_content_after_assignment_lock",
         "test_read_queries_are_constant_and_do_not_autoflush",
+        "test_500_article_traversal_excludes_concurrent_and_backdated_arrivals",
+        "test_independent_writers_cannot_publish_out_of_commit_order",
+        "test_arrival_migration_backfills_only_eligible_rows_and_round_trips",
+        "test_reference_snapshot_survives_renames_and_skips_inactive_rows",
+        "test_metadata_savepoints_and_orm_dml",
     }
 )
 

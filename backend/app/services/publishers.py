@@ -8,6 +8,7 @@ from __future__ import annotations
 import logging
 from dataclasses import dataclass
 from datetime import UTC, datetime, timedelta
+from typing import Any
 
 from app.core.cache import invalidate_after_commit
 from app.errors import Conflict
@@ -235,3 +236,15 @@ def get_feed_status_summary(*, reference_time: datetime | None = None) -> FeedSt
         success_rate_24h=success_rate,
         failing_feeds=failing_list,
     )
+
+
+def list_public_publishers(**query: Any) -> dict[str, Any]:
+    from app.services.public_reference import list_reference
+
+    return list_reference("publishers", **query)
+
+
+def get_public_publisher_detail(slug: str) -> dict[str, Any]:
+    from app.services.public_queries import get_public_publisher
+
+    return {"data": get_public_publisher(slug), "meta": {}}

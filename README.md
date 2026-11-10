@@ -1,6 +1,6 @@
 # NaijaNews
 
-Stage 4.2 implements shared public eligibility and bounded scalar projections. All 560 backend tests pass (194 integration, no skips); [current evidence](docs/phase-4-stage-4.2.md) records verification. Public news routes remain planned.
+Stages 4.3-4.4 implement article and discovery endpoints with commit-ordered paging and bounded metadata snapshots. Local verification: **599 tests pass (216 integration, no skips)**. See [current evidence](docs/phase-4-stages-4.3-4.4.md). Apply migration **c430001** before using the updated models.
 
 A Nigerian news aggregator: headlines from approved publishers, grouped by category and story, always linking back to the source. Design: [architecture.md](architecture.md). Conventions: [AGENTS.md](AGENTS.md).
 
@@ -20,6 +20,10 @@ docker compose up --build
 | URL | What |
 |---|---|
 | http://localhost:5000/api/v1/health | Liveness |
+| http://localhost:5000/api/v1/articles | Public articles with cursor paging |
+| http://localhost:5000/api/v1/categories | Category discovery |
+| http://localhost:5000/api/v1/tags | Active tag discovery |
+| http://localhost:5000/api/v1/publishers | Active publisher discovery |
 | http://localhost:3000 | Frontend health placeholder |
 | http://localhost:5000/api/v1/health/ready | Readiness (PostgreSQL + Redis) |
 | http://localhost:5000/docs | Swagger UI |

@@ -1,4 +1,4 @@
-"""Public publishers contracts; read endpoints are implemented in later stages."""
+"""Public publishers request and response contracts."""
 
 from marshmallow import Schema, fields
 

@@ -102,7 +102,11 @@ def problem_response(
 def _handle_app_error(exc: AppError) -> Response:
     log = logger.error if exc.status >= 500 else logger.info
     log("app_error", extra={"code": exc.code, "status": exc.status})
-    return problem_response(exc.status, exc.code, exc.title, exc.detail, extra=exc.extra)
+    response = problem_response(exc.status, exc.code, exc.title, exc.detail, extra=exc.extra)
+    retry_after = getattr(exc, "retry_after", None)
+    if retry_after is not None:
+        response.headers["Retry-After"] = str(retry_after)
+    return response
 
 
 def _handle_http_exception(exc: HTTPException) -> Response:

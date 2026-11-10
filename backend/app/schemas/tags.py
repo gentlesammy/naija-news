@@ -1,4 +1,4 @@
-"""Public tags contracts; read endpoints are implemented in later stages."""
+"""Public tags request and response contracts."""
 
 from marshmallow import Schema, fields, validate
 

@@ -7,6 +7,7 @@ from app.models.articles import Article, ArticleCategory, ArticleFlag, ArticleTa
 from app.models.base import TimestampMixin
 from app.models.categories import Category, CategoryMapping, UnmappedLabelObservation
 from app.models.media import Image
+from app.models.public_reads import PublicReadState
 from app.models.publishers import Feed, FetchRun, Publisher, RejectedItem
 from app.models.reviews import ReviewItem
 from app.models.stories import ClusterDecision, StoryCluster
@@ -23,6 +24,7 @@ __all__ = [
     "Feed",
     "FetchRun",
     "Image",
+    "PublicReadState",
     "Publisher",
     "RejectedItem",
     "ReviewItem",
