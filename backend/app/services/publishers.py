@@ -239,12 +239,16 @@ def get_feed_status_summary(*, reference_time: datetime | None = None) -> FeedSt
 
 
 def list_public_publishers(**query: Any) -> dict[str, Any]:
+    from app.services.public_cache import read_public
     from app.services.public_reference import list_reference
 
-    return list_reference("publishers", **query)
+    return read_public("v1.publishers.list", lambda: list_reference("publishers", **query), **query)
 
 
 def get_public_publisher_detail(slug: str) -> dict[str, Any]:
+    from app.services.public_cache import read_public
     from app.services.public_queries import get_public_publisher
 
-    return {"data": get_public_publisher(slug), "meta": {}}
+    return read_public(
+        "v1.publishers.detail", lambda: {"data": get_public_publisher(slug), "meta": {}}, slug=slug
+    )

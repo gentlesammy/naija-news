@@ -14,6 +14,7 @@ import logging
 from typing import Any
 
 from flask import Flask, Response, g, json, request
+from limits.errors import StorageError
 from werkzeug.exceptions import HTTPException
 
 logger = logging.getLogger(__name__)
@@ -56,6 +57,18 @@ class Conflict(AppError):
 
 class ServiceUnavailable(AppError):
     status, code, title = 503, "service_unavailable", "Service unavailable"
+
+
+class RateLimited(AppError):
+    status, code, title = 429, "rate_limited", "Too many requests"
+
+    def __init__(self, retry_after: int):
+        super().__init__("Public request quota exceeded; retry after the current window.")
+        self.retry_after = retry_after
+
+
+class LimiterUnavailable(ServiceUnavailable):
+    retry_after = 5
 
 
 # Stable codes for errors raised by Flask/Werkzeug/Flask-Smorest themselves.
@@ -142,8 +155,15 @@ def _handle_unexpected(exc: Exception) -> Response:
     return problem_response(500, "internal_error", "Internal server error")
 
 
+def _handle_limiter_storage_error(exc: StorageError) -> Response:
+    # Only limits storage errors reach this handler. Ordinary response-cache
+    # outages keep their independent fallback policy. Do not log Redis URLs.
+    return _handle_app_error(LimiterUnavailable("Public request limiting is unavailable."))
+
+
 def register_error_handlers(app: Flask) -> None:
     """Register after ``api.init_app`` so ours replace Flask-Smorest's JSON handler."""
     app.register_error_handler(AppError, _handle_app_error)
     app.register_error_handler(HTTPException, _handle_http_exception)
+    app.register_error_handler(StorageError, _handle_limiter_storage_error)
     app.register_error_handler(Exception, _handle_unexpected)

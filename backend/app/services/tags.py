@@ -174,12 +174,16 @@ def match_tags(
 
 
 def list_public_tags(**query: Any) -> dict[str, Any]:
+    from app.services.public_cache import read_public
     from app.services.public_reference import list_reference
 
-    return list_reference("tags", **query)
+    return read_public("v1.tags.list", lambda: list_reference("tags", **query), **query)
 
 
 def get_public_tag_detail(slug: str) -> dict[str, Any]:
+    from app.services.public_cache import read_public
     from app.services.public_queries import get_public_tag
 
-    return {"data": get_public_tag(slug), "meta": {}}
+    return read_public(
+        "v1.tags.detail", lambda: {"data": get_public_tag(slug), "meta": {}}, slug=slug
+    )

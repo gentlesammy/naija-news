@@ -809,7 +809,98 @@
                 }
               }
             },
-            "description": "OK"
+            "description": "OK",
+            "headers": {
+              "Age": {
+                "description": "Original representation age in seconds; cache hits never reset it",
+                "schema": {
+                  "minimum": 0,
+                  "type": "integer"
+                }
+              },
+              "Cache-Control": {
+                "description": "public, max-age=60, must-revalidate; shorter for story/cursor deadlines; no-store on uncertainty",
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "Date": {
+                "description": "HTTP response time; Age retains materialization age",
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "ETag": {
+                "description": "Weak public representation validator",
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "Expires": {
+                "description": "Absolute representation deadline",
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "Vary": {
+                "description": "Includes Origin",
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "304": {
+            "description": "Unchanged public representation; no response body",
+            "headers": {
+              "Age": {
+                "description": "Original representation age in seconds; cache hits never reset it",
+                "schema": {
+                  "minimum": 0,
+                  "type": "integer"
+                }
+              },
+              "Cache-Control": {
+                "description": "public, max-age=60, must-revalidate; shorter for story/cursor deadlines; no-store on uncertainty",
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "Date": {
+                "description": "HTTP response time; Age retains materialization age",
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "ETag": {
+                "description": "Weak public representation validator",
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "Expires": {
+                "description": "Absolute representation deadline",
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "Vary": {
+                "description": "Includes Origin",
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
           },
           "400": {
             "content": {
@@ -841,6 +932,39 @@
             },
             "description": "Invalid request arguments"
           },
+          "429": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Shared public quota exceeded (120 requests/minute per socket IP)",
+            "headers": {
+              "Cache-Control": {
+                "description": "Health, polling, and problem responses are never shared",
+                "schema": {
+                  "enum": [
+                    "no-store"
+                  ],
+                  "type": "string"
+                }
+              },
+              "Retry-After": {
+                "description": "Seconds until quota reset (429), or retry delay (503; limiter outage: 5)",
+                "schema": {
+                  "minimum": 1,
+                  "type": "integer"
+                }
+              },
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
           "503": {
             "content": {
               "application/problem+json": {
@@ -849,12 +973,27 @@
                 }
               }
             },
-            "description": "Snapshot unavailable",
+            "description": "Public read dependency or limiter unavailable; retry shortly",
             "headers": {
-              "Retry-After": {
-                "description": "Retry delay in seconds",
+              "Cache-Control": {
+                "description": "Health, polling, and problem responses are never shared",
                 "schema": {
+                  "enum": [
+                    "no-store"
+                  ],
+                  "type": "string"
+                }
+              },
+              "Retry-After": {
+                "description": "Seconds until quota reset (429), or retry delay (503; limiter outage: 5)",
+                "schema": {
+                  "minimum": 1,
                   "type": "integer"
+                }
+              },
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string"
                 }
               }
             }
@@ -889,7 +1028,98 @@
                 }
               }
             },
-            "description": "OK"
+            "description": "OK",
+            "headers": {
+              "Age": {
+                "description": "Original representation age in seconds; cache hits never reset it",
+                "schema": {
+                  "minimum": 0,
+                  "type": "integer"
+                }
+              },
+              "Cache-Control": {
+                "description": "public, max-age=60, must-revalidate; shorter for story/cursor deadlines; no-store on uncertainty",
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "Date": {
+                "description": "HTTP response time; Age retains materialization age",
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "ETag": {
+                "description": "Weak public representation validator",
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "Expires": {
+                "description": "Absolute representation deadline",
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "Vary": {
+                "description": "Includes Origin",
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "304": {
+            "description": "Unchanged public representation; no response body",
+            "headers": {
+              "Age": {
+                "description": "Original representation age in seconds; cache hits never reset it",
+                "schema": {
+                  "minimum": 0,
+                  "type": "integer"
+                }
+              },
+              "Cache-Control": {
+                "description": "public, max-age=60, must-revalidate; shorter for story/cursor deadlines; no-store on uncertainty",
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "Date": {
+                "description": "HTTP response time; Age retains materialization age",
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "ETag": {
+                "description": "Weak public representation validator",
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "Expires": {
+                "description": "Absolute representation deadline",
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "Vary": {
+                "description": "Includes Origin",
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
           },
           "400": {
             "content": {
@@ -921,6 +1151,39 @@
             },
             "description": "Invalid request arguments"
           },
+          "429": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Shared public quota exceeded (120 requests/minute per socket IP)",
+            "headers": {
+              "Cache-Control": {
+                "description": "Health, polling, and problem responses are never shared",
+                "schema": {
+                  "enum": [
+                    "no-store"
+                  ],
+                  "type": "string"
+                }
+              },
+              "Retry-After": {
+                "description": "Seconds until quota reset (429), or retry delay (503; limiter outage: 5)",
+                "schema": {
+                  "minimum": 1,
+                  "type": "integer"
+                }
+              },
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
           "503": {
             "content": {
               "application/problem+json": {
@@ -929,12 +1192,27 @@
                 }
               }
             },
-            "description": "Snapshot unavailable",
+            "description": "Public read dependency or limiter unavailable; retry shortly",
             "headers": {
-              "Retry-After": {
-                "description": "Retry delay in seconds",
+              "Cache-Control": {
+                "description": "Health, polling, and problem responses are never shared",
                 "schema": {
+                  "enum": [
+                    "no-store"
+                  ],
+                  "type": "string"
+                }
+              },
+              "Retry-After": {
+                "description": "Seconds until quota reset (429), or retry delay (503; limiter outage: 5)",
+                "schema": {
+                  "minimum": 1,
                   "type": "integer"
+                }
+              },
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string"
                 }
               }
             }
@@ -991,7 +1269,98 @@
                 }
               }
             },
-            "description": "OK"
+            "description": "OK",
+            "headers": {
+              "Age": {
+                "description": "Original representation age in seconds; cache hits never reset it",
+                "schema": {
+                  "minimum": 0,
+                  "type": "integer"
+                }
+              },
+              "Cache-Control": {
+                "description": "public, max-age=60, must-revalidate; shorter for story/cursor deadlines; no-store on uncertainty",
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "Date": {
+                "description": "HTTP response time; Age retains materialization age",
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "ETag": {
+                "description": "Weak public representation validator",
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "Expires": {
+                "description": "Absolute representation deadline",
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "Vary": {
+                "description": "Includes Origin",
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "304": {
+            "description": "Unchanged public representation; no response body",
+            "headers": {
+              "Age": {
+                "description": "Original representation age in seconds; cache hits never reset it",
+                "schema": {
+                  "minimum": 0,
+                  "type": "integer"
+                }
+              },
+              "Cache-Control": {
+                "description": "public, max-age=60, must-revalidate; shorter for story/cursor deadlines; no-store on uncertainty",
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "Date": {
+                "description": "HTTP response time; Age retains materialization age",
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "ETag": {
+                "description": "Weak public representation validator",
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "Expires": {
+                "description": "Absolute representation deadline",
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "Vary": {
+                "description": "Includes Origin",
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
           },
           "400": {
             "content": {
@@ -1023,6 +1392,39 @@
             },
             "description": "Invalid request arguments"
           },
+          "429": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Shared public quota exceeded (120 requests/minute per socket IP)",
+            "headers": {
+              "Cache-Control": {
+                "description": "Health, polling, and problem responses are never shared",
+                "schema": {
+                  "enum": [
+                    "no-store"
+                  ],
+                  "type": "string"
+                }
+              },
+              "Retry-After": {
+                "description": "Seconds until quota reset (429), or retry delay (503; limiter outage: 5)",
+                "schema": {
+                  "minimum": 1,
+                  "type": "integer"
+                }
+              },
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
           "503": {
             "content": {
               "application/problem+json": {
@@ -1031,12 +1433,27 @@
                 }
               }
             },
-            "description": "Snapshot unavailable",
+            "description": "Public read dependency or limiter unavailable; retry shortly",
             "headers": {
-              "Retry-After": {
-                "description": "Retry delay in seconds",
+              "Cache-Control": {
+                "description": "Health, polling, and problem responses are never shared",
                 "schema": {
+                  "enum": [
+                    "no-store"
+                  ],
+                  "type": "string"
+                }
+              },
+              "Retry-After": {
+                "description": "Seconds until quota reset (429), or retry delay (503; limiter outage: 5)",
+                "schema": {
+                  "minimum": 1,
                   "type": "integer"
+                }
+              },
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string"
                 }
               }
             }
@@ -1061,7 +1478,18 @@
                 }
               }
             },
-            "description": "OK"
+            "description": "OK",
+            "headers": {
+              "Cache-Control": {
+                "description": "Health, polling, and problem responses are never shared",
+                "schema": {
+                  "enum": [
+                    "no-store"
+                  ],
+                  "type": "string"
+                }
+              }
+            }
           },
           "default": {
             "$ref": "#/components/responses/DEFAULT_PROBLEM"
@@ -1084,7 +1512,18 @@
                 }
               }
             },
-            "description": "OK"
+            "description": "OK",
+            "headers": {
+              "Cache-Control": {
+                "description": "Health, polling, and problem responses are never shared",
+                "schema": {
+                  "enum": [
+                    "no-store"
+                  ],
+                  "type": "string"
+                }
+              }
+            }
           },
           "503": {
             "content": {
@@ -1094,7 +1533,18 @@
                 }
               }
             },
-            "description": "A dependency is unavailable"
+            "description": "A dependency is unavailable",
+            "headers": {
+              "Cache-Control": {
+                "description": "Health, polling, and problem responses are never shared",
+                "schema": {
+                  "enum": [
+                    "no-store"
+                  ],
+                  "type": "string"
+                }
+              }
+            }
           },
           "default": {
             "$ref": "#/components/responses/DEFAULT_PROBLEM"
@@ -1138,7 +1588,98 @@
                 }
               }
             },
-            "description": "OK"
+            "description": "OK",
+            "headers": {
+              "Age": {
+                "description": "Original representation age in seconds; cache hits never reset it",
+                "schema": {
+                  "minimum": 0,
+                  "type": "integer"
+                }
+              },
+              "Cache-Control": {
+                "description": "public, max-age=60, must-revalidate; shorter for story/cursor deadlines; no-store on uncertainty",
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "Date": {
+                "description": "HTTP response time; Age retains materialization age",
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "ETag": {
+                "description": "Weak public representation validator",
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "Expires": {
+                "description": "Absolute representation deadline",
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "Vary": {
+                "description": "Includes Origin",
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "304": {
+            "description": "Unchanged public representation; no response body",
+            "headers": {
+              "Age": {
+                "description": "Original representation age in seconds; cache hits never reset it",
+                "schema": {
+                  "minimum": 0,
+                  "type": "integer"
+                }
+              },
+              "Cache-Control": {
+                "description": "public, max-age=60, must-revalidate; shorter for story/cursor deadlines; no-store on uncertainty",
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "Date": {
+                "description": "HTTP response time; Age retains materialization age",
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "ETag": {
+                "description": "Weak public representation validator",
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "Expires": {
+                "description": "Absolute representation deadline",
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "Vary": {
+                "description": "Includes Origin",
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
           },
           "400": {
             "content": {
@@ -1170,6 +1711,39 @@
             },
             "description": "Invalid request arguments"
           },
+          "429": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Shared public quota exceeded (120 requests/minute per socket IP)",
+            "headers": {
+              "Cache-Control": {
+                "description": "Health, polling, and problem responses are never shared",
+                "schema": {
+                  "enum": [
+                    "no-store"
+                  ],
+                  "type": "string"
+                }
+              },
+              "Retry-After": {
+                "description": "Seconds until quota reset (429), or retry delay (503; limiter outage: 5)",
+                "schema": {
+                  "minimum": 1,
+                  "type": "integer"
+                }
+              },
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
           "503": {
             "content": {
               "application/problem+json": {
@@ -1178,12 +1752,27 @@
                 }
               }
             },
-            "description": "Snapshot unavailable",
+            "description": "Public read dependency or limiter unavailable; retry shortly",
             "headers": {
-              "Retry-After": {
-                "description": "Retry delay in seconds",
+              "Cache-Control": {
+                "description": "Health, polling, and problem responses are never shared",
                 "schema": {
+                  "enum": [
+                    "no-store"
+                  ],
+                  "type": "string"
+                }
+              },
+              "Retry-After": {
+                "description": "Seconds until quota reset (429), or retry delay (503; limiter outage: 5)",
+                "schema": {
+                  "minimum": 1,
                   "type": "integer"
+                }
+              },
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string"
                 }
               }
             }
@@ -1221,7 +1810,98 @@
                 }
               }
             },
-            "description": "OK"
+            "description": "OK",
+            "headers": {
+              "Age": {
+                "description": "Original representation age in seconds; cache hits never reset it",
+                "schema": {
+                  "minimum": 0,
+                  "type": "integer"
+                }
+              },
+              "Cache-Control": {
+                "description": "public, max-age=60, must-revalidate; shorter for story/cursor deadlines; no-store on uncertainty",
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "Date": {
+                "description": "HTTP response time; Age retains materialization age",
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "ETag": {
+                "description": "Weak public representation validator",
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "Expires": {
+                "description": "Absolute representation deadline",
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "Vary": {
+                "description": "Includes Origin",
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "304": {
+            "description": "Unchanged public representation; no response body",
+            "headers": {
+              "Age": {
+                "description": "Original representation age in seconds; cache hits never reset it",
+                "schema": {
+                  "minimum": 0,
+                  "type": "integer"
+                }
+              },
+              "Cache-Control": {
+                "description": "public, max-age=60, must-revalidate; shorter for story/cursor deadlines; no-store on uncertainty",
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "Date": {
+                "description": "HTTP response time; Age retains materialization age",
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "ETag": {
+                "description": "Weak public representation validator",
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "Expires": {
+                "description": "Absolute representation deadline",
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "Vary": {
+                "description": "Includes Origin",
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
           },
           "400": {
             "content": {
@@ -1253,6 +1933,39 @@
             },
             "description": "Invalid request arguments"
           },
+          "429": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Shared public quota exceeded (120 requests/minute per socket IP)",
+            "headers": {
+              "Cache-Control": {
+                "description": "Health, polling, and problem responses are never shared",
+                "schema": {
+                  "enum": [
+                    "no-store"
+                  ],
+                  "type": "string"
+                }
+              },
+              "Retry-After": {
+                "description": "Seconds until quota reset (429), or retry delay (503; limiter outage: 5)",
+                "schema": {
+                  "minimum": 1,
+                  "type": "integer"
+                }
+              },
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
           "503": {
             "content": {
               "application/problem+json": {
@@ -1261,12 +1974,27 @@
                 }
               }
             },
-            "description": "Snapshot unavailable",
+            "description": "Public read dependency or limiter unavailable; retry shortly",
             "headers": {
-              "Retry-After": {
-                "description": "Retry delay in seconds",
+              "Cache-Control": {
+                "description": "Health, polling, and problem responses are never shared",
                 "schema": {
+                  "enum": [
+                    "no-store"
+                  ],
+                  "type": "string"
+                }
+              },
+              "Retry-After": {
+                "description": "Seconds until quota reset (429), or retry delay (503; limiter outage: 5)",
+                "schema": {
+                  "minimum": 1,
                   "type": "integer"
+                }
+              },
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string"
                 }
               }
             }
@@ -1347,7 +2075,98 @@
                 }
               }
             },
-            "description": "OK"
+            "description": "OK",
+            "headers": {
+              "Age": {
+                "description": "Original representation age in seconds; cache hits never reset it",
+                "schema": {
+                  "minimum": 0,
+                  "type": "integer"
+                }
+              },
+              "Cache-Control": {
+                "description": "public, max-age=60, must-revalidate; shorter for story/cursor deadlines; no-store on uncertainty",
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "Date": {
+                "description": "HTTP response time; Age retains materialization age",
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "ETag": {
+                "description": "Weak public representation validator",
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "Expires": {
+                "description": "Absolute representation deadline",
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "Vary": {
+                "description": "Includes Origin",
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "304": {
+            "description": "Unchanged public representation; no response body",
+            "headers": {
+              "Age": {
+                "description": "Original representation age in seconds; cache hits never reset it",
+                "schema": {
+                  "minimum": 0,
+                  "type": "integer"
+                }
+              },
+              "Cache-Control": {
+                "description": "public, max-age=60, must-revalidate; shorter for story/cursor deadlines; no-store on uncertainty",
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "Date": {
+                "description": "HTTP response time; Age retains materialization age",
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "ETag": {
+                "description": "Weak public representation validator",
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "Expires": {
+                "description": "Absolute representation deadline",
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "Vary": {
+                "description": "Includes Origin",
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
           },
           "400": {
             "content": {
@@ -1379,6 +2198,39 @@
             },
             "description": "Invalid request arguments"
           },
+          "429": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Shared public quota exceeded (120 requests/minute per socket IP)",
+            "headers": {
+              "Cache-Control": {
+                "description": "Health, polling, and problem responses are never shared",
+                "schema": {
+                  "enum": [
+                    "no-store"
+                  ],
+                  "type": "string"
+                }
+              },
+              "Retry-After": {
+                "description": "Seconds until quota reset (429), or retry delay (503; limiter outage: 5)",
+                "schema": {
+                  "minimum": 1,
+                  "type": "integer"
+                }
+              },
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
           "503": {
             "content": {
               "application/problem+json": {
@@ -1387,12 +2239,27 @@
                 }
               }
             },
-            "description": "Snapshot unavailable",
+            "description": "Public read dependency or limiter unavailable; retry shortly",
             "headers": {
-              "Retry-After": {
-                "description": "Retry delay in seconds",
+              "Cache-Control": {
+                "description": "Health, polling, and problem responses are never shared",
                 "schema": {
+                  "enum": [
+                    "no-store"
+                  ],
+                  "type": "string"
+                }
+              },
+              "Retry-After": {
+                "description": "Seconds until quota reset (429), or retry delay (503; limiter outage: 5)",
+                "schema": {
+                  "minimum": 1,
                   "type": "integer"
+                }
+              },
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string"
                 }
               }
             }
@@ -1446,7 +2313,98 @@
                 }
               }
             },
-            "description": "OK"
+            "description": "OK",
+            "headers": {
+              "Age": {
+                "description": "Original representation age in seconds; cache hits never reset it",
+                "schema": {
+                  "minimum": 0,
+                  "type": "integer"
+                }
+              },
+              "Cache-Control": {
+                "description": "public, max-age=60, must-revalidate; shorter for story/cursor deadlines; no-store on uncertainty",
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "Date": {
+                "description": "HTTP response time; Age retains materialization age",
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "ETag": {
+                "description": "Weak public representation validator",
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "Expires": {
+                "description": "Absolute representation deadline",
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "Vary": {
+                "description": "Includes Origin",
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "304": {
+            "description": "Unchanged public representation; no response body",
+            "headers": {
+              "Age": {
+                "description": "Original representation age in seconds; cache hits never reset it",
+                "schema": {
+                  "minimum": 0,
+                  "type": "integer"
+                }
+              },
+              "Cache-Control": {
+                "description": "public, max-age=60, must-revalidate; shorter for story/cursor deadlines; no-store on uncertainty",
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "Date": {
+                "description": "HTTP response time; Age retains materialization age",
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "ETag": {
+                "description": "Weak public representation validator",
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "Expires": {
+                "description": "Absolute representation deadline",
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "Vary": {
+                "description": "Includes Origin",
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
           },
           "400": {
             "content": {
@@ -1478,6 +2436,39 @@
             },
             "description": "Invalid request arguments"
           },
+          "429": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Shared public quota exceeded (120 requests/minute per socket IP)",
+            "headers": {
+              "Cache-Control": {
+                "description": "Health, polling, and problem responses are never shared",
+                "schema": {
+                  "enum": [
+                    "no-store"
+                  ],
+                  "type": "string"
+                }
+              },
+              "Retry-After": {
+                "description": "Seconds until quota reset (429), or retry delay (503; limiter outage: 5)",
+                "schema": {
+                  "minimum": 1,
+                  "type": "integer"
+                }
+              },
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
           "503": {
             "content": {
               "application/problem+json": {
@@ -1486,12 +2477,27 @@
                 }
               }
             },
-            "description": "Snapshot unavailable",
+            "description": "Public read dependency or limiter unavailable; retry shortly",
             "headers": {
-              "Retry-After": {
-                "description": "Retry delay in seconds",
+              "Cache-Control": {
+                "description": "Health, polling, and problem responses are never shared",
                 "schema": {
+                  "enum": [
+                    "no-store"
+                  ],
+                  "type": "string"
+                }
+              },
+              "Retry-After": {
+                "description": "Seconds until quota reset (429), or retry delay (503; limiter outage: 5)",
+                "schema": {
+                  "minimum": 1,
                   "type": "integer"
+                }
+              },
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string"
                 }
               }
             }
@@ -1572,7 +2578,98 @@
                 }
               }
             },
-            "description": "OK"
+            "description": "OK",
+            "headers": {
+              "Age": {
+                "description": "Original representation age in seconds; cache hits never reset it",
+                "schema": {
+                  "minimum": 0,
+                  "type": "integer"
+                }
+              },
+              "Cache-Control": {
+                "description": "public, max-age=60, must-revalidate; shorter for story/cursor deadlines; no-store on uncertainty",
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "Date": {
+                "description": "HTTP response time; Age retains materialization age",
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "ETag": {
+                "description": "Weak public representation validator",
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "Expires": {
+                "description": "Absolute representation deadline",
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "Vary": {
+                "description": "Includes Origin",
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "304": {
+            "description": "Unchanged public representation; no response body",
+            "headers": {
+              "Age": {
+                "description": "Original representation age in seconds; cache hits never reset it",
+                "schema": {
+                  "minimum": 0,
+                  "type": "integer"
+                }
+              },
+              "Cache-Control": {
+                "description": "public, max-age=60, must-revalidate; shorter for story/cursor deadlines; no-store on uncertainty",
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "Date": {
+                "description": "HTTP response time; Age retains materialization age",
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "ETag": {
+                "description": "Weak public representation validator",
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "Expires": {
+                "description": "Absolute representation deadline",
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "Vary": {
+                "description": "Includes Origin",
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
           },
           "400": {
             "content": {
@@ -1604,6 +2701,39 @@
             },
             "description": "Invalid request arguments"
           },
+          "429": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Shared public quota exceeded (120 requests/minute per socket IP)",
+            "headers": {
+              "Cache-Control": {
+                "description": "Health, polling, and problem responses are never shared",
+                "schema": {
+                  "enum": [
+                    "no-store"
+                  ],
+                  "type": "string"
+                }
+              },
+              "Retry-After": {
+                "description": "Seconds until quota reset (429), or retry delay (503; limiter outage: 5)",
+                "schema": {
+                  "minimum": 1,
+                  "type": "integer"
+                }
+              },
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
           "503": {
             "content": {
               "application/problem+json": {
@@ -1612,12 +2742,27 @@
                 }
               }
             },
-            "description": "Snapshot unavailable",
+            "description": "Public read dependency or limiter unavailable; retry shortly",
             "headers": {
-              "Retry-After": {
-                "description": "Retry delay in seconds",
+              "Cache-Control": {
+                "description": "Health, polling, and problem responses are never shared",
                 "schema": {
+                  "enum": [
+                    "no-store"
+                  ],
+                  "type": "string"
+                }
+              },
+              "Retry-After": {
+                "description": "Seconds until quota reset (429), or retry delay (503; limiter outage: 5)",
+                "schema": {
+                  "minimum": 1,
                   "type": "integer"
+                }
+              },
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string"
                 }
               }
             }
@@ -1655,7 +2800,98 @@
                 }
               }
             },
-            "description": "OK"
+            "description": "OK",
+            "headers": {
+              "Age": {
+                "description": "Original representation age in seconds; cache hits never reset it",
+                "schema": {
+                  "minimum": 0,
+                  "type": "integer"
+                }
+              },
+              "Cache-Control": {
+                "description": "public, max-age=60, must-revalidate; shorter for story/cursor deadlines; no-store on uncertainty",
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "Date": {
+                "description": "HTTP response time; Age retains materialization age",
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "ETag": {
+                "description": "Weak public representation validator",
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "Expires": {
+                "description": "Absolute representation deadline",
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "Vary": {
+                "description": "Includes Origin",
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "304": {
+            "description": "Unchanged public representation; no response body",
+            "headers": {
+              "Age": {
+                "description": "Original representation age in seconds; cache hits never reset it",
+                "schema": {
+                  "minimum": 0,
+                  "type": "integer"
+                }
+              },
+              "Cache-Control": {
+                "description": "public, max-age=60, must-revalidate; shorter for story/cursor deadlines; no-store on uncertainty",
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "Date": {
+                "description": "HTTP response time; Age retains materialization age",
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "ETag": {
+                "description": "Weak public representation validator",
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "Expires": {
+                "description": "Absolute representation deadline",
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "Vary": {
+                "description": "Includes Origin",
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
           },
           "400": {
             "content": {
@@ -1687,6 +2923,39 @@
             },
             "description": "Invalid request arguments"
           },
+          "429": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Shared public quota exceeded (120 requests/minute per socket IP)",
+            "headers": {
+              "Cache-Control": {
+                "description": "Health, polling, and problem responses are never shared",
+                "schema": {
+                  "enum": [
+                    "no-store"
+                  ],
+                  "type": "string"
+                }
+              },
+              "Retry-After": {
+                "description": "Seconds until quota reset (429), or retry delay (503; limiter outage: 5)",
+                "schema": {
+                  "minimum": 1,
+                  "type": "integer"
+                }
+              },
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
           "503": {
             "content": {
               "application/problem+json": {
@@ -1695,12 +2964,27 @@
                 }
               }
             },
-            "description": "Snapshot unavailable",
+            "description": "Public read dependency or limiter unavailable; retry shortly",
             "headers": {
-              "Retry-After": {
-                "description": "Retry delay in seconds",
+              "Cache-Control": {
+                "description": "Health, polling, and problem responses are never shared",
                 "schema": {
+                  "enum": [
+                    "no-store"
+                  ],
+                  "type": "string"
+                }
+              },
+              "Retry-After": {
+                "description": "Seconds until quota reset (429), or retry delay (503; limiter outage: 5)",
+                "schema": {
+                  "minimum": 1,
                   "type": "integer"
+                }
+              },
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string"
                 }
               }
             }
@@ -1752,7 +3036,7 @@
             "description": "OK",
             "headers": {
               "Cache-Control": {
-                "description": "Polling is never cached",
+                "description": "Health, polling, and problem responses are never shared",
                 "schema": {
                   "enum": [
                     "no-store"
@@ -1770,7 +3054,18 @@
                 }
               }
             },
-            "description": "Invalid, expired, or reset version; restart with since=initial"
+            "description": "Invalid, expired, or reset version; restart with since=initial",
+            "headers": {
+              "Cache-Control": {
+                "description": "Health, polling, and problem responses are never shared",
+                "schema": {
+                  "enum": [
+                    "no-store"
+                  ],
+                  "type": "string"
+                }
+              }
+            }
           },
           "422": {
             "content": {
@@ -1780,7 +3075,51 @@
                 }
               }
             },
-            "description": "Missing or invalid query arguments"
+            "description": "Missing or invalid query arguments",
+            "headers": {
+              "Cache-Control": {
+                "description": "Health, polling, and problem responses are never shared",
+                "schema": {
+                  "enum": [
+                    "no-store"
+                  ],
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "429": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Shared public quota exceeded (120 requests/minute per socket IP)",
+            "headers": {
+              "Cache-Control": {
+                "description": "Health, polling, and problem responses are never shared",
+                "schema": {
+                  "enum": [
+                    "no-store"
+                  ],
+                  "type": "string"
+                }
+              },
+              "Retry-After": {
+                "description": "Seconds until quota reset (429), or retry delay (503; limiter outage: 5)",
+                "schema": {
+                  "minimum": 1,
+                  "type": "integer"
+                }
+              },
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
           },
           "503": {
             "content": {
@@ -1790,7 +3129,30 @@
                 }
               }
             },
-            "description": "Public read state unavailable"
+            "description": "Public read dependency or limiter unavailable; retry shortly",
+            "headers": {
+              "Cache-Control": {
+                "description": "Health, polling, and problem responses are never shared",
+                "schema": {
+                  "enum": [
+                    "no-store"
+                  ],
+                  "type": "string"
+                }
+              },
+              "Retry-After": {
+                "description": "Seconds until quota reset (429), or retry delay (503; limiter outage: 5)",
+                "schema": {
+                  "minimum": 1,
+                  "type": "integer"
+                }
+              },
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
           },
           "default": {
             "$ref": "#/components/responses/DEFAULT_PROBLEM"

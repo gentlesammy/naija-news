@@ -5,6 +5,7 @@ from typing import Any
 from flask_smorest import Blueprint
 
 from app.schemas.articles import ArticleDetailSchema, ArticleListSchema, ArticleQuerySchema
+from app.schemas.cache import PUBLIC_CACHE_HEADERS, RETRY_PROBLEM_HEADERS
 from app.schemas.common import ProblemSchema
 from app.schemas.public import IDPathSchema, QuerySchema
 from app.services import articles as service
@@ -36,12 +37,22 @@ blp = Blueprint("articles", __name__, url_prefix="/articles", description="Publi
     503,
     schema=ProblemSchema,
     content_type="application/problem+json",
-    description="Snapshot unavailable",
-    headers={
-        "Retry-After": {"schema": {"type": "integer"}, "description": "Retry delay in seconds"}
-    },
+    description="Public read dependency or limiter unavailable; retry shortly",
+    headers=RETRY_PROBLEM_HEADERS,
 )
-@blp.response(200, ArticleListSchema)
+@blp.alt_response(
+    304,
+    description="Unchanged public representation; no response body",
+    headers=PUBLIC_CACHE_HEADERS,
+)
+@blp.alt_response(
+    429,
+    schema=ProblemSchema,
+    content_type="application/problem+json",
+    description="Shared public quota exceeded (120 requests/minute per socket IP)",
+    headers=RETRY_PROBLEM_HEADERS,
+)
+@blp.response(200, ArticleListSchema, headers=PUBLIC_CACHE_HEADERS)
 def list_resources(query: dict[str, Any]) -> dict[str, Any]:
     return service.list_public_articles(**query)
 
@@ -71,11 +82,21 @@ def list_resources(query: dict[str, Any]) -> dict[str, Any]:
     503,
     schema=ProblemSchema,
     content_type="application/problem+json",
-    description="Snapshot unavailable",
-    headers={
-        "Retry-After": {"schema": {"type": "integer"}, "description": "Retry delay in seconds"}
-    },
+    description="Public read dependency or limiter unavailable; retry shortly",
+    headers=RETRY_PROBLEM_HEADERS,
 )
-@blp.response(200, ArticleDetailSchema)
+@blp.alt_response(
+    304,
+    description="Unchanged public representation; no response body",
+    headers=PUBLIC_CACHE_HEADERS,
+)
+@blp.alt_response(
+    429,
+    schema=ProblemSchema,
+    content_type="application/problem+json",
+    description="Shared public quota exceeded (120 requests/minute per socket IP)",
+    headers=RETRY_PROBLEM_HEADERS,
+)
+@blp.response(200, ArticleDetailSchema, headers=PUBLIC_CACHE_HEADERS)
 def detail_resource(_query: dict[str, Any], id: int) -> dict[str, Any]:
     return service.get_public_article_detail(id)

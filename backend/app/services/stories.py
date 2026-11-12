@@ -212,12 +212,16 @@ def record_assignment_reviews(assignment: StoryAssignment) -> None:
 
 
 def list_public_stories(**query: Any) -> dict[str, Any]:
+    from app.services.public_cache import read_public
     from app.services.public_stories import list_stories
 
-    return list_stories(**query)
+    return read_public("v1.stories.list", lambda: list_stories(**query), **query)
 
 
 def get_public_story_detail(story_id: int, **query: Any) -> dict[str, Any]:
+    from app.services.public_cache import read_public
     from app.services.public_stories import story_detail
 
-    return story_detail(story_id, **query)
+    return read_public(
+        "v1.stories.detail", lambda: story_detail(story_id, **query), story_id=story_id, **query
+    )

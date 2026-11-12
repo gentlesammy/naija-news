@@ -30,11 +30,44 @@ export interface paths {
                 /** @description OK */
                 200: {
                     headers: {
+                        /** @description Original representation age in seconds; cache hits never reset it */
+                        Age?: number;
+                        /** @description public, max-age=60, must-revalidate; shorter for story/cursor deadlines; no-store on uncertainty */
+                        "Cache-Control"?: string;
+                        /** @description HTTP response time; Age retains materialization age */
+                        Date?: string;
+                        /** @description Weak public representation validator */
+                        ETag?: string;
+                        /** @description Absolute representation deadline */
+                        Expires?: string;
+                        /** @description Includes Origin */
+                        Vary?: string;
+                        "X-Request-ID"?: string;
                         [name: string]: unknown;
                     };
                     content: {
                         "application/json": components["schemas"]["ArticleList"];
                     };
+                };
+                /** @description Unchanged public representation; no response body */
+                304: {
+                    headers: {
+                        /** @description Original representation age in seconds; cache hits never reset it */
+                        Age?: number;
+                        /** @description public, max-age=60, must-revalidate; shorter for story/cursor deadlines; no-store on uncertainty */
+                        "Cache-Control"?: string;
+                        /** @description HTTP response time; Age retains materialization age */
+                        Date?: string;
+                        /** @description Weak public representation validator */
+                        ETag?: string;
+                        /** @description Absolute representation deadline */
+                        Expires?: string;
+                        /** @description Includes Origin */
+                        Vary?: string;
+                        "X-Request-ID"?: string;
+                        [name: string]: unknown;
+                    };
+                    content?: never;
                 };
                 /** @description Invalid or expired cursor */
                 400: {
@@ -63,11 +96,28 @@ export interface paths {
                         "application/problem+json": components["schemas"]["Problem"];
                     };
                 };
-                /** @description Snapshot unavailable */
+                /** @description Shared public quota exceeded (120 requests/minute per socket IP) */
+                429: {
+                    headers: {
+                        /** @description Health, polling, and problem responses are never shared */
+                        "Cache-Control"?: "no-store";
+                        /** @description Seconds until quota reset (429), or retry delay (503; limiter outage: 5) */
+                        "Retry-After"?: number;
+                        "X-Request-ID"?: string;
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["Problem"];
+                    };
+                };
+                /** @description Public read dependency or limiter unavailable; retry shortly */
                 503: {
                     headers: {
-                        /** @description Retry delay in seconds */
+                        /** @description Health, polling, and problem responses are never shared */
+                        "Cache-Control"?: "no-store";
+                        /** @description Seconds until quota reset (429), or retry delay (503; limiter outage: 5) */
                         "Retry-After"?: number;
+                        "X-Request-ID"?: string;
                         [name: string]: unknown;
                     };
                     content: {
@@ -108,11 +158,44 @@ export interface paths {
                 /** @description OK */
                 200: {
                     headers: {
+                        /** @description Original representation age in seconds; cache hits never reset it */
+                        Age?: number;
+                        /** @description public, max-age=60, must-revalidate; shorter for story/cursor deadlines; no-store on uncertainty */
+                        "Cache-Control"?: string;
+                        /** @description HTTP response time; Age retains materialization age */
+                        Date?: string;
+                        /** @description Weak public representation validator */
+                        ETag?: string;
+                        /** @description Absolute representation deadline */
+                        Expires?: string;
+                        /** @description Includes Origin */
+                        Vary?: string;
+                        "X-Request-ID"?: string;
                         [name: string]: unknown;
                     };
                     content: {
                         "application/json": components["schemas"]["ArticleDetail"];
                     };
+                };
+                /** @description Unchanged public representation; no response body */
+                304: {
+                    headers: {
+                        /** @description Original representation age in seconds; cache hits never reset it */
+                        Age?: number;
+                        /** @description public, max-age=60, must-revalidate; shorter for story/cursor deadlines; no-store on uncertainty */
+                        "Cache-Control"?: string;
+                        /** @description HTTP response time; Age retains materialization age */
+                        Date?: string;
+                        /** @description Weak public representation validator */
+                        ETag?: string;
+                        /** @description Absolute representation deadline */
+                        Expires?: string;
+                        /** @description Includes Origin */
+                        Vary?: string;
+                        "X-Request-ID"?: string;
+                        [name: string]: unknown;
+                    };
+                    content?: never;
                 };
                 /** @description Invalid or expired cursor */
                 400: {
@@ -141,11 +224,28 @@ export interface paths {
                         "application/problem+json": components["schemas"]["Problem"];
                     };
                 };
-                /** @description Snapshot unavailable */
+                /** @description Shared public quota exceeded (120 requests/minute per socket IP) */
+                429: {
+                    headers: {
+                        /** @description Health, polling, and problem responses are never shared */
+                        "Cache-Control"?: "no-store";
+                        /** @description Seconds until quota reset (429), or retry delay (503; limiter outage: 5) */
+                        "Retry-After"?: number;
+                        "X-Request-ID"?: string;
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["Problem"];
+                    };
+                };
+                /** @description Public read dependency or limiter unavailable; retry shortly */
                 503: {
                     headers: {
-                        /** @description Retry delay in seconds */
+                        /** @description Health, polling, and problem responses are never shared */
+                        "Cache-Control"?: "no-store";
+                        /** @description Seconds until quota reset (429), or retry delay (503; limiter outage: 5) */
                         "Retry-After"?: number;
+                        "X-Request-ID"?: string;
                         [name: string]: unknown;
                     };
                     content: {
@@ -185,11 +285,44 @@ export interface paths {
                 /** @description OK */
                 200: {
                     headers: {
+                        /** @description Original representation age in seconds; cache hits never reset it */
+                        Age?: number;
+                        /** @description public, max-age=60, must-revalidate; shorter for story/cursor deadlines; no-store on uncertainty */
+                        "Cache-Control"?: string;
+                        /** @description HTTP response time; Age retains materialization age */
+                        Date?: string;
+                        /** @description Weak public representation validator */
+                        ETag?: string;
+                        /** @description Absolute representation deadline */
+                        Expires?: string;
+                        /** @description Includes Origin */
+                        Vary?: string;
+                        "X-Request-ID"?: string;
                         [name: string]: unknown;
                     };
                     content: {
                         "application/json": components["schemas"]["CategoryList"];
                     };
+                };
+                /** @description Unchanged public representation; no response body */
+                304: {
+                    headers: {
+                        /** @description Original representation age in seconds; cache hits never reset it */
+                        Age?: number;
+                        /** @description public, max-age=60, must-revalidate; shorter for story/cursor deadlines; no-store on uncertainty */
+                        "Cache-Control"?: string;
+                        /** @description HTTP response time; Age retains materialization age */
+                        Date?: string;
+                        /** @description Weak public representation validator */
+                        ETag?: string;
+                        /** @description Absolute representation deadline */
+                        Expires?: string;
+                        /** @description Includes Origin */
+                        Vary?: string;
+                        "X-Request-ID"?: string;
+                        [name: string]: unknown;
+                    };
+                    content?: never;
                 };
                 /** @description Invalid or expired cursor */
                 400: {
@@ -218,11 +351,28 @@ export interface paths {
                         "application/problem+json": components["schemas"]["Problem"];
                     };
                 };
-                /** @description Snapshot unavailable */
+                /** @description Shared public quota exceeded (120 requests/minute per socket IP) */
+                429: {
+                    headers: {
+                        /** @description Health, polling, and problem responses are never shared */
+                        "Cache-Control"?: "no-store";
+                        /** @description Seconds until quota reset (429), or retry delay (503; limiter outage: 5) */
+                        "Retry-After"?: number;
+                        "X-Request-ID"?: string;
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["Problem"];
+                    };
+                };
+                /** @description Public read dependency or limiter unavailable; retry shortly */
                 503: {
                     headers: {
-                        /** @description Retry delay in seconds */
+                        /** @description Health, polling, and problem responses are never shared */
+                        "Cache-Control"?: "no-store";
+                        /** @description Seconds until quota reset (429), or retry delay (503; limiter outage: 5) */
                         "Retry-After"?: number;
+                        "X-Request-ID"?: string;
                         [name: string]: unknown;
                     };
                     content: {
@@ -260,6 +410,8 @@ export interface paths {
                 /** @description OK */
                 200: {
                     headers: {
+                        /** @description Health, polling, and problem responses are never shared */
+                        "Cache-Control"?: "no-store";
                         [name: string]: unknown;
                     };
                     content: {
@@ -297,6 +449,8 @@ export interface paths {
                 /** @description OK */
                 200: {
                     headers: {
+                        /** @description Health, polling, and problem responses are never shared */
+                        "Cache-Control"?: "no-store";
                         [name: string]: unknown;
                     };
                     content: {
@@ -306,6 +460,8 @@ export interface paths {
                 /** @description A dependency is unavailable */
                 503: {
                     headers: {
+                        /** @description Health, polling, and problem responses are never shared */
+                        "Cache-Control"?: "no-store";
                         [name: string]: unknown;
                     };
                     content: {
@@ -345,11 +501,44 @@ export interface paths {
                 /** @description OK */
                 200: {
                     headers: {
+                        /** @description Original representation age in seconds; cache hits never reset it */
+                        Age?: number;
+                        /** @description public, max-age=60, must-revalidate; shorter for story/cursor deadlines; no-store on uncertainty */
+                        "Cache-Control"?: string;
+                        /** @description HTTP response time; Age retains materialization age */
+                        Date?: string;
+                        /** @description Weak public representation validator */
+                        ETag?: string;
+                        /** @description Absolute representation deadline */
+                        Expires?: string;
+                        /** @description Includes Origin */
+                        Vary?: string;
+                        "X-Request-ID"?: string;
                         [name: string]: unknown;
                     };
                     content: {
                         "application/json": components["schemas"]["PublisherList"];
                     };
+                };
+                /** @description Unchanged public representation; no response body */
+                304: {
+                    headers: {
+                        /** @description Original representation age in seconds; cache hits never reset it */
+                        Age?: number;
+                        /** @description public, max-age=60, must-revalidate; shorter for story/cursor deadlines; no-store on uncertainty */
+                        "Cache-Control"?: string;
+                        /** @description HTTP response time; Age retains materialization age */
+                        Date?: string;
+                        /** @description Weak public representation validator */
+                        ETag?: string;
+                        /** @description Absolute representation deadline */
+                        Expires?: string;
+                        /** @description Includes Origin */
+                        Vary?: string;
+                        "X-Request-ID"?: string;
+                        [name: string]: unknown;
+                    };
+                    content?: never;
                 };
                 /** @description Invalid or expired cursor */
                 400: {
@@ -378,11 +567,28 @@ export interface paths {
                         "application/problem+json": components["schemas"]["Problem"];
                     };
                 };
-                /** @description Snapshot unavailable */
+                /** @description Shared public quota exceeded (120 requests/minute per socket IP) */
+                429: {
+                    headers: {
+                        /** @description Health, polling, and problem responses are never shared */
+                        "Cache-Control"?: "no-store";
+                        /** @description Seconds until quota reset (429), or retry delay (503; limiter outage: 5) */
+                        "Retry-After"?: number;
+                        "X-Request-ID"?: string;
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["Problem"];
+                    };
+                };
+                /** @description Public read dependency or limiter unavailable; retry shortly */
                 503: {
                     headers: {
-                        /** @description Retry delay in seconds */
+                        /** @description Health, polling, and problem responses are never shared */
+                        "Cache-Control"?: "no-store";
+                        /** @description Seconds until quota reset (429), or retry delay (503; limiter outage: 5) */
                         "Retry-After"?: number;
+                        "X-Request-ID"?: string;
                         [name: string]: unknown;
                     };
                     content: {
@@ -423,11 +629,44 @@ export interface paths {
                 /** @description OK */
                 200: {
                     headers: {
+                        /** @description Original representation age in seconds; cache hits never reset it */
+                        Age?: number;
+                        /** @description public, max-age=60, must-revalidate; shorter for story/cursor deadlines; no-store on uncertainty */
+                        "Cache-Control"?: string;
+                        /** @description HTTP response time; Age retains materialization age */
+                        Date?: string;
+                        /** @description Weak public representation validator */
+                        ETag?: string;
+                        /** @description Absolute representation deadline */
+                        Expires?: string;
+                        /** @description Includes Origin */
+                        Vary?: string;
+                        "X-Request-ID"?: string;
                         [name: string]: unknown;
                     };
                     content: {
                         "application/json": components["schemas"]["PublisherDetail"];
                     };
+                };
+                /** @description Unchanged public representation; no response body */
+                304: {
+                    headers: {
+                        /** @description Original representation age in seconds; cache hits never reset it */
+                        Age?: number;
+                        /** @description public, max-age=60, must-revalidate; shorter for story/cursor deadlines; no-store on uncertainty */
+                        "Cache-Control"?: string;
+                        /** @description HTTP response time; Age retains materialization age */
+                        Date?: string;
+                        /** @description Weak public representation validator */
+                        ETag?: string;
+                        /** @description Absolute representation deadline */
+                        Expires?: string;
+                        /** @description Includes Origin */
+                        Vary?: string;
+                        "X-Request-ID"?: string;
+                        [name: string]: unknown;
+                    };
+                    content?: never;
                 };
                 /** @description Invalid or expired cursor */
                 400: {
@@ -456,11 +695,28 @@ export interface paths {
                         "application/problem+json": components["schemas"]["Problem"];
                     };
                 };
-                /** @description Snapshot unavailable */
+                /** @description Shared public quota exceeded (120 requests/minute per socket IP) */
+                429: {
+                    headers: {
+                        /** @description Health, polling, and problem responses are never shared */
+                        "Cache-Control"?: "no-store";
+                        /** @description Seconds until quota reset (429), or retry delay (503; limiter outage: 5) */
+                        "Retry-After"?: number;
+                        "X-Request-ID"?: string;
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["Problem"];
+                    };
+                };
+                /** @description Public read dependency or limiter unavailable; retry shortly */
                 503: {
                     headers: {
-                        /** @description Retry delay in seconds */
+                        /** @description Health, polling, and problem responses are never shared */
+                        "Cache-Control"?: "no-store";
+                        /** @description Seconds until quota reset (429), or retry delay (503; limiter outage: 5) */
                         "Retry-After"?: number;
+                        "X-Request-ID"?: string;
                         [name: string]: unknown;
                     };
                     content: {
@@ -504,11 +760,44 @@ export interface paths {
                 /** @description OK */
                 200: {
                     headers: {
+                        /** @description Original representation age in seconds; cache hits never reset it */
+                        Age?: number;
+                        /** @description public, max-age=60, must-revalidate; shorter for story/cursor deadlines; no-store on uncertainty */
+                        "Cache-Control"?: string;
+                        /** @description HTTP response time; Age retains materialization age */
+                        Date?: string;
+                        /** @description Weak public representation validator */
+                        ETag?: string;
+                        /** @description Absolute representation deadline */
+                        Expires?: string;
+                        /** @description Includes Origin */
+                        Vary?: string;
+                        "X-Request-ID"?: string;
                         [name: string]: unknown;
                     };
                     content: {
                         "application/json": components["schemas"]["StoryList"];
                     };
+                };
+                /** @description Unchanged public representation; no response body */
+                304: {
+                    headers: {
+                        /** @description Original representation age in seconds; cache hits never reset it */
+                        Age?: number;
+                        /** @description public, max-age=60, must-revalidate; shorter for story/cursor deadlines; no-store on uncertainty */
+                        "Cache-Control"?: string;
+                        /** @description HTTP response time; Age retains materialization age */
+                        Date?: string;
+                        /** @description Weak public representation validator */
+                        ETag?: string;
+                        /** @description Absolute representation deadline */
+                        Expires?: string;
+                        /** @description Includes Origin */
+                        Vary?: string;
+                        "X-Request-ID"?: string;
+                        [name: string]: unknown;
+                    };
+                    content?: never;
                 };
                 /** @description Invalid or expired cursor */
                 400: {
@@ -537,11 +826,28 @@ export interface paths {
                         "application/problem+json": components["schemas"]["Problem"];
                     };
                 };
-                /** @description Snapshot unavailable */
+                /** @description Shared public quota exceeded (120 requests/minute per socket IP) */
+                429: {
+                    headers: {
+                        /** @description Health, polling, and problem responses are never shared */
+                        "Cache-Control"?: "no-store";
+                        /** @description Seconds until quota reset (429), or retry delay (503; limiter outage: 5) */
+                        "Retry-After"?: number;
+                        "X-Request-ID"?: string;
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["Problem"];
+                    };
+                };
+                /** @description Public read dependency or limiter unavailable; retry shortly */
                 503: {
                     headers: {
-                        /** @description Retry delay in seconds */
+                        /** @description Health, polling, and problem responses are never shared */
+                        "Cache-Control"?: "no-store";
+                        /** @description Seconds until quota reset (429), or retry delay (503; limiter outage: 5) */
                         "Retry-After"?: number;
+                        "X-Request-ID"?: string;
                         [name: string]: unknown;
                     };
                     content: {
@@ -585,11 +891,44 @@ export interface paths {
                 /** @description OK */
                 200: {
                     headers: {
+                        /** @description Original representation age in seconds; cache hits never reset it */
+                        Age?: number;
+                        /** @description public, max-age=60, must-revalidate; shorter for story/cursor deadlines; no-store on uncertainty */
+                        "Cache-Control"?: string;
+                        /** @description HTTP response time; Age retains materialization age */
+                        Date?: string;
+                        /** @description Weak public representation validator */
+                        ETag?: string;
+                        /** @description Absolute representation deadline */
+                        Expires?: string;
+                        /** @description Includes Origin */
+                        Vary?: string;
+                        "X-Request-ID"?: string;
                         [name: string]: unknown;
                     };
                     content: {
                         "application/json": components["schemas"]["StoryDetail"];
                     };
+                };
+                /** @description Unchanged public representation; no response body */
+                304: {
+                    headers: {
+                        /** @description Original representation age in seconds; cache hits never reset it */
+                        Age?: number;
+                        /** @description public, max-age=60, must-revalidate; shorter for story/cursor deadlines; no-store on uncertainty */
+                        "Cache-Control"?: string;
+                        /** @description HTTP response time; Age retains materialization age */
+                        Date?: string;
+                        /** @description Weak public representation validator */
+                        ETag?: string;
+                        /** @description Absolute representation deadline */
+                        Expires?: string;
+                        /** @description Includes Origin */
+                        Vary?: string;
+                        "X-Request-ID"?: string;
+                        [name: string]: unknown;
+                    };
+                    content?: never;
                 };
                 /** @description Invalid or expired cursor */
                 400: {
@@ -618,11 +957,28 @@ export interface paths {
                         "application/problem+json": components["schemas"]["Problem"];
                     };
                 };
-                /** @description Snapshot unavailable */
+                /** @description Shared public quota exceeded (120 requests/minute per socket IP) */
+                429: {
+                    headers: {
+                        /** @description Health, polling, and problem responses are never shared */
+                        "Cache-Control"?: "no-store";
+                        /** @description Seconds until quota reset (429), or retry delay (503; limiter outage: 5) */
+                        "Retry-After"?: number;
+                        "X-Request-ID"?: string;
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["Problem"];
+                    };
+                };
+                /** @description Public read dependency or limiter unavailable; retry shortly */
                 503: {
                     headers: {
-                        /** @description Retry delay in seconds */
+                        /** @description Health, polling, and problem responses are never shared */
+                        "Cache-Control"?: "no-store";
+                        /** @description Seconds until quota reset (429), or retry delay (503; limiter outage: 5) */
                         "Retry-After"?: number;
+                        "X-Request-ID"?: string;
                         [name: string]: unknown;
                     };
                     content: {
@@ -664,11 +1020,44 @@ export interface paths {
                 /** @description OK */
                 200: {
                     headers: {
+                        /** @description Original representation age in seconds; cache hits never reset it */
+                        Age?: number;
+                        /** @description public, max-age=60, must-revalidate; shorter for story/cursor deadlines; no-store on uncertainty */
+                        "Cache-Control"?: string;
+                        /** @description HTTP response time; Age retains materialization age */
+                        Date?: string;
+                        /** @description Weak public representation validator */
+                        ETag?: string;
+                        /** @description Absolute representation deadline */
+                        Expires?: string;
+                        /** @description Includes Origin */
+                        Vary?: string;
+                        "X-Request-ID"?: string;
                         [name: string]: unknown;
                     };
                     content: {
                         "application/json": components["schemas"]["TagList"];
                     };
+                };
+                /** @description Unchanged public representation; no response body */
+                304: {
+                    headers: {
+                        /** @description Original representation age in seconds; cache hits never reset it */
+                        Age?: number;
+                        /** @description public, max-age=60, must-revalidate; shorter for story/cursor deadlines; no-store on uncertainty */
+                        "Cache-Control"?: string;
+                        /** @description HTTP response time; Age retains materialization age */
+                        Date?: string;
+                        /** @description Weak public representation validator */
+                        ETag?: string;
+                        /** @description Absolute representation deadline */
+                        Expires?: string;
+                        /** @description Includes Origin */
+                        Vary?: string;
+                        "X-Request-ID"?: string;
+                        [name: string]: unknown;
+                    };
+                    content?: never;
                 };
                 /** @description Invalid or expired cursor */
                 400: {
@@ -697,11 +1086,28 @@ export interface paths {
                         "application/problem+json": components["schemas"]["Problem"];
                     };
                 };
-                /** @description Snapshot unavailable */
+                /** @description Shared public quota exceeded (120 requests/minute per socket IP) */
+                429: {
+                    headers: {
+                        /** @description Health, polling, and problem responses are never shared */
+                        "Cache-Control"?: "no-store";
+                        /** @description Seconds until quota reset (429), or retry delay (503; limiter outage: 5) */
+                        "Retry-After"?: number;
+                        "X-Request-ID"?: string;
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["Problem"];
+                    };
+                };
+                /** @description Public read dependency or limiter unavailable; retry shortly */
                 503: {
                     headers: {
-                        /** @description Retry delay in seconds */
+                        /** @description Health, polling, and problem responses are never shared */
+                        "Cache-Control"?: "no-store";
+                        /** @description Seconds until quota reset (429), or retry delay (503; limiter outage: 5) */
                         "Retry-After"?: number;
+                        "X-Request-ID"?: string;
                         [name: string]: unknown;
                     };
                     content: {
@@ -742,11 +1148,44 @@ export interface paths {
                 /** @description OK */
                 200: {
                     headers: {
+                        /** @description Original representation age in seconds; cache hits never reset it */
+                        Age?: number;
+                        /** @description public, max-age=60, must-revalidate; shorter for story/cursor deadlines; no-store on uncertainty */
+                        "Cache-Control"?: string;
+                        /** @description HTTP response time; Age retains materialization age */
+                        Date?: string;
+                        /** @description Weak public representation validator */
+                        ETag?: string;
+                        /** @description Absolute representation deadline */
+                        Expires?: string;
+                        /** @description Includes Origin */
+                        Vary?: string;
+                        "X-Request-ID"?: string;
                         [name: string]: unknown;
                     };
                     content: {
                         "application/json": components["schemas"]["TagDetail"];
                     };
+                };
+                /** @description Unchanged public representation; no response body */
+                304: {
+                    headers: {
+                        /** @description Original representation age in seconds; cache hits never reset it */
+                        Age?: number;
+                        /** @description public, max-age=60, must-revalidate; shorter for story/cursor deadlines; no-store on uncertainty */
+                        "Cache-Control"?: string;
+                        /** @description HTTP response time; Age retains materialization age */
+                        Date?: string;
+                        /** @description Weak public representation validator */
+                        ETag?: string;
+                        /** @description Absolute representation deadline */
+                        Expires?: string;
+                        /** @description Includes Origin */
+                        Vary?: string;
+                        "X-Request-ID"?: string;
+                        [name: string]: unknown;
+                    };
+                    content?: never;
                 };
                 /** @description Invalid or expired cursor */
                 400: {
@@ -775,11 +1214,28 @@ export interface paths {
                         "application/problem+json": components["schemas"]["Problem"];
                     };
                 };
-                /** @description Snapshot unavailable */
+                /** @description Shared public quota exceeded (120 requests/minute per socket IP) */
+                429: {
+                    headers: {
+                        /** @description Health, polling, and problem responses are never shared */
+                        "Cache-Control"?: "no-store";
+                        /** @description Seconds until quota reset (429), or retry delay (503; limiter outage: 5) */
+                        "Retry-After"?: number;
+                        "X-Request-ID"?: string;
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["Problem"];
+                    };
+                };
+                /** @description Public read dependency or limiter unavailable; retry shortly */
                 503: {
                     headers: {
-                        /** @description Retry delay in seconds */
+                        /** @description Health, polling, and problem responses are never shared */
+                        "Cache-Control"?: "no-store";
+                        /** @description Seconds until quota reset (429), or retry delay (503; limiter outage: 5) */
                         "Retry-After"?: number;
+                        "X-Request-ID"?: string;
                         [name: string]: unknown;
                     };
                     content: {
@@ -819,7 +1275,7 @@ export interface paths {
                 /** @description OK */
                 200: {
                     headers: {
-                        /** @description Polling is never cached */
+                        /** @description Health, polling, and problem responses are never shared */
                         "Cache-Control"?: "no-store";
                         [name: string]: unknown;
                     };
@@ -830,6 +1286,8 @@ export interface paths {
                 /** @description Invalid, expired, or reset version; restart with since=initial */
                 400: {
                     headers: {
+                        /** @description Health, polling, and problem responses are never shared */
+                        "Cache-Control"?: "no-store";
                         [name: string]: unknown;
                     };
                     content: {
@@ -839,15 +1297,36 @@ export interface paths {
                 /** @description Missing or invalid query arguments */
                 422: {
                     headers: {
+                        /** @description Health, polling, and problem responses are never shared */
+                        "Cache-Control"?: "no-store";
                         [name: string]: unknown;
                     };
                     content: {
                         "application/problem+json": components["schemas"]["Problem"];
                     };
                 };
-                /** @description Public read state unavailable */
+                /** @description Shared public quota exceeded (120 requests/minute per socket IP) */
+                429: {
+                    headers: {
+                        /** @description Health, polling, and problem responses are never shared */
+                        "Cache-Control"?: "no-store";
+                        /** @description Seconds until quota reset (429), or retry delay (503; limiter outage: 5) */
+                        "Retry-After"?: number;
+                        "X-Request-ID"?: string;
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["Problem"];
+                    };
+                };
+                /** @description Public read dependency or limiter unavailable; retry shortly */
                 503: {
                     headers: {
+                        /** @description Health, polling, and problem responses are never shared */
+                        "Cache-Control"?: "no-store";
+                        /** @description Seconds until quota reset (429), or retry delay (503; limiter outage: 5) */
+                        "Retry-After"?: number;
+                        "X-Request-ID"?: string;
                         [name: string]: unknown;
                     };
                     content: {

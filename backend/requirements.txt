@@ -11,6 +11,12 @@ celery[redis]==5.6.3
 redis==6.4.0
 python-dotenv==1.2.4
 flask-cors==6.0.5
+# ADR 0004: shared Redis quotas and the resolved limiter dependency chain.
+flask-limiter==4.1.1
+limits==5.8.0
+ordered-set==4.1.0
+deprecated==3.0.1
+wrapt==2.5.2
 gunicorn==26.2.0
 httpx==0.28.1
 feedparser==6.0.11

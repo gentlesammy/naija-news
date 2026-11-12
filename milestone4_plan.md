@@ -1,6 +1,6 @@
 # Milestone 4 — Phase 4 implementation plan
 
-> **Status (2026-11-10):** Stages 4.0-4.6 are implemented and verified locally: **642 tests pass (232 integration, no skips)**, strict mypy passes on 90 files, and six import contracts pass. See [Stages 4.5-4.6 evidence](docs/phase-4-stages-4.5-4.6.md) and [ADR 0006](docs/adr/0006-story-ranking-and-update-polling.md). The owner deferred hosted CI and D18 activation. Response caching, HTTP validators, rate limits, performance evidence, and final phase acceptance remain outstanding.
+> **Status (2026-11-12):** Stage 4.9 implements distributed rate limits and public-only CORS; **726 tests pass (273 integration, no skips)**, strict mypy passes on 95 files, and six import contracts pass. See [current evidence](docs/phase-4-stage-4.9.md) and [ADR 0008](docs/adr/0008-public-rate-limits-and-cors.md). The earlier Stages 4.7-4.8 checkpoint passed **682 tests (253 integration, no skips)**, strict mypy on 94 files, and six import contracts. Hosted CI and D18 activation remain deferred by the owner. Performance evidence and final phase acceptance remain outstanding.
 > **Scope:** Phase 4 in [architecture.md](architecture.md), especially §§5, 6, 8a, 10, 10a, 13, and 15. Follow [AGENTS.md](AGENTS.md), [README.md](README.md), and [ADR 0002](docs/adr/0002-phase-3-implementation-contracts.md).
 > **Starting point:** [milestone3_plan.md](milestone3_plan.md) and [the Phase 3 handoff](docs/phase-3-handoff.md). The recorded 432-test checkpoint is historical evidence, not a fresh verification for this milestone.
 
@@ -48,11 +48,11 @@ All paths below are prefixed with `/api/v1`. Every new operation is read-only.
 | `docs/openapi/v1.json`, frontend generated types | Public health, article, discovery, story, and polling contracts | Regenerate incrementally with every new route/schema |
 | CI, disposable runners, `tests/phase3_gates.py` | Real PostgreSQL/Redis acceptance and artifact upload | Retain Phase 3 gates and add mandatory public-read coverage |
 
-Article pagination, durable arrival allocation, navigation snapshots, ranked stories, and update polling are implemented. Response caching and Flask-Limiter remain later stages. A cache version is an invalidation marker; its numeric difference is not an article count.
+Article pagination, durable arrival allocation, navigation snapshots, ranked stories, update polling, response caching, HTTP validators, and Stage 4.9's Flask-Limiter/public CORS policy are implemented. A cache version is an invalidation marker; its numeric difference is not an article count.
 
 ## Stage overview
 
-Stages **4.0-4.6 are implemented locally**. Current local verification passes 642 tests (232 integration); [Stages 4.5-4.6 evidence](docs/phase-4-stages-4.5-4.6.md) records the current checks. Hosted CI is explicitly deferred. Stages 4.7 onward remain planned.
+Stages **4.0-4.9 are implemented locally**. [Stage 4.9 evidence](docs/phase-4-stage-4.9.md) records the new checks; the earlier [Stages 4.7-4.8 evidence](docs/phase-4-stages-4.7-4.8.md) preserves its checkpoint. Hosted CI is explicitly deferred. Stages 4.10 onward remain planned.
 
 | Stage | Deliverable | Depends on |
 |---|---|---|
@@ -242,6 +242,8 @@ For each implementation stage: write the failing behavior test where appropriate
 
 ## Stage 4.7 — Add versioned Redis response caching
 
+**Status:** Implemented locally. See [batch evidence](docs/phase-4-stages-4.7-4.8.md) and [ADR 0007](docs/adr/0007-public-response-cache-and-http-freshness.md). Final performance evidence remains Stage 4.10.
+
 **Goal:** Reuse public results safely while honoring committed changes and the hard freshness limit.
 
 **Primary files:** `core/cache.py` or a focused primitive response-cache helper; domain read services; cache integration tests.
@@ -264,6 +266,8 @@ For each implementation stage: write the failing behavior test where appropriate
 
 ## Stage 4.8 — Add ETags, conditional GET, and freshness headers
 
+**Status:** Implemented locally. See [batch evidence](docs/phase-4-stages-4.7-4.8.md) and [ADR 0007](docs/adr/0007-public-response-cache-and-http-freshness.md). Final performance evidence remains Stage 4.10.
+
 **Goal:** Support efficient HTTP reads without extending stale data indefinitely.
 
 **Primary files:** Public response integration at the factory/extensions boundary, schemas/services as needed, HTTP cache tests, OpenAPI headers/responses.
@@ -284,6 +288,8 @@ For each implementation stage: write the failing behavior test where appropriate
 - **Done when:** HTTP behavior meets the 60-second contract, including Redis failure paths, and all response variants are documented.
 
 ## Stage 4.9 — Add distributed rate limits and restrict CORS
+
+**Status:** Implemented locally using ADR 0004's reviewed policy. See [ADR 0008](docs/adr/0008-public-rate-limits-and-cors.md) and [verification](docs/phase-4-stage-4.9.md). No new migration or environment variable.
 
 **Goal:** Protect public reads consistently across application workers.
 

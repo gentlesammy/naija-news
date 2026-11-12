@@ -460,11 +460,15 @@ def _record_observations(
 
 def list_public_articles(**query: Any) -> dict[str, Any]:
     from app.services.public_articles import list_articles
+    from app.services.public_cache import read_public
 
-    return list_articles(**query)
+    return read_public("v1.articles.list", lambda: list_articles(**query), **query)
 
 
 def get_public_article_detail(article_id: int) -> dict[str, Any]:
     from app.services.public_articles import article_detail
+    from app.services.public_cache import read_public
 
-    return article_detail(article_id)
+    return read_public(
+        "v1.articles.detail", lambda: article_detail(article_id), article_id=article_id
+    )

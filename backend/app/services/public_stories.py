@@ -9,6 +9,7 @@ from flask import current_app
 from sqlalchemy import Float, Numeric, Text, case, cast, func, literal, select
 
 from app.core.pagination import Cursor, cursor_binding, decode_cursor, encode_cursor
+from app.core.response_cache import observe_snapshot
 from app.core.snapshots import SnapshotUnavailable, load_snapshot
 from app.errors import InvalidCursor, NotFound, ValidationFailed
 from app.extensions import db
@@ -105,6 +106,7 @@ def list_stories(
             snapshot = capture_snapshot(
                 binding, ["global", "categories", "tags", "publishers"], query, now=now
             )
+        observe_snapshot(snapshot)
         try:
             if any(len(p) != 2 or not isinstance(p[0], str) for p in snapshot.positions):
                 raise ValueError("Invalid frozen story score")

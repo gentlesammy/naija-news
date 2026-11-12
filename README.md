@@ -1,10 +1,10 @@
 # NaijaNews
 
-Stages 4.5-4.6 add ranked story browsing, paginated coverage, and accurate committed-arrival polling to the article/discovery API. See [current evidence](docs/phase-4-stages-4.5-4.6.md) and [ADR 0006](docs/adr/0006-story-ranking-and-update-polling.md). Apply migration **c430001** before using the updated models; this batch adds no migration. Local verification: **642 tests pass (232 integration, no skips)**; strict mypy passes on 90 files and all six import contracts pass.
+Stage 4.9 adds shared Redis public rate limits and public-only CORS. See [current evidence](docs/phase-4-stage-4.9.md) and [ADR 0008](docs/adr/0008-public-rate-limits-and-cors.md). Local verification: **726 tests pass (273 integration, no skips)**; strict mypy passes on 95 files and six import contracts pass. Rebuild the backend image for the pinned Flask-Limiter dependency. No new migration; existing **c430001** remains required.
 
 A Nigerian news aggregator: headlines from approved publishers, grouped by category and story, always linking back to the source. Design: [architecture.md](architecture.md). Conventions: [AGENTS.md](AGENTS.md).
 
-**Status:** Phases 0–2 are complete. Phase 3 implementation through Stages 3.0–3.10 is ready for review: classified seven-stage ingestion, additive duplicate updates, atomic story maintenance, cache/refresh hooks, mandatory integration CI, and real cross-process delivery verification. See [the Phase 3 handoff](docs/phase-3-handoff.md). Hosted CI and owner phase sign-off remain pending because this checkout has no Git remote. Stage 4.1 public schema/cursor foundations are implemented at the owner's request; Stages 4.0-4.6 are implemented locally, including ranked story coverage and accurate polling. Earlier Stage 4.2 verification passed 560 backend tests (194 integration); the current batch evidence is linked above. Hosted CI is deferred by the owner. See [Stage 4.0 evidence](docs/phase-4-stage-4.0.md). See [Stage 4.1 evidence](docs/phase-4-stage-4.1.md) and [ADR 0003](docs/adr/0003-public-contract-foundations.md). Refresh delivery stays disabled until the Phase 7 receiver exists. D18 seed drafts remain inactive. The public frontend is still a health shell.
+**Status:** Phases 0–2 are complete. Phase 3 implementation through Stages 3.0–3.10 is ready for review: classified seven-stage ingestion, additive duplicate updates, atomic story maintenance, cache/refresh hooks, mandatory integration CI, and real cross-process delivery verification. See [the Phase 3 handoff](docs/phase-3-handoff.md). Hosted CI and owner phase sign-off remain pending because this checkout has no Git remote. Stage 4.1 public schema/cursor foundations are implemented at the owner's request; Stages 4.0-4.9 are implemented locally, including ranked coverage, accurate polling, response caching, and HTTP validators. Earlier Stage 4.2 verification passed 560 backend tests (194 integration); the current batch evidence is linked above. Hosted CI is deferred by the owner. See [Stage 4.0 evidence](docs/phase-4-stage-4.0.md). See [Stage 4.1 evidence](docs/phase-4-stage-4.1.md) and [ADR 0003](docs/adr/0003-public-contract-foundations.md). Refresh delivery stays disabled until the Phase 7 receiver exists. D18 seed drafts remain inactive. The public frontend is still a health shell.
 
 Historical Stage 4.1 verification: **539 backend tests pass, including 173 integration tests**, in a byte-verified temporary source/fixture copy. Strict mypy passes on 72 files and all six import contracts pass. [Current evidence](docs/phase-4-stage-4.1.md) records the initial workspace worker timeout, fixture portability issue, and remaining hosted acceptance. The [Phase 3 handoff](docs/phase-3-handoff.md) preserves the earlier checkpoint.
 
@@ -40,8 +40,19 @@ Use an article page's meta.updates_version, or data.version from the initial pol
 as the next updates since value. Counts include currently public first arrivals;
 metadata edits and re-enabling previously public rows add none. Polling tokens
 expire after 24 hours; HTTP 400 invalid_update_version requires an explicit restart
-with since=initial. Polling is never cached. Response caching and HTTP validators
-remain later milestone stages.
+with since=initial. Polling is never cached. Public news responses now supply weak ETags. Send
+If-None-Match to receive a bodyless 304 when unchanged, preserving the previous
+body. Age and Expires retain the original materialization deadline; normal data
+has at most sixty seconds of freshness, and stories are capped at their next
+five-second epoch. Response-cache failures use no-store database responses where the
+endpoint permits fallback. Health and API problems are also no-store.
+
+All news endpoints share 120 requests per minute per socket IP, including HEAD,
+invalid requests, cached reads, and 304s. A 429 problem has code `rate_limited` and
+numeric Retry-After. Limiter Redis failure returns 503/Retry-After 5; probes, docs,
+and OPTIONS remain exempt. Forwarded IP headers are ignored in the current stack.
+CORS allows exact configured origins only on public news and health reads; admin
+paths receive no CORS. See [Stage 4.9](docs/phase-4-stage-4.9.md).
 
 ## Disk space
 

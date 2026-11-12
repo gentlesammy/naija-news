@@ -18,6 +18,8 @@ REQUIRED_MODULES = frozenset(
         "test_public_endpoints.py",
         "test_public_arrivals.py",
         "test_stories_and_updates.py",
+        "test_public_response_cache.py",
+        "test_public_rate_limits.py",
         "test_metadata_versions.py",
         "test_revalidation.py",
         "test_revalidation_process.py",
@@ -45,6 +47,18 @@ REQUIRED_CASES = frozenset(
         "test_coverage_pages_locked_lead_fallback_and_story_cursor_binding",
         "test_polling_is_one_read_only_sql_statement",
         "test_polling_count_uses_arrivals_and_surviving_visibility",
+        "test_committed_save_changes_next_article_read_and_rollback_does_not",
+        "test_commit_during_http_cache_fill_uses_new_generation",
+        "test_lost_invalidation_and_repeated_304_cannot_extend_old_data",
+        "test_story_freshness_is_capped_at_epoch_boundary",
+        "test_active_writer_session_cannot_publish_uncommitted_projection",
+        "test_cached_article_cursor_rechecks_database_generation",
+        "test_quota_is_shared_across_apps_endpoints_and_methods",
+        "test_concurrent_workers_cannot_each_spend_a_full_quota",
+        "test_actual_default_is_120_and_invalid_news_paths_count",
+        "test_limiter_outages_fail_closed_and_recover",
+        "test_cached_and_conditional_reads_still_consume_quota",
+        "test_invalid_paths_cannot_bypass_rate_limits",
     }
 )
 

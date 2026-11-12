@@ -81,4 +81,8 @@ def create_app(config_name: str | None = None, overrides: Mapping[str, Any] | No
 
     init_metadata_invalidation()
 
+    from app.core.http_cache import init_http_cache
+
+    init_http_cache(app)
+
     return app

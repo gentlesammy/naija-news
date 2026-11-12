@@ -181,6 +181,7 @@ def resolve_categories(
 
 
 def list_public_categories(**query: Any) -> dict[str, Any]:
+    from app.services.public_cache import read_public
     from app.services.public_reference import list_reference
 
-    return list_reference("categories", **query)
+    return read_public("v1.categories.list", lambda: list_reference("categories", **query), **query)

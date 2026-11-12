@@ -7,12 +7,14 @@ instantiate a second copy.
 
 from __future__ import annotations
 
-from typing import Any
+import re
+from typing import Any, cast
 from weakref import finalize
 
 from celery import Celery, Task
-from flask import Flask, current_app
+from flask import Flask, Response, current_app, request
 from flask_cors import CORS
+from flask_limiter import Limiter
 from flask_migrate import Migrate
 from flask_smorest import Api
 from flask_sqlalchemy import SQLAlchemy
@@ -82,6 +84,46 @@ class _RedisHolder:
 redis_client = _RedisHolder()
 
 
+class _LimiterHolder:
+    """One extension facade; Flask-Limiter's mutable backend belongs to each app."""
+
+    def init_app(self, app: Flask) -> None:
+        from app.core.public_http import rate_breached, rate_exempt, socket_peer
+
+        if "public_limiter" in app.extensions:
+            raise RuntimeError("Public limiter is already initialised for this app.")
+        # Reuse the app-owned bounded Redis pool and its retirement lifecycle.
+        app.config["RATELIMIT_STORAGE_OPTIONS"] = {
+            "connection_pool": app.extensions["redis"].connection_pool,
+            "wrap_exceptions": True,
+        }
+        client = Limiter(
+            key_func=socket_peer,
+            application_limits=[f"{app.config['PUBLIC_RATE_LIMIT_PER_MINUTE']} per minute"],
+            application_limits_per_method=False,
+            storage_uri=app.config["REDIS_URL"],
+            strategy="fixed-window",
+            key_prefix="public:rate_limits:v1",
+            headers_enabled=False,
+            swallow_errors=False,
+            in_memory_fallback_enabled=False,
+            on_breach=rate_breached,
+            # Flask has no endpoint for 404/405. Never use a caller-controlled
+            # path here: Flask-Limiter exempts identifiers ending in '.static'.
+            request_identifier=lambda: request.endpoint or "public.unmatched",
+        )
+        client.request_filter(rate_exempt)
+        client.init_app(app)
+        app.extensions["public_limiter"] = client
+
+    @property
+    def client(self) -> Limiter:
+        return cast(Limiter, current_app.extensions["public_limiter"])
+
+
+limiter = _LimiterHolder()
+
+
 def celery_init_app(app: Flask) -> Celery:
     """Create the Celery app bound to this Flask app.
 
@@ -104,19 +146,49 @@ def celery_init_app(app: Flask) -> Celery:
 
 
 def init_extensions(app: Flask) -> None:
+    from app.core.public_http import PUBLIC_CORS_PATH, READ_METHODS
+
     db.init_app(app)
     migrate.init_app(app, db, directory=str(app.config["MIGRATIONS_DIR"]))
     api.init_app(app)
+
     # Restrict CORS to the public API and to allowlisted origins only. No cookies
     # are sent cross-origin; the admin API (later) is same-origin and gets no CORS.
+    @app.after_request
+    def restrict_cors_methods(response: Response) -> Response:
+        # Flask-CORS's methods option restricts preflight, not actual requests.
+        # Registered first so this runs after its header hook, including errors.
+        if request.method not in READ_METHODS:
+            for name in list(response.headers.keys()):
+                if name.lower().startswith("access-control-"):
+                    response.headers.pop(name, None)
+        return response
+
     cors.init_app(
         app,
-        resources={r"/api/*": {"origins": app.config["CORS_ORIGINS"]}},
+        resources={
+            PUBLIC_CORS_PATH: {
+                "origins": [
+                    re.compile(re.escape(origin) + r"\Z") for origin in app.config["CORS_ORIGINS"]
+                ]
+            }
+        },
         supports_credentials=False,
         methods=["GET", "HEAD", "OPTIONS"],
-        allow_headers=["Content-Type", "X-Request-ID"],
-        expose_headers=["X-Request-ID", "ETag", "Retry-After"],
+        allow_headers=["Content-Type", "X-Request-ID", "If-None-Match"],
+        expose_headers=[
+            "X-Request-ID",
+            "ETag",
+            "Retry-After",
+            "Age",
+            "Date",
+            "Cache-Control",
+            "Expires",
+        ],
         max_age=600,
+        always_send=False,
+        intercept_exceptions=False,
     )
     redis_client.init_app(app)
+    limiter.init_app(app)
     celery_init_app(app)

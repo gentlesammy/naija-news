@@ -7,6 +7,7 @@ from flask import current_app
 from sqlalchemy import func, select
 
 from app.core.pagination import Cursor, cursor_binding, decode_cursor, encode_cursor
+from app.core.response_cache import observe_snapshot
 from app.core.snapshots import (
     Snapshot,
     load_snapshot,
@@ -89,6 +90,7 @@ def list_reference(
                 raise InvalidCursor("Position does not belong to this snapshot.") from exc
         else:
             snapshot = capture_snapshot(binding, [resource], positions_query, now=now)
+        observe_snapshot(snapshot)
         remaining = snapshot.positions[start:]
         if not remaining:
             return {"data": (), "meta": {"next_cursor": None, "has_more": False}}

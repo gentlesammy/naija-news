@@ -148,6 +148,10 @@ class BaseConfig:
     # --- CORS --------------------------------------------------------------------------
     CORS_ORIGINS = _env_list("CORS_ORIGINS", "http://localhost:3000")
 
+    # ADR 0004 security policy: shared Redis fixed window, never a local fallback.
+    PUBLIC_RATE_LIMIT_PER_MINUTE = 120
+    RATELIMIT_ENABLED = True
+
     # --- Logging -----------------------------------------------------------------------
     LOG_LEVEL = (_env("LOG_LEVEL", "INFO") or "INFO").upper()
     LOG_JSON = _env_bool("LOG_JSON", True)
@@ -165,6 +169,9 @@ class DevelopmentConfig(BaseConfig):
 class TestingConfig(BaseConfig):
     APP_ENV = "testing"
     TESTING = True
+    # Unit/API tests open no network connections. Dedicated real-Redis cases
+    # explicitly enable this policy and are required by the integration gate.
+    RATELIMIT_ENABLED = False
     SECRET_KEY = "test-secret-key"  # noqa: S105 - test-only key  # nosec B105
     # Unit tests never open a connection. Integration tests set TEST_DATABASE_URL.
     SQLALCHEMY_DATABASE_URI = _env(
@@ -254,11 +261,37 @@ def validate_config(config: dict[str, Any]) -> None:
     ):
         raise ConfigError("CLUSTERING_BATCH_SIZE must be an integer between 1 and 1000.")
 
-    origins = config.get("CORS_ORIGINS") or []
-    if "*" in origins:
-        raise ConfigError("CORS_ORIGINS must list explicit origins; '*' is not allowed.")
+    quota = config.get("PUBLIC_RATE_LIMIT_PER_MINUTE")
+    if type(quota) is not int or not 1 <= quota <= 120:
+        raise ConfigError("PUBLIC_RATE_LIMIT_PER_MINUTE must be an integer from 1 through 120.")
+    if type(config.get("RATELIMIT_ENABLED")) is not bool or (
+        config.get("APP_ENV") != "testing" and not config["RATELIMIT_ENABLED"]
+    ):
+        raise ConfigError("Rate limiting may only be disabled in testing.")
+
+    origins = config.get("CORS_ORIGINS")
+    if not isinstance(origins, list) or any(not isinstance(o, str) for o in origins):
+        raise ConfigError("CORS_ORIGINS must be a list of explicit origins.")
     for origin in origins:
-        if not origin.startswith(("http://", "https://")) or origin.endswith("/"):
+        try:
+            parts = urlsplit(origin)
+            valid = (
+                parts.scheme in {"http", "https"}
+                and parts.hostname
+                and parts.username is None
+                and parts.password is None
+                and not parts.path
+                and not parts.query
+                and not parts.fragment
+                and origin == f"{parts.scheme}://{parts.netloc}"
+                and (parts.port is None or 1 <= parts.port <= 65535)
+                and "*" not in origin
+                and "\\" not in origin
+                and not any(ord(c) <= 32 for c in origin)
+            )
+        except ValueError:
+            valid = False
+        if not valid:
             raise ConfigError(
                 f"Invalid CORS origin {origin!r}: use scheme://host[:port] with no trailing slash."
             )
