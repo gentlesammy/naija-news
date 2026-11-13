@@ -486,11 +486,18 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
+        /**
+         * List active publishers; q enables literal prefix matching and bounded fuzzy fallback.
+         * @description Without q, existing discovery order, cursors and validators are preserved.
+         *     Query mode is no-store until Stage 5.7 and shares the dedicated search quota.
+         */
         get: {
             parameters: {
                 query?: {
                     limit?: number;
                     cursor?: string;
+                    /** @description Optional literal name prefix; bounded fuzzy fallback if no prefix */
+                    q?: string;
                 };
                 header?: never;
                 path?: never;
@@ -520,7 +527,7 @@ export interface paths {
                         "application/json": components["schemas"]["PublisherList"];
                     };
                 };
-                /** @description Unchanged public representation; no response body */
+                /** @description Unchanged unfiltered representation; q mode is no-store until Stage 5.7 */
                 304: {
                     headers: {
                         /** @description Original representation age in seconds; cache hits never reset it */
@@ -540,7 +547,7 @@ export interface paths {
                     };
                     content?: never;
                 };
-                /** @description Invalid or expired cursor */
+                /** @description Invalid publisher query or invalid/expired cursor */
                 400: {
                     headers: {
                         [name: string]: unknown;
@@ -567,7 +574,7 @@ export interface paths {
                         "application/problem+json": components["schemas"]["Problem"];
                     };
                 };
-                /** @description Shared public quota exceeded (120 requests/minute per socket IP) */
+                /** @description Shared news quota (120/minute) or query-mode search quota (30/minute) exceeded */
                 429: {
                     headers: {
                         /** @description This response is never stored or shared */

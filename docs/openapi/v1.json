@@ -1577,6 +1577,7 @@
     },
     "/api/v1/publishers": {
       "get": {
+        "description": "Without q, existing discovery order, cursors and validators are preserved.\nQuery mode is no-store until Stage 5.7 and shares the dedicated search quota.",
         "parameters": [
           {
             "in": "query",
@@ -1594,6 +1595,17 @@
             "required": false,
             "schema": {
               "maxLength": 4096,
+              "type": "string"
+            }
+          },
+          {
+            "description": "Optional literal name prefix; bounded fuzzy fallback if no prefix",
+            "in": "query",
+            "name": "q",
+            "required": false,
+            "schema": {
+              "maxLength": 200,
+              "minLength": 2,
               "type": "string"
             }
           }
@@ -1654,7 +1666,7 @@
             }
           },
           "304": {
-            "description": "Unchanged public representation; no response body",
+            "description": "Unchanged unfiltered representation; q mode is no-store until Stage 5.7",
             "headers": {
               "Age": {
                 "description": "Original representation age in seconds; cache hits never reset it",
@@ -1708,7 +1720,7 @@
                 }
               }
             },
-            "description": "Invalid or expired cursor"
+            "description": "Invalid publisher query or invalid/expired cursor"
           },
           "404": {
             "content": {
@@ -1738,7 +1750,7 @@
                 }
               }
             },
-            "description": "Shared public quota exceeded (120 requests/minute per socket IP)",
+            "description": "Shared news quota (120/minute) or query-mode search quota (30/minute) exceeded",
             "headers": {
               "Cache-Control": {
                 "description": "This response is never stored or shared",
@@ -1800,6 +1812,7 @@
             "$ref": "#/components/responses/DEFAULT_PROBLEM"
           }
         },
+        "summary": "List active publishers; q enables literal prefix matching and bounded fuzzy fallback.",
         "tags": [
           "publishers"
         ]

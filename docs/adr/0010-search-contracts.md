@@ -196,6 +196,30 @@ similarity sort over the full table. Set the threshold only in an owning read
 transaction; caller-owned navigation already fails without mutation. No-query
 discovery and existing tag autocomplete remain on their current policies.
 
+Stage 5.6 implements this behind the existing publisher facade in a separate
+query service. The optional HTTP list schema selects mode by q presence and keeps
+the original paging-only schema available for legacy callers. Exact lowercase
+folding is performed in PostgreSQL before identity hashing. The strict score
+comparison casts 0.30 to `real`, matching pg_trgm's float4 result and excluding
+the exact boundary despite binary float4/float8 promotion differences.
+
+Query snapshots use the existing generic `(mode, id)` position shape; mode must
+be consistently prefix or fuzzy throughout. Empty results need no continuation
+mode. The ordinal cursor binds v1.publishers.query, query digest, database
+generation, search_fold_v1 and publisher_name_v1. Neither generic snapshot nor
+cursor formats change. Capture/reuse identity drift retries fresh owning reads
+under SearchBudget, and a final fresh read verifies generation. Live pages
+recheck the frozen mode's membership and activation in at most 100-ID chunks.
+New prefix arrivals cannot switch an existing fuzzy traversal. Renamed members
+are retained only if still matching that mode; their original order stays frozen.
+
+Publisher query mode shares the existing dedicated search ApplicationLimit by
+presence of q on the exact publisher list path, before validation. It bypasses
+the unfiltered response policy, which explicitly rejects q arguments, and stays
+no-store until Stage 5.7's distinct bounded policy. This prevents unfiltered
+pages/validators from being reused for queries. Unfiltered publisher discovery
+and its tokens/response caching remain unchanged. See [verification](../phase-5-stage-5.6.md).
+
 ## Quotas, caching and resource budgets
 
 Search and publisher query mode share a dedicated 30/minute per socket IP fixed

@@ -239,6 +239,11 @@ def get_feed_status_summary(*, reference_time: datetime | None = None) -> FeedSt
 
 
 def list_public_publishers(**query: Any) -> dict[str, Any]:
+    if "q" in query:
+        from app.services.publisher_search import list_publisher_query
+
+        return list_publisher_query(**query)
+
     from app.services.public_cache import read_public
     from app.services.public_reference import list_reference
 

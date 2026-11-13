@@ -7,19 +7,23 @@ from flask_smorest import Blueprint
 from app.schemas.cache import PUBLIC_CACHE_HEADERS, RETRY_PROBLEM_HEADERS
 from app.schemas.common import ProblemSchema
 from app.schemas.public import QuerySchema, SlugPathSchema
-from app.schemas.publishers import PublisherDetailSchema, PublisherListSchema, PublisherQuerySchema
+from app.schemas.publishers import (
+    PublisherDetailSchema,
+    PublisherListQuerySchema,
+    PublisherListSchema,
+)
 from app.services import publishers as service
 
 blp = Blueprint("publishers", __name__, url_prefix="/publishers", description="Public publishers.")
 
 
 @blp.route("", methods=["GET"])
-@blp.arguments(PublisherQuerySchema, location="query")
+@blp.arguments(PublisherListQuerySchema, location="query")
 @blp.alt_response(
     400,
     schema=ProblemSchema,
     content_type="application/problem+json",
-    description="Invalid or expired cursor",
+    description="Invalid publisher query or invalid/expired cursor",
 )
 @blp.alt_response(
     404,
@@ -42,18 +46,23 @@ blp = Blueprint("publishers", __name__, url_prefix="/publishers", description="P
 )
 @blp.alt_response(
     304,
-    description="Unchanged public representation; no response body",
+    description="Unchanged unfiltered representation; q mode is no-store until Stage 5.7",
     headers=PUBLIC_CACHE_HEADERS,
 )
 @blp.alt_response(
     429,
     schema=ProblemSchema,
     content_type="application/problem+json",
-    description="Shared public quota exceeded (120 requests/minute per socket IP)",
+    description="Shared news quota (120/minute) or query-mode search quota (30/minute) exceeded",
     headers=RETRY_PROBLEM_HEADERS,
 )
 @blp.response(200, PublisherListSchema, headers=PUBLIC_CACHE_HEADERS)
 def list_resources(query: dict[str, Any]) -> dict[str, Any]:
+    """List active publishers; q enables literal prefix matching and bounded fuzzy fallback.
+
+    Without q, existing discovery order, cursors and validators are preserved.
+    Query mode is no-store until Stage 5.7 and shares the dedicated search quota.
+    """
     return service.list_public_publishers(**query)
 
 

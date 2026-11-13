@@ -74,6 +74,10 @@ def response_schema(schema_type: type[Schema]) -> Schema:
 def read_public(
     endpoint: str, load: Callable[[], dict[str, Any]], **arguments: Any
 ) -> dict[str, Any]:
+    if endpoint == "v1.publishers.list" and "q" in arguments:
+        # Query navigation has its own binding and owning reads. Stage 5.7 must
+        # select a distinct bounded policy before caching those representations.
+        raise ValueError("Publisher query mode requires its own response-cache policy.")
     policy = _POLICIES[endpoint]
     schema = response_schema(policy.schema)
     # Never publish or reuse session-local, uncommitted state. Real HTTP requests

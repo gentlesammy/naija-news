@@ -1,0 +1,294 @@
+{
+  "schema_version": 1,
+  "stage": "5.6",
+  "date": "2026-11-13",
+  "baseline_commit": "05d50492c47a4be605028c2855bb3cfa8a5eba41",
+  "suite": {
+    "passed": 1052,
+    "integration": 494,
+    "skipped": 0,
+    "xfail": 0,
+    "errors": 0,
+    "failures": 0,
+    "exit_code": 0,
+    "junit_duration_seconds": 874.491,
+    "console_duration_seconds": 874.68,
+    "warnings": 54,
+    "warning_reason": "Existing migration get_engine deprecation"
+  },
+  "new_publisher_service_cases": [
+    "test_exact_prefix_order_and_fallback_suppression",
+    "test_fuzzy_fallback_uses_full_names_and_excludes_inactive_prefix",
+    "test_fuzzy_threshold_is_strict_at_float4_precision",
+    "test_prefix_wildcards_backslash_and_punctuation_are_literal[a%-a% News-abcd]",
+    "test_prefix_wildcards_backslash_and_punctuation_are_literal[a_-a_ News-ab News]",
+    "test_prefix_wildcards_backslash_and_punctuation_are_literal[a\\\\-a\\\\ News-ab News]",
+    "test_prefix_wildcards_backslash_and_punctuation_are_literal[----- Daily-Daily]",
+    "test_prefix_wildcards_backslash_and_punctuation_are_literal[!!!-!!! News-News]",
+    "test_accent_and_compatibility_folding[Oyo]",
+    "test_accent_and_compatibility_folding[ \\u1ecc\\u0300y\\u1ecd\\u0301 ]",
+    "test_accent_and_compatibility_folding[\\uff2f\\uff59\\uff4f]",
+    "test_accent_and_compatibility_folding[\\u1ecd\\u0300Y\\u1ecc\\u0301]",
+    "test_two_character_query_does_not_run_fuzzy_sql",
+    "test_500_publisher_traversal_skips_renamed_disabled_deleted_and_new_rows",
+    "test_fuzzy_mode_stays_frozen_after_a_prefix_arrives",
+    "test_query_cursor_requires_explicit_restart[query]",
+    "test_query_cursor_requires_explicit_restart[expired]",
+    "test_query_cursor_requires_explicit_restart[evicted]",
+    "test_query_cursor_requires_explicit_restart[generation]",
+    "test_query_cursor_requires_explicit_restart[tampered]",
+    "test_query_and_discovery_tokens_are_not_interchangeable",
+    "test_pending_writer_is_preserved_without_sql_or_publication",
+    "test_capacity_refuses_partial_publication[items]",
+    "test_capacity_refuses_partial_publication[bytes]",
+    "test_capacity_refuses_partial_publication[aggregate]",
+    "test_identity_drift_restarts_the_owning_snapshot",
+    "test_fuzzy_setting_is_transaction_local",
+    "test_snapshot_dependency_failure_and_recovery[ConnectionError]",
+    "test_snapshot_dependency_failure_and_recovery[ValueError]",
+    "test_snapshot_dependency_failure_and_recovery[IndexError]",
+    "test_corrupt_selection_mode_is_not_materialized",
+    "test_query_mode_cannot_enter_the_unfiltered_response_cache",
+    "test_fold_equivalent_continuation_keeps_original_expiry_and_snapshot",
+    "test_reused_snapshot_drift_restarts_instead_of_serving_old_activation",
+    "test_fresh_generation_check_retries_without_redis_publication",
+    "test_fuzzy_continuation_skips_newly_nonmatching_names",
+    "test_policy_changes_invalidate_query_tokens[RANK_VERSION]",
+    "test_policy_changes_invalidate_query_tokens[NORMALIZATION_VERSION]",
+    "test_repeated_identity_drift_has_bounded_retries",
+    "test_streaming_fetches_share_the_request_deadline",
+    "test_query_count_is_bounded_for_small_and_large_pages"
+  ],
+  "new_publisher_http_cases": [
+    "test_query_success_matches_openapi[Punch-indexes0]",
+    "test_query_success_matches_openapi[Oyo-indexes1]",
+    "test_query_success_matches_openapi[punchng-indexes2]",
+    "test_query_success_matches_openapi[zznomatch-indexes3]",
+    "test_query_success_matches_openapi[!!!-indexes4]",
+    "test_query_success_matches_openapi[xx-indexes5]",
+    "test_query_success_matches_openapi[q6-indexes6]",
+    "test_query_cache_isolation_and_original_discovery_validators",
+    "test_query_navigation_and_bodyless_head_consume_dedicated_budget",
+    "test_invalid_mode_input_counts_before_validation[query0-400-invalid_publisher_query]",
+    "test_invalid_mode_input_counts_before_validation[query1-400-invalid_publisher_query]",
+    "test_invalid_mode_input_counts_before_validation[query2-400-invalid_publisher_query]",
+    "test_invalid_mode_input_counts_before_validation[query3-400-invalid_publisher_query]",
+    "test_invalid_mode_input_counts_before_validation[query4-400-invalid_publisher_query]",
+    "test_invalid_mode_input_counts_before_validation[query5-400-invalid_publisher_query]",
+    "test_invalid_mode_input_counts_before_validation[query6-422-validation_failed]",
+    "test_invalid_mode_input_counts_before_validation[query7-422-validation_failed]",
+    "test_invalid_mode_input_counts_before_validation[query8-422-validation_failed]",
+    "test_invalid_mode_input_counts_before_validation[query9-400-invalid_cursor]",
+    "test_search_and_publisher_mode_share_budget_across_apps",
+    "test_publisher_query_also_consumes_the_shared_news_budget",
+    "test_limiter_outage_precedes_invalid_query_and_options_is_exempt",
+    "test_query_cursor_cannot_cross_into_discovery_or_other_queries",
+    "test_query_mode_keeps_existing_cors_and_socket_identity_rules"
+  ],
+  "new_schema_cases": 5,
+  "phase3_mandatory_gate": "passed, including quality fixtures, assignment races and real two-process refresh",
+  "phase4_requirements": {
+    "accurate-updates": "passed",
+    "bounded-freshness-and-navigation": "passed",
+    "bounded-query-counts": "passed",
+    "chronological-traversal": "passed",
+    "committed-cache-and-rollback": "passed",
+    "cors-and-conditional-security": "passed",
+    "filter-index-migration": "passed",
+    "public-disclosure": "passed",
+    "rank-and-live-coverage": "passed",
+    "runtime-openapi-problems": "passed",
+    "runtime-openapi-protocol": "passed",
+    "runtime-openapi-success": "passed",
+    "shared-rate-policy": "passed",
+    "snapshot-transaction-isolation": "passed"
+  },
+  "static_checks": {
+    "ruff": "passed",
+    "ruff_format": {
+      "status": "passed",
+      "files": 205
+    },
+    "mypy": {
+      "status": "passed",
+      "files": 102
+    },
+    "import_contracts": {
+      "kept": 6,
+      "broken": 0
+    },
+    "bandit": "passed"
+  },
+  "frontend_checks": {
+    "locked_install": "passed",
+    "lint": "passed",
+    "typecheck": "passed",
+    "format": "passed",
+    "vitest": {
+      "passed": 2,
+      "files": 1
+    },
+    "production_build": "passed"
+  },
+  "audits": {
+    "backend_requirements": {
+      "status": "failed: existing pin unavailable from resolver package index",
+      "exit_code": 1,
+      "error": "No matching distribution found for rpds-py==2026.9.1",
+      "dependency_files_changed": false
+    },
+    "installed_metadata": {
+      "verified_declared_pins": 42,
+      "mismatches": 0
+    },
+    "backend_installed": {
+      "status": "completed with existing base-image pip findings",
+      "exit_code": 1,
+      "findings": [
+        {
+          "name": "pip",
+          "version": "25.0.1",
+          "advisory_entries": 12,
+          "unique_ids": [
+            "PYSEC-2026-1795",
+            "PYSEC-2026-1796",
+            "PYSEC-2026-196",
+            "PYSEC-2026-2875",
+            "PYSEC-2026-2876",
+            "PYSEC-2026-3721"
+          ]
+        }
+      ],
+      "other_installed_packages_with_findings": 0,
+      "skipped": [
+        {
+          "name": "naijanews-backend",
+          "skip_reason": "Dependency not found on PyPI and could not be audited: naijanews-backend (0.1.0)"
+        }
+      ]
+    },
+    "frontend_high_severity_gate": {
+      "status": "passed in existing frontend container with read-only current package/lock files",
+      "exit_code": 0,
+      "high": 0,
+      "critical": 0,
+      "moderate": 1,
+      "advisory": "GHSA-g3hv-75wg-m249",
+      "package": "minimatch",
+      "version": "10.2.6",
+      "dependency_files_changed": false,
+      "host_limitation": "Use container because Stage 5.5 recorded host registry certificate failure",
+      "auxiliary_json_capture_exit_code": 1,
+      "tls_verification_disabled": false
+    },
+    "git_history": {
+      "status": "passed",
+      "commits": 25,
+      "leaks": 0,
+      "image": "ghcr.io/gitleaks/gitleaks@sha256:691af3c7c5a48b16f187ce3446d5f194838f91238f27270ed36eef6359a574d9"
+    }
+  },
+  "focused_checks": {
+    "passed": 117,
+    "duration_seconds": 53.35,
+    "note": "Before nine additional race/budget/navigation cases; final full run includes all cases"
+  },
+  "contract_regeneration": {
+    "status": "byte-identical after initial publisher query export",
+    "sha256": {
+      "docs/openapi/v1.json": "83e5ae81c34bd11388a576184e22d6be7ebc1aef9060cf29c024866db6f59afd",
+      "frontend/src/lib/api/schema.d.ts": "ba7090a9b02299a6a16b67c0515659a547f22e4a4668d012515de54a091af6be"
+    }
+  },
+  "commands": [
+    "./infra/scripts/test-backend.ps1 -PytestArgs @('--require-integration','--phase3-evidence-dir=test-results/phase560-final','--junitxml=test-results/phase560-final/all.xml','-o','junit_family=xunit1','-q','--tb=short','--show-capture=no')",
+    "docker compose run --rm --no-deps api sh -c \"ruff check . && ruff format --check . && python -m mypy app && lint-imports && bandit -r app -q\"",
+    "pnpm --dir frontend install --frozen-lockfile",
+    "pnpm --dir frontend types",
+    "pnpm --dir frontend lint",
+    "pnpm --dir frontend typecheck",
+    "pnpm --dir frontend format:check",
+    "pnpm --dir frontend test",
+    "pnpm --dir frontend build",
+    "./infra/scripts/check-contracts.ps1",
+    "docker compose run --rm --no-deps api pip-audit -r requirements.txt -r requirements-dev.txt",
+    "docker compose run --rm --no-deps api sh -c \"python test-results/verify_phase560_environment.py && pip-audit --local --progress-spinner off -f json -o test-results/phase560-installed-audit.json\"",
+    "docker compose run --rm --no-deps -e COREPACK_ENABLE_DOWNLOAD_PROMPT=0 -v './frontend:/app:ro' frontend corepack pnpm audit --audit-level high",
+    "Workflow-pinned Gitleaks image: git --redact --no-banner . (network none, repository mounted read-only)"
+  ],
+  "isolation": {
+    "compose_file": "docker-compose.test.yml",
+    "project": "naijanews-test-1fc7f8b5c58b",
+    "disposable_services_cleaned": true,
+    "development_volumes_used": false,
+    "development_migrations_applied": false
+  },
+  "source_hashes": {
+    "backend/app/api/v1/publishers.py": "439daba7283c2598a0bfe9fe59525200216ab2f6999a51975f2de4c99aac8c77",
+    "backend/app/core/public_http.py": "da0e945d15eaf02286f2edf71e56513d43d884d3402717f81c8c759b65ea2842",
+    "backend/app/core/http_cache.py": "c718cc9414a0c30ed699dd4d2bf02e31ae29f7e7f9e267c9124715e3a4e68399",
+    "backend/app/schemas/publishers.py": "c85fd5f91caac7539d42ae64c1b18b6f903b22925dc2cf370f050c928d19fc8d",
+    "backend/app/services/publishers.py": "f6e45289ed51bf57fdba466865bf4e61babacfabb163fecef8356f2126e6f797",
+    "backend/app/services/publisher_search.py": "3e4cf2080e5661c89e3077104275458b9cba51c8f8edd959bb9e2397c16d5d87",
+    "backend/app/services/public_cache.py": "d938e833e0db35de4234266ed1132dc2264fedc55bcd51c7a0b8f841f35258c7",
+    "backend/tests/unit/test_search_schemas.py": "da0212b8874d8ae28d3c6f00589548cfcc84d110decdaf40fb82ba9835af0138",
+    "backend/tests/integration/test_publisher_search.py": "a55e61bc38573112100eadacfdfb4108e4f9f5e38c76c36ce39458d792453b5d",
+    "backend/tests/integration/test_publisher_search_http.py": "adab4433bc636676f2f589a6e8220ed79ed5bcec2841ae48f01120e459af9caf"
+  },
+  "raw_artifacts": [
+    {
+      "path": "backend/test-results/phase560-final/all.xml",
+      "sha256": "4f69d3ba007efbb63b77826d4a51b92a70e9c2d88c6f649bdd0808f7612411d1",
+      "bytes": 273038
+    },
+    {
+      "path": "backend/test-results/phase560-final/phase4-acceptance.json",
+      "sha256": "c44350c88b3077321bc8488c9365af914507845b91d38631513e5f7157871eef",
+      "bytes": 104791
+    },
+    {
+      "path": "backend/test-results/phase560-final/clustering-development.json",
+      "sha256": "35c595846a13daf96a6d820786816de122059dc18fae295462373da74da6957e",
+      "bytes": 33084
+    },
+    {
+      "path": "backend/test-results/phase560-final/clustering-holdout.json",
+      "sha256": "44342d7151fa6c1f9f084571dbf3c299c585fedc48af2b72fb8a1ba3c1726261",
+      "bytes": 14415
+    },
+    {
+      "path": "backend/test-results/phase560-final/cross-process-refresh.json",
+      "sha256": "90c0cdf581c76072f0bed926f9e30132d265140b2967dbc7f100ecff3d9eb3e8",
+      "bytes": 268
+    },
+    {
+      "path": "backend/test-results/phase560-frontend-audit.json",
+      "sha256": "86b61d516ce0d9a7a3c320c8f484e6ca39e5879692e46abccc854864453078bd",
+      "bytes": 3467
+    },
+    {
+      "path": "backend/test-results/phase560-installed-requirements.json",
+      "sha256": "9f2aa369206814e30eaf2f0cfc11e5236c43b7767c02df1daf39318858b29979",
+      "bytes": 1200
+    },
+    {
+      "path": "backend/test-results/phase560-installed-audit.json",
+      "sha256": "b69fb91a1b26b572b0714f82697d1d450ac94739cef3461a2244e11b4ad86516",
+      "bytes": 13637
+    },
+    {
+      "path": "backend/test-results/verify_phase560_environment.py",
+      "sha256": "4c46efc315b90f0e7bf7b6ef8c6d218577d67e6fa9a37d12accc980a0238b652",
+      "bytes": 1040
+    }
+  ],
+  "remaining_gates": {
+    "backend_dependency_audit": "Requirements resolver failed on existing rpds-py pin; installed audit found existing base-image pip advisories",
+    "query_response_cache_and_validators": "Stage 5.7",
+    "phase5_mandatory_registry": "Stage 5.8",
+    "search_and_autocomplete_100k_performance": "not run; Stage 5.9",
+    "phase4_performance": "previous failed targets remain open",
+    "hosted_ci": "owner-deferred; no configured remote",
+    "owner_phase_sign_off": "pending"
+  }
+}

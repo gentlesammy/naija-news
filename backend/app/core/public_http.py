@@ -40,10 +40,14 @@ def rate_exempt() -> bool:
 def search_rate_exempt() -> bool:
     """Protect the namespace before parsing, including malformed/unmatched requests.
 
-    Publisher query mode will join this budget when implemented in Stage 5.6.
     OPTIONS and non-news requests are already exempted by the common filter.
     """
-    return SEARCH_PATH.fullmatch(request.path) is None
+    return SEARCH_PATH.fullmatch(request.path) is None and not publisher_query_mode()
+
+
+def publisher_query_mode() -> bool:
+    """Presence is decisive before validation, including empty/repeated q."""
+    return request.path == "/api/v1/publishers" and "q" in request.args
 
 
 def rate_breached(limit: RequestLimit) -> None:

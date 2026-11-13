@@ -9,7 +9,11 @@ from werkzeug.datastructures import MultiDict
 from app.core.pagination import MAX_CURSOR_LENGTH
 from app.core.search import normalize_query, query_identity
 from app.errors import InvalidCursor, InvalidPublisherQuery, InvalidSearchQuery
-from app.schemas.publishers import PublisherQuerySchema, PublisherSearchQuerySchema
+from app.schemas.publishers import (
+    PublisherListQuerySchema,
+    PublisherQuerySchema,
+    PublisherSearchQuerySchema,
+)
 from app.schemas.search import SearchListSchema, SearchQuerySchema
 from app.schemas.tags import TagQuerySchema
 
@@ -110,6 +114,31 @@ def test_publisher_modes_and_tag_behavior_remain_separate():
     assert TagQuerySchema().load({"q": "x"})["q"] == "x"
     with pytest.raises(ValidationError):
         TagQuerySchema().load({"q": "x" * 101})
+
+
+def test_publisher_list_selects_query_mode_only_by_presence():
+    assert PublisherListQuerySchema().load({}) == {"limit": 20}
+    assert PublisherListQuerySchema().load({"q": " Ọ̀yọ́ ", "limit": "1"}) == {
+        "q": unicodedata.normalize("NFC", "Ọ̀yọ́"),
+        "limit": 1,
+    }
+    for value in ("", " ", "x", "x" * 201):
+        with pytest.raises(InvalidPublisherQuery):
+            PublisherListQuerySchema().load({"q": value})
+
+
+@pytest.mark.parametrize(
+    "query",
+    [
+        MultiDict([("q", "Punch"), ("q", "Punch")]),
+        {"q": "", "limit": "0"},
+        {"q": "", "unknown": "x"},
+        {"unknown": "x"},
+    ],
+)
+def test_publisher_list_retains_structural_error_precedence(query):
+    with pytest.raises(ValidationError):
+        PublisherListQuerySchema().load(query)
 
 
 def test_query_identity_is_bounded_versioned_and_preserves_variants():

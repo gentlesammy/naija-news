@@ -17,8 +17,11 @@ read-only transactions. [Stage 5.4](docs/phase-5-stage-5.4.md) adds signed ranke
 cursor traversal with bounded snapshots and current eligibility checks.
 [Stage 5.5](docs/phase-5-stage-5.5.md) exposes `GET /api/v1/search` with the shared
 120/minute and dedicated 30/minute Redis quotas, exact public CORS and generated
-contracts. Search is `no-store` until Stage 5.7; publisher autocomplete remains
-Stage 5.6.
+contracts. [Stage 5.6](docs/phase-5-stage-5.6.md) adds publisher autocomplete through
+`GET /api/v1/publishers?q=Punch`: exact/prefix matching with bounded fuzzy fallback,
+stable ranked cursors and the same dedicated search quota. Search and publisher
+query mode are `no-store` until Stage 5.7; publisher discovery without `q` keeps
+its existing order, cursors and validators.
 Phase 4 acceptance is pending, and GitHub
 remote/hosted CI setup is deferred.
 
@@ -77,12 +80,21 @@ invalid requests, cached reads, and 304s. A 429 problem has code `rate_limited` 
 numeric Retry-After. Limiter Redis failure returns 503/Retry-After 5; probes, docs,
 and OPTIONS remain exempt. Forwarded IP headers are ignored in the current stack.
 CORS allows exact configured origins only on public news and health reads; admin
-paths receive no CORS. Search also consumes a dedicated 30/minute Redis budget;
+paths receive no CORS. Search and publisher query mode share a dedicated 30/minute Redis budget;
 invalid queries, HEAD and conditional requests count against both policies.
-Before Stage 5.7 search returns 200/no-store even with If-None-Match, with no ETag
+Before Stage 5.7 both query endpoints return 200/no-store even with If-None-Match, with no ETag
 or 304. Its ranked cursors expire after 60 seconds; a 400 `invalid_cursor` requires
 restarting without the cursor. See [Stage 4.9](docs/phase-4-stage-4.9.md) and
 [Stage 5.5 requests/errors](docs/phase-5-stage-5.5.md).
+
+Publisher `q` accepts 2–200 characters after NFC normalization and trimming.
+An empty query is a 400 `invalid_publisher_query`; omit `q` for normal discovery.
+Active literal prefixes take priority over all fuzzy candidates. If no prefix
+exists and the folded query has at least three characters, PostgreSQL compares
+full normalized names with similarity strictly above 0.30. Percent, underscore
+and backslash are literal in prefix queries. The selected mode and IDs stay frozen
+for the original 60-second traversal; current activation and matching are rechecked.
+See [Stage 5.6 behavior and verification](docs/phase-5-stage-5.6.md).
 
 ## Disk space
 
