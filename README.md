@@ -19,9 +19,11 @@ cursor traversal with bounded snapshots and current eligibility checks.
 120/minute and dedicated 30/minute Redis quotas, exact public CORS and generated
 contracts. [Stage 5.6](docs/phase-5-stage-5.6.md) adds publisher autocomplete through
 `GET /api/v1/publishers?q=Punch`: exact/prefix matching with bounded fuzzy fallback,
-stable ranked cursors and the same dedicated search quota. Search and publisher
-query mode are `no-store` until Stage 5.7; publisher discovery without `q` keeps
-its existing order, cursors and validators.
+stable ranked cursors and the same dedicated search quota.
+[Stage 5.7](docs/phase-5-stage-5.7.md) adds bounded query caching and weak validators.
+Search freshness ends at its next five-second rank epoch; publisher query freshness
+ends within 60 seconds and the original snapshot deadline. Publisher discovery
+without `q` keeps its existing policy.
 Phase 4 acceptance is pending, and GitHub
 remote/hosted CI setup is deferred.
 
@@ -82,10 +84,17 @@ and OPTIONS remain exempt. Forwarded IP headers are ignored in the current stack
 CORS allows exact configured origins only on public news and health reads; admin
 paths receive no CORS. Search and publisher query mode share a dedicated 30/minute Redis budget;
 invalid queries, HEAD and conditional requests count against both policies.
-Before Stage 5.7 both query endpoints return 200/no-store even with If-None-Match, with no ETag
-or 304. Its ranked cursors expire after 60 seconds; a 400 `invalid_cursor` requires
+Both query endpoints support ETag/If-None-Match and bodyless HEAD/304. Age and
+Expires retain the original representation deadline; hits never renew it. Ranked
+cursors expire after 60 seconds; a 400 `invalid_cursor` requires
 restarting without the cursor. See [Stage 4.9](docs/phase-4-stage-4.9.md) and
 [Stage 5.5 requests/errors](docs/phase-5-stage-5.5.md).
+
+Query responses use a separate bounded Redis store: at most 128 entries, 1 MiB
+per encoded representation and 16 MiB of encoded payloads in total (Redis allocator
+overhead is additional). Admission refusal or response-store failure uses a fresh
+`no-store` read while snapshot/version dependencies remain available. Limiter
+outages still fail closed. See [Stage 5.7 verification](docs/phase-5-stage-5.7.md).
 
 Publisher `q` accepts 2–200 characters after NFC normalization and trimming.
 An empty query is a 400 `invalid_publisher_query`; omit `q` for normal discovery.
@@ -93,7 +102,8 @@ Active literal prefixes take priority over all fuzzy candidates. If no prefix
 exists and the folded query has at least three characters, PostgreSQL compares
 full normalized names with similarity strictly above 0.30. Percent, underscore
 and backslash are literal in prefix queries. The selected mode and IDs stay frozen
-for the original 60-second traversal; current activation and matching are rechecked.
+for the original 60-second traversal; materialization rechecks current activation
+and matching. Cache hits retain bounded freshness rather than requerying every row.
 See [Stage 5.6 behavior and verification](docs/phase-5-stage-5.6.md).
 
 ## Disk space

@@ -15,10 +15,15 @@ from app.extensions import db, redis_client
 from app.models.public_reads import PublicReadState
 from app.models.publishers import Publisher
 from app.services import publisher_search as service
-from app.services.publishers import list_public_publishers
+from app.services.publishers import list_public_publishers as public_facade
 from tests.factories import create_publisher
 
 pytestmark = pytest.mark.integration
+
+
+def list_public_publishers(**query):
+    # These cases isolate navigation; HTTP/cache cases exercise the public facade.
+    return service.list_publisher_query(**query) if "q" in query else public_facade(**query)
 
 
 @pytest.fixture(autouse=True)

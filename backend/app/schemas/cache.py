@@ -5,7 +5,7 @@ PUBLIC_CACHE_HEADERS = {
     "Cache-Control": {
         "schema": {"type": "string"},
         "description": (
-            "public, max-age=60, must-revalidate; shorter for story/cursor deadlines; "
+            "public, max-age<=60, must-revalidate; shorter for rank/cursor deadlines; "
             "no-store on uncertainty"
         ),
     },

@@ -46,7 +46,7 @@ blp = Blueprint("publishers", __name__, url_prefix="/publishers", description="P
 )
 @blp.alt_response(
     304,
-    description="Unchanged unfiltered representation; q mode is no-store until Stage 5.7",
+    description="Unchanged publisher representation; no body and original freshness retained",
     headers=PUBLIC_CACHE_HEADERS,
 )
 @blp.alt_response(
@@ -61,7 +61,8 @@ def list_resources(query: dict[str, Any]) -> dict[str, Any]:
     """List active publishers; q enables literal prefix matching and bounded fuzzy fallback.
 
     Without q, existing discovery order, cursors and validators are preserved.
-    Query mode is no-store until Stage 5.7 and shares the dedicated search quota.
+    Query mode shares the dedicated search quota. Its validators preserve original
+    Age and freshness, bounded by the original 60-second snapshot deadline.
     """
     return service.list_public_publishers(**query)
 

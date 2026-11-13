@@ -4,7 +4,7 @@ from typing import Any
 
 from flask_smorest import Blueprint
 
-from app.schemas.cache import NO_STORE_HEADERS, RETRY_PROBLEM_HEADERS
+from app.schemas.cache import NO_STORE_HEADERS, PUBLIC_CACHE_HEADERS, RETRY_PROBLEM_HEADERS
 from app.schemas.common import ProblemSchema
 from app.schemas.search import SearchListSchema, SearchQuerySchema
 from app.services import search as service
@@ -52,12 +52,15 @@ blp = Blueprint("search", __name__, url_prefix="/search", description="Ranked ar
     description="Search/snapshot/limiter unavailable or capacity exceeded; retry after 5 seconds",
     headers=RETRY_PROBLEM_HEADERS,
 )
-@blp.response(200, SearchListSchema, headers=NO_STORE_HEADERS)
+@blp.alt_response(
+    304, description="Unchanged search representation; no body", headers=PUBLIC_CACHE_HEADERS
+)
+@blp.response(200, SearchListSchema, headers=PUBLIC_CACHE_HEADERS)
 def list_resources(query: dict[str, Any]) -> dict[str, Any]:
     """Search titles/summaries using phrases, OR and -exclusions, with accent folding.
 
     Category and publisher combine with AND. Ranked cursors expire after 60 seconds;
-    remove the cursor to restart. Responses are no-store with no validators until
-    the explicit search response-cache policy is implemented.
+    remove the cursor to restart. Weak validators retain original Age and expiry,
+    bounded by the next five-second ranking epoch and snapshot deadline.
     """
     return service.list_search(**query)

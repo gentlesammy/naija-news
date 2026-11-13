@@ -56,6 +56,7 @@ class Representation:
     variant: str = ""
     generated_at: float = 0
     expires_at: float = 0
+    snapshots: tuple[Snapshot, ...] = ()
 
     @property
     def reusable(self) -> bool:
@@ -102,6 +103,7 @@ def _parse(raw: object, variant: str, identity: str) -> Representation | None:
         checksum = body.pop("checksum")
         if checksum != hashlib.sha256(canonical(body).encode()).hexdigest():
             return None
+        references = []
         for reference in body["snapshots"]:
             if (
                 not isinstance(reference, list)
@@ -114,8 +116,14 @@ def _parse(raw: object, variant: str, identity: str) -> Representation | None:
             )
             if body["expires"] > snapshot.expires_at.timestamp():
                 return None
+            references.append(snapshot)
         return Representation(
-            body["payload"], identity, variant, body["generated"], body["expires"]
+            body["payload"],
+            identity,
+            variant,
+            body["generated"],
+            body["expires"],
+            tuple(references),
         )
     except (ValueError, TypeError, KeyError, OverflowError, RecursionError, InvalidCursor):
         return None

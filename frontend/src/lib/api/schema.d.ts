@@ -32,7 +32,7 @@ export interface paths {
                     headers: {
                         /** @description Original representation age in seconds; cache hits never reset it */
                         Age?: number;
-                        /** @description public, max-age=60, must-revalidate; shorter for story/cursor deadlines; no-store on uncertainty */
+                        /** @description public, max-age<=60, must-revalidate; shorter for rank/cursor deadlines; no-store on uncertainty */
                         "Cache-Control"?: string;
                         /** @description HTTP response time; Age retains materialization age */
                         Date?: string;
@@ -54,7 +54,7 @@ export interface paths {
                     headers: {
                         /** @description Original representation age in seconds; cache hits never reset it */
                         Age?: number;
-                        /** @description public, max-age=60, must-revalidate; shorter for story/cursor deadlines; no-store on uncertainty */
+                        /** @description public, max-age<=60, must-revalidate; shorter for rank/cursor deadlines; no-store on uncertainty */
                         "Cache-Control"?: string;
                         /** @description HTTP response time; Age retains materialization age */
                         Date?: string;
@@ -160,7 +160,7 @@ export interface paths {
                     headers: {
                         /** @description Original representation age in seconds; cache hits never reset it */
                         Age?: number;
-                        /** @description public, max-age=60, must-revalidate; shorter for story/cursor deadlines; no-store on uncertainty */
+                        /** @description public, max-age<=60, must-revalidate; shorter for rank/cursor deadlines; no-store on uncertainty */
                         "Cache-Control"?: string;
                         /** @description HTTP response time; Age retains materialization age */
                         Date?: string;
@@ -182,7 +182,7 @@ export interface paths {
                     headers: {
                         /** @description Original representation age in seconds; cache hits never reset it */
                         Age?: number;
-                        /** @description public, max-age=60, must-revalidate; shorter for story/cursor deadlines; no-store on uncertainty */
+                        /** @description public, max-age<=60, must-revalidate; shorter for rank/cursor deadlines; no-store on uncertainty */
                         "Cache-Control"?: string;
                         /** @description HTTP response time; Age retains materialization age */
                         Date?: string;
@@ -287,7 +287,7 @@ export interface paths {
                     headers: {
                         /** @description Original representation age in seconds; cache hits never reset it */
                         Age?: number;
-                        /** @description public, max-age=60, must-revalidate; shorter for story/cursor deadlines; no-store on uncertainty */
+                        /** @description public, max-age<=60, must-revalidate; shorter for rank/cursor deadlines; no-store on uncertainty */
                         "Cache-Control"?: string;
                         /** @description HTTP response time; Age retains materialization age */
                         Date?: string;
@@ -309,7 +309,7 @@ export interface paths {
                     headers: {
                         /** @description Original representation age in seconds; cache hits never reset it */
                         Age?: number;
-                        /** @description public, max-age=60, must-revalidate; shorter for story/cursor deadlines; no-store on uncertainty */
+                        /** @description public, max-age<=60, must-revalidate; shorter for rank/cursor deadlines; no-store on uncertainty */
                         "Cache-Control"?: string;
                         /** @description HTTP response time; Age retains materialization age */
                         Date?: string;
@@ -489,7 +489,8 @@ export interface paths {
         /**
          * List active publishers; q enables literal prefix matching and bounded fuzzy fallback.
          * @description Without q, existing discovery order, cursors and validators are preserved.
-         *     Query mode is no-store until Stage 5.7 and shares the dedicated search quota.
+         *     Query mode shares the dedicated search quota. Its validators preserve original
+         *     Age and freshness, bounded by the original 60-second snapshot deadline.
          */
         get: {
             parameters: {
@@ -510,7 +511,7 @@ export interface paths {
                     headers: {
                         /** @description Original representation age in seconds; cache hits never reset it */
                         Age?: number;
-                        /** @description public, max-age=60, must-revalidate; shorter for story/cursor deadlines; no-store on uncertainty */
+                        /** @description public, max-age<=60, must-revalidate; shorter for rank/cursor deadlines; no-store on uncertainty */
                         "Cache-Control"?: string;
                         /** @description HTTP response time; Age retains materialization age */
                         Date?: string;
@@ -527,12 +528,12 @@ export interface paths {
                         "application/json": components["schemas"]["PublisherList"];
                     };
                 };
-                /** @description Unchanged unfiltered representation; q mode is no-store until Stage 5.7 */
+                /** @description Unchanged publisher representation; no body and original freshness retained */
                 304: {
                     headers: {
                         /** @description Original representation age in seconds; cache hits never reset it */
                         Age?: number;
-                        /** @description public, max-age=60, must-revalidate; shorter for story/cursor deadlines; no-store on uncertainty */
+                        /** @description public, max-age<=60, must-revalidate; shorter for rank/cursor deadlines; no-store on uncertainty */
                         "Cache-Control"?: string;
                         /** @description HTTP response time; Age retains materialization age */
                         Date?: string;
@@ -638,7 +639,7 @@ export interface paths {
                     headers: {
                         /** @description Original representation age in seconds; cache hits never reset it */
                         Age?: number;
-                        /** @description public, max-age=60, must-revalidate; shorter for story/cursor deadlines; no-store on uncertainty */
+                        /** @description public, max-age<=60, must-revalidate; shorter for rank/cursor deadlines; no-store on uncertainty */
                         "Cache-Control"?: string;
                         /** @description HTTP response time; Age retains materialization age */
                         Date?: string;
@@ -660,7 +661,7 @@ export interface paths {
                     headers: {
                         /** @description Original representation age in seconds; cache hits never reset it */
                         Age?: number;
-                        /** @description public, max-age=60, must-revalidate; shorter for story/cursor deadlines; no-store on uncertainty */
+                        /** @description public, max-age<=60, must-revalidate; shorter for rank/cursor deadlines; no-store on uncertainty */
                         "Cache-Control"?: string;
                         /** @description HTTP response time; Age retains materialization age */
                         Date?: string;
@@ -751,8 +752,8 @@ export interface paths {
         /**
          * Search titles/summaries using phrases, OR and -exclusions, with accent folding.
          * @description Category and publisher combine with AND. Ranked cursors expire after 60 seconds;
-         *     remove the cursor to restart. Responses are no-store with no validators until
-         *     the explicit search response-cache policy is implemented.
+         *     remove the cursor to restart. Weak validators retain original Age and expiry,
+         *     bounded by the next five-second ranking epoch and snapshot deadline.
          */
         get: {
             parameters: {
@@ -772,13 +773,44 @@ export interface paths {
                 /** @description OK */
                 200: {
                     headers: {
-                        /** @description This response is never stored or shared */
-                        "Cache-Control"?: "no-store";
+                        /** @description Original representation age in seconds; cache hits never reset it */
+                        Age?: number;
+                        /** @description public, max-age<=60, must-revalidate; shorter for rank/cursor deadlines; no-store on uncertainty */
+                        "Cache-Control"?: string;
+                        /** @description HTTP response time; Age retains materialization age */
+                        Date?: string;
+                        /** @description Weak public representation validator */
+                        ETag?: string;
+                        /** @description Absolute representation deadline */
+                        Expires?: string;
+                        /** @description Includes Origin */
+                        Vary?: string;
+                        "X-Request-ID"?: string;
                         [name: string]: unknown;
                     };
                     content: {
                         "application/json": components["schemas"]["SearchList"];
                     };
+                };
+                /** @description Unchanged search representation; no body */
+                304: {
+                    headers: {
+                        /** @description Original representation age in seconds; cache hits never reset it */
+                        Age?: number;
+                        /** @description public, max-age<=60, must-revalidate; shorter for rank/cursor deadlines; no-store on uncertainty */
+                        "Cache-Control"?: string;
+                        /** @description HTTP response time; Age retains materialization age */
+                        Date?: string;
+                        /** @description Weak public representation validator */
+                        ETag?: string;
+                        /** @description Absolute representation deadline */
+                        Expires?: string;
+                        /** @description Includes Origin */
+                        Vary?: string;
+                        "X-Request-ID"?: string;
+                        [name: string]: unknown;
+                    };
+                    content?: never;
                 };
                 /** @description Invalid search query or invalid/expired cursor; restart expired navigation */
                 400: {
@@ -880,7 +912,7 @@ export interface paths {
                     headers: {
                         /** @description Original representation age in seconds; cache hits never reset it */
                         Age?: number;
-                        /** @description public, max-age=60, must-revalidate; shorter for story/cursor deadlines; no-store on uncertainty */
+                        /** @description public, max-age<=60, must-revalidate; shorter for rank/cursor deadlines; no-store on uncertainty */
                         "Cache-Control"?: string;
                         /** @description HTTP response time; Age retains materialization age */
                         Date?: string;
@@ -902,7 +934,7 @@ export interface paths {
                     headers: {
                         /** @description Original representation age in seconds; cache hits never reset it */
                         Age?: number;
-                        /** @description public, max-age=60, must-revalidate; shorter for story/cursor deadlines; no-store on uncertainty */
+                        /** @description public, max-age<=60, must-revalidate; shorter for rank/cursor deadlines; no-store on uncertainty */
                         "Cache-Control"?: string;
                         /** @description HTTP response time; Age retains materialization age */
                         Date?: string;
@@ -1011,7 +1043,7 @@ export interface paths {
                     headers: {
                         /** @description Original representation age in seconds; cache hits never reset it */
                         Age?: number;
-                        /** @description public, max-age=60, must-revalidate; shorter for story/cursor deadlines; no-store on uncertainty */
+                        /** @description public, max-age<=60, must-revalidate; shorter for rank/cursor deadlines; no-store on uncertainty */
                         "Cache-Control"?: string;
                         /** @description HTTP response time; Age retains materialization age */
                         Date?: string;
@@ -1033,7 +1065,7 @@ export interface paths {
                     headers: {
                         /** @description Original representation age in seconds; cache hits never reset it */
                         Age?: number;
-                        /** @description public, max-age=60, must-revalidate; shorter for story/cursor deadlines; no-store on uncertainty */
+                        /** @description public, max-age<=60, must-revalidate; shorter for rank/cursor deadlines; no-store on uncertainty */
                         "Cache-Control"?: string;
                         /** @description HTTP response time; Age retains materialization age */
                         Date?: string;
@@ -1140,7 +1172,7 @@ export interface paths {
                     headers: {
                         /** @description Original representation age in seconds; cache hits never reset it */
                         Age?: number;
-                        /** @description public, max-age=60, must-revalidate; shorter for story/cursor deadlines; no-store on uncertainty */
+                        /** @description public, max-age<=60, must-revalidate; shorter for rank/cursor deadlines; no-store on uncertainty */
                         "Cache-Control"?: string;
                         /** @description HTTP response time; Age retains materialization age */
                         Date?: string;
@@ -1162,7 +1194,7 @@ export interface paths {
                     headers: {
                         /** @description Original representation age in seconds; cache hits never reset it */
                         Age?: number;
-                        /** @description public, max-age=60, must-revalidate; shorter for story/cursor deadlines; no-store on uncertainty */
+                        /** @description public, max-age<=60, must-revalidate; shorter for rank/cursor deadlines; no-store on uncertainty */
                         "Cache-Control"?: string;
                         /** @description HTTP response time; Age retains materialization age */
                         Date?: string;
@@ -1268,7 +1300,7 @@ export interface paths {
                     headers: {
                         /** @description Original representation age in seconds; cache hits never reset it */
                         Age?: number;
-                        /** @description public, max-age=60, must-revalidate; shorter for story/cursor deadlines; no-store on uncertainty */
+                        /** @description public, max-age<=60, must-revalidate; shorter for rank/cursor deadlines; no-store on uncertainty */
                         "Cache-Control"?: string;
                         /** @description HTTP response time; Age retains materialization age */
                         Date?: string;
@@ -1290,7 +1322,7 @@ export interface paths {
                     headers: {
                         /** @description Original representation age in seconds; cache hits never reset it */
                         Age?: number;
-                        /** @description public, max-age=60, must-revalidate; shorter for story/cursor deadlines; no-store on uncertainty */
+                        /** @description public, max-age<=60, must-revalidate; shorter for rank/cursor deadlines; no-store on uncertainty */
                         "Cache-Control"?: string;
                         /** @description HTTP response time; Age retains materialization age */
                         Date?: string;

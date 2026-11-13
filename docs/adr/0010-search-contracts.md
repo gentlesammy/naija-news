@@ -298,6 +298,34 @@ remaining timeout through a separate unnamed control cursor. See the
 
 ## Migration and implementation boundaries
 
+Stage 5.7 implements explicit query policies inside navigation-owned reads,
+using core/query_cache.py and a separate public:query_responses:v1 hash. Payload
+and expiry fields share one eviction unit; Lua performs bounded cleanup/admission
+with no keyspace scan. Limits count encoded representation bytes; Redis allocator
+and hash overhead are measured separately. The first atomic fill wins with its
+original timestamps, and corrupt-body deletion compares the observed value.
+The existing Phase 4 cache namespace and limits are unchanged.
+
+Variant identity binds the application namespace, canonical query/filter/policy/
+generation binding, limit, input cursor digest, continuation snapshot/mode where
+known, and the search rank epoch. First-page keys select an automatic snapshot;
+their checksummed representation references retain the selected snapshot ID and
+its immutable mode, so publisher first-page hits can retain original Age across
+five-second navigation reuse frames. Continuations validate before lookup. Hits
+and fills verify represented snapshot shape, lifetime and result/cursor ordinals.
+A final fresh database generation read and snapshot/scope checks precede HTTP
+selection. Scope drift retries owning reads under the original SearchBudget;
+cached data is never relabelled with a newly observed identity.
+
+Search freshness is also capped at its prepared rank epoch+5, even if work crosses
+that boundary. Snapshot/limiter failures retain their existing error policies;
+response-only failures/admission refusal use a fresh no-store materialization.
+The existing HTTP adapter supplies validators, original Age/deadlines and
+bodyless HEAD/304. No invalidation writer is added: existing save, merge,
+retention, source-disable and metadata writers already publish committed scopes.
+Future manual/raw writers must still register intent through the same protocol.
+See [verification, memory measurements and writer audit](../phase-5-stage-5.7.md).
+
 Stage 5.1 adds a new reversible migration after c410001 (verify the actual head
 then), stored article vector, its GIN index and the publisher expression index.
 Use a schema-qualified SQL wrapper declared immutable with explicit function/

@@ -7,6 +7,7 @@ import pytest
 from redis.exceptions import ConnectionError as RedisConnectionError
 
 from app import create_app
+from app.core import response_cache
 from app.extensions import db, redis_client
 from app.models.articles import ArticleCategory
 from tests.contracts import validate_response
@@ -19,8 +20,10 @@ ORIGIN = "http://localhost:3000"
 
 
 @pytest.fixture(autouse=True)
-def isolated(integration_app, clean_database):
+def isolated(integration_app, clean_database, monkeypatch):
     redis_client.client.flushdb()
+    stamp = float(int(datetime.now(UTC).timestamp()) // 5 * 5)
+    monkeypatch.setattr(response_cache, "now", lambda: stamp)
     yield
     db.session.remove()
     redis_client.client.flushdb()
@@ -92,8 +95,8 @@ def test_http_matching_filters_and_no_matches(integration_app, articles, query, 
     assert response.status_code == 200, response.json
     assert {a["id"] for a in response.json["data"]} == {ids[i] for i in indexes}
     assert response.json["meta"] == {"next_cursor": None, "has_more": False}
-    assert response.headers["Cache-Control"] == "no-store"
-    assert "ETag" not in response.headers and "Age" not in response.headers
+    assert response.headers["Cache-Control"].startswith("public, max-age=")
+    assert "ETag" in response.headers and response.headers["Age"] == "0"
     assert response.headers["Access-Control-Allow-Origin"] == ORIGIN
     assert "Origin" in response.vary
     assert all(a["image"] is None and "score" not in a for a in response.json["data"])
@@ -112,13 +115,13 @@ def test_http_navigation_and_bodyless_head(integration_app, articles):
     assert second.json["meta"] == {"next_cursor": None, "has_more": False}
     for response in (first, second):
         validate_response(response, PATH)
-    head = client.head(PATH + "?q=fuel&limit=1", headers={"If-None-Match": "*"})
+    head = client.head(PATH + "?q=fuel&limit=1")
     assert head.status_code == 200 and head.data == b""
     assert int(head.headers["Content-Length"]) == len(first.data)
-    assert head.headers["Cache-Control"] == "no-store" and "ETag" not in head.headers
+    assert head.headers["Cache-Control"].startswith("public, max-age=") and "ETag" in head.headers
     validate_response(head, PATH)
     conditional = client.get(PATH + "?q=fuel", headers={"If-None-Match": "*"})
-    assert conditional.status_code == 200
+    assert conditional.status_code == 304
     validate_response(conditional, PATH)
     assert client.head(PATH + "?q=fuel").status_code == 200
     rejected = client.head(PATH + "?q=fuel")

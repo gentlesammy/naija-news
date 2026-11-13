@@ -838,7 +838,7 @@
                 }
               },
               "Cache-Control": {
-                "description": "public, max-age=60, must-revalidate; shorter for story/cursor deadlines; no-store on uncertainty",
+                "description": "public, max-age<=60, must-revalidate; shorter for rank/cursor deadlines; no-store on uncertainty",
                 "schema": {
                   "type": "string"
                 }
@@ -885,7 +885,7 @@
                 }
               },
               "Cache-Control": {
-                "description": "public, max-age=60, must-revalidate; shorter for story/cursor deadlines; no-store on uncertainty",
+                "description": "public, max-age<=60, must-revalidate; shorter for rank/cursor deadlines; no-store on uncertainty",
                 "schema": {
                   "type": "string"
                 }
@@ -1057,7 +1057,7 @@
                 }
               },
               "Cache-Control": {
-                "description": "public, max-age=60, must-revalidate; shorter for story/cursor deadlines; no-store on uncertainty",
+                "description": "public, max-age<=60, must-revalidate; shorter for rank/cursor deadlines; no-store on uncertainty",
                 "schema": {
                   "type": "string"
                 }
@@ -1104,7 +1104,7 @@
                 }
               },
               "Cache-Control": {
-                "description": "public, max-age=60, must-revalidate; shorter for story/cursor deadlines; no-store on uncertainty",
+                "description": "public, max-age<=60, must-revalidate; shorter for rank/cursor deadlines; no-store on uncertainty",
                 "schema": {
                   "type": "string"
                 }
@@ -1298,7 +1298,7 @@
                 }
               },
               "Cache-Control": {
-                "description": "public, max-age=60, must-revalidate; shorter for story/cursor deadlines; no-store on uncertainty",
+                "description": "public, max-age<=60, must-revalidate; shorter for rank/cursor deadlines; no-store on uncertainty",
                 "schema": {
                   "type": "string"
                 }
@@ -1345,7 +1345,7 @@
                 }
               },
               "Cache-Control": {
-                "description": "public, max-age=60, must-revalidate; shorter for story/cursor deadlines; no-store on uncertainty",
+                "description": "public, max-age<=60, must-revalidate; shorter for rank/cursor deadlines; no-store on uncertainty",
                 "schema": {
                   "type": "string"
                 }
@@ -1577,7 +1577,7 @@
     },
     "/api/v1/publishers": {
       "get": {
-        "description": "Without q, existing discovery order, cursors and validators are preserved.\nQuery mode is no-store until Stage 5.7 and shares the dedicated search quota.",
+        "description": "Without q, existing discovery order, cursors and validators are preserved.\nQuery mode shares the dedicated search quota. Its validators preserve original\nAge and freshness, bounded by the original 60-second snapshot deadline.",
         "parameters": [
           {
             "in": "query",
@@ -1629,7 +1629,7 @@
                 }
               },
               "Cache-Control": {
-                "description": "public, max-age=60, must-revalidate; shorter for story/cursor deadlines; no-store on uncertainty",
+                "description": "public, max-age<=60, must-revalidate; shorter for rank/cursor deadlines; no-store on uncertainty",
                 "schema": {
                   "type": "string"
                 }
@@ -1666,7 +1666,7 @@
             }
           },
           "304": {
-            "description": "Unchanged unfiltered representation; q mode is no-store until Stage 5.7",
+            "description": "Unchanged publisher representation; no body and original freshness retained",
             "headers": {
               "Age": {
                 "description": "Original representation age in seconds; cache hits never reset it",
@@ -1676,7 +1676,7 @@
                 }
               },
               "Cache-Control": {
-                "description": "public, max-age=60, must-revalidate; shorter for story/cursor deadlines; no-store on uncertainty",
+                "description": "public, max-age<=60, must-revalidate; shorter for rank/cursor deadlines; no-store on uncertainty",
                 "schema": {
                   "type": "string"
                 }
@@ -1852,7 +1852,7 @@
                 }
               },
               "Cache-Control": {
-                "description": "public, max-age=60, must-revalidate; shorter for story/cursor deadlines; no-store on uncertainty",
+                "description": "public, max-age<=60, must-revalidate; shorter for rank/cursor deadlines; no-store on uncertainty",
                 "schema": {
                   "type": "string"
                 }
@@ -1899,7 +1899,7 @@
                 }
               },
               "Cache-Control": {
-                "description": "public, max-age=60, must-revalidate; shorter for story/cursor deadlines; no-store on uncertainty",
+                "description": "public, max-age<=60, must-revalidate; shorter for rank/cursor deadlines; no-store on uncertainty",
                 "schema": {
                   "type": "string"
                 }
@@ -2053,7 +2053,7 @@
     },
     "/api/v1/search": {
       "get": {
-        "description": "Category and publisher combine with AND. Ranked cursors expire after 60 seconds;\nremove the cursor to restart. Responses are no-store with no validators until\nthe explicit search response-cache policy is implemented.",
+        "description": "Category and publisher combine with AND. Ranked cursors expire after 60 seconds;\nremove the cursor to restart. Weak validators retain original Age and expiry,\nbounded by the next five-second ranking epoch and snapshot deadline.",
         "parameters": [
           {
             "in": "query",
@@ -2118,12 +2118,92 @@
             },
             "description": "OK",
             "headers": {
-              "Cache-Control": {
-                "description": "This response is never stored or shared",
+              "Age": {
+                "description": "Original representation age in seconds; cache hits never reset it",
                 "schema": {
-                  "enum": [
-                    "no-store"
-                  ],
+                  "minimum": 0,
+                  "type": "integer"
+                }
+              },
+              "Cache-Control": {
+                "description": "public, max-age<=60, must-revalidate; shorter for rank/cursor deadlines; no-store on uncertainty",
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "Date": {
+                "description": "HTTP response time; Age retains materialization age",
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "ETag": {
+                "description": "Weak public representation validator",
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "Expires": {
+                "description": "Absolute representation deadline",
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "Vary": {
+                "description": "Includes Origin",
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "304": {
+            "description": "Unchanged search representation; no body",
+            "headers": {
+              "Age": {
+                "description": "Original representation age in seconds; cache hits never reset it",
+                "schema": {
+                  "minimum": 0,
+                  "type": "integer"
+                }
+              },
+              "Cache-Control": {
+                "description": "public, max-age<=60, must-revalidate; shorter for rank/cursor deadlines; no-store on uncertainty",
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "Date": {
+                "description": "HTTP response time; Age retains materialization age",
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "ETag": {
+                "description": "Weak public representation validator",
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "Expires": {
+                "description": "Absolute representation deadline",
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "Vary": {
+                "description": "Includes Origin",
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "X-Request-ID": {
+                "schema": {
                   "type": "string"
                 }
               }
@@ -2334,7 +2414,7 @@
                 }
               },
               "Cache-Control": {
-                "description": "public, max-age=60, must-revalidate; shorter for story/cursor deadlines; no-store on uncertainty",
+                "description": "public, max-age<=60, must-revalidate; shorter for rank/cursor deadlines; no-store on uncertainty",
                 "schema": {
                   "type": "string"
                 }
@@ -2381,7 +2461,7 @@
                 }
               },
               "Cache-Control": {
-                "description": "public, max-age=60, must-revalidate; shorter for story/cursor deadlines; no-store on uncertainty",
+                "description": "public, max-age<=60, must-revalidate; shorter for rank/cursor deadlines; no-store on uncertainty",
                 "schema": {
                   "type": "string"
                 }
@@ -2572,7 +2652,7 @@
                 }
               },
               "Cache-Control": {
-                "description": "public, max-age=60, must-revalidate; shorter for story/cursor deadlines; no-store on uncertainty",
+                "description": "public, max-age<=60, must-revalidate; shorter for rank/cursor deadlines; no-store on uncertainty",
                 "schema": {
                   "type": "string"
                 }
@@ -2619,7 +2699,7 @@
                 }
               },
               "Cache-Control": {
-                "description": "public, max-age=60, must-revalidate; shorter for story/cursor deadlines; no-store on uncertainty",
+                "description": "public, max-age<=60, must-revalidate; shorter for rank/cursor deadlines; no-store on uncertainty",
                 "schema": {
                   "type": "string"
                 }
@@ -2837,7 +2917,7 @@
                 }
               },
               "Cache-Control": {
-                "description": "public, max-age=60, must-revalidate; shorter for story/cursor deadlines; no-store on uncertainty",
+                "description": "public, max-age<=60, must-revalidate; shorter for rank/cursor deadlines; no-store on uncertainty",
                 "schema": {
                   "type": "string"
                 }
@@ -2884,7 +2964,7 @@
                 }
               },
               "Cache-Control": {
-                "description": "public, max-age=60, must-revalidate; shorter for story/cursor deadlines; no-store on uncertainty",
+                "description": "public, max-age<=60, must-revalidate; shorter for rank/cursor deadlines; no-store on uncertainty",
                 "schema": {
                   "type": "string"
                 }
@@ -3059,7 +3139,7 @@
                 }
               },
               "Cache-Control": {
-                "description": "public, max-age=60, must-revalidate; shorter for story/cursor deadlines; no-store on uncertainty",
+                "description": "public, max-age<=60, must-revalidate; shorter for rank/cursor deadlines; no-store on uncertainty",
                 "schema": {
                   "type": "string"
                 }
@@ -3106,7 +3186,7 @@
                 }
               },
               "Cache-Control": {
-                "description": "public, max-age=60, must-revalidate; shorter for story/cursor deadlines; no-store on uncertainty",
+                "description": "public, max-age<=60, must-revalidate; shorter for rank/cursor deadlines; no-store on uncertainty",
                 "schema": {
                   "type": "string"
                 }

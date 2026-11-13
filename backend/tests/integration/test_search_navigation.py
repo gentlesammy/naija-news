@@ -13,7 +13,7 @@ from app.models.articles import Article, ArticleCategory
 from app.models.categories import Category
 from app.models.public_reads import PublicReadState
 from app.models.publishers import Feed, Publisher
-from app.services.search import list_search
+from app.services.search_navigation import list_search_page as list_search
 from tests.factories import (
     create_article,
     create_category,

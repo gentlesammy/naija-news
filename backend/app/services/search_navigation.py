@@ -2,13 +2,16 @@
 
 import hashlib
 import json
+from collections.abc import Callable
 from datetime import UTC, datetime
 from typing import Any
 
 from flask import current_app
 from redis.exceptions import RedisError
 
+from app.core import response_cache
 from app.core.cache import read_versions
+from app.core.http_cache import select_representation
 from app.core.pagination import Cursor, cursor_binding, decode_cursor, encode_cursor
 from app.core.response_cache import observe_snapshot
 from app.core.search import NORMALIZATION_VERSION
@@ -27,6 +30,7 @@ from app.extensions import db
 from app.models.articles import Article
 from app.schemas.search import SearchQuerySchema
 from app.services.arrivals import read_state
+from app.services.public_cache import read_ranked
 from app.services.public_queries import ArticleView
 from app.services.search import (
     RANK_VERSION,
@@ -143,6 +147,7 @@ def list_search_page(
     publisher: str | None = None,
     limit: int = 20,
     cursor: str | None = None,
+    _cache: bool = False,
 ) -> dict[str, Any]:
     session = db.session()
     if session.in_transaction() or session.new or session.dirty or session.deleted:
@@ -168,8 +173,17 @@ def list_search_page(
                 options = _options(folded.identity, generation, category, publisher)
                 binding = cursor_binding(ENDPOINT, "snapshot_order", options["filters"])
                 continuation = decode_cursor(cursor, **options) if cursor is not None else None
-                spec = reader.prepare(q=q, category=category, publisher=publisher, _text=folded)
+                spec = reader.prepare(
+                    q=q,
+                    category=category,
+                    publisher=publisher,
+                    _text=folded,
+                    reference_time=datetime.fromtimestamp(response_cache.now(), UTC)
+                    if _cache
+                    else None,
+                )
                 start = 0
+                snapshot = None
                 if continuation is not None:
                     snapshot = load_snapshot(str(continuation.snapshot_id), binding, now=_now())
                     start = int(continuation.position[0])
@@ -177,13 +191,66 @@ def list_search_page(
                         snapshot.positions
                     ):
                         raise InvalidCursor("Search snapshot position/lifetime mismatch.")
+
+                def check_snapshot(
+                    selected: Snapshot, is_continuation: bool = continuation is not None
+                ) -> None:
+                    if any(len(p) != 1 for p in selected.positions):
+                        if is_continuation:
+                            raise InvalidCursor("Corrupt search snapshot; restart pagination.")
+                        raise SnapshotUnavailable("Corrupt search snapshot; retry shortly.")
+
+                def materialize(
+                    spec: SearchSpec = spec,
+                    binding: str = binding,
+                    before: str = before,
+                    options: dict[str, Any] = options,
+                    start: int = start,
+                    check_snapshot: Callable[[Snapshot], None] = check_snapshot,
+                ) -> dict[str, Any]:
+                    nonlocal snapshot
+                    if snapshot is None:
+                        snapshot = _capture(reader, spec, binding, before, now=options["now"])
+                    check_snapshot(snapshot)
+                    articles, boundary = _materialize(reader, spec, snapshot, start, limit)
+                    token = (
+                        encode_cursor(
+                            Cursor((boundary,), snapshot.expires_at, snapshot.id),
+                            **(options | {"now": _now()}),
+                        )
+                        if boundary is not None
+                        else None
+                    )
+                    if _cache:
+                        observe_snapshot(snapshot)
+                    return {
+                        "data": tuple(articles),
+                        "meta": {
+                            "next_cursor": token,
+                            "has_more": boundary is not None,
+                        },
+                    }
+
+                representation = None
+
+                def check_identity(before: str = before) -> None:
+                    _stable(before)
+
+                if _cache:
+                    body, representation, snapshot = read_ranked(
+                        ENDPOINT,
+                        options=options,
+                        identity=before,
+                        limit=limit,
+                        cursor=cursor,
+                        snapshot=snapshot,
+                        check=check_identity,
+                        check_snapshot=check_snapshot,
+                        load=materialize,
+                        rank_epoch=spec.epoch.timestamp(),
+                    )
                 else:
-                    snapshot = _capture(reader, spec, binding, before, now=options["now"])
-                if any(len(p) != 1 for p in snapshot.positions):
-                    if continuation is not None:
-                        raise InvalidCursor("Corrupt search snapshot; restart pagination.")
-                    raise SnapshotUnavailable("Corrupt search snapshot; retry shortly.")
-                articles, boundary = _materialize(reader, spec, snapshot, start, limit)
+                    body = materialize()
                 _stable(before)
             # A fresh transaction verifies database generation even if a reset
             # did not publish Redis versions during the owning read.
@@ -193,21 +260,28 @@ def list_search_page(
             _stable(before)
             budget.remaining_ms()
             finished = _now()
+            if snapshot is None:
+                raise SnapshotUnavailable("Search snapshot missing.")
             if snapshot.expires_at <= finished:
                 if cursor is not None:
                     raise InvalidCursor("Search snapshot expired; restart pagination.")
                 raise SnapshotUnavailable("Search snapshot expired during capture.")
-            token = None
-            if boundary is not None:
-                options["now"] = finished
-                token = encode_cursor(
-                    Cursor((boundary,), snapshot.expires_at, snapshot.id), **options
-                )
+            if _cache:
+                try:
+                    if load_snapshot(snapshot.id, binding, now=finished) != snapshot:
+                        raise InvalidCursor("Search snapshot changed.")
+                except InvalidCursor:
+                    if cursor is not None:
+                        raise
+                    raise SnapshotChanged(
+                        "Search snapshot disappeared during response fill."
+                    ) from None
+                _stable(before)
+                budget.remaining_ms()
+                if representation is not None:
+                    select_representation(representation)
             observe_snapshot(snapshot)
-            return {
-                "data": tuple(articles),
-                "meta": {"next_cursor": token, "has_more": boundary is not None},
-            }
+            return body
         except SnapshotChanged:
             if attempt == 2:
                 raise SearchUnavailable("Search changed repeatedly; retry shortly.") from None

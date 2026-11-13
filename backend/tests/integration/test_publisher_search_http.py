@@ -1,9 +1,12 @@
 """Additive publisher query HTTP contract, quota sharing and discovery compatibility."""
 
+from datetime import UTC, datetime
+
 import pytest
 from redis.exceptions import ConnectionError as RedisConnectionError
 
 from app import create_app
+from app.core import response_cache
 from app.extensions import db, redis_client
 from tests.contracts import validate_response
 from tests.factories import create_publisher
@@ -15,8 +18,10 @@ ORIGIN = "http://localhost:3000"
 
 
 @pytest.fixture(autouse=True)
-def isolated(integration_app, clean_database):
+def isolated(integration_app, clean_database, monkeypatch):
     redis_client.client.flushdb()
+    stamp = float(int(datetime.now(UTC).timestamp()) // 5 * 5)
+    monkeypatch.setattr(response_cache, "now", lambda: stamp)
     yield
     db.session.remove()
     redis_client.client.flushdb()
@@ -75,8 +80,8 @@ def test_query_success_matches_openapi(integration_app, q, indexes):
     assert response.status_code == 200, response.json
     assert [p["id"] for p in response.json["data"]] == [expected[i] for i in indexes]
     assert response.json["meta"] == {"next_cursor": None, "has_more": False}
-    assert response.headers["Cache-Control"] == "no-store"
-    assert "ETag" not in response.headers and "Age" not in response.headers
+    assert response.headers["Cache-Control"].startswith("public, max-age=")
+    assert "ETag" in response.headers and response.headers["Age"] == "0"
     assert response.headers["Access-Control-Allow-Origin"] == ORIGIN
     assert all(set(p) == {"id", "slug", "name", "website_url"} for p in response.json["data"])
     validate_response(response, PATH)
@@ -91,9 +96,9 @@ def test_query_cache_isolation_and_original_discovery_validators(integration_app
     etag = discovery.headers["ETag"]
     for q, expected in (("Oyo", [wanted[1]]), ("Punch", [wanted[0], wanted[2]])):
         response = client.get(PATH, query_string={"q": q}, headers={"If-None-Match": etag})
-        assert response.status_code == 200 and "ETag" not in response.headers
+        assert response.status_code == 200 and response.headers["ETag"] != etag
         assert [p["id"] for p in response.json["data"]] == expected
-        assert response.headers["Cache-Control"] == "no-store"
+        assert response.headers["Cache-Control"].startswith("public, max-age=")
     unchanged = client.get(PATH, headers={"If-None-Match": etag})
     assert unchanged.status_code == 304 and unchanged.data == b""
     validate_response(unchanged, PATH)
@@ -111,9 +116,9 @@ def test_query_navigation_and_bodyless_head_consume_dedicated_budget(integration
     assert second.json["meta"] == {"has_more": False, "next_cursor": None}
     for response in (first, second):
         validate_response(response, PATH)
-    head = client.head(PATH + "?q=Punch", headers={"If-None-Match": "*"})
+    head = client.head(PATH + "?q=Punch")
     assert head.status_code == 200 and head.data == b""
-    assert head.headers["Cache-Control"] == "no-store" and "ETag" not in head.headers
+    assert head.headers["Cache-Control"].startswith("public, max-age=") and "ETag" in head.headers
     validate_response(head, PATH)
     rejected = client.head(PATH + "?q=Punch")
     assert rejected.status_code == 429 and rejected.data == b""

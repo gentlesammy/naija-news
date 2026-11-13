@@ -1,5 +1,6 @@
 """Bounded PostgreSQL search reads and ranked navigation for the public search API."""
 
+import logging
 from collections.abc import Iterator, Sequence
 from contextlib import contextmanager
 from dataclasses import dataclass
@@ -26,6 +27,7 @@ from app.services.public_eligibility import eligible_article_ids
 from app.services.public_queries import ArticleView, get_public_publisher, project_articles
 
 RANK_VERSION = "search_rank_v1"
+logger = logging.getLogger(__name__)
 
 
 @dataclass(frozen=True)
@@ -262,8 +264,16 @@ def search_read(*, budget: SearchBudget | None = None) -> Iterator[SearchReader]
             listening = True
             yield reader
             reader.check()
-    except (DBAPIError, PoolTimeout):
+    except (DBAPIError, PoolTimeout) as exc:
         # Expected failures carry no SQL, bound query text or chained driver details.
+        cause = exc.orig if isinstance(exc, DBAPIError) else exc
+        logger.warning(
+            "search_read_unavailable",
+            extra={
+                "database_error": type(cause).__name__,
+                "sqlstate": getattr(cause, "sqlstate", None),
+            },
+        )
         raise SearchUnavailable("Search read could not complete; retry shortly.") from None
     finally:
         if listening:
@@ -302,7 +312,9 @@ def list_search(
     limit: int = 20,
     cursor: str | None = None,
 ) -> dict[str, Any]:
-    """Ranked search navigation facade; public HTTP registration remains Stage 5.5."""
+    """Ranked navigation with an explicit bounded response-cache policy."""
     from app.services.search_navigation import list_search_page
 
-    return list_search_page(q=q, category=category, publisher=publisher, limit=limit, cursor=cursor)
+    return list_search_page(
+        q=q, category=category, publisher=publisher, limit=limit, cursor=cursor, _cache=True
+    )

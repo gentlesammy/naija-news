@@ -11,20 +11,22 @@ from flask import current_app
 from marshmallow import Schema, ValidationError
 from sqlalchemy import select
 
-from app.core import response_cache
+from app.core import query_cache, response_cache
 from app.core.http_cache import select_representation
 from app.core.pagination import cursor_binding, decode_cursor
 from app.core.response_cache import Representation
-from app.core.snapshots import SnapshotUnavailable, load_snapshot
+from app.core.snapshots import Snapshot, SnapshotUnavailable, load_snapshot
 from app.errors import InvalidCursor
 from app.extensions import db
 from app.models.articles import Article
 from app.schemas.articles import ArticleDetailSchema, ArticleListSchema
 from app.schemas.categories import CategoryListSchema
 from app.schemas.publishers import PublisherDetailSchema, PublisherListSchema
+from app.schemas.search import SearchListSchema
 from app.schemas.stories import StoryDetailSchema, StoryListSchema
 from app.schemas.tags import TagDetailSchema, TagListSchema
 from app.services.arrivals import read_state
+from app.services.public_queries import ArticleView, CategoryView, PublisherView, TagView
 
 
 @dataclass(frozen=True)
@@ -50,6 +52,119 @@ _POLICIES = {
     "v1.stories.list": Policy(StoryListSchema, "snapshot_order", _NEWS, ("category", "tag"), True),
     "v1.stories.detail": Policy(StoryDetailSchema, "published_desc", _NEWS, time_varying=True),
 }
+
+RANKED_POLICIES = {
+    "v1.search.list": Policy(SearchListSchema, "snapshot_order", _NEWS, time_varying=True),
+    "v1.publishers.query": Policy(PublisherListSchema, "snapshot_order", ("publishers",)),
+}
+
+
+def _article_view(value: dict[str, Any]) -> ArticleView:
+    return ArticleView(
+        id=value["id"],
+        title=value["title"],
+        summary=value["summary"],
+        url=value["url"],
+        published_at=value["published_at"],
+        publisher=PublisherView(**value["publisher"]),
+        categories=tuple(CategoryView(**v) for v in value["categories"]),
+        tags=tuple(TagView(**v) for v in value["tags"]),
+        story_id=value["story_id"],
+        image=None,
+    )
+
+
+def read_ranked(
+    endpoint: str,
+    *,
+    options: dict[str, Any],
+    identity: str,
+    limit: int,
+    cursor: str | None,
+    snapshot: Snapshot | None,
+    check: Callable[[], None],
+    check_snapshot: Callable[[Snapshot], object],
+    load: Callable[[], dict[str, Any]],
+    rank_epoch: float | None = None,
+) -> tuple[dict[str, Any], Representation, Snapshot]:
+    """Called inside the navigation-owned read; final verification stays with its owner."""
+    policy = RANKED_POLICIES[endpoint]
+    schema = response_schema(policy.schema)
+    binding = cursor_binding(endpoint, "snapshot_order", options["filters"])
+    application = hashlib.sha256(
+        (
+            str(current_app.config["SQLALCHEMY_DATABASE_URI"])
+            + "\0"
+            + current_app.config["SECRET_KEY"]
+        ).encode()
+    ).hexdigest()
+    variant = {
+        "revision": 1,
+        "endpoint": endpoint,
+        "binding": binding,
+        "limit": limit,
+        "cursor": hashlib.sha256(cursor.encode()).hexdigest() if cursor else None,
+        "snapshot": snapshot.id if snapshot else None,
+        "mode": snapshot.positions[0][0]
+        if endpoint == "v1.publishers.query" and snapshot is not None and snapshot.positions
+        else None,
+        "epoch": int(rank_epoch) // 5 if rank_epoch is not None else None,
+        "application": application,
+    }
+
+    def validate(representation: Representation) -> None:
+        try:
+            body = schema.load(representation.payload)
+        except ValidationError as exc:
+            raise ValueError("Corrupt ranked response projection") from exc
+        if len(representation.snapshots) != 1:
+            raise ValueError("Ranked response must reference its original snapshot")
+        selected = representation.snapshots[0]
+        if selected.binding != binding or (snapshot is not None and selected.id != snapshot.id):
+            raise ValueError("Ranked response snapshot mismatch")
+        check_snapshot(selected)
+        if (
+            policy.time_varying
+            and representation.identity is not None
+            and (rank_epoch is None or representation.expires_at > rank_epoch + 5)
+        ):
+            raise ValueError("Search response crosses its original rank epoch")
+        start = decode_cursor(cursor, **options).position[0] if cursor is not None else 0
+        ordinal = {p[-1]: i for i, p in enumerate(selected.positions, 1)}
+        positions = [ordinal.get(row["id"], 0) for row in body["data"]]
+        if len(positions) > limit or any(
+            a >= b for a, b in zip([int(start), *positions], positions, strict=False)
+        ):
+            raise ValueError("Cached result is outside its page boundary")
+        meta = body["meta"]
+        if meta["has_more"]:
+            token = decode_cursor(meta["next_cursor"], **options)
+            if (
+                len(positions) != limit
+                or token.snapshot_id != selected.id
+                or (token.expires_at != selected.expires_at or token.position != (positions[-1],))
+            ):
+                raise ValueError("Cached continuation boundary mismatch")
+        elif meta["next_cursor"] is not None:
+            raise ValueError("Unexpected cached continuation")
+
+    representation = query_cache.read_representation(
+        variant=variant,
+        identity=identity,
+        check=check,
+        load=lambda: dict(schema.dump(load())),
+        validate=validate,
+        time_varying=policy.time_varying,
+        deadline=rank_epoch + 5 if rank_epoch is not None else None,
+    )
+    validate(representation)
+    decoded = schema.load(representation.payload)
+    restore = _article_view if endpoint == "v1.search.list" else lambda v: PublisherView(**v)
+    return (
+        {"data": tuple(restore(v) for v in decoded["data"]), "meta": decoded["meta"]},
+        representation,
+        representation.snapshots[0],
+    )
 
 
 class _ResponseSchemas(local):

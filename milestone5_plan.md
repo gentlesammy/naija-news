@@ -1,6 +1,6 @@
 # Milestone 5 — Phase 5 implementation plan
 
-> **Status (2026-11-13):** Stages 5.0–5.6 are implemented locally. See [the Stage 5.0 report](docs/phase-5-stage-5.0.md), [Stage 5.1 verification/operations](docs/phase-5-stage-5.1.md), [Stage 5.2 schemas and errors](docs/phase-5-stage-5.2.md), [Stage 5.3 search services](docs/phase-5-stage-5.3.md), [Stage 5.4 ranked navigation](docs/phase-5-stage-5.4.md), [Stage 5.5 protected HTTP search](docs/phase-5-stage-5.5.md), [Stage 5.6 publisher autocomplete](docs/phase-5-stage-5.6.md) and [ADR 0010](docs/adr/0010-search-contracts.md). Migration c510001 follows c410001; apply it before updated ORM writers. Stages 5.7–5.10 remain planned; search and publisher query mode are no-store until Stage 5.7. Phase 4 latency acceptance and owner sign-off remain pending. See [verification](docs/phase-4-verification.md), [handoff](docs/phase-4-handoff.md), and the [operator checklist](docs/phase-0-4-operator-checklist.md).
+> **Status (2026-11-13):** Stages 5.0–5.7 are implemented locally. See [the Stage 5.0 report](docs/phase-5-stage-5.0.md), [Stage 5.1 verification/operations](docs/phase-5-stage-5.1.md), [Stage 5.2 schemas and errors](docs/phase-5-stage-5.2.md), [Stage 5.3 search services](docs/phase-5-stage-5.3.md), [Stage 5.4 ranked navigation](docs/phase-5-stage-5.4.md), [Stage 5.5 protected HTTP search](docs/phase-5-stage-5.5.md), [Stage 5.6 publisher autocomplete](docs/phase-5-stage-5.6.md), [Stage 5.7 bounded query caching](docs/phase-5-stage-5.7.md) and [ADR 0010](docs/adr/0010-search-contracts.md). Migration c510001 follows c410001; apply it before updated ORM writers. Stages 5.8–5.10 remain planned. Phase 4 latency acceptance and owner sign-off remain pending. See [verification](docs/phase-4-verification.md), [handoff](docs/phase-4-handoff.md), and the [operator checklist](docs/phase-0-4-operator-checklist.md).
 > **Scope:** Phase 5: Search in [architecture.md](architecture.md), especially §§5, 6, 9, 10, 10a, 13 and 15. Follow [AGENTS.md](AGENTS.md) and [README.md](README.md). This plan follows the structure of [milestone4_plan.md](milestone4_plan.md).
 > **CI and GitHub:** Workflow definitions and local runners exist in this checkout, but a GitHub remote and hosted CI execution are not set up. Hosted checks remain explicitly deferred. Local results are not hosted acceptance, and this plan does not configure GitHub or authorize a push.
 
@@ -48,7 +48,7 @@ The existing article trigram index serves clustering; it is not the planned full
 
 ## Stage overview and dependencies
 
-Stages **5.0–5.6 are implemented locally**; later stages are **planned**. The owner's explicit stage requests authorize this work under the named pending gates. Local implementation readiness and formal phase acceptance remain separate.
+Stages **5.0–5.7 are implemented locally**; later stages are **planned**. The owner's explicit stage requests authorize this work under the named pending gates. Local implementation readiness and formal phase acceptance remain separate.
 
 | Stage | Deliverable | Depends on |
 |---|---|---|
@@ -226,6 +226,8 @@ Stages **5.0–5.6 are implemented locally**; later stages are **planned**. The 
 - **Done when:** Autocomplete works as an additive publisher feature with bounded queries and documented fallback semantics.
 
 ## Stage 5.7 — Integrate caching and conditional HTTP
+
+**Status:** Implemented locally; see [verification, memory evidence and writer audit](docs/phase-5-stage-5.7.md). Explicit query policies use navigation-owned transactions, bounded response admission and existing HTTP validators. Performance, hosted checks and phase sign-off remain separate acceptance gates.
 
 **Goal:** Reuse search results safely without extending stale results or mixing queries.
 

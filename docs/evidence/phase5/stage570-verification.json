@@ -1,0 +1,316 @@
+{
+  "schema_version": 1,
+  "stage": "5.7",
+  "date": "2026-11-13",
+  "baseline_commit": "dc89129763330917628dd030bcf134523efb2c1a",
+  "suite": {
+    "passed": 1104,
+    "integration": 546,
+    "skipped": 0,
+    "xfail": 0,
+    "errors": 0,
+    "failures": 0,
+    "exit_code": 0,
+    "junit_duration_seconds": 825.179,
+    "console_duration_seconds": 825.34,
+    "warnings": 54,
+    "warning_reason": "Existing migration get_engine deprecation"
+  },
+  "new_query_cache_cases": [
+    "test_hits_head_and_304_preserve_original_age[weak-search]",
+    "test_hits_head_and_304_preserve_original_age[weak-publisher]",
+    "test_hits_head_and_304_preserve_original_age[strong-search]",
+    "test_hits_head_and_304_preserve_original_age[strong-publisher]",
+    "test_hits_head_and_304_preserve_original_age[multiple-search]",
+    "test_hits_head_and_304_preserve_original_age[multiple-publisher]",
+    "test_hits_head_and_304_preserve_original_age[wildcard-search]",
+    "test_hits_head_and_304_preserve_original_age[wildcard-publisher]",
+    "test_query_filter_limit_and_discovery_isolation",
+    "test_identity_races_restart_the_owning_read[get-search]",
+    "test_identity_races_restart_the_owning_read[get-publisher]",
+    "test_identity_races_restart_the_owning_read[put-search]",
+    "test_identity_races_restart_the_owning_read[put-publisher]",
+    "test_generation_reset_during_hit_is_checked_in_fresh_transaction[search]",
+    "test_generation_reset_during_hit_is_checked_in_fresh_transaction[publisher]",
+    "test_continuation_validation_precedes_cached_304[expired-search]",
+    "test_continuation_validation_precedes_cached_304[expired-publisher]",
+    "test_continuation_validation_precedes_cached_304[evicted-search]",
+    "test_continuation_validation_precedes_cached_304[evicted-publisher]",
+    "test_continuation_validation_precedes_cached_304[generation-search]",
+    "test_continuation_validation_precedes_cached_304[generation-publisher]",
+    "test_continuation_validation_precedes_cached_304[query-search]",
+    "test_continuation_validation_precedes_cached_304[query-publisher]",
+    "test_snapshot_loss_during_hit_cannot_serve_discarded_page[False-search]",
+    "test_snapshot_loss_during_hit_cannot_serve_discarded_page[False-publisher]",
+    "test_snapshot_loss_during_hit_cannot_serve_discarded_page[True-search]",
+    "test_snapshot_loss_during_hit_cannot_serve_discarded_page[True-publisher]",
+    "test_response_store_outage_uses_nostore_without_304[get-search]",
+    "test_response_store_outage_uses_nostore_without_304[get-publisher]",
+    "test_response_store_outage_uses_nostore_without_304[put-search]",
+    "test_response_store_outage_uses_nostore_without_304[put-publisher]",
+    "test_lost_invalidation_has_finite_original_deadline[search]",
+    "test_lost_invalidation_has_finite_original_deadline[publisher]",
+    "test_commit_and_rollback_publish_only_after_commit[search]",
+    "test_commit_and_rollback_publish_only_after_commit[publisher]",
+    "test_search_dependencies_invalidate_after_committed_writes[article]",
+    "test_search_dependencies_invalidate_after_committed_writes[visibility]",
+    "test_search_dependencies_invalidate_after_committed_writes[feed]",
+    "test_search_dependencies_invalidate_after_committed_writes[publisher]",
+    "test_search_dependencies_invalidate_after_committed_writes[category]",
+    "test_search_dependencies_invalidate_after_committed_writes[tag]",
+    "test_unrelated_article_writes_do_not_invalidate_publisher_query",
+    "test_caller_writes_are_rejected_before_cache_reuse[search]",
+    "test_caller_writes_are_rejected_before_cache_reuse[publisher]",
+    "test_admission_refusal_is_nostore_and_preserves_other_caches[count]",
+    "test_admission_refusal_is_nostore_and_preserves_other_caches[entry]",
+    "test_atomic_store_memory_bounds_expiry_and_duplicate_winner",
+    "test_cache_and_304_cannot_bypass_quota_or_limiter_outage[search]",
+    "test_cache_and_304_cannot_bypass_quota_or_limiter_outage[publisher]",
+    "test_corrupt_cached_page_is_replaced_by_valid_materialization[checksum]",
+    "test_corrupt_cached_page_is_replaced_by_valid_materialization[projection]",
+    "test_corrupt_cached_page_is_replaced_by_valid_materialization[cursor]"
+  ],
+  "initial_full_attempt": {
+    "passed": 1102,
+    "failures": 2,
+    "exit_code": 1,
+    "console_duration_seconds": 795.37,
+    "failed_cases": [
+      "tests.integration.test_query_response_cache::test_atomic_store_memory_bounds_expiry_and_duplicate_winner",
+      "tests.integration.test_search_navigation::test_500_row_ranked_traversal_survives_mutations_and_limit_changes"
+    ],
+    "resolution": "Use exhaustive MEMORY USAGE SAMPLES 0; retain first owning-read failure as non-reproduced, add sanitized class/SQLSTATE diagnostics, keep SQL budget unchanged; targeted and final full rechecks pass",
+    "original_sqlstate": "not retained; no root cause claimed"
+  },
+  "recheck": {
+    "passed": 2,
+    "duration_seconds": 24.5,
+    "exit_code": 0
+  },
+  "focused_checks": [
+    {
+      "name": "existing navigation and HTTP/cache regression",
+      "passed": 166,
+      "duration_seconds": 150.43
+    },
+    {
+      "name": "new query response cache, before exhaustive memory adjustment",
+      "passed": 52,
+      "duration_seconds": 57.91
+    }
+  ],
+  "phase3_mandatory_gate": "passed, including quality fixtures, assignment races and real two-process refresh",
+  "phase4_requirements": {
+    "accurate-updates": "passed",
+    "bounded-freshness-and-navigation": "passed",
+    "bounded-query-counts": "passed",
+    "chronological-traversal": "passed",
+    "committed-cache-and-rollback": "passed",
+    "cors-and-conditional-security": "passed",
+    "filter-index-migration": "passed",
+    "public-disclosure": "passed",
+    "rank-and-live-coverage": "passed",
+    "runtime-openapi-problems": "passed",
+    "runtime-openapi-protocol": "passed",
+    "runtime-openapi-success": "passed",
+    "shared-rate-policy": "passed",
+    "snapshot-transaction-isolation": "passed"
+  },
+  "static_checks": {
+    "ruff": "passed",
+    "ruff_format": {
+      "status": "passed",
+      "files": 208
+    },
+    "mypy": {
+      "status": "passed",
+      "files": 103
+    },
+    "import_contracts": {
+      "kept": 6,
+      "broken": 0
+    },
+    "bandit": "passed"
+  },
+  "frontend_checks": {
+    "locked_install": "passed",
+    "types": "passed",
+    "lint": "passed",
+    "typecheck": "passed",
+    "format": "passed",
+    "vitest": {
+      "passed": 2,
+      "files": 1
+    },
+    "production_build": "passed"
+  },
+  "audits": {
+    "backend_requirements": {
+      "status": "passed",
+      "exit_code": 0,
+      "known_vulnerabilities": 0,
+      "note": "Normal requirements resolver succeeds this run, without changing the prior rpds-py pin"
+    },
+    "base_image_follow_up": "Stage 5.6 broader installed-image pip findings are historical, not remediated or reaudited in this stage; no image/dependency change",
+    "frontend_high_severity_gate": {
+      "status": "passed in existing frontend container with read-only current package/lock files",
+      "exit_code": 0,
+      "counts": {
+        "info": 0,
+        "low": 0,
+        "moderate": 1,
+        "high": 0,
+        "critical": 0
+      },
+      "advisory": "GHSA-g3hv-75wg-m249",
+      "package": "minimatch",
+      "dependency_files_changed": false,
+      "auxiliary_json_capture_exit_code": 1,
+      "tls_verification_disabled": false
+    },
+    "git_history": {
+      "status": "passed",
+      "commits": 26,
+      "leaks": 0,
+      "image": "ghcr.io/gitleaks/gitleaks@sha256:691af3c7c5a48b16f187ce3446d5f194838f91238f27270ed36eef6359a574d9"
+    }
+  },
+  "memory_admission": {
+    "namespace": "public:query_responses:v1",
+    "max_entries": 128,
+    "max_entry_bytes": 1048576,
+    "max_total_encoded_bytes": 16777216,
+    "measurement": "Exhaustive Redis MEMORY USAGE SAMPLES 0 over synthetic bounded hash; not process RSS or global fragmentation",
+    "samples": {
+      "entries": {
+        "entries": 128,
+        "payload_bytes": 4096,
+        "redis_bytes": 8264
+      },
+      "bytes": {
+        "entries": 16,
+        "payload_bytes": 16777216,
+        "redis_bytes": 20973184
+      }
+    },
+    "development_data_used": false
+  },
+  "contract_regeneration": {
+    "status": "byte-identical after query cache HTTP export",
+    "sha256": {
+      "docs/openapi/v1.json": "14190e87ada4fb4fa49c86166f938653cdc458fecd928fc3a0854825d684da77",
+      "frontend/src/lib/api/schema.d.ts": "8458e75a7231fa6329f70b056b5a9ed157e0415a6a8d5c3ec94aad134e9c2999"
+    }
+  },
+  "commands": [
+    "./infra/scripts/test-backend.ps1 -PytestArgs @('--require-integration','--phase3-evidence-dir=test-results/phase570-verified','--junitxml=test-results/phase570-verified/all.xml','-o','junit_family=xunit1','-q','--tb=short','--show-capture=log')",
+    "docker compose run --rm --no-deps api sh -c \"ruff check . && ruff format --check . && python -m mypy app && lint-imports && bandit -r app -q\"",
+    "pnpm --dir frontend install --frozen-lockfile",
+    "pnpm --dir frontend types",
+    "pnpm --dir frontend lint",
+    "pnpm --dir frontend typecheck",
+    "pnpm --dir frontend format:check",
+    "pnpm --dir frontend test",
+    "pnpm --dir frontend build",
+    "./infra/scripts/check-contracts.ps1",
+    "docker compose run --rm --no-deps api pip-audit -r requirements.txt -r requirements-dev.txt",
+    "docker compose run --rm --no-deps -e COREPACK_ENABLE_DOWNLOAD_PROMPT=0 -v './frontend:/app:ro' frontend corepack pnpm audit --audit-level high",
+    "Workflow-pinned Gitleaks image: git --redact --no-banner . (network none, repository mounted read-only)"
+  ],
+  "isolation": {
+    "compose_file": "docker-compose.test.yml",
+    "project": "naijanews-test-9d0f9cba891f",
+    "initial_failed_project": "naijanews-test-e5a374cd7e83",
+    "disposable_services_cleaned": true,
+    "development_volumes_used": false,
+    "development_migrations_applied": false,
+    "production_deployed": false
+  },
+  "source_hashes": {
+    "backend/app/api/v1/search.py": "c19234b9309ed3fac02f0a3f1b757000919940210a66faf8fc665419ae2a4deb",
+    "backend/app/api/v1/publishers.py": "e9b0854fa2cc465259f208c350771820ffa78d8c6106a05aecc54ab38ae5fc0d",
+    "backend/app/core/query_cache.py": "f7c48d1f45d9a5abffb05d6414d24297f625f320a7991dc235730871aace718d",
+    "backend/app/core/response_cache.py": "5559171dda75f54031f1fe2167e512952258b8cbe767ac2ab2e2699ac3aedd09",
+    "backend/app/schemas/cache.py": "3c3150ab72258e651eedc84111ff8fb10b225ccca9c0d577af5f06a08d4f551e",
+    "backend/app/services/public_cache.py": "3236fdc10ac69ee3784ab73f9166b7eb53db3f9cc27c61c45a26753921966dfe",
+    "backend/app/services/publisher_search.py": "1a6114455db0e240e0c15731186f24e3b5acc3851d6a16c70782fc565aa629a9",
+    "backend/app/services/publishers.py": "3b973f4e46b67d726433fff1854ad9315168aeb399b093833219291f229eb7bc",
+    "backend/app/services/search.py": "68c5f78567659e4281570b3b936a36fa0f7718b04ee4ccc431d9720159ae269a",
+    "backend/app/services/search_navigation.py": "6076da9ed7a965eea84ed609e0af826d6008dc148ba2ae600172e92b91a889c2",
+    "backend/tests/integration/test_query_response_cache.py": "5a5ebadbda23a53be72f3422ff6a0893ade4da78dce165cde6aef07d9bcfad4b",
+    "backend/tests/integration/test_search_navigation.py": "b2f6efa66fc39f6545268072c8939468ade00f24fb979cceff4f7687e238e0e2",
+    "backend/tests/integration/test_publisher_search.py": "76f82005459f743393e7adcb4c6e1c92653e5d9d4d01274ced4da2302c196bc6",
+    "backend/tests/integration/test_search_http.py": "0f9fc4f70291d40c9fcf9ba99241ff351f07b0af0ba4e66a61c721afe6ca81b4",
+    "backend/tests/integration/test_publisher_search_http.py": "c4eba73468d5214d7c5e915501184bf67607cb0c3fc67d0caed3a4ae983d300a"
+  },
+  "raw_artifacts": [
+    {
+      "path": "backend/test-results/phase570-verified/all.xml",
+      "sha256": "db007f1ce87f3207c73f4de4a67e6ac3911a981d04d5af776a5d77fb5a877dd7",
+      "bytes": 284392
+    },
+    {
+      "path": "backend/test-results/phase570-verified/phase4-acceptance.json",
+      "sha256": "1a72678d84ceb4d59490a8afd0b79a1ee7b55b0877c48dfa354b941379c411a2",
+      "bytes": 115463
+    },
+    {
+      "path": "backend/test-results/phase570-verified/clustering-development.json",
+      "sha256": "35c595846a13daf96a6d820786816de122059dc18fae295462373da74da6957e",
+      "bytes": 33084
+    },
+    {
+      "path": "backend/test-results/phase570-verified/clustering-holdout.json",
+      "sha256": "44342d7151fa6c1f9f084571dbf3c299c585fedc48af2b72fb8a1ba3c1726261",
+      "bytes": 14415
+    },
+    {
+      "path": "backend/test-results/phase570-verified/cross-process-refresh.json",
+      "sha256": "fe120d4ada15dd80af1a05ba21bc125496050688151761e064683e6820f7e89e",
+      "bytes": 268
+    },
+    {
+      "path": "backend/test-results/phase570-final/all.xml",
+      "sha256": "17678a9ab9c76df59b6c4377fcc1b217df17c87d6b8d301979ad30d137a00b2f",
+      "bytes": 287839
+    },
+    {
+      "path": "backend/test-results/phase570-final/phase4-acceptance.json",
+      "sha256": "6552e00e52a92a02e7f2e0b907d5bcfdfa0fcabc9bdea03442a06d929c92ddbc",
+      "bytes": 115463
+    },
+    {
+      "path": "backend/test-results/phase570-recheck.xml",
+      "sha256": "524ad62d3c28dba4b524eed9e9aa6580c527be88bb8fe3a4b7cbd718290a97cc",
+      "bytes": 676
+    },
+    {
+      "path": "backend/test-results/phase570-baseline.xml",
+      "sha256": "a5baca148497f848fe634092ec4b7bc6fb49e596c6de83406438555646f4e11d",
+      "bytes": 34495
+    },
+    {
+      "path": "backend/test-results/phase570-cache.xml",
+      "sha256": "599b2afb6974f9a3b006a3c3b7317d6e9a8a1d148eb85bc0416e0fb6798e6aa2",
+      "bytes": 11598
+    },
+    {
+      "path": "backend/test-results/phase570-memory.json",
+      "sha256": "796647fb292b5091e584b7f83fd447031d5968396a4d8ed1b24c3ec744f6c658",
+      "bytes": 190
+    },
+    {
+      "path": "backend/test-results/phase570-frontend-audit.json",
+      "sha256": "86b61d516ce0d9a7a3c320c8f484e6ca39e5879692e46abccc854864453078bd",
+      "bytes": 3467
+    }
+  ],
+  "remaining_gates": {
+    "phase5_mandatory_registry": "Stage 5.8",
+    "search_and_autocomplete_100k_performance": "not run; Stage 5.9",
+    "phase4_performance": "previous failed targets remain open",
+    "historical_base_image_pip_findings": "follow-up pending",
+    "hosted_ci": "owner-deferred; no configured remote",
+    "owner_phase_sign_off": "pending"
+  }
+}
