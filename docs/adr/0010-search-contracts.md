@@ -252,6 +252,15 @@ statement_timeout. The exponent has a numerical 1000-half-life guard for ancient
 dates, where the final twelve-decimal score is already zero. See the
 [service report](../phase-5-stage-5.3.md) for the Stage 5.4 handoff.
 
+Stage 5.4 uses existing cursor v2 ordinals with database generation in the signed
+binding filters; no Phase 4 token format changes. Ordered ID snapshots retain
+their original 60-second expiry. Scope identity is observed before the owning
+database snapshot starts and verified after capture/reuse/materialization; a
+fresh transaction verifies database generation before return. Drift retries the
+whole read at most twice under the same budget. Streamed fetches refresh the
+remaining timeout through a separate unnamed control cursor. See the
+[navigation report](../phase-5-stage-5.4.md) for failures and the Stage 5.5 handoff.
+
 ## Migration and implementation boundaries
 
 Stage 5.1 adds a new reversible migration after c410001 (verify the actual head

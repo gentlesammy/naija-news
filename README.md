@@ -13,7 +13,9 @@ databases need a backup and maintenance window for the table rewrite/index build
 [Stage 5.2](docs/phase-5-stage-5.2.md) adds search query schemas, Unicode input
 normalization and dedicated query errors. [Stage 5.3](docs/phase-5-stage-5.3.md)
 adds bounded PostgreSQL matching/ranking services and public projections in owning
-read-only transactions. Cursor traversal and public search routes remain planned.
+read-only transactions. [Stage 5.4](docs/phase-5-stage-5.4.md) adds signed ranked
+cursor traversal with bounded snapshots and current eligibility checks. Public
+search routes remain planned for Stage 5.5.
 Phase 4 acceptance is pending, and GitHub
 remote/hosted CI setup is deferred.
 

@@ -1,0 +1,160 @@
+{
+  "schema_version": 1,
+  "stage": "5.4",
+  "date": "2026-11-13",
+  "baseline_commit": "c4fd434f665be1fb5140157ca2fc0fd0b86344e9",
+  "suite": {
+    "passed": 928,
+    "integration": 382,
+    "skipped": 0,
+    "xfail": 0,
+    "errors": 0,
+    "failures": 0,
+    "exit_code": 0,
+    "duration_seconds": 976.9612209869993,
+    "warnings": 54,
+    "warning_reason": "Existing migration get_engine deprecation"
+  },
+  "new_navigation_cases": [
+    "test_500_row_ranked_traversal_survives_mutations_and_limit_changes",
+    "test_cursor_is_bound_to_query_and_filters[changed0]",
+    "test_cursor_is_bound_to_query_and_filters[changed1]",
+    "test_cursor_is_bound_to_query_and_filters[changed2]",
+    "test_cursor_is_bound_to_query_and_filters[changed3]",
+    "test_cursor_restart_conditions[expired]",
+    "test_cursor_restart_conditions[evicted]",
+    "test_cursor_restart_conditions[generation]",
+    "test_cursor_restart_conditions[tampered]",
+    "test_capacity_failure_never_returns_a_truncated_page[items]",
+    "test_capacity_failure_never_returns_a_truncated_page[bytes]",
+    "test_active_writer_is_not_flushed_rolled_back_or_published",
+    "test_identity_drift_restarts_the_whole_read",
+    "test_redis_failure_policies_and_recovery[redis]",
+    "test_redis_failure_policies_and_recovery[value]",
+    "test_redis_failure_policies_and_recovery[index]",
+    "test_live_source_deactivation_exhausts_the_page[Feed]",
+    "test_live_source_deactivation_exhausts_the_page[Publisher]",
+    "test_sparse_refill_preserves_lookahead_and_progress",
+    "test_shared_store_aggregate_admission_is_enforced",
+    "test_generation_change_during_capture_retries_with_a_fresh_read",
+    "test_reuse_identity_drift_restarts_read_transaction",
+    "test_repeated_drift_has_bounded_retries",
+    "test_capture_fetches_share_one_deadline",
+    "test_retries_do_not_renew_the_deadline",
+    "test_validly_signed_but_mismatched_cursors_fail[namespace]",
+    "test_validly_signed_but_mismatched_cursors_fail[rank]",
+    "test_validly_signed_but_mismatched_cursors_fail[normalization]",
+    "test_validly_signed_but_mismatched_cursors_fail[ordinal]",
+    "test_validly_signed_but_mismatched_cursors_fail[lifetime]",
+    "test_fold_equivalent_query_can_continue_without_renewing_expiry",
+    "test_corrupt_domain_snapshot_requires_explicit_restart"
+  ],
+  "phase4_requirements": {
+    "accurate-updates": "passed",
+    "bounded-freshness-and-navigation": "passed",
+    "bounded-query-counts": "passed",
+    "chronological-traversal": "passed",
+    "committed-cache-and-rollback": "passed",
+    "cors-and-conditional-security": "passed",
+    "filter-index-migration": "passed",
+    "public-disclosure": "passed",
+    "rank-and-live-coverage": "passed",
+    "runtime-openapi-problems": "passed",
+    "runtime-openapi-protocol": "passed",
+    "runtime-openapi-success": "passed",
+    "shared-rate-policy": "passed",
+    "snapshot-transaction-isolation": "passed"
+  },
+  "static_checks": {
+    "ruff_check": "passed",
+    "ruff_format": {
+      "status": "passed",
+      "files": 200
+    },
+    "mypy": {
+      "status": "passed",
+      "files": 100
+    },
+    "import_contracts": {
+      "kept": 6,
+      "broken": 0
+    },
+    "bandit": "passed"
+  },
+  "focused_checks": {
+    "before_implementation": "ImportError: list_search missing",
+    "initial_navigation": {
+      "passed": 13,
+      "duration_seconds": 36.73
+    },
+    "navigation_and_service_before_final_protocol_variants": {
+      "passed": 55,
+      "duration_seconds": 73.05
+    }
+  },
+  "contract_regeneration": {
+    "status": "identical",
+    "sha256": {
+      "docs/openapi/v1.json": "aeb147b68611f06ef43706ea7b96ab54e187a2c8fc10f9eb1715ccd06aef4d98",
+      "frontend/src/lib/api/schema.d.ts": "f9627ec6e20842679c92bc51d93b7fa0bac991589237b0f11e4499dcb256eb4c"
+    }
+  },
+  "commands": [
+    "./infra/scripts/test-backend.ps1 -PytestArgs @('--require-integration', '--phase3-evidence-dir=test-results/phase540-final', '--junitxml=test-results/phase540-final/all.xml', '-o', 'junit_family=xunit1', '-q', '--tb=short', '--show-capture=no')",
+    "docker compose run --rm --no-deps api sh -c 'ruff check . && ruff format --check . && python -m mypy app && lint-imports'",
+    "docker compose run --rm --no-deps api bandit -r app -q",
+    "./infra/scripts/check-contracts.ps1"
+  ],
+  "isolation": {
+    "compose_file": "docker-compose.test.yml",
+    "project": "naijanews-test-f5767fb0f7a9",
+    "disposable_services_cleaned": true,
+    "development_volumes_used": false
+  },
+  "source_hashes": {
+    "backend/app/services/search.py": "bb61522e8e033e7770764e9b3cac6480e73e4d40900a427a379cc9edbe9449b6",
+    "backend/app/services/search_navigation.py": "0e78d18ee78d055f7e78104b5bae7b637557b0419d134237c16c994e9e02b312",
+    "backend/tests/integration/test_search_navigation.py": "e4da464cf69c441a83b77c7185b99ba96a1166a2bd9fd05a2c13ef5179b19bf8"
+  },
+  "raw_artifacts": [
+    {
+      "path": "backend/test-results/phase540-final/all.xml",
+      "sha256": "465ce766e074b60929cdc05c0da29a78085072d09035c9ffeeb697d9b403aeac",
+      "bytes": 250122
+    },
+    {
+      "path": "backend/test-results/phase540-final/clustering-development.json",
+      "sha256": "35c595846a13daf96a6d820786816de122059dc18fae295462373da74da6957e",
+      "bytes": 33084
+    },
+    {
+      "path": "backend/test-results/phase540-final/clustering-holdout.json",
+      "sha256": "44342d7151fa6c1f9f084571dbf3c299c585fedc48af2b72fb8a1ba3c1726261",
+      "bytes": 14415
+    },
+    {
+      "path": "backend/test-results/phase540-final/cross-process-refresh.json",
+      "sha256": "bb23dd1cfd9391a2de41edd7a15b4787918652a8851d146ba97649b963d2b10e",
+      "bytes": 268
+    },
+    {
+      "path": "backend/test-results/phase540-final/phase4-acceptance.json",
+      "sha256": "eb5b7bf236fb5e880c14a271ef685c2e649f095b11c92a9ac07155e53bc6046b",
+      "bytes": 82497
+    }
+  ],
+  "not_rerun": [
+    "frontend checks/build/audits (no frontend changes)",
+    "dependency audits (no dependency changes)",
+    "Git-history secret scan",
+    "100k benchmark (search workloads remain Stage 5.9)"
+  ],
+  "gates": {
+    "hosted_ci": "deferred; no configured remote",
+    "phase4_performance": "failed, unwaived; historical evidence unchanged",
+    "owner_phase_signoff": "pending",
+    "stage54_work": "explicitly authorized by owner request",
+    "search_route": "not registered; remains Stage 5.5",
+    "search_response_cache": "not implemented; remains Stage 5.7"
+  }
+}

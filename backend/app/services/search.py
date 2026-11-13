@@ -1,4 +1,4 @@
-"""Bounded PostgreSQL search reads; navigation and HTTP registration are later stages."""
+"""Bounded PostgreSQL search reads and ranked navigation; HTTP registration is later."""
 
 from collections.abc import Iterator, Sequence
 from contextlib import contextmanager
@@ -15,7 +15,7 @@ from sqlalchemy.engine import Connection
 from sqlalchemy.exc import DBAPIError
 from sqlalchemy.exc import TimeoutError as PoolTimeout
 
-from app.core.search import query_identity
+from app.core.search import normalize_query, query_identity
 from app.core.snapshots import MAX_SNAPSHOT_ITEMS
 from app.errors import InvalidSearchQuery, NotFound, SearchUnavailable, ValidationFailed
 from app.extensions import db
@@ -24,6 +24,15 @@ from app.models.categories import Category
 from app.schemas.search import SearchQuerySchema
 from app.services.public_eligibility import eligible_article_ids
 from app.services.public_queries import ArticleView, get_public_publisher, project_articles
+
+RANK_VERSION = "search_rank_v1"
+
+
+@dataclass(frozen=True)
+class FoldedQuery:
+    q: str
+    folded: str
+    identity: str
 
 
 @dataclass(frozen=True)
@@ -123,11 +132,23 @@ class SearchReader:
         self.check()
         # DBAPI directly avoids recursively triggering the connection's listener.
         # This connection is PostgreSQL/psycopg only; the timeout value is bound.
-        cursor.execute(
-            "SELECT pg_catalog.set_config('statement_timeout', %s, true)",
-            (str(self.budget.remaining_ms()),),
-        )
-        cursor.fetchone()
+        self._set_timeout(cursor.connection)
+        self.check()
+
+    def _set_timeout(self, connection: Any) -> None:
+        # A separate unnamed cursor also works when SQLAlchemy's target is a
+        # named streaming cursor, which cannot be executed twice.
+        with connection.cursor() as control:
+            control.execute(
+                "SELECT pg_catalog.set_config('statement_timeout', %s, true)",
+                (str(self.budget.remaining_ms()),),
+            )
+            control.fetchone()
+
+    def refresh_timeout(self) -> None:
+        """Refresh remaining time before server-side cursor FETCH operations."""
+        self.check()
+        self._set_timeout(db.session.connection().connection)
         self.check()
 
     def after_statement(
@@ -148,6 +169,7 @@ class SearchReader:
         category: str | None = None,
         publisher: str | None = None,
         reference_time: datetime | None = None,
+        _text: FoldedQuery | None = None,
     ) -> SearchSpec:
         self.check()
         arguments = SearchQuerySchema().load(
@@ -161,13 +183,12 @@ class SearchReader:
         if stamp.utcoffset() is None:
             raise ValidationFailed("Search reference time must be timezone-aware.")
         epoch = datetime.fromtimestamp(int(stamp.timestamp() // 5) * 5, UTC)
-        folded = db.session.execute(select(func.public.search_fold_v1(arguments["q"]))).scalar_one()
-        if not isinstance(folded, str):
-            raise SearchUnavailable("Search normalization unavailable.")
-        identity = query_identity(folded)
+        prepared = _text or self.fold(arguments["q"])
+        if prepared.q != arguments["q"]:
+            raise ValueError("Prepared search text does not match its arguments.")
         # Use SQLAlchemy's registered PostgreSQL function (qualified generic func
         # objects bypass its TSQUERY typing/compiler integration).
-        parsed = func.websearch_to_tsquery(cast("pg_catalog.simple", REGCONFIG), folded)
+        parsed = func.websearch_to_tsquery(cast("pg_catalog.simple", REGCONFIG), prepared.folded)
         row = db.session.execute(
             select(
                 parsed.label("query"),
@@ -185,7 +206,15 @@ class SearchReader:
             if category_id is None:
                 raise NotFound("Category not found.")
         publisher_id = get_public_publisher(publisher).id if publisher is not None else None
-        return SearchSpec(identity, str(row.query), epoch, category_id, publisher_id)
+        return SearchSpec(prepared.identity, str(row.query), epoch, category_id, publisher_id)
+
+    def fold(self, q: str) -> FoldedQuery:
+        self.check()
+        normalized = normalize_query(q)
+        folded = db.session.execute(select(func.public.search_fold_v1(normalized))).scalar_one()
+        if not isinstance(folded, str):
+            raise SearchUnavailable("Search normalization unavailable.")
+        return FoldedQuery(normalized, folded, query_identity(folded))
 
     def candidates(self, spec: SearchSpec, *, limit: int = 101) -> tuple[RankedCandidate, ...]:
         self.check()
@@ -263,3 +292,17 @@ def search_articles(
         page = candidates[:limit]
         articles = reader.project(spec, [row.id for row in page])
         return SearchBatch(spec.identity, spec.epoch, page, articles, len(candidates) > limit)
+
+
+def list_search(
+    *,
+    q: str,
+    category: str | None = None,
+    publisher: str | None = None,
+    limit: int = 20,
+    cursor: str | None = None,
+) -> dict[str, Any]:
+    """Ranked search navigation facade; public HTTP registration remains Stage 5.5."""
+    from app.services.search_navigation import list_search_page
+
+    return list_search_page(q=q, category=category, publisher=publisher, limit=limit, cursor=cursor)
