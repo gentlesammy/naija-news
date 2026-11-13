@@ -1,6 +1,6 @@
 # Milestone 5 — Phase 5 implementation plan
 
-> **Status (2026-11-13):** Stages 5.0–5.2 are implemented locally. See [the Stage 5.0 report](docs/phase-5-stage-5.0.md), [Stage 5.1 verification/operations](docs/phase-5-stage-5.1.md), [Stage 5.2 schemas and errors](docs/phase-5-stage-5.2.md) and [ADR 0010](docs/adr/0010-search-contracts.md). Migration c510001 follows c410001; apply it before updated ORM writers. Stages 5.3–5.10 remain planned; no search endpoint exists yet. Phase 4 latency acceptance and owner sign-off remain pending. See [verification](docs/phase-4-verification.md), [handoff](docs/phase-4-handoff.md), and the [operator checklist](docs/phase-0-4-operator-checklist.md).
+> **Status (2026-11-13):** Stages 5.0–5.3 are implemented locally. See [the Stage 5.0 report](docs/phase-5-stage-5.0.md), [Stage 5.1 verification/operations](docs/phase-5-stage-5.1.md), [Stage 5.2 schemas and errors](docs/phase-5-stage-5.2.md), [Stage 5.3 search services](docs/phase-5-stage-5.3.md) and [ADR 0010](docs/adr/0010-search-contracts.md). Migration c510001 follows c410001; apply it before updated ORM writers. Stages 5.4–5.10 remain planned; no search endpoint exists yet. Phase 4 latency acceptance and owner sign-off remain pending. See [verification](docs/phase-4-verification.md), [handoff](docs/phase-4-handoff.md), and the [operator checklist](docs/phase-0-4-operator-checklist.md).
 > **Scope:** Phase 5: Search in [architecture.md](architecture.md), especially §§5, 6, 9, 10, 10a, 13 and 15. Follow [AGENTS.md](AGENTS.md) and [README.md](README.md). This plan follows the structure of [milestone4_plan.md](milestone4_plan.md).
 > **CI and GitHub:** Workflow definitions and local runners exist in this checkout, but a GitHub remote and hosted CI execution are not set up. Hosted checks remain explicitly deferred. Local results are not hosted acceptance, and this plan does not configure GitHub or authorize a push.
 
@@ -48,7 +48,7 @@ The existing article trigram index serves clustering; it is not the planned full
 
 ## Stage overview and dependencies
 
-Stages **5.0–5.2 are implemented locally**; later stages are **planned**. The owner's explicit Stage 5.1 and 5.2 requests authorize this work under the named pending gates. Local implementation readiness and formal phase acceptance remain separate.
+Stages **5.0–5.3 are implemented locally**; later stages are **planned**. The owner's explicit stage requests authorize this work under the named pending gates. Local implementation readiness and formal phase acceptance remain separate.
 
 | Stage | Deliverable | Depends on |
 |---|---|---|
@@ -140,6 +140,8 @@ Stages **5.0–5.2 are implemented locally**; later stages are **planned**. The 
 - **Done when:** Schemas/errors pass focused tests and strict typing; any exposed contract artifact changes are regenerated.
 
 ## Stage 5.3 — Implement matching, filtering and ranking
+
+**Status:** Implemented locally. See [verification and Stage 5.4 handoff](docs/phase-5-stage-5.3.md). SQL matching/ranking and public projection run in an owning read-only transaction with a cumulative SQL budget. The first-batch service is internal; traversal and protected HTTP exposure remain later stages.
 
 **Goal:** Produce correct ranked article candidates using bounded database work.
 

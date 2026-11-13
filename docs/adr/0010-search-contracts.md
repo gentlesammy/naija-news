@@ -242,6 +242,16 @@ transaction and maps to 503/Retry-After 5 without leaking SQL; never roll back a
 caller transaction. Do not change global database settings. This budget prevents
 runaway work; it is not a substitute for the <150 ms HTTP p95 acceptance target.
 
+Stage 5.3 implements owning reads with REPEATABLE READ, READ ONLY, ending only
+their own transaction by rollback. Active caller sessions are rejected without
+mutation. SEARCH_SQL_BUDGET_MS defaults to 2000 and may only be lowered within
+1–2000. A shared monotonic SearchBudget and connection-local statement controls
+cover preparation, selection and nested projections; retry transactions must
+reuse the deadline. Setup/transport/pool waits cannot be forcibly interrupted by
+statement_timeout. The exponent has a numerical 1000-half-life guard for ancient
+dates, where the final twelve-decimal score is already zero. See the
+[service report](../phase-5-stage-5.3.md) for the Stage 5.4 handoff.
+
 ## Migration and implementation boundaries
 
 Stage 5.1 adds a new reversible migration after c410001 (verify the actual head

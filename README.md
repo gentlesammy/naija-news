@@ -11,8 +11,10 @@ the baseline and [search contracts](docs/adr/0010-search-contracts.md).
 apply migration **c510001 after c410001** before updated ORM writers. Populated
 databases need a backup and maintenance window for the table rewrite/index builds.
 [Stage 5.2](docs/phase-5-stage-5.2.md) adds search query schemas, Unicode input
-normalization and dedicated query errors; SQL matching and public search routes
-remain planned. Phase 4 acceptance is pending, and GitHub
+normalization and dedicated query errors. [Stage 5.3](docs/phase-5-stage-5.3.md)
+adds bounded PostgreSQL matching/ranking services and public projections in owning
+read-only transactions. Cursor traversal and public search routes remain planned.
+Phase 4 acceptance is pending, and GitHub
 remote/hosted CI setup is deferred.
 
 **Status:** Phases 0–2 are complete. Phase 3 implementation through Stages 3.0–3.10 is ready for review: classified seven-stage ingestion, additive duplicate updates, atomic story maintenance, cache/refresh hooks, mandatory integration CI, and real cross-process delivery verification. See [the Phase 3 handoff](docs/phase-3-handoff.md). Hosted CI and owner phase sign-off remain pending because this checkout has no Git remote. Stage 4.1 public schema/cursor foundations are implemented at the owner's request; Stages 4.0-4.11 are implemented locally, with final acceptance pending, including ranked coverage, accurate polling, response caching, and HTTP validators. Earlier Stage 4.2 verification passed 560 backend tests (194 integration); the current batch evidence is linked above. Hosted CI is deferred by the owner. See [Stage 4.0 evidence](docs/phase-4-stage-4.0.md). See [Stage 4.1 evidence](docs/phase-4-stage-4.1.md) and [ADR 0003](docs/adr/0003-public-contract-foundations.md). Refresh delivery stays disabled until the Phase 7 receiver exists. D18 seed drafts remain inactive. The public frontend is still a health shell.

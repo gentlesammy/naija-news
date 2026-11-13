@@ -1,0 +1,166 @@
+{
+  "schema_version": 1,
+  "stage": "5.3",
+  "date": "2026-11-13",
+  "baseline_commit": "7f76bdf74b97cb6d3c7dde47f647986bfed6b674",
+  "suite": {
+    "passed": 896,
+    "integration": 350,
+    "skipped": 0,
+    "xfail": 0,
+    "errors": 0,
+    "failures": 0,
+    "exit_code": 0,
+    "duration_seconds": 472.24043647800136,
+    "warnings": 54,
+    "warning_reason": "Existing migration get_engine deprecation"
+  },
+  "new_service_cases": [
+    "test_title_weight_recency_and_deterministic_ties",
+    "test_accents_phrases_exclusions_and_no_match[Oyo-expected0]",
+    "test_accents_phrases_exclusions_and_no_match[\\u1ecc\\u0300y\\u1ecd\\u0301-expected1]",
+    "test_accents_phrases_exclusions_and_no_match[\"fuel subsidy\" -petrol-expected2]",
+    "test_accents_phrases_exclusions_and_no_match[fuel subsidy-expected3]",
+    "test_accents_phrases_exclusions_and_no_match[nevermatched-expected4]",
+    "test_accents_phrases_exclusions_and_no_match[' OR 1=1 ---expected5]",
+    "test_unbounded_and_empty_queries_do_not_scan_articles[!!!]",
+    "test_unbounded_and_empty_queries_do_not_scan_articles[-Tinubu]",
+    "test_unbounded_and_empty_queries_do_not_scan_articles[Tinubu OR -Oyo]",
+    "test_unbounded_and_empty_queries_do_not_scan_articles[\\u0300\\u0301]",
+    "test_public_eligibility_filters_and_nested_projection",
+    "test_unknown_and_inactive_filters_are_not_found[filters0]",
+    "test_unknown_and_inactive_filters_are_not_found[filters1]",
+    "test_unknown_and_inactive_filters_are_not_found[filters2]",
+    "test_bounded_page_and_query_count",
+    "test_pending_caller_writes_are_preserved_without_autoflush",
+    "test_real_statement_timeout_recovers_owned_session",
+    "test_filter_conjunction_and_known_empty_category",
+    "test_equal_scores_use_id_ties_and_historical_text_is_safe",
+    "test_existing_caller_transaction_is_not_ended[read]",
+    "test_existing_caller_transaction_is_not_ended[flushed_write]",
+    "test_shared_budget_does_not_restart_between_read_attempts",
+    "test_simple_configuration_and_sql_fold_identity",
+    "test_one_read_is_coherent_and_later_reads_observe_commits",
+    "test_invalid_search_budget[0]",
+    "test_invalid_search_budget[-1]",
+    "test_invalid_search_budget[2001]",
+    "test_invalid_search_budget[True]",
+    "test_invalid_search_budget[1.5]",
+    "test_invalid_search_budget[2000]",
+    "test_search_budget_boundaries[1]",
+    "test_search_budget_boundaries[2000]",
+    "test_pool_timeout_is_sanitized_and_owned_session_recovers"
+  ],
+  "phase4_requirements": {
+    "accurate-updates": "passed",
+    "bounded-freshness-and-navigation": "passed",
+    "bounded-query-counts": "passed",
+    "chronological-traversal": "passed",
+    "committed-cache-and-rollback": "passed",
+    "cors-and-conditional-security": "passed",
+    "filter-index-migration": "passed",
+    "public-disclosure": "passed",
+    "rank-and-live-coverage": "passed",
+    "runtime-openapi-problems": "passed",
+    "runtime-openapi-protocol": "passed",
+    "runtime-openapi-success": "passed",
+    "shared-rate-policy": "passed",
+    "snapshot-transaction-isolation": "passed"
+  },
+  "static_checks": {
+    "ruff_check": "passed",
+    "ruff_format": {
+      "status": "passed",
+      "files": 198
+    },
+    "mypy": {
+      "status": "passed",
+      "files": 99
+    },
+    "import_contracts": {
+      "kept": 6,
+      "broken": 0
+    },
+    "bandit": "passed"
+  },
+  "focused_checks": {
+    "before_implementation": "ModuleNotFoundError: app.services.search (missing feature)",
+    "final_integration": {
+      "passed": 25,
+      "duration_seconds": 26.03
+    },
+    "final_unit": {
+      "passed": 9,
+      "duration_seconds": 5.76
+    },
+    "real_timeout_sqlstate": "57014",
+    "query_count_check": "Limits 1 and 100 have equal application SQL counts; direct timeout-control SELECTs excluded"
+  },
+  "contract_regeneration": {
+    "status": "identical",
+    "sha256": {
+      "docs/openapi/v1.json": "aeb147b68611f06ef43706ea7b96ab54e187a2c8fc10f9eb1715ccd06aef4d98",
+      "frontend/src/lib/api/schema.d.ts": "f9627ec6e20842679c92bc51d93b7fa0bac991589237b0f11e4499dcb256eb4c"
+    }
+  },
+  "commands": [
+    "./infra/scripts/test-backend.ps1 -PytestArgs @('--require-integration', '--phase3-evidence-dir=test-results/phase530-final', '--junitxml=test-results/phase530-final/all.xml', '-o', 'junit_family=xunit1', '-q', '--tb=short', '--show-capture=no')",
+    "docker compose run --rm --no-deps api sh -c 'ruff check . && ruff format --check . && python -m mypy app && lint-imports'",
+    "docker compose run --rm --no-deps api bandit -r app -q",
+    "./infra/scripts/check-contracts.ps1"
+  ],
+  "isolation": {
+    "compose_file": "docker-compose.test.yml",
+    "project": "naijanews-test-6b225f20c0e9",
+    "disposable_services_cleaned": true,
+    "development_volumes_used": false
+  },
+  "source_hashes": {
+    "backend/app/config.py": "9fc3b8e9b54336653c429c9e514839da261e3bb28b3a45fcd59af1eee521ac65",
+    "backend/app/errors.py": "c7ac42d95fc32c13ec55093699bb90b2afd6826d201ec609b824c660b29719be",
+    "backend/app/services/search.py": "54c2a10fcea0c55b8029e430cdb653004bcc4bf9918ae5660924ca98303fe3f1",
+    "backend/tests/integration/test_search_service.py": "70979c79f1066f26820162ecd3e8745e94842f0e85b190b114ba71d90fae7b1c",
+    "backend/tests/unit/test_search_budget.py": "f72069af9313f8780b21156bad3d2987ad1debdbeda757c39623445c0648b43a"
+  },
+  "raw_artifacts": [
+    {
+      "path": "backend/test-results/phase530-final/all.xml",
+      "sha256": "190b25a3b1a2b0bbbc70efa08dfdebfd7ff654dfadba5ec00f48918cfd8f2779",
+      "bytes": 243746
+    },
+    {
+      "path": "backend/test-results/phase530-final/clustering-development.json",
+      "sha256": "35c595846a13daf96a6d820786816de122059dc18fae295462373da74da6957e",
+      "bytes": 33084
+    },
+    {
+      "path": "backend/test-results/phase530-final/clustering-holdout.json",
+      "sha256": "44342d7151fa6c1f9f084571dbf3c299c585fedc48af2b72fb8a1ba3c1726261",
+      "bytes": 14415
+    },
+    {
+      "path": "backend/test-results/phase530-final/cross-process-refresh.json",
+      "sha256": "bb23dd1cfd9391a2de41edd7a15b4787918652a8851d146ba97649b963d2b10e",
+      "bytes": 268
+    },
+    {
+      "path": "backend/test-results/phase530-final/phase4-acceptance.json",
+      "sha256": "73a6325bf34b90c31977510047ea7900f8ce018e5f94b58bdcfc9ad4f1c6245f",
+      "bytes": 76448
+    }
+  ],
+  "not_rerun": [
+    "frontend checks/build/audits (no frontend changes)",
+    "dependency audits (no dependency changes)",
+    "Git-history secret scan",
+    "100k benchmark (search workloads remain Stage 5.9)"
+  ],
+  "gates": {
+    "hosted_ci": "deferred; no configured remote",
+    "phase4_performance": "failed, unwaived; historical evidence unchanged",
+    "owner_phase_signoff": "pending",
+    "stage53_work": "explicitly authorized by owner request",
+    "search_route": "not registered; remains Stage 5.5",
+    "cursor_traversal": "not implemented; remains Stage 5.4"
+  }
+}
