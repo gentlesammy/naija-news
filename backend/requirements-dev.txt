@@ -9,3 +9,16 @@ pip-audit==2.10.1
 bandit==1.9.4
 respx==0.22.0
 freezegun==1.5.1
+# Stage 4.10 OpenAPI 3.0 contract validator and its newly resolved dependency chain.
+openapi-schema-validator==0.9.0
+jsonschema==4.26.0
+jsonschema-specifications==2025.9.1
+referencing==0.37.0
+rfc3339-validator==0.1.4
+attrs==26.1.0
+rpds-py==2026.9.1
+pydantic==2.14.3
+pydantic-core==2.50.4
+pydantic-settings==2.16.2
+annotated-types==0.8.0
+typing-inspection==0.4.5

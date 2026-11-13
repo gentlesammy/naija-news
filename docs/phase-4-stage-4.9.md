@@ -82,3 +82,8 @@ or claim to resolve it. Hosted CI remains deferred by the owner. Stage 4.10's
 ./infra/scripts/test-backend.ps1
 ./infra/scripts/test-backend.ps1 -PytestArgs @('tests/integration/test_public_rate_limits.py', '-q')
 ```
+
+Historical checkpoint note: Stages 4.10–4.11 resolve the snapshot retry gap and
+provide the next acceptance/performance evidence in
+[the current verification report](phase-4-verification.md). The results above
+remain the unchanged Stage 4.9 record.

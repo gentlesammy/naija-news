@@ -103,6 +103,7 @@ class ArticleCategory(db.Model):  # type: ignore[name-defined]
     """Association between an article and an editorial category."""
 
     __tablename__ = "article_categories"
+    __table_args__ = (Index("ix_article_categories_category_article", "category_id", "article_id"),)
 
     article_id: Mapped[int] = mapped_column(
         BigInteger, ForeignKey("articles.id", ondelete="CASCADE"), primary_key=True
@@ -122,6 +123,7 @@ class ArticleTag(db.Model):  # type: ignore[name-defined]
     """Association between an article and a tag."""
 
     __tablename__ = "article_tags"
+    __table_args__ = (Index("ix_article_tags_tag_article", "tag_id", "article_id"),)
 
     article_id: Mapped[int] = mapped_column(
         BigInteger, ForeignKey("articles.id", ondelete="CASCADE"), primary_key=True

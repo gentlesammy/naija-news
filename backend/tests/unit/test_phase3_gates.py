@@ -1,5 +1,6 @@
 """Exercise CI guard failures in fresh pytest interpreters, without real services."""
 
+import json
 from pathlib import Path
 
 import pytest
@@ -28,6 +29,7 @@ def test_required_gate_rejects_false_success(
             "from tests import phase3_gates\n"
             "phase3_gates.REQUIRED_MODULES = frozenset()\n"
             "phase3_gates.REQUIRED_CASES = frozenset()\n"
+            "phase3_gates.PHASE4_REQUIREMENTS = {}\n"
         )
     pytester.makeconftest(setup)
     marker = "" if mode == "empty-selection" else "@pytest.mark.integration\n"
@@ -60,3 +62,52 @@ def test_required_gate_rejects_false_success(
         assert outcomes.get("skipped", 0) == outcomes.get("xfailed", 0) == 0
     else:
         result.assert_outcomes(passed=1)
+
+
+@pytest.mark.parametrize("omit_variant", [False, True])
+def test_phase4_gate_requires_variants_and_records_evidence(
+    pytester: pytest.Pytester, monkeypatch: pytest.MonkeyPatch, omit_variant: bool
+) -> None:
+    monkeypatch.setenv("PYTHONPATH", str(Path(__file__).resolve().parents[2]))
+    monkeypatch.setenv("TEST_DATABASE_URL", "postgresql+psycopg://test:test@localhost/test")
+    monkeypatch.setenv("TEST_REDIS_URL", "redis://localhost/15")
+    pytester.makeconftest(
+        'pytest_plugins = ("tests.phase3_gates",)\n'
+        "from tests import phase3_gates\n"
+        "phase3_gates.REQUIRED_MODULES = frozenset()\n"
+        "phase3_gates.REQUIRED_CASES = frozenset()\n"
+        "phase3_gates.PHASE4_REQUIREMENTS = {'protocol': "
+        "('test_protocol.py::test_response[head]', 'test_protocol.py::test_response[304]')}\n"
+    )
+    variants = "['head']" if omit_variant else "['head', '304']"
+    pytester.makepyfile(
+        test_protocol=(
+            "import pytest\n@pytest.mark.integration\n"
+            f"@pytest.mark.parametrize('variant', {variants})\n"
+            "def test_response(variant):\n    assert variant in {'head', '304'}\n"
+        )
+    )
+    output = pytester.path / "evidence"
+    result = pytester.runpytest_subprocess(
+        "--require-integration",
+        "--phase3-evidence-dir",
+        str(output),
+        "-q",
+        "-o",
+        "markers=integration: synthetic integration gate",
+    )
+    evidence = json.loads((output / "phase4-acceptance.json").read_text())
+    if omit_variant:
+        assert result.ret == pytest.ExitCode.USAGE_ERROR
+        assert "Missing required Phase 4 gates" in result.stderr.str()
+        assert evidence["requirements"]["protocol"]["status"] == "incomplete-or-failed"
+    else:
+        result.assert_outcomes(passed=2)
+        assert evidence["exit_status"] == 0
+        assert evidence["selected_integration_cases"] == 2
+        assert evidence["requirements"]["protocol"]["status"] == "passed"
+        assert len(evidence["requirements"]["protocol"]["cases"]) == 2
+        assert all(
+            phases == {"setup": "passed", "call": "passed", "teardown": "passed"}
+            for phases in evidence["cases"].values()
+        )

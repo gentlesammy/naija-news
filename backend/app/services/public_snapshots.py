@@ -16,6 +16,7 @@ from app.core.snapshots import (
     MAX_SNAPSHOT_BYTES,
     MAX_SNAPSHOT_ITEMS,
     Snapshot,
+    SnapshotChanged,
     SnapshotUnavailable,
     find_snapshot,
     store_snapshot,
@@ -26,35 +27,34 @@ from app.extensions import db
 def capture_snapshot(binding: str, scopes: list[str], query: Any, *, now: datetime) -> Snapshot:
     """Scalar row shapes are chosen by domain services, never request expressions."""
     try:
-        for _ in range(2):
-            before = read_versions(scopes).identity
-            reuse = hashlib.sha256(
-                json.dumps([binding, before, int(now.timestamp()) // 5]).encode()
-            ).hexdigest()
-            snapshot = find_snapshot(reuse, binding)
-            if snapshot is not None:
-                if read_versions(scopes).identity == before:
-                    return snapshot
-                continue
-            positions: list[tuple[str | int, ...]] = []
-            encoded_size = 256
-            result = db.session.execute(
-                query.limit(MAX_SNAPSHOT_ITEMS + 1).execution_options(yield_per=500)
-            )
-            try:
-                for row in result:
-                    position = typing_cast(tuple[str | int, ...], tuple(row))
-                    encoded_size += len(json.dumps(position, separators=(",", ":")).encode()) + 1
-                    if len(positions) >= MAX_SNAPSHOT_ITEMS or encoded_size > MAX_SNAPSHOT_BYTES:
-                        raise SnapshotUnavailable("Public snapshot exceeds its capacity.")
-                    positions.append(position)
-            finally:
-                result.close()
+        before = read_versions(scopes).identity
+        reuse = hashlib.sha256(
+            json.dumps([binding, before, int(now.timestamp()) // 5]).encode()
+        ).hexdigest()
+        snapshot = find_snapshot(reuse, binding)
+        if snapshot is not None:
             if read_versions(scopes).identity == before:
-                return store_snapshot(reuse, binding, positions, now=now)
+                return snapshot
+            raise SnapshotChanged("Data changed during snapshot reuse; retry the owning read.")
+        positions: list[tuple[str | int, ...]] = []
+        encoded_size = 256
+        result = db.session.execute(
+            query.limit(MAX_SNAPSHOT_ITEMS + 1).execution_options(yield_per=500)
+        )
+        try:
+            for row in result:
+                position = typing_cast(tuple[str | int, ...], tuple(row))
+                encoded_size += len(json.dumps(position, separators=(",", ":")).encode()) + 1
+                if len(positions) >= MAX_SNAPSHOT_ITEMS or encoded_size > MAX_SNAPSHOT_BYTES:
+                    raise SnapshotUnavailable("Public snapshot exceeds its capacity.")
+                positions.append(position)
+        finally:
+            result.close()
+        if read_versions(scopes).identity != before:
+            raise SnapshotChanged("Data changed during snapshot capture; retry the owning read.")
+        return store_snapshot(reuse, binding, positions, now=now)
     except RedisError as exc:
         raise SnapshotUnavailable("Public paging requires the snapshot store.") from exc
-    raise SnapshotUnavailable("Data changed during capture; retry shortly.")
 
 
 def snapshot_id_rows(snapshot: Snapshot, start: int) -> TableValuedAlias:

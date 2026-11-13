@@ -1,10 +1,10 @@
 # NaijaNews
 
-Stage 4.9 adds shared Redis public rate limits and public-only CORS. See [current evidence](docs/phase-4-stage-4.9.md) and [ADR 0008](docs/adr/0008-public-rate-limits-and-cors.md). Local verification: **726 tests pass (273 integration, no skips)**; strict mypy passes on 95 files and six import contracts pass. Rebuild the backend image for the pinned Flask-Limiter dependency. No new migration; existing **c430001** remains required.
+Stages 4.10–4.11 add mandatory Phase 4 acceptance cases, live OpenAPI validation, an isolated 100k-article HTTP benchmark and the consumer handoff. See [current verification](docs/phase-4-verification.md), [handoff](docs/phase-4-handoff.md) and [ADR 0009](docs/adr/0009-public-api-acceptance-and-isolated-benchmarks.md). Apply new index migration **c410001** after existing **c430001**. Hosted CI is deferred by the owner; Phase 4 sign-off remains pending.
 
 A Nigerian news aggregator: headlines from approved publishers, grouped by category and story, always linking back to the source. Design: [architecture.md](architecture.md). Conventions: [AGENTS.md](AGENTS.md).
 
-**Status:** Phases 0–2 are complete. Phase 3 implementation through Stages 3.0–3.10 is ready for review: classified seven-stage ingestion, additive duplicate updates, atomic story maintenance, cache/refresh hooks, mandatory integration CI, and real cross-process delivery verification. See [the Phase 3 handoff](docs/phase-3-handoff.md). Hosted CI and owner phase sign-off remain pending because this checkout has no Git remote. Stage 4.1 public schema/cursor foundations are implemented at the owner's request; Stages 4.0-4.9 are implemented locally, including ranked coverage, accurate polling, response caching, and HTTP validators. Earlier Stage 4.2 verification passed 560 backend tests (194 integration); the current batch evidence is linked above. Hosted CI is deferred by the owner. See [Stage 4.0 evidence](docs/phase-4-stage-4.0.md). See [Stage 4.1 evidence](docs/phase-4-stage-4.1.md) and [ADR 0003](docs/adr/0003-public-contract-foundations.md). Refresh delivery stays disabled until the Phase 7 receiver exists. D18 seed drafts remain inactive. The public frontend is still a health shell.
+**Status:** Phases 0–2 are complete. Phase 3 implementation through Stages 3.0–3.10 is ready for review: classified seven-stage ingestion, additive duplicate updates, atomic story maintenance, cache/refresh hooks, mandatory integration CI, and real cross-process delivery verification. See [the Phase 3 handoff](docs/phase-3-handoff.md). Hosted CI and owner phase sign-off remain pending because this checkout has no Git remote. Stage 4.1 public schema/cursor foundations are implemented at the owner's request; Stages 4.0-4.11 are implemented locally, with final acceptance pending, including ranked coverage, accurate polling, response caching, and HTTP validators. Earlier Stage 4.2 verification passed 560 backend tests (194 integration); the current batch evidence is linked above. Hosted CI is deferred by the owner. See [Stage 4.0 evidence](docs/phase-4-stage-4.0.md). See [Stage 4.1 evidence](docs/phase-4-stage-4.1.md) and [ADR 0003](docs/adr/0003-public-contract-foundations.md). Refresh delivery stays disabled until the Phase 7 receiver exists. D18 seed drafts remain inactive. The public frontend is still a health shell.
 
 Historical Stage 4.1 verification: **539 backend tests pass, including 173 integration tests**, in a byte-verified temporary source/fixture copy. Strict mypy passes on 72 files and all six import contracts pass. [Current evidence](docs/phase-4-stage-4.1.md) records the initial workspace worker timeout, fixture portability issue, and remaining hosted acceptance. The [Phase 3 handoff](docs/phase-3-handoff.md) preserves the earlier checkpoint.
 
@@ -32,6 +32,12 @@ docker compose up --build
 | http://localhost:5000/api/v1/openapi.json | OpenAPI 3 document |
 
 Postgres and Redis are published on `127.0.0.1` only (ports 5432 and 6380). `migrate` runs `flask db upgrade` once, and `api`, `worker`, and `beat` start after it succeeds. Backend services share one dev image; the frontend image installs only packages needed to run Next.js.
+
+If the frontend reports **Unavailable** after backend updates, check backend
+startup logs and recreate containers from the updated image after migrations.
+An observed stale-image/migration outage and the complete human recovery and
+phase-closure steps are documented in the
+[Phases 0–4 operator checklist](docs/phase-0-4-operator-checklist.md).
 
 Story lists accept category/tag filters and freeze ranking order/scores for a
 60-second traversal while checking current visibility, leads, and outlet counts.
@@ -90,7 +96,7 @@ On Windows, prefer the isolated runner from the repository root (requires the ex
 
 It creates a unique test-only Compose project, PostgreSQL/Redis in memory-backed storage, and temporary credentials, applies migrations, runs pytest, and removes its test containers afterward. It publishes no ports and mounts no development data volumes. Do not combine `docker-compose.test.yml` with the development Compose file. Manual integration targets must be disposable: fixtures truncate tables and reset identities.
 
-Full runs enforce Phase 3 acceptance without skipped gates. Linux/macOS use
+Full runs enforce Phase 3 and Phase 4 acceptance without skipped gates. Linux/macOS use
 `bash ./infra/scripts/test-backend.sh` or `make test-integration` (Docker Compose
 and OpenSSL required). `make ci` now includes this isolated integration target.
 Explicit targeted runs may omit strict coverage; see the handoff for artifact flags.
@@ -110,3 +116,32 @@ architecture.md section 10 for the exact contract.
 Beat's Docker healthcheck measures scheduler-loop progress with a monotonic
 heartbeat, including while idle. It does not prove that a worker successfully
 executed a periodic task. See architecture.md section 14 for timing and limits.
+
+## Phase 4 acceptance and performance
+
+Read the [verification report](docs/phase-4-verification.md) and
+[public API handoff](docs/phase-4-handoff.md) for endpoint filters/fields, cursor
+expiry, exact polling semantics, cache/rate failures and Phase 7 integration.
+Apply `flask --app wsgi db upgrade` before updated workers/API; c410001 adds
+reverse category/tag indexes after c430001. Index creation needs a maintenance
+window on populated databases.
+
+```powershell
+# Existing dev image; standalone disposable PostgreSQL/Redis.
+./infra/scripts/test-backend.ps1
+./infra/scripts/check-contracts.ps1
+# Run independently after tests/builds finish; never merge Compose files.
+./infra/scripts/benchmark-backend.ps1 -Samples 300 -Warmup 20 -Concurrency @(1, 4) -PauseDevelopment
+```
+
+Linux/macOS equivalents are the matching `.sh` scripts. `make ci` includes
+contract regeneration comparison; `make benchmark-backend` is the explicit
+performance step. Benchmark artifacts include raw latency samples, real query
+plans, fixture counts and resource metadata under ignored `backend/test-results/`.
+`-PauseDevelopment` (Bash: `--pause-development`) temporarily pauses running
+development services and restores them afterward; one-off check/export jobs are
+excluded. Run benchmarks after other checks and builds have finished.
+The lab refuses nonempty or incorrectly identified databases and uses no
+development data volumes. Timing failures exit nonzero and retain artifacts.
+The manual performance workflow can publish the same evidence after a remote
+is configured. Hosted CI and owner Phase 4 sign-off are still pending.

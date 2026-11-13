@@ -1,0 +1,15 @@
+{
+  "committed_articles": 30,
+  "broker_publications": 1,
+  "http_requests": 1,
+  "affected_tags": 33,
+  "worker_processes": 2,
+  "parent_pid": 1,
+  "worker_pids": [
+    40,
+    41
+  ],
+  "observer_pid": 40,
+  "committed_rows_visible": 30,
+  "valid_signature": true
+}

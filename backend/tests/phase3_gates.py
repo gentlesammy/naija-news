@@ -1,11 +1,15 @@
 """Opt-in acceptance gate: missing services, missing cases, and skips cannot pass CI."""
 
+import json
 import os
+import time
 from collections.abc import Generator
 from pathlib import Path
 
 import pytest
 from pluggy import Result
+
+from tests.phase4_requirements import PHASE4_REQUIREMENTS
 
 REQUIRED_MODULES = frozenset(
     {
@@ -20,6 +24,8 @@ REQUIRED_MODULES = frozenset(
         "test_stories_and_updates.py",
         "test_public_response_cache.py",
         "test_public_rate_limits.py",
+        "test_public_acceptance.py",
+        "test_public_openapi.py",
         "test_metadata_versions.py",
         "test_revalidation.py",
         "test_revalidation_process.py",
@@ -68,12 +74,12 @@ def pytest_addoption(parser: pytest.Parser) -> None:
     group.addoption(
         "--require-integration",
         action="store_true",
-        help="Require all Phase 3 gates, without skips/xfails.",
+        help="Require all Phase 3 and Phase 4 gates, without skips/xfails.",
     )
     group.addoption(
         "--phase3-evidence-dir",
         type=Path,
-        help="Write quality and cross-process JSON evidence here.",
+        help="Write acceptance, quality, and cross-process JSON evidence here.",
     )
 
 
@@ -84,10 +90,16 @@ def pytest_configure(config: pytest.Config) -> None:
                 "--require-integration needs TEST_DATABASE_URL and TEST_REDIS_URL "
                 "pointing to disposable services"
             )
-        config.pluginmanager.register(Phase3Gates(), "phase3-required-gates")
+        config.pluginmanager.register(Phase3Gates(config), "phase3-required-gates")
 
 
 class Phase3Gates:
+    def __init__(self, config: pytest.Config) -> None:
+        self.config = config
+        self.started = time.perf_counter()
+        self.selected: dict[str, str] = {}
+        self.reports: dict[str, dict[str, str]] = {}
+
     def pytest_collection_finish(self, session: pytest.Session) -> None:
         selected = [item for item in session.items if "integration" in item.keywords]
         if not selected:
@@ -104,6 +116,18 @@ class Phase3Gates:
         )
         if missing:
             raise pytest.UsageError("Missing required Phase 3 gates: " + ", ".join(missing))
+        self.selected = {item.nodeid: f"{item.path.name}::{item.name}" for item in selected}
+        required = {case for cases in PHASE4_REQUIREMENTS.values() for case in cases}
+        missing_phase4 = sorted(case for case in required if not self._matching(case))
+        if missing_phase4:
+            raise pytest.UsageError("Missing required Phase 4 gates: " + ", ".join(missing_phase4))
+
+    def _matching(self, case: str) -> list[str]:
+        return [
+            node
+            for node, name in self.selected.items()
+            if name == case or name.startswith(case + "[")
+        ]
 
     @pytest.hookimpl(hookwrapper=True)
     def pytest_runtest_makereport(
@@ -118,3 +142,43 @@ class Phase3Gates:
             report.longrepr = f"Required integration gate skipped or xfailed: {item.nodeid}"
             if hasattr(report, "wasxfail"):
                 del report.wasxfail
+        if "integration" in item.keywords:
+            self.reports.setdefault(item.nodeid, {})[report.when] = report.outcome
+
+    def pytest_sessionfinish(self, session: pytest.Session, exitstatus: int) -> None:
+        output = self.config.getoption("--phase3-evidence-dir")
+        if output is None:
+            return
+        requirements = {}
+        for name, cases in PHASE4_REQUIREMENTS.items():
+            nodes = sorted({node for case in cases for node in self._matching(case)})
+            passed = (
+                all(self._matching(case) for case in cases)
+                and bool(nodes)
+                and all(
+                    self.reports.get(node)
+                    == {"setup": "passed", "call": "passed", "teardown": "passed"}
+                    for node in nodes
+                )
+            )
+            requirements[name] = {
+                "status": "passed" if passed else "incomplete-or-failed",
+                "cases": nodes,
+            }
+        output.mkdir(parents=True, exist_ok=True)
+        (output / "phase4-acceptance.json").write_text(
+            json.dumps(
+                {
+                    "schema_version": 1,
+                    "exit_status": int(exitstatus),
+                    "duration_seconds": time.perf_counter() - self.started,
+                    "selected_integration_cases": len(self.selected),
+                    "requirements": requirements,
+                    "cases": self.reports,
+                },
+                indent=2,
+                sort_keys=True,
+            )
+            + "\n",
+            encoding="utf-8",
+        )

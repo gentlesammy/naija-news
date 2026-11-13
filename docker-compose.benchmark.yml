@@ -1,0 +1,48 @@
+# Standalone disposable performance lab. Never combine with development Compose.
+services:
+  postgres-benchmark:
+    image: postgres:16-alpine
+    cpus: 1.5
+    mem_limit: 2g
+    environment:
+      POSTGRES_USER: naijanews_benchmark
+      POSTGRES_DB: naijanews_benchmark
+      POSTGRES_PASSWORD: ${BENCHMARK_POSTGRES_PASSWORD:?Use the benchmark runner}
+    tmpfs:
+      - /var/lib/postgresql/data
+    volumes:
+      - ./infra/postgres/init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U naijanews_benchmark -d naijanews_benchmark"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+  redis-benchmark:
+    image: redis:7-alpine
+    cpus: 0.5
+    mem_limit: 256m
+    environment:
+      BENCHMARK_REDIS_PASSWORD: ${BENCHMARK_REDIS_PASSWORD:?Use the benchmark runner}
+    command: ["sh", "-c", "exec redis-server --requirepass \"$$BENCHMARK_REDIS_PASSWORD\" --save '' --appendonly no"]
+    tmpfs:
+      - /data
+    healthcheck:
+      test: ["CMD-SHELL", "REDISCLI_AUTH=\"$$BENCHMARK_REDIS_PASSWORD\" redis-cli --no-auth-warning ping"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+  benchmark:
+    image: naijanews-backend:dev
+    cpus: 2
+    mem_limit: 2g
+    environment:
+      APP_ENV: testing
+      TEST_DATABASE_URL: postgresql+psycopg://naijanews_benchmark:${BENCHMARK_POSTGRES_PASSWORD:?Use the benchmark runner}@postgres-benchmark:5432/naijanews_benchmark
+      TEST_REDIS_URL: redis://:${BENCHMARK_REDIS_PASSWORD:?Use the benchmark runner}@redis-benchmark:6379/15
+    volumes:
+      - ./backend:/app
+    entrypoint: ["sh", "-c", "python -m tests.prepare_database && flask --app wsgi db upgrade && exec python -m benchmarks.run --disposable \"$$@\"", "--"]
+    command: []
+networks:
+  default:
+    internal: true

@@ -1,0 +1,1733 @@
+{
+  "cases": {
+    "tests/integration/test_atomic_assignment.py::test_category_and_lead_ties_are_deterministic": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_atomic_assignment.py::test_database_unique_collision_recovers_only_matching_article[guid]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_atomic_assignment.py::test_database_unique_collision_recovers_only_matching_article[url]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_atomic_assignment.py::test_duplicates_leave_no_images_clusters_or_links[guid]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_atomic_assignment.py::test_duplicates_leave_no_images_clusters_or_links[url]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_atomic_assignment.py::test_failure_rolls_back_all_entry_writes_and_session_recovers[after-links]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_atomic_assignment.py::test_failure_rolls_back_all_entry_writes_and_session_recovers[after-reviews]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_atomic_assignment.py::test_failure_rolls_back_all_entry_writes_and_session_recovers[commit]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_atomic_assignment.py::test_failure_rolls_back_all_entry_writes_and_session_recovers[integrity]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_atomic_assignment.py::test_grey_zone_review_is_saved_with_article": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_atomic_assignment.py::test_ineligible_article_keeps_isolated_zero_public_aggregates[classification-hold]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_atomic_assignment.py::test_ineligible_article_keeps_isolated_zero_public_aggregates[entry-hold]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_atomic_assignment.py::test_ineligible_article_keeps_isolated_zero_public_aggregates[feed]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_atomic_assignment.py::test_ineligible_article_keeps_isolated_zero_public_aggregates[publisher]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_atomic_assignment.py::test_join_proposal_is_rechecked_before_assignment[held]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_atomic_assignment.py::test_join_proposal_is_rechecked_before_assignment[locked]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_atomic_assignment.py::test_large_cluster_review_is_bounded_and_idempotent[count]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_atomic_assignment.py::test_large_cluster_review_is_bounded_and_idempotent[span]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_atomic_assignment.py::test_links_manual_provenance_flags_and_bounded_daily_observations": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_atomic_assignment.py::test_locked_membership_and_manual_lead_survive_metadata_repair": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_atomic_assignment.py::test_shared_pending_image_is_reused": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_atomic_assignment.py::test_suggestions_are_idempotent_and_respect_distinct_decisions": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_atomic_assignment.py::test_three_outlets_join_one_story_and_unrelated_coverage_stays_separate": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_atomic_assignment.py::test_two_independent_connections_serialize_assignment[False]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_atomic_assignment.py::test_two_independent_connections_serialize_assignment[True]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_atomic_assignment.py::test_unexpected_image_unique_violation_is_not_a_duplicate": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_cache_transactions.py::test_app_lifecycle_uses_one_listener_and_own_dispatcher": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_cache_transactions.py::test_counter_overflow_rotates_only_its_epoch": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_cache_transactions.py::test_dictionary_mutations_and_bulk_dml_publish_once_after_commit": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_cache_transactions.py::test_failed_nested_flush_preserves_outer_intent": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_cache_transactions.py::test_failed_outer_flush_and_reuse_discard_old_scopes": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_cache_transactions.py::test_generation_changes_on_full_or_partial_eviction": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_cache_transactions.py::test_generation_includes_server_identity_not_just_persisted_keys": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_cache_transactions.py::test_join_invalidation_includes_existing_members_and_preserves_unrelated_identity": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_cache_transactions.py::test_outer_commit_deduplicates_scopes": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_cache_transactions.py::test_outer_commit_failure_discards_registered_save_intent": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_cache_transactions.py::test_postcommit_failure_never_undoes_saved_article[dispatcher]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_cache_transactions.py::test_postcommit_failure_never_undoes_saved_article[redis]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_cache_transactions.py::test_postcommit_path_needs_no_sql_including_logging": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_cache_transactions.py::test_save_registers_precise_scopes_and_duplicate_registers_nothing": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_cache_transactions.py::test_savepoints_publish_only_surviving_intent[nested-parent-rollback]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_cache_transactions.py::test_savepoints_publish_only_surviving_intent[outer-rollback]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_cache_transactions.py::test_savepoints_publish_only_surviving_intent[release]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_cache_transactions.py::test_savepoints_publish_only_surviving_intent[rollback]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_cache_transactions.py::test_seed_additions_publish_but_noop_and_dry_run_do_not": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_cache_transactions.py::test_session_close_discards_intent": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_classification.py::test_category_service_uses_two_queries_for_many_labels": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_classification.py::test_dictionary_sees_only_committed_data_and_version_changes": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_classification.py::test_example_manual_links_and_no_persistence_or_autoflush": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_clustering.py::test_candidate_exclusions[duplicate]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_clustering.py::test_candidate_exclusions[feed]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_clustering.py::test_candidate_exclusions[held]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_clustering.py::test_candidate_exclusions[hidden]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_clustering.py::test_candidate_exclusions[locked]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_clustering.py::test_candidate_exclusions[publisher]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_clustering.py::test_candidate_exclusions[same-publisher]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_clustering.py::test_category_or_two_active_tags": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_clustering.py::test_empty_union_and_grey_zone": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_clustering.py::test_incoming_eligibility[duplicate]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_clustering.py::test_incoming_eligibility[feed]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_clustering.py::test_incoming_eligibility[held]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_clustering.py::test_incoming_eligibility[hidden]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_clustering.py::test_incoming_eligibility[mismatch]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_clustering.py::test_incoming_eligibility[publisher]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_clustering.py::test_later_batch_can_replace_best_candidate": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_clustering.py::test_publication_window_boundaries[-36-True]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_clustering.py::test_publication_window_boundaries[-36.000001-False]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_clustering.py::test_publication_window_boundaries[36-True]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_clustering.py::test_publication_window_boundaries[36.000001-False]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_clustering.py::test_score_uses_real_trigrams_and_union": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_clustering.py::test_stable_ties_streaming_and_no_autoflush": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_clustering.py::test_stage_value_adapter_keeps_hold_flags": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_clustering_plan.py::test_selective_candidate_query_plan": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_clustering_quality.py::test_clustering_quality[development]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_clustering_quality.py::test_clustering_quality[holdout]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_clustering_quality.py::test_fixture_integrity": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_content_dedup_race.py::test_concurrent_feeds_recheck_content_after_assignment_lock": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_content_dedup_save.py::test_content_skip_does_not_merge_or_create_auxiliary_rows": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_content_dedup_save.py::test_locked_content_exclusions[Short title-False]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_content_dedup_save.py::test_locked_content_exclusions[This headline contains at least four words-True]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_content_dedup_save.py::test_locked_content_exclusions[breaking news-False]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_content_dedup_save.py::test_locked_content_window_matches_stage4[-72-True]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_content_dedup_save.py::test_locked_content_window_matches_stage4[-73-False]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_content_dedup_save.py::test_locked_content_window_matches_stage4[0-True]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_content_dedup_save.py::test_locked_content_window_matches_stage4[72-True]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_content_dedup_save.py::test_locked_content_window_matches_stage4[73-False]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_dedup.py::test_dedup_level1_same_feed_same_guid": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_dedup.py::test_dedup_level2_url_hash_merges_category": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_dedup.py::test_dedup_level3_bypassed_for_different_publisher": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_dedup.py::test_dedup_level3_bypassed_for_generic_stoplist_title": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_dedup.py::test_dedup_level3_bypassed_if_outside_72h_window": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_dedup.py::test_dedup_level3_same_publisher_same_content_hash_within_72h": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_dependencies.py::test_readiness_with_real_dependencies": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_metadata_versions.py::test_idempotent_seed_does_not_republish_metadata": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_metadata_versions.py::test_metadata_commit_rollback_noop_and_delete[categories-create_category]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_metadata_versions.py::test_metadata_commit_rollback_noop_and_delete[publishers-create_publisher]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_metadata_versions.py::test_metadata_commit_rollback_noop_and_delete[tags-create_tag]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_metadata_versions.py::test_metadata_savepoints_and_orm_dml": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_models.py::test_article_feed_guid_uniqueness": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_models.py::test_article_story_cluster_not_null": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_models.py::test_article_url_hash_uniqueness": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_models.py::test_cascade_delete_article": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_models.py::test_category_mappings_uniqueness": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_models.py::test_story_cluster_lead_article_circular_fk": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_models.py::test_tag_alias_uniqueness_and_cascade": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_phase31_migration.py::test_migration_refuses_collisions_without_partial_changes[aliases]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_phase31_migration.py::test_migration_refuses_collisions_without_partial_changes[mappings]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_phase31_migration.py::test_migration_round_trip_and_populated_alias_backfill": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_phase31_models.py::test_global_mapping_null_scope_is_unique": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_phase31_models.py::test_ignored_mapping_and_category_deletion_policy": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_phase31_models.py::test_invalid_mappings_fail_at_database_boundary[feed-None-False-True]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_phase31_models.py::test_invalid_mappings_fail_at_database_boundary[global-1-False-True]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_phase31_models.py::test_invalid_mappings_fail_at_database_boundary[global-None-False-False]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_phase31_models.py::test_invalid_mappings_fail_at_database_boundary[global-None-True-True]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_phase31_models.py::test_invalid_mappings_fail_at_database_boundary[publisher--1-False-True]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_phase31_models.py::test_invalid_mappings_fail_at_database_boundary[unknown-None-False-True]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_phase31_models.py::test_observation_replay_day_boundary_and_feed_cascade": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_phase31_models.py::test_review_integrity[entity_id-0]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_phase31_models.py::test_review_integrity[priority--1]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_phase31_models.py::test_review_integrity[status-invalid]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_phase31_models.py::test_review_integrity[type-invalid]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_phase31_models.py::test_review_open_uniqueness_allows_history": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_phase31_seed.py::test_review_drafts_are_separate_valid_and_insert_only": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_phase31_seed.py::test_seed_normalizes_deduplicates_and_preserves_editorial_changes": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_phase31_seed.py::test_seed_rejects_alias_owned_by_existing_tag": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_phase31_seed.py::test_seed_rejects_conflicting_normalized_aliases_before_inserting": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_phase31_seed.py::test_seed_rejects_invalid_aliases['']": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_phase31_seed.py::test_seed_rejects_invalid_aliases['---']": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_phase31_seed.py::test_seed_rejects_invalid_aliases[123]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_phase31_seed.py::test_seed_rejects_invalid_aliases[alias_yaml5]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_phase31_seed.py::test_seed_rejects_invalid_aliases[{alias: CBN, is_acronim: true}]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_phase31_seed.py::test_seed_rejects_invalid_aliases[{alias: CBN, is_acronym: 'false'}]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_pipeline.py::test_pipeline_304_not_modified": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_pipeline.py::test_pipeline_consecutive_failure_and_backoff": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_pipeline.py::test_pipeline_idempotency_running_twice_inserts_once": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_pipeline.py::test_pipeline_multi_feed_category_merge": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_pipeline.py::test_pipeline_news_sitemap_e2e": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_pipeline.py::test_pipeline_rejection_isolation": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_pipeline.py::test_pipeline_rss_e2e": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_pipeline.py::test_pipeline_unapproved_or_inactive_feed_skipped": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_public_acceptance.py::test_active_writer_cannot_publish_a_navigation_snapshot": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_public_acceptance.py::test_filter_index_migration_round_trip_preserves_assignments": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_public_acceptance.py::test_snapshot_retry_restarts_the_owning_transaction[insert-READ COMMITTED]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_public_acceptance.py::test_snapshot_retry_restarts_the_owning_transaction[insert-REPEATABLE READ]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_public_acceptance.py::test_snapshot_retry_restarts_the_owning_transaction[rename-READ COMMITTED]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_public_acceptance.py::test_snapshot_retry_restarts_the_owning_transaction[rename-REPEATABLE READ]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_public_arrivals.py::test_arrival_migration_backfills_only_eligible_rows_and_round_trips": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_public_arrivals.py::test_first_publication_rollback_and_reenable": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_public_arrivals.py::test_independent_writers_cannot_publish_out_of_commit_order": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_public_arrivals.py::test_source_activation_allocates_first_arrival_only": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_public_endpoints.py::test_500_article_traversal_excludes_concurrent_and_backdated_arrivals": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_public_endpoints.py::test_all_public_routes_and_nested_fields": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_public_endpoints.py::test_article_cursor_scope_and_utc_equivalence": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_public_endpoints.py::test_future_and_wrong_generation_article_cursors": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_public_endpoints.py::test_hidden_articles_and_inactive_nested_tags_never_leak": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_public_endpoints.py::test_missing_snapshot_and_redis_outage_behavior": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_public_endpoints.py::test_reference_snapshot_survives_renames_and_skips_inactive_rows": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_public_endpoints.py::test_snapshot_capacity_reuse_and_expiry": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_public_endpoints.py::test_tag_search_is_literal_and_inactive_details_are_404": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_public_endpoints.py::test_validation_and_missing_filters[/articles]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_public_endpoints.py::test_validation_and_missing_filters[/categories]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_public_endpoints.py::test_validation_and_missing_filters[/publishers]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_public_endpoints.py::test_validation_and_missing_filters[/tags]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_public_openapi.py::test_head_and_304_match_openapi_protocol[articles-detail]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_public_openapi.py::test_head_and_304_match_openapi_protocol[articles-list]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_public_openapi.py::test_head_and_304_match_openapi_protocol[categories]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_public_openapi.py::test_head_and_304_match_openapi_protocol[publishers-detail]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_public_openapi.py::test_head_and_304_match_openapi_protocol[publishers-list]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_public_openapi.py::test_head_and_304_match_openapi_protocol[stories-detail]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_public_openapi.py::test_head_and_304_match_openapi_protocol[stories-list]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_public_openapi.py::test_head_and_304_match_openapi_protocol[tags-detail]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_public_openapi.py::test_head_and_304_match_openapi_protocol[tags-list]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_public_openapi.py::test_public_page_query_count_does_not_grow_with_limit": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_public_openapi.py::test_readiness_problem_matches_openapi[database]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_public_openapi.py::test_readiness_problem_matches_openapi[redis]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_public_openapi.py::test_runtime_problems_match_openapi[cursor]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_public_openapi.py::test_runtime_problems_match_openapi[limit]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_public_openapi.py::test_runtime_problems_match_openapi[missing]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_public_openapi.py::test_runtime_problems_match_openapi[repeated]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_public_openapi.py::test_runtime_problems_match_openapi[unknown]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_public_openapi.py::test_runtime_problems_match_openapi[update-version]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_public_openapi.py::test_runtime_success_matches_openapi[articles-detail]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_public_openapi.py::test_runtime_success_matches_openapi[articles-list]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_public_openapi.py::test_runtime_success_matches_openapi[categories]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_public_openapi.py::test_runtime_success_matches_openapi[liveness]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_public_openapi.py::test_runtime_success_matches_openapi[publishers-detail]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_public_openapi.py::test_runtime_success_matches_openapi[publishers-list]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_public_openapi.py::test_runtime_success_matches_openapi[readiness]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_public_openapi.py::test_runtime_success_matches_openapi[stories-detail]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_public_openapi.py::test_runtime_success_matches_openapi[stories-list]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_public_openapi.py::test_runtime_success_matches_openapi[tags-detail]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_public_openapi.py::test_runtime_success_matches_openapi[tags-list]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_public_openapi.py::test_runtime_success_matches_openapi[updates]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_public_openapi.py::test_security_problems_match_openapi[quota]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_public_openapi.py::test_security_problems_match_openapi[storage]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_public_openapi.py::test_uncacheable_head_matches_openapi_protocol[liveness]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_public_openapi.py::test_uncacheable_head_matches_openapi_protocol[readiness]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_public_openapi.py::test_uncacheable_head_matches_openapi_protocol[updates]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_public_projections.py::test_excess_metadata_is_not_silently_truncated": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_public_projections.py::test_filters_and_nested_tag_visibility": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_public_projections.py::test_locked_lead_fallback_and_live_aggregates": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_public_projections.py::test_read_queries_are_constant_and_do_not_autoflush": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_public_projections.py::test_reference_details_and_bounds": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_public_projections.py::test_visibility_is_shared_by_reads_and_aggregate_members[duplicate]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_public_projections.py::test_visibility_is_shared_by_reads_and_aggregate_members[feed]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_public_projections.py::test_visibility_is_shared_by_reads_and_aggregate_members[held]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_public_projections.py::test_visibility_is_shared_by_reads_and_aggregate_members[hidden]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_public_projections.py::test_visibility_is_shared_by_reads_and_aggregate_members[mismatch]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_public_projections.py::test_visibility_is_shared_by_reads_and_aggregate_members[publisher]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_public_rate_limits.py::test_actual_default_is_120_and_invalid_news_paths_count": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_public_rate_limits.py::test_cached_and_conditional_reads_still_consume_quota": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_public_rate_limits.py::test_concurrent_workers_cannot_each_spend_a_full_quota": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_public_rate_limits.py::test_every_news_namespace_uses_the_public_budget[/articles?limit=0]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_public_rate_limits.py::test_every_news_namespace_uses_the_public_budget[/categories?limit=0]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_public_rate_limits.py::test_every_news_namespace_uses_the_public_budget[/publishers?limit=0]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_public_rate_limits.py::test_every_news_namespace_uses_the_public_budget[/stories?limit=0]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_public_rate_limits.py::test_every_news_namespace_uses_the_public_budget[/tags?limit=0]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_public_rate_limits.py::test_every_news_namespace_uses_the_public_budget[/updates]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_public_rate_limits.py::test_exempt_paths_work_during_limiter_outage": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_public_rate_limits.py::test_invalid_paths_cannot_bypass_rate_limits[/api/v1/tags/not-a-route/asset%0Aname]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_public_rate_limits.py::test_invalid_paths_cannot_bypass_rate_limits[/api/v1/tags/not-a-route/asset.static]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_public_rate_limits.py::test_limiter_backends_remain_owned_by_their_app": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_public_rate_limits.py::test_limiter_outages_fail_closed_and_recover[get_expiry]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_public_rate_limits.py::test_limiter_outages_fail_closed_and_recover[incr]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_public_rate_limits.py::test_peer_identity_ignores_forwarded_headers_and_separates_ips": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_public_rate_limits.py::test_quota_is_shared_across_apps_endpoints_and_methods": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_public_rate_limits.py::test_rate_limit_contract_is_documented_for_all_news_operations": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_public_rate_limits.py::test_unreachable_redis_cannot_admit_news": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_public_rate_limits.py::test_window_expiry_restores_the_shared_budget": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_public_response_cache.py::test_active_writer_session_cannot_publish_uncommitted_projection": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_public_response_cache.py::test_all_resource_families_cache_public_projections": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_public_response_cache.py::test_cache_hit_version_race_does_not_return_the_discarded_payload": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_public_response_cache.py::test_cached_article_cursor_rechecks_database_generation": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_public_response_cache.py::test_cached_snapshot_cannot_bypass_missing_state_or_expired_cursor": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_public_response_cache.py::test_commit_during_http_cache_fill_uses_new_generation[READ COMMITTED]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_public_response_cache.py::test_commit_during_http_cache_fill_uses_new_generation[REPEATABLE READ]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_public_response_cache.py::test_committed_save_changes_next_article_read_and_rollback_does_not": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_public_response_cache.py::test_conditional_get_and_head_keep_cors_and_age[multiple]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_public_response_cache.py::test_conditional_get_and_head_keep_cors_and_age[strong]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_public_response_cache.py::test_conditional_get_and_head_keep_cors_and_age[weak]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_public_response_cache.py::test_conditional_get_and_head_keep_cors_and_age[wildcard]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_public_response_cache.py::test_corruption_eviction_partial_reset_and_full_reset_never_revive_entries": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_public_response_cache.py::test_lost_invalidation_and_repeated_304_cannot_extend_old_data": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_public_response_cache.py::test_metadata_commit_changes_embedded_data_but_unrelated_scope_keeps_validator": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_public_response_cache.py::test_redis_failures_query_database_with_no_store[get]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_public_response_cache.py::test_redis_failures_query_database_with_no_store[set]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_public_response_cache.py::test_redis_failures_query_database_with_no_store[versions]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_public_response_cache.py::test_story_freshness_is_capped_at_epoch_boundary": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_public_response_cache.py::test_sustained_version_churn_returns_no_store": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_public_response_cache.py::test_updates_errors_and_health_are_never_shared": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_public_response_cache.py::test_warm_metadata_reads_do_not_query_or_commit": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_retention.py::test_retention_dry_run_leaves_database_untouched": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_retention.py::test_retention_prunes_expired_articles_and_orphan_clusters": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_retention.py::test_retention_prunes_old_logs": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_retention.py::test_retention_prunes_orphaned_images": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_retention.py::test_retention_with_freezegun": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_revalidation.py::test_arrivals_during_http_survive_acknowledgement": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_revalidation.py::test_committed_save_queues_then_independent_consumer_observes_committed_data": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_revalidation.py::test_delivery_disabled_keeps_versions_but_queues_no_http": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_revalidation.py::test_expired_owner_recovers_snapshot_and_stale_ack_cannot_delete_new_owner": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_revalidation.py::test_failed_broker_publication_preserves_pending_for_periodic_recovery": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_revalidation.py::test_http_failures_retry_boundedly_and_new_events_get_new_budget": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_revalidation.py::test_large_tag_union_uses_bounded_batches": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_revalidation.py::test_repeated_consumer_crashes_also_exhaust_attempt_budget": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_revalidation.py::test_separate_tag_windows_and_success_cooldown": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_revalidation.py::test_thirty_concurrent_notifications_union_tags_into_one_request": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_revalidation.py::test_two_consumers_send_once_with_real_redis_lease": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_revalidation_process.py::test_thirty_commits_dispatch_to_independent_workers": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_save.py::test_save_article_conflict_returns_unsaved_result": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_save.py::test_save_article_creates_cluster_and_links": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_save.py::test_save_article_held_visibility_on_soft_flags": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_scheduler.py::test_fetch_feed_with_lock_respects_existing_redis_lock": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_scheduler.py::test_get_due_feed_ids_query": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_seed.py::test_seed_dry_run_does_not_commit": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_seed.py::test_seed_is_idempotent": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_seed.py::test_seed_is_insert_only_and_preserves_modifications": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_seed.py::test_seed_populates_launch_data": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_stage38_pipeline.py::test_content_duplicate_retains_level3_skip_rule": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_stage38_pipeline.py::test_entry_failure_rolls_back_and_next_entry_succeeds[classify]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_stage38_pipeline.py::test_entry_failure_rolls_back_and_next_entry_succeeds[rejection]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_stage38_pipeline.py::test_entry_failure_rolls_back_and_next_entry_succeeds[save]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_stage38_pipeline.py::test_fixture_classification_and_unchanged_replay[news_sitemap-news_sitemap.xml-thecable.ng-2]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_stage38_pipeline.py::test_fixture_classification_and_unchanged_replay[rss-rss_sample.xml-punchng.com-3]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_stage38_pipeline.py::test_held_entry_is_saved_and_reviewed_without_joining_public_story": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_stage38_pipeline.py::test_parse_failure_uses_backoff_and_auto_disable_repairs_public_story": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_stage38_pipeline.py::test_pipeline_three_outlets_share_classified_story": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_stage38_pipeline.py::test_stage7_outage_does_not_fail_pipeline": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_stage38_pipeline.py::test_unapproved_or_inactive_sources_do_not_start_fetch[inactive-feed]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_stage38_pipeline.py::test_unapproved_or_inactive_sources_do_not_start_fetch[inactive-publisher]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_stage38_pipeline.py::test_unapproved_or_inactive_sources_do_not_start_fetch[missing]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_stage38_pipeline.py::test_unapproved_or_inactive_sources_do_not_start_fetch[unapproved]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_stage38_pipeline.py::test_url_duplicate_merges_manual_links_and_recovers_uniqueness_race[False]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_stage38_pipeline.py::test_url_duplicate_merges_manual_links_and_recovers_uniqueness_race[True]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_stage38_pipeline.py::test_url_duplicate_pipeline_classifies_and_preserves_manual_provenance": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_stage38_retention.py::test_dry_run_is_select_only_and_preserves_versions_until_real_prune": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_stage38_retention.py::test_prune_failure_rolls_back_rows_and_refresh_intent": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_stage38_retention.py::test_prune_repairs_duplicate_references_and_invalidates_deleted_story": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_stage38_retention.py::test_prune_repairs_locked_cluster_even_when_lead_survives[False]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_stage38_retention.py::test_prune_repairs_locked_cluster_even_when_lead_survives[True]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_stories_and_updates.py::test_article_baseline_rollback_and_metadata_only_changes": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_stories_and_updates.py::test_coverage_pages_locked_lead_fallback_and_story_cursor_binding": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_stories_and_updates.py::test_decay_future_clamp_and_extreme_old_dates[-1]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_stories_and_updates.py::test_decay_future_clamp_and_extreme_old_dates[0]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_stories_and_updates.py::test_decay_future_clamp_and_extreme_old_dates[12]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_stories_and_updates.py::test_decay_future_clamp_and_extreme_old_dates[24000]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_stories_and_updates.py::test_decay_future_clamp_and_extreme_old_dates[6447.0]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_stories_and_updates.py::test_decay_future_clamp_and_extreme_old_dates[6]": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_stories_and_updates.py::test_five_outlets_outrank_singleton_with_live_distinct_counts": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_stories_and_updates.py::test_missing_publication_date_rolls_back_allocated_arrival": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_stories_and_updates.py::test_polling_count_uses_arrivals_and_surviving_visibility": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_stories_and_updates.py::test_polling_is_one_read_only_sql_statement": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_stories_and_updates.py::test_rank_snapshot_freezes_order_and_scores_while_hiding_members": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_stories_and_updates.py::test_reset_expiry_invalid_query_and_no_store_errors": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_stories_and_updates.py::test_story_filters_apply_to_same_public_member": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    },
+    "tests/integration/test_stories_and_updates.py::test_zero_public_story_and_redis_outage_boundaries": {
+      "call": "passed",
+      "setup": "passed",
+      "teardown": "passed"
+    }
+  },
+  "duration_seconds": 461.9835797679998,
+  "exit_status": 0,
+  "requirements": {
+    "accurate-updates": {
+      "cases": [
+        "tests/integration/test_public_arrivals.py::test_first_publication_rollback_and_reenable",
+        "tests/integration/test_public_arrivals.py::test_independent_writers_cannot_publish_out_of_commit_order",
+        "tests/integration/test_stories_and_updates.py::test_article_baseline_rollback_and_metadata_only_changes",
+        "tests/integration/test_stories_and_updates.py::test_polling_count_uses_arrivals_and_surviving_visibility",
+        "tests/integration/test_stories_and_updates.py::test_reset_expiry_invalid_query_and_no_store_errors"
+      ],
+      "status": "passed"
+    },
+    "bounded-freshness-and-navigation": {
+      "cases": [
+        "tests/integration/test_public_response_cache.py::test_cached_article_cursor_rechecks_database_generation",
+        "tests/integration/test_public_response_cache.py::test_cached_snapshot_cannot_bypass_missing_state_or_expired_cursor",
+        "tests/integration/test_public_response_cache.py::test_lost_invalidation_and_repeated_304_cannot_extend_old_data",
+        "tests/integration/test_public_response_cache.py::test_story_freshness_is_capped_at_epoch_boundary"
+      ],
+      "status": "passed"
+    },
+    "bounded-query-counts": {
+      "cases": [
+        "tests/integration/test_public_openapi.py::test_public_page_query_count_does_not_grow_with_limit",
+        "tests/integration/test_public_projections.py::test_read_queries_are_constant_and_do_not_autoflush",
+        "tests/integration/test_stories_and_updates.py::test_polling_is_one_read_only_sql_statement"
+      ],
+      "status": "passed"
+    },
+    "chronological-traversal": {
+      "cases": [
+        "tests/integration/test_public_endpoints.py::test_500_article_traversal_excludes_concurrent_and_backdated_arrivals",
+        "tests/integration/test_public_endpoints.py::test_article_cursor_scope_and_utc_equivalence",
+        "tests/integration/test_public_endpoints.py::test_future_and_wrong_generation_article_cursors"
+      ],
+      "status": "passed"
+    },
+    "committed-cache-and-rollback": {
+      "cases": [
+        "tests/integration/test_public_response_cache.py::test_cache_hit_version_race_does_not_return_the_discarded_payload",
+        "tests/integration/test_public_response_cache.py::test_committed_save_changes_next_article_read_and_rollback_does_not",
+        "tests/integration/test_public_response_cache.py::test_metadata_commit_changes_embedded_data_but_unrelated_scope_keeps_validator",
+        "tests/integration/test_public_response_cache.py::test_warm_metadata_reads_do_not_query_or_commit"
+      ],
+      "status": "passed"
+    },
+    "cors-and-conditional-security": {
+      "cases": [
+        "tests/integration/test_public_rate_limits.py::test_cached_and_conditional_reads_still_consume_quota",
+        "tests/integration/test_public_response_cache.py::test_conditional_get_and_head_keep_cors_and_age[multiple]",
+        "tests/integration/test_public_response_cache.py::test_conditional_get_and_head_keep_cors_and_age[strong]",
+        "tests/integration/test_public_response_cache.py::test_conditional_get_and_head_keep_cors_and_age[weak]",
+        "tests/integration/test_public_response_cache.py::test_conditional_get_and_head_keep_cors_and_age[wildcard]"
+      ],
+      "status": "passed"
+    },
+    "filter-index-migration": {
+      "cases": [
+        "tests/integration/test_public_acceptance.py::test_filter_index_migration_round_trip_preserves_assignments"
+      ],
+      "status": "passed"
+    },
+    "public-disclosure": {
+      "cases": [
+        "tests/integration/test_public_endpoints.py::test_all_public_routes_and_nested_fields",
+        "tests/integration/test_public_endpoints.py::test_hidden_articles_and_inactive_nested_tags_never_leak",
+        "tests/integration/test_public_projections.py::test_filters_and_nested_tag_visibility"
+      ],
+      "status": "passed"
+    },
+    "rank-and-live-coverage": {
+      "cases": [
+        "tests/integration/test_stories_and_updates.py::test_coverage_pages_locked_lead_fallback_and_story_cursor_binding",
+        "tests/integration/test_stories_and_updates.py::test_five_outlets_outrank_singleton_with_live_distinct_counts",
+        "tests/integration/test_stories_and_updates.py::test_rank_snapshot_freezes_order_and_scores_while_hiding_members",
+        "tests/integration/test_stories_and_updates.py::test_story_filters_apply_to_same_public_member"
+      ],
+      "status": "passed"
+    },
+    "runtime-openapi-problems": {
+      "cases": [
+        "tests/integration/test_public_openapi.py::test_readiness_problem_matches_openapi[database]",
+        "tests/integration/test_public_openapi.py::test_readiness_problem_matches_openapi[redis]",
+        "tests/integration/test_public_openapi.py::test_runtime_problems_match_openapi[cursor]",
+        "tests/integration/test_public_openapi.py::test_runtime_problems_match_openapi[limit]",
+        "tests/integration/test_public_openapi.py::test_runtime_problems_match_openapi[missing]",
+        "tests/integration/test_public_openapi.py::test_runtime_problems_match_openapi[repeated]",
+        "tests/integration/test_public_openapi.py::test_runtime_problems_match_openapi[unknown]",
+        "tests/integration/test_public_openapi.py::test_runtime_problems_match_openapi[update-version]",
+        "tests/integration/test_public_openapi.py::test_security_problems_match_openapi[quota]",
+        "tests/integration/test_public_openapi.py::test_security_problems_match_openapi[storage]"
+      ],
+      "status": "passed"
+    },
+    "runtime-openapi-protocol": {
+      "cases": [
+        "tests/integration/test_public_openapi.py::test_head_and_304_match_openapi_protocol[articles-detail]",
+        "tests/integration/test_public_openapi.py::test_head_and_304_match_openapi_protocol[articles-list]",
+        "tests/integration/test_public_openapi.py::test_head_and_304_match_openapi_protocol[categories]",
+        "tests/integration/test_public_openapi.py::test_head_and_304_match_openapi_protocol[publishers-detail]",
+        "tests/integration/test_public_openapi.py::test_head_and_304_match_openapi_protocol[publishers-list]",
+        "tests/integration/test_public_openapi.py::test_head_and_304_match_openapi_protocol[stories-detail]",
+        "tests/integration/test_public_openapi.py::test_head_and_304_match_openapi_protocol[stories-list]",
+        "tests/integration/test_public_openapi.py::test_head_and_304_match_openapi_protocol[tags-detail]",
+        "tests/integration/test_public_openapi.py::test_head_and_304_match_openapi_protocol[tags-list]",
+        "tests/integration/test_public_openapi.py::test_uncacheable_head_matches_openapi_protocol[liveness]",
+        "tests/integration/test_public_openapi.py::test_uncacheable_head_matches_openapi_protocol[readiness]",
+        "tests/integration/test_public_openapi.py::test_uncacheable_head_matches_openapi_protocol[updates]"
+      ],
+      "status": "passed"
+    },
+    "runtime-openapi-success": {
+      "cases": [
+        "tests/integration/test_public_openapi.py::test_runtime_success_matches_openapi[articles-detail]",
+        "tests/integration/test_public_openapi.py::test_runtime_success_matches_openapi[articles-list]",
+        "tests/integration/test_public_openapi.py::test_runtime_success_matches_openapi[categories]",
+        "tests/integration/test_public_openapi.py::test_runtime_success_matches_openapi[liveness]",
+        "tests/integration/test_public_openapi.py::test_runtime_success_matches_openapi[publishers-detail]",
+        "tests/integration/test_public_openapi.py::test_runtime_success_matches_openapi[publishers-list]",
+        "tests/integration/test_public_openapi.py::test_runtime_success_matches_openapi[readiness]",
+        "tests/integration/test_public_openapi.py::test_runtime_success_matches_openapi[stories-detail]",
+        "tests/integration/test_public_openapi.py::test_runtime_success_matches_openapi[stories-list]",
+        "tests/integration/test_public_openapi.py::test_runtime_success_matches_openapi[tags-detail]",
+        "tests/integration/test_public_openapi.py::test_runtime_success_matches_openapi[tags-list]",
+        "tests/integration/test_public_openapi.py::test_runtime_success_matches_openapi[updates]"
+      ],
+      "status": "passed"
+    },
+    "shared-rate-policy": {
+      "cases": [
+        "tests/integration/test_public_rate_limits.py::test_actual_default_is_120_and_invalid_news_paths_count",
+        "tests/integration/test_public_rate_limits.py::test_concurrent_workers_cannot_each_spend_a_full_quota",
+        "tests/integration/test_public_rate_limits.py::test_exempt_paths_work_during_limiter_outage",
+        "tests/integration/test_public_rate_limits.py::test_limiter_outages_fail_closed_and_recover[get_expiry]",
+        "tests/integration/test_public_rate_limits.py::test_limiter_outages_fail_closed_and_recover[incr]",
+        "tests/integration/test_public_rate_limits.py::test_peer_identity_ignores_forwarded_headers_and_separates_ips",
+        "tests/integration/test_public_rate_limits.py::test_quota_is_shared_across_apps_endpoints_and_methods"
+      ],
+      "status": "passed"
+    },
+    "snapshot-transaction-isolation": {
+      "cases": [
+        "tests/integration/test_public_acceptance.py::test_active_writer_cannot_publish_a_navigation_snapshot",
+        "tests/integration/test_public_acceptance.py::test_snapshot_retry_restarts_the_owning_transaction[insert-READ COMMITTED]",
+        "tests/integration/test_public_acceptance.py::test_snapshot_retry_restarts_the_owning_transaction[insert-REPEATABLE READ]",
+        "tests/integration/test_public_acceptance.py::test_snapshot_retry_restarts_the_owning_transaction[rename-READ COMMITTED]",
+        "tests/integration/test_public_acceptance.py::test_snapshot_retry_restarts_the_owning_transaction[rename-REPEATABLE READ]"
+      ],
+      "status": "passed"
+    }
+  },
+  "schema_version": 1,
+  "selected_integration_cases": 315
+}

@@ -4,6 +4,7 @@ import hashlib
 from collections.abc import Callable
 from dataclasses import dataclass
 from datetime import UTC, datetime
+from threading import local
 from typing import Any
 
 from flask import current_app
@@ -14,7 +15,7 @@ from app.core import response_cache
 from app.core.http_cache import select_representation
 from app.core.pagination import cursor_binding, decode_cursor
 from app.core.response_cache import Representation
-from app.core.snapshots import load_snapshot
+from app.core.snapshots import SnapshotUnavailable, load_snapshot
 from app.errors import InvalidCursor
 from app.extensions import db
 from app.models.articles import Article
@@ -51,17 +52,40 @@ _POLICIES = {
 }
 
 
+class _ResponseSchemas(local):
+    """Reuse contract fields without sharing mutable schema state across threads/apps."""
+
+    def __init__(self) -> None:
+        self.schemas: dict[type[Schema], Schema] = {}
+
+
+def response_schema(schema_type: type[Schema]) -> Schema:
+    registry: _ResponseSchemas | None = current_app.extensions.get("public_response_schemas")
+    if registry is None:
+        registry = _ResponseSchemas()
+        registry = current_app.extensions.setdefault("public_response_schemas", registry)
+    schema = registry.schemas.get(schema_type)
+    if schema is None:
+        schema = schema_type()
+        registry.schemas[schema_type] = schema
+    return schema
+
+
 def read_public(
     endpoint: str, load: Callable[[], dict[str, Any]], **arguments: Any
 ) -> dict[str, Any]:
     policy = _POLICIES[endpoint]
-    schema = policy.schema()
+    schema = response_schema(policy.schema)
     # Never publish or reuse session-local, uncommitted state. Real HTTP requests
     # start with a clean owning session; callers with an existing transaction bypass.
     session = db.session()
     pristine = not session.in_transaction() and not (
         session.new or session.dirty or session.deleted
     )
+    if not pristine and policy.sort in {"snapshot_order", "name_asc", "category_order"}:
+        # Navigation IDs are shared too. Caller-local snapshots/changes cannot
+        # enter that store, and this service cannot roll back the caller.
+        raise SnapshotUnavailable("Snapshot navigation requires a clean owning read session.")
     normalized = {key: value for key, value in arguments.items() if value is not None}
     if policy.sort is not None:
         normalized.setdefault("limit", 20)
@@ -149,11 +173,16 @@ def read_public(
             session.rollback()
         return dict(schema.dump(load()))
 
+    validated: tuple[dict[str, Any], dict[str, Any]] | None = None
+
     def validate(payload: dict[str, Any]) -> object:
+        nonlocal validated
         try:
-            return schema.load(payload)
+            decoded = dict(schema.load(payload))
         except ValidationError as exc:
             raise ValueError("Corrupt public cache projection") from exc
+        validated = (payload, decoded)
+        return decoded
 
     if pristine:
         representation = response_cache.read_representation(
@@ -167,4 +196,8 @@ def read_public(
     else:
         representation = Representation(materialize())
     select_representation(representation)
+    # A verified hit has already been deserialized. Reuse only that exact payload;
+    # version retries or a later materialization must not return an earlier value.
+    if validated is not None and validated[0] is representation.payload:
+        return validated[1]
     return dict(schema.load(representation.payload))

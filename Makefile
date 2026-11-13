@@ -21,7 +21,7 @@ migrate:
 	$(COMPOSE) run --rm api flask --app wsgi db upgrade
 
 # ── Backend quality ──────────────────────────────────────────────────────────
-.PHONY: test-backend test-integration lint-backend audit-backend
+.PHONY: test-backend test-integration lint-backend audit-backend benchmark-backend
 
 test-backend:
 	$(COMPOSE) run --rm api pytest -m "not integration"
@@ -33,7 +33,11 @@ lint-backend:
 	$(COMPOSE) run --rm api sh -c "ruff check . && ruff format --check . && python -m mypy app && lint-imports"
 
 audit-backend:
-	$(COMPOSE) run --rm api sh -c "pip-audit && bandit -r app -q"
+	$(COMPOSE) run --rm api sh -c "pip-audit -r requirements.txt -r requirements-dev.txt && bandit -r app -q"
+
+benchmark-backend:
+	$(COMPOSE) build api
+	bash ./infra/scripts/benchmark-backend.sh
 
 # ── Frontend quality ─────────────────────────────────────────────────────────
 # Frontend checks run against the pnpm workspace in frontend/.
@@ -61,7 +65,7 @@ e2e:
 	pnpm --dir frontend exec playwright test
 
 # ── Contract ─────────────────────────────────────────────────────────────────
-.PHONY: openapi types
+.PHONY: openapi types check-contracts
 
 # The tools-profile service has a writable docs mount only for this export.
 openapi:
@@ -72,7 +76,10 @@ openapi:
 types:
 	pnpm --dir frontend types
 
+check-contracts:
+	bash ./infra/scripts/check-contracts.sh
+
 # ── Local CI aggregate; Git history scan runs in GitHub Actions ─────────────
 .PHONY: ci
 
-ci: lint-backend test-backend test-integration audit-backend lint-frontend typecheck-frontend format-frontend test-frontend build-frontend audit-frontend
+ci: lint-backend test-backend test-integration audit-backend lint-frontend typecheck-frontend format-frontend test-frontend build-frontend audit-frontend check-contracts

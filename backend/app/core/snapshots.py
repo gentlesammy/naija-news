@@ -61,6 +61,10 @@ class SnapshotUnavailable(ServiceUnavailable):
     retry_after = 5
 
 
+class SnapshotChanged(SnapshotUnavailable):
+    """The owning public read must restart its entire database transaction."""
+
+
 @dataclass(frozen=True)
 class Snapshot:
     id: str

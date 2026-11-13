@@ -3,10 +3,13 @@
 from __future__ import annotations
 
 from collections.abc import Generator
+from typing import Any
 
 import pytest
 from flask import Flask
+from flask.testing import FlaskClient
 from sqlalchemy import text
+from werkzeug.test import TestResponse
 
 from app import create_app
 from app.extensions import db
@@ -32,10 +35,25 @@ _TABLES_TO_TRUNCATE = (
 )
 
 
+class IsolatedHTTPClient(FlaskClient):
+    """A WSGI request owns its app/session context, independent of fixture writers."""
+
+    def __init__(self, *args: Any, isolate_app_context: bool = True, **kwargs: Any) -> None:
+        super().__init__(*args, **kwargs)
+        self.isolate_app_context = isolate_app_context
+
+    def open(self, *args: Any, **kwargs: Any) -> TestResponse:
+        if self.isolate_app_context:
+            with self.application.app_context():
+                return super().open(*args, **kwargs)
+        return super().open(*args, **kwargs)
+
+
 @pytest.fixture
 def integration_app() -> Generator[Flask, None, None]:
     """Flask application configured for integration testing against PostgreSQL."""
     app = create_app("testing")
+    app.test_client_class = IsolatedHTTPClient
     with app.app_context():
         yield app
 

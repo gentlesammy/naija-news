@@ -1,6 +1,6 @@
 # Milestone 4 — Phase 4 implementation plan
 
-> **Status (2026-11-12):** Stage 4.9 implements distributed rate limits and public-only CORS; **726 tests pass (273 integration, no skips)**, strict mypy passes on 95 files, and six import contracts pass. See [current evidence](docs/phase-4-stage-4.9.md) and [ADR 0008](docs/adr/0008-public-rate-limits-and-cors.md). The earlier Stages 4.7-4.8 checkpoint passed **682 tests (253 integration, no skips)**, strict mypy on 94 files, and six import contracts. Hosted CI and D18 activation remain deferred by the owner. Performance evidence and final phase acceptance remain outstanding.
+> **Status (2026-11-13):** Stages 4.10–4.11 are implemented locally: mandatory Phase 3/4 gates, actual HTTP OpenAPI validation, isolated 100k-row performance tooling and the public API handoff. The current full suite passes 784 tests, including 315 integration cases without skips/xfails. See [current verification](docs/phase-4-verification.md) for measured performance and remaining acceptance, [handoff](docs/phase-4-handoff.md) and [ADR 0009](docs/adr/0009-public-api-acceptance-and-isolated-benchmarks.md). Migration c410001 adds filter indexes after c430001. The earlier Stage 4.9 checkpoint is 726 passing tests (273 integration). Hosted CI and D18 activation remain deferred by the owner; Phase 4 acceptance and sign-off are pending.
 > **Scope:** Phase 4 in [architecture.md](architecture.md), especially §§5, 6, 8a, 10, 10a, 13, and 15. Follow [AGENTS.md](AGENTS.md), [README.md](README.md), and [ADR 0002](docs/adr/0002-phase-3-implementation-contracts.md).
 > **Starting point:** [milestone3_plan.md](milestone3_plan.md) and [the Phase 3 handoff](docs/phase-3-handoff.md). The recorded 432-test checkpoint is historical evidence, not a fresh verification for this milestone.
 
@@ -52,7 +52,7 @@ Article pagination, durable arrival allocation, navigation snapshots, ranked sto
 
 ## Stage overview
 
-Stages **4.0-4.9 are implemented locally**. [Stage 4.9 evidence](docs/phase-4-stage-4.9.md) records the new checks; the earlier [Stages 4.7-4.8 evidence](docs/phase-4-stages-4.7-4.8.md) preserves its checkpoint. Hosted CI is explicitly deferred. Stages 4.10 onward remain planned.
+Stages **4.0–4.11 are implemented locally**. [Current verification](docs/phase-4-verification.md) records acceptance checks and measured performance; [the handoff](docs/phase-4-handoff.md) documents the consumer and operations contract. The earlier [Stage 4.9 evidence](docs/phase-4-stage-4.9.md) and [Stages 4.7–4.8 evidence](docs/phase-4-stages-4.7-4.8.md) preserve their historical checkpoints. Hosted CI is explicitly deferred. Phase 4 acceptance still requires the stated performance targets and owner sign-off.
 
 | Stage | Deliverable | Depends on |
 |---|---|---|
@@ -312,6 +312,8 @@ For each implementation stage: write the failing behavior test where appropriate
 
 ## Stage 4.10 — Enforce integration, contract, and performance gates
 
+**Status:** Implemented locally. The full mandatory suite passes 784 tests (315 integration), with no skips/xfails. The final 100k-row benchmark fails the required latency targets, so Stage 4.10 acceptance is not complete. See [verification](docs/phase-4-verification.md) for actual checks, measured timing and outstanding acceptance. Hosted CI remains owner-deferred.
+
 **Goal:** Demonstrate the architecture's acceptance criteria with repeatable evidence.
 
 **Primary files:** `tests/integration/`, `tests/api/`, test gate configuration, `.github/workflows/ci.yml`, and a proposed `docs/phase-4-verification.md` report.
@@ -351,6 +353,8 @@ For each implementation stage: write the failing behavior test where appropriate
 **Done when:** Required correctness gates execute without skips in hosted CI, migration round trips pass, and measured performance evidence meets the stated targets.
 
 ## Stage 4.11 — Document and hand off
+
+**Status:** The local [API and operations handoff](docs/phase-4-handoff.md), guides and ADR 0009 are delivered. Phase sign-off remains pending; Phase 5 has not started.
 
 **Goal:** Leave a documented public API and an honest acceptance record.
 

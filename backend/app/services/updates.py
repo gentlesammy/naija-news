@@ -30,11 +30,11 @@ def poll_updates(*, since: str) -> dict[str, Any]:
             count = literal(0)
         else:
             count = (
-                select(func.count(Article.id))
+                eligible_article_ids()
+                .with_only_columns(func.count(Article.id))
                 .where(
                     Article.public_arrival_seq > version.sequence,
                     Article.public_arrival_seq <= state.c.last_arrival_seq,
-                    Article.id.in_(eligible_article_ids()),
                 )
                 .correlate(state)
                 .scalar_subquery()

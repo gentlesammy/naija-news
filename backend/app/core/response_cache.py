@@ -13,7 +13,7 @@ from typing import Any
 from redis.exceptions import RedisError
 
 from app.core.cache import read_versions
-from app.core.snapshots import Snapshot, load_snapshot
+from app.core.snapshots import Snapshot, SnapshotChanged, load_snapshot
 from app.errors import InvalidCursor
 from app.extensions import redis_client
 
@@ -149,8 +149,14 @@ def read_representation(
         except (RedisError, UnicodeError):
             return Representation(load())
         born = now()
-        with _snapshots() as references:
-            payload = load()
+        try:
+            with _snapshots() as references:
+                payload = load()
+        except SnapshotChanged:
+            # Inner SQL retries could preserve a repeatable-read snapshot and
+            # publish its old positions under a newly observed Redis identity.
+            # The service materializer owns the transaction restart, not core.
+            continue
         expires = min(born + 60, deadline if deadline is not None else born + 60)
         if time_varying:
             expires = min(expires, (math.floor(born / 5) + 1) * 5)

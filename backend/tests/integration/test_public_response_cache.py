@@ -133,6 +133,39 @@ def test_lost_invalidation_and_repeated_304_cannot_extend_old_data(integration_a
     assert fresh.headers["ETag"] != first.headers["ETag"] and fresh.headers["Age"] == "0"
 
 
+def test_cache_hit_version_race_does_not_return_the_discarded_payload(
+    integration_app, clock, monkeypatch
+):
+    tag = create_tag(slug="abuja", name="Before commit")
+    tag_id = tag.id
+    db.session.commit()
+    client = integration_app.test_client()
+    first = request(client, "/api/v1/tags/abuja")
+    original = response_cache.read_versions
+    observations = 0
+
+    def commit_rename():
+        with integration_app.app_context():
+            db.session.execute(update(Tag).where(Tag.id == tag_id).values(name="After commit"))
+            invalidate_after_commit(["tags", "tag_dictionary"])
+            db.session.commit()
+
+    def observe(scopes):
+        nonlocal observations
+        observations += 1
+        if observations == 2:
+            # The hit has been validated, but its identity has not been rechecked.
+            with ThreadPoolExecutor(max_workers=1) as pool:
+                pool.submit(commit_rename).result(timeout=30)
+        return original(scopes)
+
+    monkeypatch.setattr(response_cache, "read_versions", observe)
+    fresh = request(client, "/api/v1/tags/abuja")
+    assert fresh.status_code == 200 and fresh.json["data"]["name"] == "After commit"
+    assert fresh.headers["ETag"] != first.headers["ETag"]
+    assert request(client, "/api/v1/tags/abuja").json == fresh.json
+
+
 def test_committed_save_changes_next_article_read_and_rollback_does_not(integration_app, clock):
     from app.services.articles import save_article
 
@@ -346,7 +379,7 @@ def test_active_writer_session_cannot_publish_uncommitted_projection(integration
     tag = create_tag(slug="abuja")
     tag_id = tag.id
     db.session.commit()
-    client = integration_app.test_client()
+    client = integration_app.test_client(isolate_app_context=False)
     original = request(client, "/api/v1/tags/abuja")
     tag = db.session.get(Tag, tag_id)
     tag.name = "Uncommitted name"

@@ -1,0 +1,28 @@
+name: Public API performance evidence
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  benchmark:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Build the reviewed backend image
+        run: docker compose build api
+      - name: Measure real HTTP reads on 100,000 disposable articles
+        run: bash infra/scripts/benchmark-backend.sh
+      - name: Publish samples, fixture, hardware, and query plans
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: phase-4-performance
+          path: backend/test-results/phase4-*/
+          if-no-files-found: error
+          retention-days: 14
