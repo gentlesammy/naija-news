@@ -14,8 +14,11 @@ databases need a backup and maintenance window for the table rewrite/index build
 normalization and dedicated query errors. [Stage 5.3](docs/phase-5-stage-5.3.md)
 adds bounded PostgreSQL matching/ranking services and public projections in owning
 read-only transactions. [Stage 5.4](docs/phase-5-stage-5.4.md) adds signed ranked
-cursor traversal with bounded snapshots and current eligibility checks. Public
-search routes remain planned for Stage 5.5.
+cursor traversal with bounded snapshots and current eligibility checks.
+[Stage 5.5](docs/phase-5-stage-5.5.md) exposes `GET /api/v1/search` with the shared
+120/minute and dedicated 30/minute Redis quotas, exact public CORS and generated
+contracts. Search is `no-store` until Stage 5.7; publisher autocomplete remains
+Stage 5.6.
 Phase 4 acceptance is pending, and GitHub
 remote/hosted CI setup is deferred.
 
@@ -36,6 +39,7 @@ docker compose up --build
 |---|---|
 | http://localhost:5000/api/v1/health | Liveness |
 | http://localhost:5000/api/v1/articles | Public articles with cursor paging |
+| http://localhost:5000/api/v1/search?q=Tinubu | Ranked article search with category/publisher filters |
 | http://localhost:5000/api/v1/categories | Category discovery |
 | http://localhost:5000/api/v1/tags | Active tag discovery |
 | http://localhost:5000/api/v1/publishers | Active publisher discovery |
@@ -61,7 +65,7 @@ Use an article page's meta.updates_version, or data.version from the initial pol
 as the next updates since value. Counts include currently public first arrivals;
 metadata edits and re-enabling previously public rows add none. Polling tokens
 expire after 24 hours; HTTP 400 invalid_update_version requires an explicit restart
-with since=initial. Polling is never cached. Public news responses now supply weak ETags. Send
+with since=initial. Polling is never cached. Phase 4 news responses supply weak ETags. Send
 If-None-Match to receive a bodyless 304 when unchanged, preserving the previous
 body. Age and Expires retain the original materialization deadline; normal data
 has at most sixty seconds of freshness, and stories are capped at their next
@@ -73,7 +77,12 @@ invalid requests, cached reads, and 304s. A 429 problem has code `rate_limited` 
 numeric Retry-After. Limiter Redis failure returns 503/Retry-After 5; probes, docs,
 and OPTIONS remain exempt. Forwarded IP headers are ignored in the current stack.
 CORS allows exact configured origins only on public news and health reads; admin
-paths receive no CORS. See [Stage 4.9](docs/phase-4-stage-4.9.md).
+paths receive no CORS. Search also consumes a dedicated 30/minute Redis budget;
+invalid queries, HEAD and conditional requests count against both policies.
+Before Stage 5.7 search returns 200/no-store even with If-None-Match, with no ETag
+or 304. Its ranked cursors expire after 60 seconds; a 400 `invalid_cursor` requires
+restarting without the cursor. See [Stage 4.9](docs/phase-4-stage-4.9.md) and
+[Stage 5.5 requests/errors](docs/phase-5-stage-5.5.md).
 
 ## Disk space
 

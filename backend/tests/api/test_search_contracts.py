@@ -1,4 +1,4 @@
-"""HTTP parsing with test-only blueprints; search routes remain unregistered."""
+"""HTTP parsing contracts, including the thin registered public search route."""
 
 import pytest
 from flask_smorest import Blueprint
@@ -59,10 +59,25 @@ def test_publisher_query_error_is_distinct_and_normalizes(query_client):
     assert response.json["data"] == {"q": "Punch", "limit": 20}
 
 
-def test_search_envelope_and_production_route_boundary(query_client):
+def test_search_envelope_and_registered_route(query_client, monkeypatch):
+    from app.services import search
+
     response = query_client.get("/_test/search-contracts/search?q=Tinubu")
     assert response.json == {"data": [], "meta": {"next_cursor": None, "has_more": False}}
-    assert query_client.get("/api/v1/search?q=Tinubu").status_code == 404
+    calls = []
+
+    def list_search(**query):
+        calls.append(query)
+        return {"data": [], "meta": {"next_cursor": None, "has_more": False}}
+
+    monkeypatch.setattr(search, "list_search", list_search)
+    response = query_client.get(
+        "/api/v1/search", query_string={"q": " Ti\u0301nubu ", "category": "politics"}
+    )
+    assert response.json == {"data": [], "meta": {"next_cursor": None, "has_more": False}}
+    assert calls == [{"q": "Tínubu", "category": "politics", "limit": 20}]
+    assert response.headers["Cache-Control"] == "no-store"
+    assert "ETag" not in response.headers
 
 
 def test_query_error_retains_public_no_store_policy(app):

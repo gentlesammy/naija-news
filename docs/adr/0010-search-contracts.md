@@ -211,6 +211,17 @@ Redis failure remains 503/Retry-After 5 without a process-local fallback. CORS
 extends only to the exact search namespace, with existing origins/methods and no
 admin coverage. Forwarding headers remain untrusted.
 
+Stage 5.5 registers the search route and protection together. The existing
+app-owned Limiter now has an additional ApplicationLimit with scope `search`,
+independent of the existing `global` scope even when configured quota values
+are equal. Namespace detection precedes validation and covers unmatched paths
+and invalid methods; the common OPTIONS exemption still applies. Publisher query
+mode joins this scope in Stage 5.6, when its route semantics are implemented;
+ordinary publisher discovery retains the shared budget only. Configuration
+rejects booleans, nonintegers and values outside 1–30. Search responses use the
+existing HTTP hook to enforce no-store; the route advertises no 304, ETag, Age
+or freshness deadline until Stage 5.7. See [verification](../phase-5-stage-5.5.md).
+
 Before Stage 5.7, search is no-store. Then use existing version/generation-safe
 response caching and HTTP adapters. Search depends on `global`, `categories`,
 `tags`, `publishers`; publisher autocomplete depends on `publishers`. Reuse

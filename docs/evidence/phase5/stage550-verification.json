@@ -1,0 +1,229 @@
+{
+    "schema_version":  1,
+    "stage":  "5.5",
+    "date":  "2026-11-13",
+    "baseline_commit":  "09f18d3673821fd0e9e17f75f04b60ddaff91d11",
+    "suite":  {
+                  "passed":  982,
+                  "integration":  429,
+                  "skipped":  0,
+                  "xfail":  0,
+                  "errors":  0,
+                  "failures":  0,
+                  "exit_code":  0,
+                  "junit_duration_seconds":  749.505,
+                  "console_duration_seconds":  749.66,
+                  "warnings":  54,
+                  "warning_reason":  "Existing migration get_engine deprecation"
+              },
+    "new_search_http_cases":  [
+                                  "test_http_matching_filters_and_no_matches[query0-indexes0]",
+                                  "test_http_matching_filters_and_no_matches[query1-indexes1]",
+                                  "test_http_matching_filters_and_no_matches[query2-indexes2]",
+                                  "test_http_matching_filters_and_no_matches[query3-indexes3]",
+                                  "test_http_matching_filters_and_no_matches[query4-indexes4]",
+                                  "test_http_matching_filters_and_no_matches[query5-indexes5]",
+                                  "test_http_navigation_and_bodyless_head",
+                                  "test_http_problems_match_committed_contract[query0-400-invalid_search_query]",
+                                  "test_http_problems_match_committed_contract[query1-400-invalid_search_query]",
+                                  "test_http_problems_match_committed_contract[query2-400-invalid_search_query]",
+                                  "test_http_problems_match_committed_contract[query3-400-invalid_search_query]",
+                                  "test_http_problems_match_committed_contract[query4-400-invalid_search_query]",
+                                  "test_http_problems_match_committed_contract[query5-400-invalid_search_query]",
+                                  "test_http_problems_match_committed_contract[query6-400-invalid_search_query]",
+                                  "test_http_problems_match_committed_contract[query7-400-invalid_search_query]",
+                                  "test_http_problems_match_committed_contract[query8-400-invalid_search_query]",
+                                  "test_http_problems_match_committed_contract[query9-422-validation_failed]",
+                                  "test_http_problems_match_committed_contract[query10-422-validation_failed]",
+                                  "test_http_problems_match_committed_contract[query11-422-validation_failed]",
+                                  "test_http_problems_match_committed_contract[query12-422-validation_failed]",
+                                  "test_http_problems_match_committed_contract[query13-404-not_found]",
+                                  "test_http_problems_match_committed_contract[query14-404-not_found]",
+                                  "test_http_problems_match_committed_contract[query15-400-invalid_cursor]",
+                                  "test_default_dedicated_quota_is_shared_across_apps",
+                                  "test_search_and_other_news_share_the_general_budget",
+                                  "test_equal_numeric_quotas_have_independent_scopes",
+                                  "test_dedicated_window_expiry_restores_admission",
+                                  "test_concurrent_apps_share_one_dedicated_budget",
+                                  "test_search_identity_ignores_forwarded_headers",
+                                  "test_search_limiter_outage_fails_closed_before_service[incr]",
+                                  "test_search_limiter_outage_fails_closed_before_service[get_expiry]",
+                                  "test_snapshot_outage_is_distinct_from_limiter_outage",
+                                  "test_http_continuation_requires_explicit_restart[query]",
+                                  "test_http_continuation_requires_explicit_restart[tampered]",
+                                  "test_http_continuation_requires_explicit_restart[expired]",
+                                  "test_http_continuation_requires_explicit_restart[evicted]",
+                                  "test_http_continuation_requires_explicit_restart[storage]",
+                                  "test_limiter_outage_wins_over_invalid_continuation",
+                                  "test_search_options_remains_exempt_during_limiter_outage",
+                                  "test_invalid_search_namespace_paths_are_protected[/api/v1/search/not-a-route/asset.static]",
+                                  "test_invalid_search_namespace_paths_are_protected[/api/v1/search/line%0Abreak]",
+                                  "test_search_cors_is_exact_and_excludes_admin[/api/v1/search-http://localhost:3000-True]",
+                                  "test_search_cors_is_exact_and_excludes_admin[/api/v1/search-https://untrusted.example-False]",
+                                  "test_search_cors_is_exact_and_excludes_admin[/api/v1/search-http://localhost:3000.evil-False]",
+                                  "test_search_cors_is_exact_and_excludes_admin[/api/v1/search-extra-http://localhost:3000-False]",
+                                  "test_search_cors_is_exact_and_excludes_admin[/api/v1/admin/search-http://localhost:3000-False]",
+                                  "test_search_write_methods_do_not_receive_cors"
+                              ],
+    "new_quota_configuration_cases":  7,
+    "phase3_mandatory_gate":  "passed, including quality fixtures, assignment races and two-process refresh",
+    "phase4_requirements":  {
+                                "accurate-updates":  "passed",
+                                "bounded-freshness-and-navigation":  "passed",
+                                "bounded-query-counts":  "passed",
+                                "chronological-traversal":  "passed",
+                                "committed-cache-and-rollback":  "passed",
+                                "cors-and-conditional-security":  "passed",
+                                "filter-index-migration":  "passed",
+                                "public-disclosure":  "passed",
+                                "rank-and-live-coverage":  "passed",
+                                "runtime-openapi-problems":  "passed",
+                                "runtime-openapi-protocol":  "passed",
+                                "runtime-openapi-success":  "passed",
+                                "shared-rate-policy":  "passed",
+                                "snapshot-transaction-isolation":  "passed"
+                            },
+    "static_checks":  {
+                          "ruff":  "passed",
+                          "ruff_format":  {
+                                              "status":  "passed",
+                                              "files":  202
+                                          },
+                          "mypy":  {
+                                       "status":  "passed",
+                                       "files":  101,
+                                       "override":  "Extend the existing documented Flask-Smorest untyped-decorator module list to app.api.v1.search"
+                                   },
+                          "import_contracts":  {
+                                                   "kept":  6,
+                                                   "broken":  0
+                                               },
+                          "bandit":  "passed"
+                      },
+    "frontend_checks":  {
+                            "locked_install":  "passed; optional pnpm update metadata request had a certificate warning",
+                            "lint":  "passed",
+                            "typecheck":  "passed",
+                            "format":  "passed",
+                            "vitest":  {
+                                           "passed":  2,
+                                           "files":  1
+                                       },
+                            "production_build":  "passed"
+                        },
+    "audits":  {
+                   "backend_pinned_requirements":  {
+                                                       "status":  "passed",
+                                                       "exit_code":  0,
+                                                       "known_vulnerabilities":  0
+                                                   },
+                   "frontend_high_severity_gate":  {
+                                                       "status":  "passed in existing frontend container with read-only current package/lock files",
+                                                       "exit_code":  0,
+                                                       "high":  0,
+                                                       "critical":  0,
+                                                       "moderate":  1,
+                                                       "advisory":  "GHSA-g3hv-75wg-m249",
+                                                       "package":  "minimatch",
+                                                       "version":  "10.2.6",
+                                                       "dependency_files_changed":  false,
+                                                       "host_attempt":  "failed registry certificate verification, including NODE_USE_SYSTEM_CA=1",
+                                                       "auxiliary_json_capture_exit_code":  1,
+                                                       "tls_verification_disabled":  false
+                                                   },
+                   "git_history":  {
+                                       "status":  "passed",
+                                       "commits":  24,
+                                       "leaks":  0,
+                                       "image":  "ghcr.io/gitleaks/gitleaks@sha256:691af3c7c5a48b16f187ce3446d5f194838f91238f27270ed36eef6359a574d9"
+                                   }
+               },
+    "focused_checks":  {
+                           "passed":  94,
+                           "duration_seconds":  51.81,
+                           "note":  "Before six additional continuation/limiter-precedence cases; final full run includes them"
+                       },
+    "contract_regeneration":  {
+                                  "status":  "byte-identical after initial search export",
+                                  "sha256":  {
+                                                 "docs/openapi/v1.json":  "31d25a9301efcbd49e74e86adf0138530784265590896a5d2687fd40388472df",
+                                                 "frontend/src/lib/api/schema.d.ts":  "f5e9fb98c4621cf13dcbab9573f305b390f78ddcecc8f09da243e6f1e534b2f1"
+                                             }
+                              },
+    "commands":  [
+                     "./infra/scripts/test-backend.ps1 -PytestArgs @(\u0027--require-integration\u0027,\u0027--phase3-evidence-dir=test-results/phase550-final\u0027,\u0027--junitxml=test-results/phase550-final/all.xml\u0027,\u0027-o\u0027,\u0027junit_family=xunit1\u0027,\u0027-q\u0027,\u0027--tb=short\u0027,\u0027--show-capture=no\u0027)",
+                     "docker compose run --rm --no-deps api sh -c \"ruff check . \u0026\u0026 ruff format --check . \u0026\u0026 python -m mypy app \u0026\u0026 lint-imports \u0026\u0026 bandit -r app -q\"",
+                     "pnpm --dir frontend install --frozen-lockfile",
+                     "pnpm --dir frontend lint",
+                     "pnpm --dir frontend typecheck",
+                     "pnpm --dir frontend format:check",
+                     "pnpm --dir frontend test",
+                     "pnpm --dir frontend build",
+                     "./infra/scripts/check-contracts.ps1",
+                     "docker compose run --rm --no-deps api pip-audit -r requirements.txt -r requirements-dev.txt",
+                     "docker compose run --rm --no-deps -e COREPACK_ENABLE_DOWNLOAD_PROMPT=0 -v \u0027./frontend:/app:ro\u0027 frontend corepack pnpm audit --audit-level high",
+                     "Workflow-pinned Gitleaks image: git --redact --no-banner . (network none, repository mounted read-only)"
+                 ],
+    "isolation":  {
+                      "compose_file":  "docker-compose.test.yml",
+                      "project":  "naijanews-test-a2bfb10af1cc",
+                      "disposable_services_cleaned":  true,
+                      "development_volumes_used":  false,
+                      "development_migrations_applied":  false
+                  },
+    "source_hashes":  {
+                          "backend/app/api/v1/__init__.py":  "da1890436d080b1f726e6e67f22dcbd67282dc369cf2f8a096f68d4eed4deeec",
+                          "backend/app/api/v1/search.py":  "5795680ae6f4f0954310902bde6db233911df32859c9c27a0b9df89193295e47",
+                          "backend/app/config.py":  "4f31dba0b95816cfe735721f4c8c54a59e0c446c83dacf355f7fb564c6e5b35b",
+                          "backend/app/core/public_http.py":  "e43b9c215754446c18d76f2250cfd0cc78f972a4b158352ff3c18a694675e9c9",
+                          "backend/app/core/http_cache.py":  "d6e29a14bc1eafe471467300d54fef8b56207ce6f876ab08ef1a145d29022995",
+                          "backend/app/extensions.py":  "02d55bf9f77e6e3f7f302f24d91b03ba84f57f02b32b91095f6bb438d8daaddb",
+                          "backend/app/schemas/cache.py":  "d97e57b16117cdde99d206955ff66fcc779fb6f65e715d239b8668c2480e0ec6",
+                          "backend/app/services/search.py":  "d9c1269eae9157ceb33e5b5b26c7a6076870e3120486b656e22863279ec5ad42",
+                          "backend/pyproject.toml":  "b24080dbc61b48d9eba8c4d6b32b948270aa7042da2b56931442400b2ff8a07f",
+                          "backend/tests/api/test_search_contracts.py":  "ca3b8861f4683fcfaf225c01e200e6e1e775a4ef894970ff5de663f17b7485ec",
+                          "backend/tests/unit/test_public_http.py":  "093898d1f149bd4d8f819b1079d478ddabde554bdffb85e55e33ecb0750ebb76",
+                          "backend/tests/integration/test_search_http.py":  "2693b319528fd45304ce88627b59f730888d01c95b3b1e41dac1123831596bb2"
+                      },
+    "raw_artifacts":  [
+                          {
+                              "path":  "backend/test-results/phase550-final/all.xml",
+                              "sha256":  "4876066e2763cac3d8f66a4601138ca64e222f4b4a33b72ce8e737cfec7c3bd4",
+                              "bytes":  260727
+                          },
+                          {
+                              "path":  "backend/test-results/phase550-final/phase4-acceptance.json",
+                              "sha256":  "888b53225aae94ab5ca69a58aeb6b13053a3ecb995e5c29c5c88efbc55fdd11a",
+                              "bytes":  91800
+                          },
+                          {
+                              "path":  "backend/test-results/phase550-final/clustering-development.json",
+                              "sha256":  "35c595846a13daf96a6d820786816de122059dc18fae295462373da74da6957e",
+                              "bytes":  33084
+                          },
+                          {
+                              "path":  "backend/test-results/phase550-final/clustering-holdout.json",
+                              "sha256":  "44342d7151fa6c1f9f084571dbf3c299c585fedc48af2b72fb8a1ba3c1726261",
+                              "bytes":  14415
+                          },
+                          {
+                              "path":  "backend/test-results/phase550-final/cross-process-refresh.json",
+                              "sha256":  "90c0cdf581c76072f0bed926f9e30132d265140b2967dbc7f100ecff3d9eb3e8",
+                              "bytes":  268
+                          },
+                          {
+                              "path":  "backend/test-results/phase550-frontend-audit.json",
+                              "sha256":  "86b61d516ce0d9a7a3c320c8f484e6ca39e5879692e46abccc854864453078bd",
+                              "bytes":  3467
+                          }
+                      ],
+    "remaining_gates":  {
+                            "publisher_query_mode":  "Stage 5.6",
+                            "search_response_cache_and_validators":  "Stage 5.7",
+                            "phase5_mandatory_registry":  "Stage 5.8",
+                            "search_100k_performance":  "not run; Stage 5.9",
+                            "phase4_performance":  "previous failed targets remain open",
+                            "hosted_ci":  "owner-deferred; no configured remote",
+                            "owner_phase_sign_off":  "pending"
+                        }
+}

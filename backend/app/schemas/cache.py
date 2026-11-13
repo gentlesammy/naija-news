@@ -25,7 +25,7 @@ PUBLIC_CACHE_HEADERS = {
 NO_STORE_HEADERS = {
     "Cache-Control": {
         "schema": {"type": "string", "enum": ["no-store"]},
-        "description": "Health, polling, and problem responses are never shared",
+        "description": "This response is never stored or shared",
     }
 }
 

@@ -150,6 +150,8 @@ class BaseConfig:
 
     # ADR 0004 security policy: shared Redis fixed window, never a local fallback.
     PUBLIC_RATE_LIMIT_PER_MINUTE = 120
+    # ADR 0010: additional Redis budget shared by search/query-mode reads.
+    SEARCH_RATE_LIMIT_PER_MINUTE = 30
     # ADR 0010: shared across search preparation, matching and projection statements.
     SEARCH_SQL_BUDGET_MS = 2000
     RATELIMIT_ENABLED = True
@@ -266,6 +268,9 @@ def validate_config(config: dict[str, Any]) -> None:
     quota = config.get("PUBLIC_RATE_LIMIT_PER_MINUTE")
     if type(quota) is not int or not 1 <= quota <= 120:
         raise ConfigError("PUBLIC_RATE_LIMIT_PER_MINUTE must be an integer from 1 through 120.")
+    search_quota = config.get("SEARCH_RATE_LIMIT_PER_MINUTE")
+    if type(search_quota) is not int or not 1 <= search_quota <= 30:
+        raise ConfigError("SEARCH_RATE_LIMIT_PER_MINUTE must be an integer from 1 through 30.")
     search_budget = config.get("SEARCH_SQL_BUDGET_MS")
     if type(search_budget) is not int or not 1 <= search_budget <= 2000:
         raise ConfigError("SEARCH_SQL_BUDGET_MS must be an integer from 1 through 2000.")

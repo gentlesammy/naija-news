@@ -1,4 +1,4 @@
-"""Bounded PostgreSQL search reads and ranked navigation; HTTP registration is later."""
+"""Bounded PostgreSQL search reads and ranked navigation for the public search API."""
 
 from collections.abc import Iterator, Sequence
 from contextlib import contextmanager

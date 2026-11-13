@@ -14,7 +14,7 @@ from weakref import finalize
 from celery import Celery, Task
 from flask import Flask, Response, current_app, request
 from flask_cors import CORS
-from flask_limiter import Limiter
+from flask_limiter import ApplicationLimit, Limiter
 from flask_migrate import Migrate
 from flask_smorest import Api
 from flask_sqlalchemy import SQLAlchemy
@@ -88,7 +88,12 @@ class _LimiterHolder:
     """One extension facade; Flask-Limiter's mutable backend belongs to each app."""
 
     def init_app(self, app: Flask) -> None:
-        from app.core.public_http import rate_breached, rate_exempt, socket_peer
+        from app.core.public_http import (
+            rate_breached,
+            rate_exempt,
+            search_rate_exempt,
+            socket_peer,
+        )
 
         if "public_limiter" in app.extensions:
             raise RuntimeError("Public limiter is already initialised for this app.")
@@ -99,7 +104,14 @@ class _LimiterHolder:
         }
         client = Limiter(
             key_func=socket_peer,
-            application_limits=[f"{app.config['PUBLIC_RATE_LIMIT_PER_MINUTE']} per minute"],
+            application_limits=[
+                f"{app.config['PUBLIC_RATE_LIMIT_PER_MINUTE']} per minute",
+                ApplicationLimit(
+                    f"{app.config['SEARCH_RATE_LIMIT_PER_MINUTE']} per minute",
+                    scope="search",
+                    exempt_when=search_rate_exempt,
+                ),
+            ],
             application_limits_per_method=False,
             storage_uri=app.config["REDIS_URL"],
             strategy="fixed-window",

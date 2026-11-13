@@ -99,7 +99,7 @@ export interface paths {
                 /** @description Shared public quota exceeded (120 requests/minute per socket IP) */
                 429: {
                     headers: {
-                        /** @description Health, polling, and problem responses are never shared */
+                        /** @description This response is never stored or shared */
                         "Cache-Control"?: "no-store";
                         /** @description Seconds until quota reset (429), or retry delay (503; limiter outage: 5) */
                         "Retry-After"?: number;
@@ -113,7 +113,7 @@ export interface paths {
                 /** @description Public read dependency or limiter unavailable; retry shortly */
                 503: {
                     headers: {
-                        /** @description Health, polling, and problem responses are never shared */
+                        /** @description This response is never stored or shared */
                         "Cache-Control"?: "no-store";
                         /** @description Seconds until quota reset (429), or retry delay (503; limiter outage: 5) */
                         "Retry-After"?: number;
@@ -227,7 +227,7 @@ export interface paths {
                 /** @description Shared public quota exceeded (120 requests/minute per socket IP) */
                 429: {
                     headers: {
-                        /** @description Health, polling, and problem responses are never shared */
+                        /** @description This response is never stored or shared */
                         "Cache-Control"?: "no-store";
                         /** @description Seconds until quota reset (429), or retry delay (503; limiter outage: 5) */
                         "Retry-After"?: number;
@@ -241,7 +241,7 @@ export interface paths {
                 /** @description Public read dependency or limiter unavailable; retry shortly */
                 503: {
                     headers: {
-                        /** @description Health, polling, and problem responses are never shared */
+                        /** @description This response is never stored or shared */
                         "Cache-Control"?: "no-store";
                         /** @description Seconds until quota reset (429), or retry delay (503; limiter outage: 5) */
                         "Retry-After"?: number;
@@ -354,7 +354,7 @@ export interface paths {
                 /** @description Shared public quota exceeded (120 requests/minute per socket IP) */
                 429: {
                     headers: {
-                        /** @description Health, polling, and problem responses are never shared */
+                        /** @description This response is never stored or shared */
                         "Cache-Control"?: "no-store";
                         /** @description Seconds until quota reset (429), or retry delay (503; limiter outage: 5) */
                         "Retry-After"?: number;
@@ -368,7 +368,7 @@ export interface paths {
                 /** @description Public read dependency or limiter unavailable; retry shortly */
                 503: {
                     headers: {
-                        /** @description Health, polling, and problem responses are never shared */
+                        /** @description This response is never stored or shared */
                         "Cache-Control"?: "no-store";
                         /** @description Seconds until quota reset (429), or retry delay (503; limiter outage: 5) */
                         "Retry-After"?: number;
@@ -410,7 +410,7 @@ export interface paths {
                 /** @description OK */
                 200: {
                     headers: {
-                        /** @description Health, polling, and problem responses are never shared */
+                        /** @description This response is never stored or shared */
                         "Cache-Control"?: "no-store";
                         [name: string]: unknown;
                     };
@@ -449,7 +449,7 @@ export interface paths {
                 /** @description OK */
                 200: {
                     headers: {
-                        /** @description Health, polling, and problem responses are never shared */
+                        /** @description This response is never stored or shared */
                         "Cache-Control"?: "no-store";
                         [name: string]: unknown;
                     };
@@ -460,7 +460,7 @@ export interface paths {
                 /** @description A dependency is unavailable */
                 503: {
                     headers: {
-                        /** @description Health, polling, and problem responses are never shared */
+                        /** @description This response is never stored or shared */
                         "Cache-Control"?: "no-store";
                         [name: string]: unknown;
                     };
@@ -570,7 +570,7 @@ export interface paths {
                 /** @description Shared public quota exceeded (120 requests/minute per socket IP) */
                 429: {
                     headers: {
-                        /** @description Health, polling, and problem responses are never shared */
+                        /** @description This response is never stored or shared */
                         "Cache-Control"?: "no-store";
                         /** @description Seconds until quota reset (429), or retry delay (503; limiter outage: 5) */
                         "Retry-After"?: number;
@@ -584,7 +584,7 @@ export interface paths {
                 /** @description Public read dependency or limiter unavailable; retry shortly */
                 503: {
                     headers: {
-                        /** @description Health, polling, and problem responses are never shared */
+                        /** @description This response is never stored or shared */
                         "Cache-Control"?: "no-store";
                         /** @description Seconds until quota reset (429), or retry delay (503; limiter outage: 5) */
                         "Retry-After"?: number;
@@ -698,7 +698,7 @@ export interface paths {
                 /** @description Shared public quota exceeded (120 requests/minute per socket IP) */
                 429: {
                     headers: {
-                        /** @description Health, polling, and problem responses are never shared */
+                        /** @description This response is never stored or shared */
                         "Cache-Control"?: "no-store";
                         /** @description Seconds until quota reset (429), or retry delay (503; limiter outage: 5) */
                         "Retry-After"?: number;
@@ -712,7 +712,118 @@ export interface paths {
                 /** @description Public read dependency or limiter unavailable; retry shortly */
                 503: {
                     headers: {
-                        /** @description Health, polling, and problem responses are never shared */
+                        /** @description This response is never stored or shared */
+                        "Cache-Control"?: "no-store";
+                        /** @description Seconds until quota reset (429), or retry delay (503; limiter outage: 5) */
+                        "Retry-After"?: number;
+                        "X-Request-ID"?: string;
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["Problem"];
+                    };
+                };
+                default: components["responses"]["DEFAULT_PROBLEM"];
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/search": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Search titles/summaries using phrases, OR and -exclusions, with accent folding.
+         * @description Category and publisher combine with AND. Ranked cursors expire after 60 seconds;
+         *     remove the cursor to restart. Responses are no-store with no validators until
+         *     the explicit search response-cache policy is implemented.
+         */
+        get: {
+            parameters: {
+                query: {
+                    limit?: number;
+                    cursor?: string;
+                    q: string;
+                    category?: string;
+                    publisher?: string;
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        /** @description This response is never stored or shared */
+                        "Cache-Control"?: "no-store";
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["SearchList"];
+                    };
+                };
+                /** @description Invalid search query or invalid/expired cursor; restart expired navigation */
+                400: {
+                    headers: {
+                        /** @description This response is never stored or shared */
+                        "Cache-Control"?: "no-store";
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["Problem"];
+                    };
+                };
+                /** @description Category or active publisher filter not found */
+                404: {
+                    headers: {
+                        /** @description This response is never stored or shared */
+                        "Cache-Control"?: "no-store";
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["Problem"];
+                    };
+                };
+                /** @description Unknown/repeated parameters or invalid filter/limit */
+                422: {
+                    headers: {
+                        /** @description This response is never stored or shared */
+                        "Cache-Control"?: "no-store";
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["Problem"];
+                    };
+                };
+                /** @description Shared news quota (120/minute) or dedicated search quota (30/minute) exceeded per socket IP; invalid, HEAD and conditional requests count */
+                429: {
+                    headers: {
+                        /** @description This response is never stored or shared */
+                        "Cache-Control"?: "no-store";
+                        /** @description Seconds until quota reset (429), or retry delay (503; limiter outage: 5) */
+                        "Retry-After"?: number;
+                        "X-Request-ID"?: string;
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["Problem"];
+                    };
+                };
+                /** @description Search/snapshot/limiter unavailable or capacity exceeded; retry after 5 seconds */
+                503: {
+                    headers: {
+                        /** @description This response is never stored or shared */
                         "Cache-Control"?: "no-store";
                         /** @description Seconds until quota reset (429), or retry delay (503; limiter outage: 5) */
                         "Retry-After"?: number;
@@ -829,7 +940,7 @@ export interface paths {
                 /** @description Shared public quota exceeded (120 requests/minute per socket IP) */
                 429: {
                     headers: {
-                        /** @description Health, polling, and problem responses are never shared */
+                        /** @description This response is never stored or shared */
                         "Cache-Control"?: "no-store";
                         /** @description Seconds until quota reset (429), or retry delay (503; limiter outage: 5) */
                         "Retry-After"?: number;
@@ -843,7 +954,7 @@ export interface paths {
                 /** @description Public read dependency or limiter unavailable; retry shortly */
                 503: {
                     headers: {
-                        /** @description Health, polling, and problem responses are never shared */
+                        /** @description This response is never stored or shared */
                         "Cache-Control"?: "no-store";
                         /** @description Seconds until quota reset (429), or retry delay (503; limiter outage: 5) */
                         "Retry-After"?: number;
@@ -960,7 +1071,7 @@ export interface paths {
                 /** @description Shared public quota exceeded (120 requests/minute per socket IP) */
                 429: {
                     headers: {
-                        /** @description Health, polling, and problem responses are never shared */
+                        /** @description This response is never stored or shared */
                         "Cache-Control"?: "no-store";
                         /** @description Seconds until quota reset (429), or retry delay (503; limiter outage: 5) */
                         "Retry-After"?: number;
@@ -974,7 +1085,7 @@ export interface paths {
                 /** @description Public read dependency or limiter unavailable; retry shortly */
                 503: {
                     headers: {
-                        /** @description Health, polling, and problem responses are never shared */
+                        /** @description This response is never stored or shared */
                         "Cache-Control"?: "no-store";
                         /** @description Seconds until quota reset (429), or retry delay (503; limiter outage: 5) */
                         "Retry-After"?: number;
@@ -1089,7 +1200,7 @@ export interface paths {
                 /** @description Shared public quota exceeded (120 requests/minute per socket IP) */
                 429: {
                     headers: {
-                        /** @description Health, polling, and problem responses are never shared */
+                        /** @description This response is never stored or shared */
                         "Cache-Control"?: "no-store";
                         /** @description Seconds until quota reset (429), or retry delay (503; limiter outage: 5) */
                         "Retry-After"?: number;
@@ -1103,7 +1214,7 @@ export interface paths {
                 /** @description Public read dependency or limiter unavailable; retry shortly */
                 503: {
                     headers: {
-                        /** @description Health, polling, and problem responses are never shared */
+                        /** @description This response is never stored or shared */
                         "Cache-Control"?: "no-store";
                         /** @description Seconds until quota reset (429), or retry delay (503; limiter outage: 5) */
                         "Retry-After"?: number;
@@ -1217,7 +1328,7 @@ export interface paths {
                 /** @description Shared public quota exceeded (120 requests/minute per socket IP) */
                 429: {
                     headers: {
-                        /** @description Health, polling, and problem responses are never shared */
+                        /** @description This response is never stored or shared */
                         "Cache-Control"?: "no-store";
                         /** @description Seconds until quota reset (429), or retry delay (503; limiter outage: 5) */
                         "Retry-After"?: number;
@@ -1231,7 +1342,7 @@ export interface paths {
                 /** @description Public read dependency or limiter unavailable; retry shortly */
                 503: {
                     headers: {
-                        /** @description Health, polling, and problem responses are never shared */
+                        /** @description This response is never stored or shared */
                         "Cache-Control"?: "no-store";
                         /** @description Seconds until quota reset (429), or retry delay (503; limiter outage: 5) */
                         "Retry-After"?: number;
@@ -1275,7 +1386,7 @@ export interface paths {
                 /** @description OK */
                 200: {
                     headers: {
-                        /** @description Health, polling, and problem responses are never shared */
+                        /** @description This response is never stored or shared */
                         "Cache-Control"?: "no-store";
                         [name: string]: unknown;
                     };
@@ -1286,7 +1397,7 @@ export interface paths {
                 /** @description Invalid, expired, or reset version; restart with since=initial */
                 400: {
                     headers: {
-                        /** @description Health, polling, and problem responses are never shared */
+                        /** @description This response is never stored or shared */
                         "Cache-Control"?: "no-store";
                         [name: string]: unknown;
                     };
@@ -1297,7 +1408,7 @@ export interface paths {
                 /** @description Missing or invalid query arguments */
                 422: {
                     headers: {
-                        /** @description Health, polling, and problem responses are never shared */
+                        /** @description This response is never stored or shared */
                         "Cache-Control"?: "no-store";
                         [name: string]: unknown;
                     };
@@ -1308,7 +1419,7 @@ export interface paths {
                 /** @description Shared public quota exceeded (120 requests/minute per socket IP) */
                 429: {
                     headers: {
-                        /** @description Health, polling, and problem responses are never shared */
+                        /** @description This response is never stored or shared */
                         "Cache-Control"?: "no-store";
                         /** @description Seconds until quota reset (429), or retry delay (503; limiter outage: 5) */
                         "Retry-After"?: number;
@@ -1322,7 +1433,7 @@ export interface paths {
                 /** @description Public read dependency or limiter unavailable; retry shortly */
                 503: {
                     headers: {
-                        /** @description Health, polling, and problem responses are never shared */
+                        /** @description This response is never stored or shared */
                         "Cache-Control"?: "no-store";
                         /** @description Seconds until quota reset (429), or retry delay (503; limiter outage: 5) */
                         "Retry-After"?: number;
@@ -1500,6 +1611,10 @@ export interface components {
             title?: string;
             /** @description URI identifying the problem type */
             type?: string;
+        };
+        SearchList: {
+            data: components["schemas"]["Article"][];
+            meta: components["schemas"]["PageMeta"];
         };
         Story: {
             id: number;

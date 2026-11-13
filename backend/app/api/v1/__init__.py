@@ -2,7 +2,7 @@
 
 from flask_smorest import Api
 
-from app.api.v1 import articles, categories, health, publishers, stories, tags, updates
+from app.api.v1 import articles, categories, health, publishers, search, stories, tags, updates
 
 API_V1_PREFIX = "/api/v1"
 
@@ -14,6 +14,7 @@ BLUEPRINTS = (
     publishers.blp,
     stories.blp,
     updates.blp,
+    search.blp,
 )
 
 

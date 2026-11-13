@@ -8,6 +8,7 @@ from email.utils import format_datetime
 from flask import Flask, Response, g, has_request_context, request
 
 from app.core import response_cache
+from app.core.public_http import SEARCH_PATH
 from app.core.response_cache import Representation, canonical
 
 
@@ -22,6 +23,7 @@ def _apply(response: Response) -> Response:
         if request.path.startswith("/api/v1/") and (
             response.status_code >= 400
             or request.path.startswith(("/api/v1/health", "/api/v1/updates"))
+            or SEARCH_PATH.fullmatch(request.path) is not None
         ):
             response.headers["Cache-Control"] = "no-store"
         return response

@@ -171,7 +171,7 @@ warn_return_any = false
 # Public API modules: flask_smorest decorators (@blp.route, @blp.response,
 # @blp.alt_response) are untyped and make decorated functions untyped.
 [[tool.mypy.overrides]]
-module = ["app.api.v1.health", "app.api.v1.articles", "app.api.v1.categories", "app.api.v1.tags", "app.api.v1.publishers", "app.api.v1.stories", "app.api.v1.updates"]
+module = ["app.api.v1.health", "app.api.v1.articles", "app.api.v1.categories", "app.api.v1.tags", "app.api.v1.publishers", "app.api.v1.stories", "app.api.v1.updates", "app.api.v1.search"]
 disallow_untyped_decorators = false
 
 # tasks/health.py: celery @shared_task decorator is untyped.

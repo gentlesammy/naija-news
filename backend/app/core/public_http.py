@@ -11,15 +11,16 @@ from flask_limiter import RequestLimit
 from app.errors import RateLimited
 
 NEWS_PATH = re.compile(
-    r"\A/api/v1/(?:articles|categories|tags|publishers|stories|updates)(?:/.*)?\Z",
+    r"\A/api/v1/(?:articles|categories|tags|publishers|stories|updates|search)(?:/.*)?\Z",
     re.DOTALL,
 )
 PUBLIC_CORS_PATH = re.compile(
-    r"\A/api/v1/(?:(?:articles|categories|tags|publishers|stories|updates)(?:/.*)?"
+    r"\A/api/v1/(?:(?:articles|categories|tags|publishers|stories|updates|search)(?:/.*)?"
     r"|health(?:/ready)?)\Z",
     re.DOTALL,
 )
 READ_METHODS = frozenset({"GET", "HEAD", "OPTIONS"})
+SEARCH_PATH = re.compile(r"\A/api/v1/search(?:/.*)?\Z", re.DOTALL)
 
 
 def socket_peer() -> str:
@@ -34,6 +35,15 @@ def socket_peer() -> str:
 
 def rate_exempt() -> bool:
     return request.method == "OPTIONS" or NEWS_PATH.fullmatch(request.path) is None
+
+
+def search_rate_exempt() -> bool:
+    """Protect the namespace before parsing, including malformed/unmatched requests.
+
+    Publisher query mode will join this budget when implemented in Stage 5.6.
+    OPTIONS and non-news requests are already exempted by the common filter.
+    """
+    return SEARCH_PATH.fullmatch(request.path) is None
 
 
 def rate_breached(limit: RequestLimit) -> None:

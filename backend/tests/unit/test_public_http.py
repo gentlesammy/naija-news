@@ -12,6 +12,12 @@ def test_invalid_public_quota_is_rejected(quota):
         create_app("testing", {"PUBLIC_RATE_LIMIT_PER_MINUTE": quota})
 
 
+@pytest.mark.parametrize("quota", [0, -1, 31, True, "30", 30.0, None])
+def test_invalid_search_quota_is_rejected(quota):
+    with pytest.raises(ConfigError, match="SEARCH_RATE_LIMIT_PER_MINUTE"):
+        create_app("testing", {"SEARCH_RATE_LIMIT_PER_MINUTE": quota})
+
+
 @pytest.mark.parametrize(
     "origin",
     [
