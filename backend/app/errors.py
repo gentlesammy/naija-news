@@ -43,6 +43,14 @@ class InvalidCursor(AppError):
     status, code, title = 400, "invalid_cursor", "Invalid cursor"
 
 
+class InvalidSearchQuery(AppError):
+    status, code, title = 400, "invalid_search_query", "Invalid search query"
+
+
+class InvalidPublisherQuery(AppError):
+    status, code, title = 400, "invalid_publisher_query", "Invalid publisher query"
+
+
 class InvalidUpdateVersion(AppError):
     status, code, title = 400, "invalid_update_version", "Invalid update version"
 

@@ -8,6 +8,8 @@ Conventions for anyone (human or AI agent) working in this repository. Read [arc
 
 ## Current milestone checkpoint
 
+- **Stage 5.2:** Search schemas, NFC query normalization, versioned SQL-folded query identities and 400 query problems are implemented locally at the owner's request. See [verification/handoff](docs/phase-5-stage-5.2.md). `PublisherSearchQuerySchema` is separate from the current paging-only publisher route. Preserve structural → text → cursor-syntax precedence; SQL folding/byte-size and semantic checks belong to later services. Do not replace the v1 SQL fold with Python accent stripping. Search routes, dedicated limits and hosted acceptance remain pending.
+
 - **Stage 5.1:** Search storage is implemented locally at the owner's explicit request. Migration **c510001 after c410001** adds `public.search_fold_v1`, a stored weighted Article search vector/GIN index, and the publisher name trigram expression index. Apply before updated ORM writers; populated upgrades need a backup/maintenance window. Read [verification and operations](docs/phase-5-stage-5.1.md). Preserve the v1 dictionary rules; normalization changes need stored-vector recomputation and index rebuilds. Search routes remain later stages; Phase 4 acceptance and hosted CI remain pending.
 
 - **Stage 5.0:** Baseline and search contracts are delivered locally; see [the report](docs/phase-5-stage-5.0.md), [ADR 0010](docs/adr/0010-search-contracts.md) and [plan](milestone5_plan.md). Follow the ADR for normalization, ranked snapshots, query errors, dedicated quotas and bounded search cache admission. The Stage 5.0 report preserves its original authorization boundary; the subsequent Stage 5.1 request authorizes storage implementation above.

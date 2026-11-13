@@ -1,0 +1,194 @@
+{
+  "schema_version": 1,
+  "stage": "5.2",
+  "date": "2026-11-13",
+  "baseline_commit": "57f5349291f6fd3709ea53bc18ade12f61057150",
+  "suite": {
+    "passed": 862,
+    "integration": 325,
+    "skipped": 0,
+    "xfail": 0,
+    "errors": 0,
+    "failures": 0,
+    "exit_code": 0,
+    "duration_seconds": 342.2142080520025,
+    "warnings": 54,
+    "warning_reason": "Existing migration get_engine deprecation"
+  },
+  "new_schema_cases": [
+    "test_http_query_problem_precedence[query0-400-invalid_search_query]",
+    "test_http_query_problem_precedence[query1-400-invalid_search_query]",
+    "test_http_query_problem_precedence[query2-400-invalid_search_query]",
+    "test_http_query_problem_precedence[query3-422-validation_failed]",
+    "test_http_query_problem_precedence[query4-422-validation_failed]",
+    "test_http_query_problem_precedence[query5-422-validation_failed]",
+    "test_http_query_problem_precedence[query6-422-validation_failed]",
+    "test_http_query_problem_precedence[query7-400-invalid_cursor]",
+    "test_http_query_problem_precedence[query8-400-invalid_cursor]",
+    "test_publisher_query_error_is_distinct_and_normalizes",
+    "test_search_envelope_and_production_route_boundary",
+    "test_query_error_retains_public_no_store_policy",
+    "test_invalid_query_text[None-SearchQuerySchema-InvalidSearchQuery]",
+    "test_invalid_query_text[None-PublisherSearchQuerySchema-InvalidPublisherQuery]",
+    "test_invalid_query_text[-SearchQuerySchema-InvalidSearchQuery]",
+    "test_invalid_query_text[-PublisherSearchQuerySchema-InvalidPublisherQuery]",
+    "test_invalid_query_text[ -SearchQuerySchema-InvalidSearchQuery]",
+    "test_invalid_query_text[ -PublisherSearchQuerySchema-InvalidPublisherQuery]",
+    "test_invalid_query_text[x-SearchQuerySchema-InvalidSearchQuery]",
+    "test_invalid_query_text[x-PublisherSearchQuerySchema-InvalidPublisherQuery]",
+    "test_invalid_query_text[value4-SearchQuerySchema-InvalidSearchQuery]",
+    "test_invalid_query_text[value4-PublisherSearchQuerySchema-InvalidPublisherQuery]",
+    "test_invalid_query_text[42-SearchQuerySchema-InvalidSearchQuery]",
+    "test_invalid_query_text[42-PublisherSearchQuerySchema-InvalidPublisherQuery]",
+    "test_invalid_query_text[True-SearchQuerySchema-InvalidSearchQuery]",
+    "test_invalid_query_text[True-PublisherSearchQuerySchema-InvalidPublisherQuery]",
+    "test_invalid_query_text[value7-SearchQuerySchema-InvalidSearchQuery]",
+    "test_invalid_query_text[value7-PublisherSearchQuerySchema-InvalidPublisherQuery]",
+    "test_invalid_query_text[ab\\x00-SearchQuerySchema-InvalidSearchQuery]",
+    "test_invalid_query_text[ab\\x00-PublisherSearchQuerySchema-InvalidPublisherQuery]",
+    "test_invalid_query_text[\\x0bab-SearchQuerySchema-InvalidSearchQuery]",
+    "test_invalid_query_text[\\x0bab-PublisherSearchQuerySchema-InvalidPublisherQuery]",
+    "test_invalid_query_text[ab\\x7f-SearchQuerySchema-InvalidSearchQuery]",
+    "test_invalid_query_text[ab\\x7f-PublisherSearchQuerySchema-InvalidPublisherQuery]",
+    "test_invalid_query_text[ab\\ud800-SearchQuerySchema-InvalidSearchQuery]",
+    "test_invalid_query_text[ab\\ud800-PublisherSearchQuerySchema-InvalidPublisherQuery]",
+    "test_missing_query_is_a_query_problem[SearchQuerySchema-InvalidSearchQuery]",
+    "test_missing_query_is_a_query_problem[PublisherSearchQuerySchema-InvalidPublisherQuery]",
+    "test_valid_text_preserves_search_syntax[ab]",
+    "test_valid_text_preserves_search_syntax[value1]",
+    "test_valid_text_preserves_search_syntax[\\U0001f4f0\\U0001f5de]",
+    "test_valid_text_preserves_search_syntax[\"fuel  subsidy\" -petrol OR Oyo]",
+    "test_valid_text_preserves_search_syntax[%_\\\\]",
+    "test_valid_text_preserves_search_syntax[!!!]",
+    "test_valid_text_preserves_search_syntax[-Tinubu]",
+    "test_normalization_counts_nfc_before_length_and_preserves_spaces",
+    "test_structural_errors_precede_text_and_cursor_errors[query0]",
+    "test_structural_errors_precede_text_and_cursor_errors[query1]",
+    "test_structural_errors_precede_text_and_cursor_errors[query2]",
+    "test_structural_errors_precede_text_and_cursor_errors[query3]",
+    "test_structural_errors_precede_text_and_cursor_errors[query4]",
+    "test_structural_errors_precede_text_and_cursor_errors[query5]",
+    "test_structural_errors_precede_text_and_cursor_errors[query6]",
+    "test_text_errors_precede_cursor_errors_and_do_not_mutate_input",
+    "test_invalid_cursor_syntax_is_400[bad]",
+    "test_invalid_cursor_syntax_is_400[cursor1]",
+    "test_invalid_cursor_syntax_is_400[]",
+    "test_invalid_cursor_syntax_is_400[None]",
+    "test_invalid_cursor_syntax_is_400[42]",
+    "test_limits_and_filters",
+    "test_publisher_modes_and_tag_behavior_remain_separate",
+    "test_query_identity_is_bounded_versioned_and_preserves_variants",
+    "test_query_identity_tracks_normalization_version",
+    "test_folded_identity_rejects_empty_or_invalid_text[]",
+    "test_folded_identity_rejects_empty_or_invalid_text[ ]",
+    "test_folded_identity_rejects_empty_or_invalid_text[\\ud800]",
+    "test_search_envelope_has_only_page_metadata",
+    "test_search_results_allowlist_nested_data_and_null_media"
+  ],
+  "phase4_requirements": {
+    "accurate-updates": "passed",
+    "bounded-freshness-and-navigation": "passed",
+    "bounded-query-counts": "passed",
+    "chronological-traversal": "passed",
+    "committed-cache-and-rollback": "passed",
+    "cors-and-conditional-security": "passed",
+    "filter-index-migration": "passed",
+    "public-disclosure": "passed",
+    "rank-and-live-coverage": "passed",
+    "runtime-openapi-problems": "passed",
+    "runtime-openapi-protocol": "passed",
+    "runtime-openapi-success": "passed",
+    "shared-rate-policy": "passed",
+    "snapshot-transaction-isolation": "passed"
+  },
+  "static_checks": {
+    "ruff_check": "passed",
+    "ruff_format": {
+      "status": "passed",
+      "files": 195
+    },
+    "mypy": {
+      "status": "passed",
+      "files": 98
+    },
+    "import_contracts": {
+      "kept": 6,
+      "broken": 0
+    }
+  },
+  "focused_checks": {
+    "before_implementation": "ModuleNotFoundError: app.core.search (expected missing feature)",
+    "final_new_cases": {
+      "passed": 68,
+      "duration_seconds": 5.52
+    }
+  },
+  "contract_regeneration": {
+    "status": "identical",
+    "sha256": {
+      "docs\\openapi\\v1.json": "aeb147b68611f06ef43706ea7b96ab54e187a2c8fc10f9eb1715ccd06aef4d98",
+      "frontend\\src\\lib\\api\\schema.d.ts": "f9627ec6e20842679c92bc51d93b7fa0bac991589237b0f11e4499dcb256eb4c"
+    }
+  },
+  "commands": [
+    "./infra/scripts/test-backend.ps1 -PytestArgs @('--require-integration', '--phase3-evidence-dir=test-results/phase520-final', '--junitxml=test-results/phase520-final/all.xml', '-o', 'junit_family=xunit1', '-q', '--tb=short', '--show-capture=no')",
+    "docker compose run --rm --no-deps api sh -c 'ruff check . && ruff format --check . && python -m mypy app && lint-imports'",
+    "docker compose run --rm --no-deps api pytest tests/unit/test_search_schemas.py tests/api/test_search_contracts.py -q --tb=short",
+    "./infra/scripts/check-contracts.ps1"
+  ],
+  "isolation": {
+    "compose_file": "docker-compose.test.yml",
+    "project": "naijanews-test-dd92c7f765cc",
+    "disposable_services_cleaned": true,
+    "development_volumes_used": false
+  },
+  "source_hashes": {
+    "backend\\app\\core\\search.py": "9991e98cc8ba193bd458e5371c1152e6cdc22d566937d285693ac9310bec1f09",
+    "backend\\app\\errors.py": "8a41fcc143cf571d151325c7db69fcb35ac4da5818a71faeb3424ba1068553ef",
+    "backend\\app\\schemas\\search.py": "334fdaf56c40b0fa9eb81dde23bfbde8516bfbe1324ba9229eefcf965c1e3aa5",
+    "backend\\app\\schemas\\search_query.py": "6a48c3505950e06ad7d52a417e6b4f9f1201f88a2a5c6409eaf0a1df05ca5038",
+    "backend\\app\\schemas\\publishers.py": "c1beb8c7cb489e7e4228f90a7d2558d1d72adfafecc7c8756384f717cb1748d7",
+    "backend\\tests\\unit\\test_search_schemas.py": "7a37ce8c30dabcea2af5a0aa48a6c1a1adbc79531dccf8a07fb8f82be88dcc80",
+    "backend\\tests\\api\\test_search_contracts.py": "ded1707cb477d88253f09ed2df188b001fa3aad82c7f33ddd905b86d57524345"
+  },
+  "raw_artifacts": [
+    {
+      "path": "backend\\test-results\\phase520-final\\all.xml",
+      "sha256": "a0c4de68f2e8b0fcd95b61f910c022089a00e1d6afc629bc32a004ed70737274",
+      "bytes": 237295
+    },
+    {
+      "path": "backend\\test-results\\phase520-final\\clustering-development.json",
+      "sha256": "35c595846a13daf96a6d820786816de122059dc18fae295462373da74da6957e",
+      "bytes": 33084
+    },
+    {
+      "path": "backend\\test-results\\phase520-final\\clustering-holdout.json",
+      "sha256": "44342d7151fa6c1f9f084571dbf3c299c585fedc48af2b72fb8a1ba3c1726261",
+      "bytes": 14415
+    },
+    {
+      "path": "backend\\test-results\\phase520-final\\cross-process-refresh.json",
+      "sha256": "90c0cdf581c76072f0bed926f9e30132d265140b2967dbc7f100ecff3d9eb3e8",
+      "bytes": 268
+    },
+    {
+      "path": "backend\\test-results\\phase520-final\\phase4-acceptance.json",
+      "sha256": "0f1685bea9226cd5e144530e592be0af584e5e5b53ad07116e7fce245c677dd1",
+      "bytes": 71597
+    }
+  ],
+  "not_rerun": [
+    "frontend checks/build/audits (no frontend changes)",
+    "dependency audits (no dependency changes)",
+    "Git-history secret scan",
+    "100k benchmark (search workloads remain Stage 5.9)"
+  ],
+  "gates": {
+    "hosted_ci": "deferred; no configured remote",
+    "phase4_performance": "failed, unwaived; historical evidence unchanged",
+    "owner_phase_signoff": "pending",
+    "stage52_work": "explicitly authorized by owner request",
+    "search_route": "not registered; remains Stage 5.5"
+  }
+}

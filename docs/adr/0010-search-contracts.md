@@ -64,12 +64,22 @@ The limiter runs before validation; a quota or limiter outage can therefore mask
 an invalid argument. After it, use this deterministic precedence:
 
 1. Unknown/repeated keys, invalid limit/slug syntax: 422 `validation_failed`.
-2. Missing/blank/out-of-length/control/oversized folded `q`: 400
+2. Missing/blank/out-of-length/control input `q`: 400
    `invalid_search_query` (`invalid_publisher_query` in publisher query mode).
 3. Cursor syntax/signature/endpoint/query/filter binding/expiry: 400
    `invalid_cursor`.
 4. Semantic unbounded/empty tsquery: 400 `invalid_search_query`.
 5. Filter existence and current navigation state checks, then candidate reads.
+
+Stage 5.2 makes the database boundary explicit: schemas check cursor syntax
+after input text, without SQL. Stage 5.3 checks SQL-folded emptiness/4096-byte
+size before cursor signature/binding verification and semantic query checks.
+Thus malformed cursor syntax wins over a folded-size error requiring SQL;
+input text errors still win over malformed cursor syntax. No Python unaccent
+approximation is used to predict dictionary expansion. Folded query identities
+are shared by navigation and response variants and include `search_fold_v1`;
+endpoint, filters and rank version are bound separately. Publisher mode uses
+its exact lowercase/C-collation folded expression before hashing.
 
 `limit` defaults to 20 and must be 1–100; it is rejected rather than clamped.
 Cursor position types, maximum token length and HMAC verification reuse the
