@@ -1,0 +1,133 @@
+{
+  "schema_version": 1,
+  "stage": "5.1",
+  "date": "2026-11-13",
+  "baseline_commit": "3a81bab518dd3ec261791aa999f588421a61d34b",
+  "migration": {
+    "revision": "c510001",
+    "down_revision": "c410001",
+    "development_database_migrated": false
+  },
+  "suite": {
+    "passed": 794,
+    "integration": 325,
+    "skipped": 0,
+    "xfail": 0,
+    "errors": 0,
+    "failures": 0,
+    "exit_code": 0,
+    "duration_seconds": 392.51384136100023,
+    "warnings": 54,
+    "warning_reason": "Existing Flask-Migrate get_engine deprecation, also exercised by new round trips"
+  },
+  "search_storage_cases": [
+    "test_search_fold_preserves_syntax_and_unicode[\\u1ecc\\u0300y\\u1ecd\\u0301-Oyo]",
+    "test_search_fold_preserves_syntax_and_unicode[O\\u0323\\u0300yo\\u0323\\u0301-Oyo]",
+    "test_search_fold_preserves_syntax_and_unicode[\\xc6 Lagos-AE Lagos]",
+    "test_search_fold_preserves_syntax_and_unicode[\\uff26\\uff55\\uff45\\uff4c-Fuel]",
+    "test_search_fold_preserves_syntax_and_unicode[\"fuel subsidy\" -petrol-\"fuel subsidy\" -petrol]",
+    "test_search_fold_preserves_syntax_and_unicode[None-None]",
+    "test_generated_vector_tracks_inserts_edits_and_weights",
+    "test_search_migration_populated_round_trip",
+    "test_generated_vector_cannot_be_overridden",
+    "test_migration_rejects_extension_relocation_without_partial_schema"
+  ],
+  "phase4_requirements": {
+    "accurate-updates": "passed",
+    "bounded-freshness-and-navigation": "passed",
+    "bounded-query-counts": "passed",
+    "chronological-traversal": "passed",
+    "committed-cache-and-rollback": "passed",
+    "cors-and-conditional-security": "passed",
+    "filter-index-migration": "passed",
+    "public-disclosure": "passed",
+    "rank-and-live-coverage": "passed",
+    "runtime-openapi-problems": "passed",
+    "runtime-openapi-protocol": "passed",
+    "runtime-openapi-success": "passed",
+    "shared-rate-policy": "passed",
+    "snapshot-transaction-isolation": "passed"
+  },
+  "static_checks": {
+    "ruff_check": "passed",
+    "ruff_format": {
+      "status": "passed",
+      "files": 190
+    },
+    "mypy": {
+      "status": "passed",
+      "files": 95
+    },
+    "import_contracts": {
+      "kept": 6,
+      "broken": 0
+    }
+  },
+  "focused_checks": {
+    "before_implementation": "UndefinedFunction: public.search_fold_v1 missing (expected failure)",
+    "migration_and_metadata": {
+      "passed": 11,
+      "duration_seconds": 20.28
+    },
+    "final_storage": {
+      "passed": 10,
+      "duration_seconds": 8.56
+    }
+  },
+  "commands": [
+    "./infra/scripts/test-backend.ps1 -PytestArgs @('--require-integration', '--phase3-evidence-dir=test-results/phase510-final', '--junitxml=test-results/phase510-final/all.xml', '-o', 'junit_family=xunit1', '-q', '--tb=short', '--show-capture=no')",
+    "docker compose run --rm --no-deps api sh -c 'ruff check . && ruff format --check . && python -m mypy app && lint-imports'"
+  ],
+  "isolation": {
+    "compose_file": "docker-compose.test.yml",
+    "project": "naijanews-test-bb6ac6a6a299",
+    "disposable_services_cleaned": true,
+    "development_volumes_used": false
+  },
+  "source_hashes": {
+    "backend/app/models/articles.py": "f1988947cf413a28ca84ab2a23db3e72b16cde07cc5fb3750378219b14d2b049",
+    "backend/app/models/publishers.py": "b292e31c3d09b37c934f716509014ee17ab584b77c487e52fef51cc5c8222f24",
+    "backend/migrations/versions/c510001_search_storage.py": "111ac577ad835d01c66fa5c45a1568c631201499b21abd8550d091c42fbf4bb5",
+    "backend/tests/integration/test_search_storage.py": "c1a441bcde5dba26246d9b6b129bc6bc66d3c77f98c0cf032d07dab1f3a1a63b"
+  },
+  "raw_artifacts": [
+    {
+      "path": "backend/test-results/phase510-final/all.xml",
+      "sha256": "7302364727bf71c122147799dad547d4b0779b27fa21abcdc4f1626c61e2383b",
+      "bytes": 224399
+    },
+    {
+      "path": "backend/test-results/phase510-final/clustering-development.json",
+      "sha256": "35c595846a13daf96a6d820786816de122059dc18fae295462373da74da6957e",
+      "bytes": 33084
+    },
+    {
+      "path": "backend/test-results/phase510-final/clustering-holdout.json",
+      "sha256": "44342d7151fa6c1f9f084571dbf3c299c585fedc48af2b72fb8a1ba3c1726261",
+      "bytes": 14415
+    },
+    {
+      "path": "backend/test-results/phase510-final/cross-process-refresh.json",
+      "sha256": "90c0cdf581c76072f0bed926f9e30132d265140b2967dbc7f100ecff3d9eb3e8",
+      "bytes": 268
+    },
+    {
+      "path": "backend/test-results/phase510-final/phase4-acceptance.json",
+      "sha256": "8a63308ebca5db98036f7377d0a046cf9a93ee43fc363908180dfd1372445952",
+      "bytes": 71598
+    }
+  ],
+  "not_rerun": [
+    "frontend checks/build (no frontend changes)",
+    "dependency audits (no dependency changes)",
+    "Git-history secret scan",
+    "OpenAPI/type regeneration (no API schema changes)",
+    "100k benchmark (search workloads remain Stage 5.9)"
+  ],
+  "gates": {
+    "hosted_ci": "deferred; no configured remote",
+    "phase4_performance": "failed, unwaived; historical evidence unchanged",
+    "owner_phase_signoff": "pending",
+    "stage51_application_work": "explicitly authorized by owner request"
+  }
+}

@@ -178,6 +178,9 @@ search. Freeze the selected prefix/fuzzy mode and IDs in its 60-second snapshot;
 recheck activation and mode membership when materializing pages.
 
 Add a GIN gin_trgm_ops expression index on the exact normalized name expression.
+Stage 5.1 fixes that expression as `lower(public.search_fold_v1(name) COLLATE "C")`,
+so lowercasing and comparisons use the same deterministic C collation. Queries
+must use this expression to match the index; Latin diacritics are folded first.
 Use the indexable `%` operator with transaction-local threshold 0.30, not a bare
 similarity sort over the full table. Set the threshold only in an owning read
 transaction; caller-owned navigation already fails without mutation. No-query

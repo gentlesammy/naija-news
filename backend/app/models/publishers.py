@@ -12,6 +12,7 @@ from sqlalchemy import (
     DateTime,
     ForeignKey,
     Identity,
+    Index,
     Integer,
     String,
     Text,
@@ -42,6 +43,17 @@ class Publisher(TimestampMixin, db.Model):  # type: ignore[name-defined]
     )
     country: Mapped[str] = mapped_column(String(2), nullable=False, server_default="NG")
     is_active: Mapped[bool] = mapped_column(Boolean, nullable=False, server_default="true")
+
+    __table_args__ = (
+        Index(
+            "ix_publishers_name_search_trgm",
+            # Match PostgreSQL's deparsed expression for reliable Alembic drift
+            # checks. The migration binds the public function explicitly.
+            func.lower(func.search_fold_v1(name).collate("C")).label("name_search"),
+            postgresql_using="gin",
+            postgresql_ops={"name_search": "public.gin_trgm_ops"},
+        ),
+    )
 
     feeds: Mapped[list[Feed]] = relationship(
         "Feed", back_populates="publisher", cascade="all, delete-orphan"

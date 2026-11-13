@@ -670,7 +670,7 @@ ADR 0002 restricts automatic assignment to publicly eligible articles (visible, 
 
 ## 9. Search
 
-Stage 5.0 selects the implementation contracts in [ADR 0010](docs/adr/0010-search-contracts.md): versioned accent folding, strict query errors, weighted six-hour-decay ranking, 60-second ranked snapshots, publisher-only fuzzy fallback, a shared dedicated 30/minute query budget and bounded search response admission. See [the baseline report](docs/phase-5-stage-5.0.md). These are future implementation contracts; search routes/models are not implemented yet. Phase 4 acceptance and the phase-entry gate remain pending.
+Stage 5.0 selects the implementation contracts in [ADR 0010](docs/adr/0010-search-contracts.md): versioned accent folding, strict query errors, weighted six-hour-decay ranking, 60-second ranked snapshots, publisher-only fuzzy fallback, a shared dedicated 30/minute query budget and bounded search response admission. See [the baseline report](docs/phase-5-stage-5.0.md). Stage 5.1 implements search storage at the owner's explicit request: migration **c510001 after c410001**, stored article vectors and GIN indexes, including the normalized publisher expression `lower(public.search_fold_v1(name) COLLATE "C")`. See [verification and maintenance guidance](docs/phase-5-stage-5.1.md). Query services/routes and protection remain later stages. Phase 4 acceptance and hosted CI remain pending.
 
 Version 1 uses PostgreSQL full-text search. No extra infrastructure is needed.
 

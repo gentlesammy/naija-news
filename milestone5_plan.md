@@ -1,6 +1,6 @@
 # Milestone 5 — Phase 5 implementation plan
 
-> **Status (2026-11-13):** Stage 5.0 baseline and contract decisions are delivered locally in [the Stage 5.0 report](docs/phase-5-stage-5.0.md) and [ADR 0010](docs/adr/0010-search-contracts.md). Stages 5.1–5.10 remain planned; no Phase 5 application code or migration exists yet. Phase 4 latency acceptance and owner sign-off remain pending. See [verification](docs/phase-4-verification.md), [handoff](docs/phase-4-handoff.md), and the [operator checklist](docs/phase-0-4-operator-checklist.md).
+> **Status (2026-11-13):** Stage 5.0 contracts and Stage 5.1 search storage are implemented locally. See [the Stage 5.0 report](docs/phase-5-stage-5.0.md), [Stage 5.1 verification/operations](docs/phase-5-stage-5.1.md) and [ADR 0010](docs/adr/0010-search-contracts.md). Migration c510001 follows c410001; apply it before updated ORM writers. Stages 5.2–5.10 remain planned; no search endpoint exists yet. Phase 4 latency acceptance and owner sign-off remain pending. See [verification](docs/phase-4-verification.md), [handoff](docs/phase-4-handoff.md), and the [operator checklist](docs/phase-0-4-operator-checklist.md).
 > **Scope:** Phase 5: Search in [architecture.md](architecture.md), especially §§5, 6, 9, 10, 10a, 13 and 15. Follow [AGENTS.md](AGENTS.md) and [README.md](README.md). This plan follows the structure of [milestone4_plan.md](milestone4_plan.md).
 > **CI and GitHub:** Workflow definitions and local runners exist in this checkout, but a GitHub remote and hosted CI execution are not set up. Hosted checks remain explicitly deferred. Local results are not hosted acceptance, and this plan does not configure GitHub or authorize a push.
 
@@ -34,8 +34,8 @@ Do not add undocumented `tag`, offset, highlighting HTML, total counts or arbitr
 | Existing foundation | Verified planning observation | Required work |
 |---|---|---|
 | `infra/postgres/init/01-extensions.sql` | Declares `pg_trgm` and `unaccent`; init scripts run only on fresh volumes | Migration must handle/check existing databases too |
-| `models/articles.py` | Has normalized title and its trigram GIN index, but no `search_vector` | Add generated weighted vector and a dedicated FTS GIN index |
-| `models/publishers.py` | Has publisher names/slugs but no name trigram index | Add only the normalization/index needed by the agreed autocomplete query |
+| `models/articles.py` | Stage 5.1 adds stored `search_vector` and its GIN index; clustering index is preserved | Query the vector in Stage 5.3 |
+| `models/publishers.py` | Stage 5.1 adds a normalized name trigram expression index | Use the identical indexed expression in Stage 5.6 |
 | `services/public_eligibility.py`, `public_queries.py` | Shared eligibility, bounded public projections | Reuse for search results; preserve nested visibility and null media |
 | `core/pagination.py`, `core/snapshots.py` | Signed, endpoint-bound cursors and bounded Redis snapshots | Extend for ranked search without breaking existing cursor formats |
 | `services/public_reference.py`, `publishers.py` | Publisher discovery with stable navigation | Add an explicit query mode without changing unfiltered discovery |
@@ -48,7 +48,7 @@ The existing article trigram index serves clustering; it is not the planned full
 
 ## Stage overview and dependencies
 
-Stage **5.0 is delivered locally**; all later stages are **planned**. Local implementation readiness and formal phase acceptance are tracked separately. The current request authorizes Stage 5.0 only; its report retains the entry gate before dependent application implementation.
+Stages **5.0–5.1 are implemented locally**; later stages are **planned**. The owner's subsequent explicit Stage 5.1 request authorizes this storage work under the named pending gates. Local implementation readiness and formal phase acceptance remain separate.
 
 | Stage | Deliverable | Depends on |
 |---|---|---|
@@ -98,6 +98,8 @@ Stage **5.0 is delivered locally**; all later stages are **planned**. Local impl
 - **Done when:** Contract choices and prerequisite disposition are recorded, with no unresolved decision hidden in a dependent coding stage.
 
 ## Stage 5.1 — Add PostgreSQL search storage and indexes
+
+**Status:** Implemented locally; [verification and rollout/rollback guidance](docs/phase-5-stage-5.1.md). Migration c510001 adds the immutable fold function, generated vector and indexes; existing public HTTP contracts are unchanged.
 
 **Goal:** Keep searchable text correct automatically on inserts and edits.
 

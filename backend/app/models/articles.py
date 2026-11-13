@@ -8,6 +8,7 @@ from typing import TYPE_CHECKING, Any
 from sqlalchemy import (
     BigInteger,
     CheckConstraint,
+    Computed,
     DateTime,
     ForeignKey,
     Identity,
@@ -16,7 +17,7 @@ from sqlalchemy import (
     UniqueConstraint,
     func,
 )
-from sqlalchemy.dialects.postgresql import JSONB
+from sqlalchemy.dialects.postgresql import JSONB, TSVECTOR
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.extensions import db
@@ -38,6 +39,7 @@ class Article(TimestampMixin, db.Model):  # type: ignore[name-defined]
         CheckConstraint("public_arrival_seq > 0", name="positive_arrival"),
         UniqueConstraint("feed_id", "guid", name="uq_articles_feed_id_guid"),
         Index("ix_articles_published_at_id", "published_at", "id"),
+        Index("ix_articles_search_vector", "search_vector", postgresql_using="gin"),
         Index(
             "ix_articles_title_normalised_trgm",
             "title_normalised",
@@ -64,6 +66,19 @@ class Article(TimestampMixin, db.Model):  # type: ignore[name-defined]
     content_hash: Mapped[str] = mapped_column(String(64), nullable=False, index=True)
     title: Mapped[str] = mapped_column(String(500), nullable=False)
     summary: Mapped[str | None] = mapped_column(String(1000), nullable=True)
+    # Keep vectors out of normal ORM reads/public projections; PostgreSQL owns all writes.
+    search_vector: Mapped[str] = mapped_column(
+        TSVECTOR,
+        Computed(
+            "pg_catalog.setweight(pg_catalog.to_tsvector('pg_catalog.simple'::regconfig, "
+            "public.search_fold_v1(title)), 'A') || "
+            "pg_catalog.setweight(pg_catalog.to_tsvector('pg_catalog.simple'::regconfig, "
+            "public.search_fold_v1(coalesce(summary, ''))), 'B')",
+            persisted=True,
+        ),
+        nullable=False,
+        deferred=True,
+    )
     image_id: Mapped[int | None] = mapped_column(
         BigInteger, ForeignKey("images.id", ondelete="SET NULL"), nullable=True, index=True
     )

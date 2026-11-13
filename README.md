@@ -6,8 +6,11 @@ A Nigerian news aggregator: headlines from approved publishers, grouped by categ
 
 The [Search implementation plan](milestone5_plan.md) breaks Phase 5 into dependent
 stages and implementation batches. [Stage 5.0](docs/phase-5-stage-5.0.md) delivers
-the baseline and [search contracts](docs/adr/0010-search-contracts.md); application
-implementation starts in Stage 5.1. Phase 4 acceptance remains pending, and GitHub
+the baseline and [search contracts](docs/adr/0010-search-contracts.md).
+[Stage 5.1](docs/phase-5-stage-5.1.md) adds generated PostgreSQL search storage:
+apply migration **c510001 after c410001** before updated ORM writers. Populated
+databases need a backup and maintenance window for the table rewrite/index builds.
+The search endpoint remains planned. Phase 4 acceptance is pending, and GitHub
 remote/hosted CI setup is deferred.
 
 **Status:** Phases 0–2 are complete. Phase 3 implementation through Stages 3.0–3.10 is ready for review: classified seven-stage ingestion, additive duplicate updates, atomic story maintenance, cache/refresh hooks, mandatory integration CI, and real cross-process delivery verification. See [the Phase 3 handoff](docs/phase-3-handoff.md). Hosted CI and owner phase sign-off remain pending because this checkout has no Git remote. Stage 4.1 public schema/cursor foundations are implemented at the owner's request; Stages 4.0-4.11 are implemented locally, with final acceptance pending, including ranked coverage, accurate polling, response caching, and HTTP validators. Earlier Stage 4.2 verification passed 560 backend tests (194 integration); the current batch evidence is linked above. Hosted CI is deferred by the owner. See [Stage 4.0 evidence](docs/phase-4-stage-4.0.md). See [Stage 4.1 evidence](docs/phase-4-stage-4.1.md) and [ADR 0003](docs/adr/0003-public-contract-foundations.md). Refresh delivery stays disabled until the Phase 7 receiver exists. D18 seed drafts remain inactive. The public frontend is still a health shell.
