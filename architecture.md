@@ -670,6 +670,8 @@ ADR 0002 restricts automatic assignment to publicly eligible articles (visible, 
 
 ## 9. Search
 
+Stage 5.0 selects the implementation contracts in [ADR 0010](docs/adr/0010-search-contracts.md): versioned accent folding, strict query errors, weighted six-hour-decay ranking, 60-second ranked snapshots, publisher-only fuzzy fallback, a shared dedicated 30/minute query budget and bounded search response admission. See [the baseline report](docs/phase-5-stage-5.0.md). These are future implementation contracts; search routes/models are not implemented yet. Phase 4 acceptance and the phase-entry gate remain pending.
+
 Version 1 uses PostgreSQL full-text search. No extra infrastructure is needed.
 
 - `search_vector` is a generated column: `setweight(title, 'A') || setweight(summary, 'B')`, using the `simple` text configuration with `unaccent`. `unaccent` is wrapped in an immutable function so it can be used in a generated column.

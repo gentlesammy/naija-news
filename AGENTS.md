@@ -8,6 +8,8 @@ Conventions for anyone (human or AI agent) working in this repository. Read [arc
 
 ## Current milestone checkpoint
 
+- **Stage 5.0:** Baseline and search contracts are delivered locally; see [the report](docs/phase-5-stage-5.0.md), [ADR 0010](docs/adr/0010-search-contracts.md) and [plan](milestone5_plan.md). Later stages remain planned. Follow the ADR for normalization, ranked snapshots, query errors, dedicated quotas and bounded search cache admission. No search route or migration exists yet. Phase 4 performance/sign-off and hosted CI remain pending; the Stage 5.0 request authorizes baseline/contracts only.
+
 - **Stages 4.10–4.11:** Mandatory acceptance retains Phase 3 and requires the Phase 4 requirement registry, including parameter variants. Actual HTTP responses validate against committed OpenAPI; HEAD/304 are bodyless protocol checks. Snapshot identity drift restarts the owning read transaction; caller-owned navigation transactions return 503 without rollback. Migration c410001 adds reverse category/tag indexes. Benchmark only with standalone `docker-compose.benchmark.yml` via `infra/scripts/benchmark-backend.ps1` or `.sh`; it refuses existing data and never uses development volumes. See the verification and handoff above for measured results and pending hosted/sign-off gates.
 
 - **Stage 4.9:** All public news requests share 120/minute per socket IP in Redis, including invalid/cached/conditional reads. Probes, docs, and OPTIONS are exempt. Limiter errors return 503/Retry-After 5; no worker-local fallback. Exact public CORS excludes admin and unknown namespaces. See [ADR 0008](docs/adr/0008-public-rate-limits-and-cors.md) and [verification](docs/phase-4-stage-4.9.md).

@@ -1,0 +1,131 @@
+{
+  "schema_version": 1,
+  "stage": "5.0",
+  "date": "2026-11-13",
+  "baseline_commit": "c8110f3df71b03e844381fb208f592bffc2a23a5",
+  "branch": "feat/phase-4-prerequisites",
+  "working_tree_scope": "Documentation only; no application changes from baseline commit",
+  "migration_head": "c410001",
+  "suite": {
+    "passed": 784,
+    "integration": 315,
+    "skipped": 0,
+    "xfail": 0,
+    "errors": 0,
+    "failures": 0,
+    "exit_code": 0,
+    "duration_seconds": 725.6467662609994,
+    "warnings": 40,
+    "warning_reason": "Existing Flask-Migrate get_engine deprecation"
+  },
+  "phase4_requirements": {
+    "accurate-updates": "passed",
+    "bounded-freshness-and-navigation": "passed",
+    "bounded-query-counts": "passed",
+    "chronological-traversal": "passed",
+    "committed-cache-and-rollback": "passed",
+    "cors-and-conditional-security": "passed",
+    "filter-index-migration": "passed",
+    "public-disclosure": "passed",
+    "rank-and-live-coverage": "passed",
+    "runtime-openapi-problems": "passed",
+    "runtime-openapi-protocol": "passed",
+    "runtime-openapi-success": "passed",
+    "shared-rate-policy": "passed",
+    "snapshot-transaction-isolation": "passed"
+  },
+  "phase3_cross_process": {
+    "committed_articles": 30,
+    "broker_publications": 1,
+    "http_requests": 1,
+    "affected_tags": 33,
+    "worker_processes": 2,
+    "parent_pid": 1,
+    "worker_pids": [
+      40,
+      41
+    ],
+    "observer_pid": 41,
+    "committed_rows_visible": 30,
+    "valid_signature": true
+  },
+  "checks": {
+    "ruff_check": "passed",
+    "ruff_format": {
+      "status": "passed",
+      "files": 189
+    },
+    "mypy": {
+      "status": "passed",
+      "files": 95
+    },
+    "import_contracts": {
+      "kept": 6,
+      "broken": 0
+    },
+    "documentation": "links, JSON examples, numbering and whitespace passed"
+  },
+  "commands": [
+    "./infra/scripts/test-backend.ps1 -PytestArgs @('--require-integration', '--phase3-evidence-dir=test-results/phase500-baseline', '--junitxml=test-results/phase500-baseline/all.xml', '-o', 'junit_family=xunit1', '-q', '--tb=short', '--show-capture=no')",
+    "docker compose run --rm --no-deps api sh -c 'ruff check . && ruff format --check . && python -m mypy app && lint-imports'",
+    "docker compose exec -T api flask --app wsgi db heads",
+    "git remote -v",
+    "git diff --check"
+  ],
+  "isolation": {
+    "compose_file": "docker-compose.test.yml",
+    "project": "naijanews-test-b9d8a405414d",
+    "disposable_services_cleaned": true,
+    "development_volumes_used": false
+  },
+  "sql_probes": {
+    "transaction": "BEGIN READ ONLY; ...; ROLLBACK",
+    "application_tables_accessed": false,
+    "folded_oyo": "Oyo",
+    "negative_only_querytree": "T",
+    "unbounded_or_querytree": "T",
+    "punctuation_numnode": 0,
+    "single_term_title_rank": 1.0,
+    "single_term_summary_rank": 0.4
+  },
+  "raw_artifacts": [
+    {
+      "path": "backend/test-results/phase500-baseline/all.xml",
+      "sha256": "6faa774b16805f64371aab59149d9047d66d0511ece777690127a8d23a251aaf",
+      "bytes": 222371
+    },
+    {
+      "path": "backend/test-results/phase500-baseline/clustering-development.json",
+      "sha256": "35c595846a13daf96a6d820786816de122059dc18fae295462373da74da6957e",
+      "bytes": 33084
+    },
+    {
+      "path": "backend/test-results/phase500-baseline/clustering-holdout.json",
+      "sha256": "44342d7151fa6c1f9f084571dbf3c299c585fedc48af2b72fb8a1ba3c1726261",
+      "bytes": 14415
+    },
+    {
+      "path": "backend/test-results/phase500-baseline/cross-process-refresh.json",
+      "sha256": "90c0cdf581c76072f0bed926f9e30132d265140b2967dbc7f100ecff3d9eb3e8",
+      "bytes": 268
+    },
+    {
+      "path": "backend/test-results/phase500-baseline/phase4-acceptance.json",
+      "sha256": "a20db62b8334b3e637b14a0634a494a19480818bb2e8525a230f23f003f3bd7a",
+      "bytes": 69582
+    }
+  ],
+  "not_rerun": [
+    "frontend checks/build",
+    "dependency audits",
+    "Git-history secret scan",
+    "contract regeneration (no schema/route changes)",
+    "performance benchmark"
+  ],
+  "gates": {
+    "hosted_ci": "deferred; no remote configured",
+    "phase4_performance": "failed, unwaived; historical evidence unchanged",
+    "phase4_owner_signoff": "pending",
+    "dependent_phase5_implementation": "requires phase-entry disposition; current authorization covers Stage 5.0 only"
+  }
+}
