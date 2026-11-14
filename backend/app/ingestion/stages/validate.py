@@ -139,15 +139,6 @@ def validate_entry(
     if len(title_clean) > 20 and title_clean.isupper():
         flags.append("spam_suspect")
 
-    # 6. Candidate image pick (first valid http/https candidate)
-    image_url: str | None = None
-    for candidate in raw.image_candidates:
-        candidate_clean = candidate.strip()
-        cand_scheme = urlsplit(candidate_clean).scheme.lower()
-        if cand_scheme in ("http", "https"):
-            image_url = candidate_clean
-            break
-
     title_normalised = normalise_title(title_clean)
     url_hash = compute_url_hash(canonical_url)
     pub_id: int | str = publisher.id if publisher.id is not None else (publisher.slug or "default")
@@ -164,7 +155,6 @@ def validate_entry(
         published_at=published_at,
         guid=raw.guid.strip() if raw.guid else None,
         author=raw.author.strip() if raw.author else None,
-        image_url=image_url,
         feed_categories=raw.feed_categories,
         flags=flags,
     )

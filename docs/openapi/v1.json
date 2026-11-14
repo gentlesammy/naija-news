@@ -26,7 +26,7 @@
             "type": "integer"
           },
           "image": {
-            "description": "Always null until trusted media is implemented in Phase 6.",
+            "description": "Always null. Clients render category letter icons.",
             "nullable": true,
             "type": "object"
           },

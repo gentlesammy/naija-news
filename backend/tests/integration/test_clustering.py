@@ -207,7 +207,6 @@ def test_stage_value_adapter_keeps_hold_flags(
         NOW,
         None,
         None,
-        None,
         flags=["sponsored_suspect"],
     )
     classification = ClassificationResult(

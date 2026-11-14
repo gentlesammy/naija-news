@@ -30,7 +30,6 @@ _TABLES_TO_TRUNCATE = (
     "category_mappings",
     "feeds",
     "publishers",
-    "images",
     "categories",
 )
 

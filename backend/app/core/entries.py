@@ -21,7 +21,6 @@ class ValidatedEntry:
     published_at: datetime
     guid: str | None
     author: str | None
-    image_url: str | None
     feed_categories: list[str] = field(default_factory=list)
     flags: list[str] = field(default_factory=list)
 

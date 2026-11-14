@@ -1,0 +1,62 @@
+{
+  "backend": {
+    "bandit": "passed",
+    "current_integration_cases_covered": 553,
+    "current_required_collection": 1121,
+    "current_requirement_groups_covered": 25,
+    "final_retirement_module": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 5
+    },
+    "format": "212 files",
+    "full_suite": {
+      "errors": 0,
+      "failures": 0,
+      "integration_cases": 552,
+      "junit_seconds": 1007.38,
+      "skipped": 0,
+      "tests": 1120,
+      "warnings": 62
+    },
+    "imports": "6 kept,396 dependencies",
+    "mypy": "passed:103 app files",
+    "requirements_audit": {
+      "known_vulnerabilities": 0,
+      "packages": 42,
+      "tls_verification": true
+    },
+    "ruff": "passed"
+  },
+  "browser_visual_review": "pending:Windows sandbox helper access denied before browser connection",
+  "contracts": "repeated OpenAPI/types regeneration byte-identical",
+  "frontend": {
+    "audit": {
+      "advisory": "GHSA-g3hv-75wg-m249",
+      "critical": 0,
+      "dependencies": 605,
+      "exit_code": 1,
+      "high": 0,
+      "moderate": 1,
+      "status": "existing moderate finding retained; aggregate audit/CI pass not claimed",
+      "tls_verification": true
+    },
+    "build": "passed",
+    "format": "passed",
+    "lint": "passed",
+    "node": "24.19.0",
+    "tests": 20,
+    "typecheck": "passed"
+  },
+  "gitleaks": {
+    "history": "passed:30 commits,8.85 MB",
+    "network": "none",
+    "repository_mount": "read-only",
+    "working_tree_and_decompressed_evidence": "passed:1.56 MB"
+  },
+  "hosted_ci": "not run;no remote;owner deferred",
+  "owner_sign_off": "pending",
+  "performance": "no new timing claim;Phase 4/5 failed targets retained",
+  "services": "disposable verification projects removed;development services retained;no live migration"
+}

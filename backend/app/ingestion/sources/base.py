@@ -17,7 +17,6 @@ class RawEntry:
     published_at: str | None = None
     author: str | None = None
     feed_categories: list[str] = field(default_factory=list)
-    image_candidates: list[str] = field(default_factory=list)
 
 
 @runtime_checkable

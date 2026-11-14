@@ -8,10 +8,26 @@ from flask import Flask
 from app.ingestion.pipeline import run_pipeline
 from app.ingestion.retention import prune_expired_data
 from app.services.seed import seed_all
+from app.services.story_maintenance import reconcile_leads
 
 
 def register_cli(app: Flask) -> None:
     """Register custom CLI commands with the Flask application."""
+
+    @app.cli.group("stories")
+    def stories_group() -> None:
+        """Bounded story maintenance."""
+
+    @stories_group.command("reconcile-leads")
+    @click.option("--after-id", type=click.IntRange(min=0), default=0)
+    @click.option("--limit", type=click.IntRange(min=1, max=100), default=100)
+    def reconcile_leads_command(after_id: int, limit: int) -> None:
+        """Repair one page of legacy leads; continue with next_after_id if present."""
+        result = reconcile_leads(after_id=after_id, limit=limit)
+        click.echo(
+            f"Examined: {result.examined}; changed: {result.changed}; "
+            f"next_after_id: {result.next_after_id}"
+        )
 
     @app.cli.command("seed")
     @click.option(

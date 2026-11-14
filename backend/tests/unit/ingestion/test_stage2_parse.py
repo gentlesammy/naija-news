@@ -30,19 +30,15 @@ def test_parse_rss_sample() -> None:
     assert "President Bola Tinubu" in (e1.summary or "")
     assert e1.author == "John Doe"
     assert "politics" in [c.lower() for c in e1.feed_categories]
-    assert "https://punchng.com/images/tinubu_cbn.jpg" in e1.image_candidates
 
     # Entry 2: enclosure
     e2 = entries[1]
     assert e2.title == "Super Eagles begin training camp ahead of AFCON qualifier"
     assert e2.link == "https://punchng.com/super-eagles-training-camp/"
-    assert "https://punchng.com/images/eagles.jpg" in e2.image_candidates
 
     # Entry 3: media:thumbnail & img tag
     e3 = entries[2]
     assert e3.title == "Tech summit opens in Lagos showcasing Nigerian AI startups"
-    assert "https://punchng.com/images/tech_thumb.png" in e3.image_candidates
-    assert "https://punchng.com/images/tech_lagos.png" in e3.image_candidates
 
 
 def test_parse_atom_sample() -> None:
@@ -80,7 +76,6 @@ def test_parse_news_sitemap() -> None:
     assert e1.guid == e1.link
     assert e1.author == "TheCable"
     assert e1.published_at == "2026-11-03T11:25:00+01:00"
-    assert "https://thecable.ng/wp-content/uploads/tinubu_plane.jpg" in e1.image_candidates
 
     e2 = entries[1]
     assert e2.title == "Naira gains 1.5% against dollar at official window"

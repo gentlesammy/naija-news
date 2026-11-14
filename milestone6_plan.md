@@ -1,6 +1,6 @@
 # Milestone 6 — Category icons and publisher-image retirement
 
-> **Status (2026-11-14):** Planning only; Stages 6.0–6.7 are not implemented.
+> **Status (2026-11-14):** Stages 6.0–6.7 are implemented locally; see [verification](docs/phase-6-verification.md), [baseline](docs/phase-6-stage-6.0.md) and [handoff](docs/phase-6-handoff.md). Migration c650001 follows c510001. Runtime delivery and final acceptance remain separate: browser visual review, hosted CI and owner sign-off are pending as recorded.
 > **Owner direction:** Replace publisher images with the first two letters of the category name. [ADR 0011](docs/adr/0011-category-icons-replace-publisher-images.md) records the replacement of the former image-proxy phase.
 > **Guidance:** [architecture.md](architecture.md), [AGENTS.md](AGENTS.md), [README.md](README.md), and the stage structure in [milestone4_plan.md](milestone4_plan.md).
 > **Acceptance:** [Phase 5 handoff](docs/phase-5-handoff.md) records local correctness, failed performance and pending sign-off. Earlier Phase 3/4 obligations remain open. GitHub remote and hosted CI execution are not set up; workflow files and local runners already exist. Planning does not waive those gates or authorize a push.
@@ -51,8 +51,9 @@ these observations against the checkout they actually modify.
 | 6.7 | Consumer/operator handoff and acceptance ledger | 6.6 evidence, including failures |
 
 Each stage has its own tests and evidence. Do not defer tests until 6.6. The owner's
-current request authorizes planning; a subsequent implementation request supplies
-the implementation scope. Work on a feature branch and preserve unrelated changes.
+subsequent request to implement Milestone 6 authorizes the local implementation while
+earlier named gates remain open; it does not grant phase sign-off. Work on a feature
+branch and preserve unrelated changes.
 
 ## Stage 6.0 — Establish the baseline and settle the icon contract
 
@@ -311,5 +312,5 @@ Install frontend dependencies with the frozen lockfile before checks. Use the
 existing frontend lint/typecheck/test/build commands and repository audit equivalents.
 Proposed test/report files above are deliverables, not commands available today.
 
-This planning change requires document/link consistency checks, not a new application
-test or benchmark run. Implementation stages must record their own fresh verification.
+Fresh implementation checks and remaining environmental limits are recorded in
+the Phase 6 verification report. Historical Phase 4/5 evidence is preserved.

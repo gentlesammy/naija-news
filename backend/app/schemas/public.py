@@ -43,7 +43,7 @@ class CursorField(fields.String):
 
 
 class NullImage(fields.Field[None]):
-    """Phase 6 will add trusted media; never serialize a source URL passed by mistake."""
+    """Compatibility field: publisher images are retired; always serialize null."""
 
     def __init__(self, **kwargs: Any) -> None:
         super().__init__(
@@ -52,7 +52,7 @@ class NullImage(fields.Field[None]):
             metadata={
                 "type": "object",
                 "nullable": True,
-                "description": "Always null until trusted media is implemented in Phase 6.",
+                "description": "Always null. Clients render category letter icons.",
             },
             **kwargs,
         )

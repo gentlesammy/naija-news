@@ -102,7 +102,7 @@ jobs:
         run: |
           python -m tests.prepare_database
           flask --app wsgi db upgrade
-      - name: Required Phase 3/4/5 correctness, live contracts, quality, and dispatch gates
+      - name: Required Phase 3/4/5/6 correctness, live contracts, quality, and dispatch gates
         run: >-
           python -m pytest tests/integration --require-integration
           --phase3-evidence-dir=test-results --junitxml=test-results/integration.xml
@@ -111,7 +111,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v7
         with:
-          name: phase-5-acceptance
+          name: phase-6-acceptance
           path: backend/test-results/
           if-no-files-found: error
           retention-days: 14

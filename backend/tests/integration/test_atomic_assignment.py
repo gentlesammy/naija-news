@@ -16,7 +16,6 @@ from app.core.entries import CategoryAssignment, ClassificationResult, TagAssign
 from app.extensions import db
 from app.models.articles import Article, ArticleCategory, ArticleFlag, ArticleTag
 from app.models.categories import UnmappedLabelObservation
-from app.models.media import Image
 from app.models.publishers import Feed
 from app.models.reviews import ReviewItem
 from app.models.stories import ClusterDecision, StoryCluster
@@ -72,7 +71,6 @@ def entry(key: str, *, title: str = TITLE, **changes: object) -> ValidatedEntry:
         NOW,
         key,
         None,
-        None,
     )
     return replace(value, **changes)
 
@@ -94,7 +92,6 @@ def counts() -> tuple[int, ...]:
         for model in (
             Article,
             StoryCluster,
-            Image,
             ArticleCategory,
             ArticleTag,
             ArticleFlag,
@@ -200,11 +197,9 @@ def test_ineligible_article_keeps_isolated_zero_public_aggregates(
 
 @pytest.mark.parametrize("duplicate_key", ["url", "guid"])
 def test_duplicates_leave_no_images_clusters_or_links(scene: Scene, duplicate_key: str) -> None:
-    original = save(scene, "duplicate", image_url="https://example.com/shared.jpg")
+    original = save(scene, "duplicate")
     value = entry("duplicate") if duplicate_key == "url" else entry("changed-url", guid="duplicate")
-    value = replace(
-        value, image_url="https://example.com/must-not-register.jpg", flags=["spam_suspect"]
-    )
+    value = replace(value, flags=["spam_suspect"])
     before = counts()
     result = articles.save_article(
         value,
@@ -238,7 +233,6 @@ def test_database_unique_collision_recovers_only_matching_article(
         if duplicate_key == "url"
         else entry("late-new-url", guid="late-duplicate")
     )
-    value = replace(value, image_url="https://example.com/late-rollback.jpg")
     before = counts()
     result = articles.save_article(
         value,
@@ -250,24 +244,23 @@ def test_database_unique_collision_recovers_only_matching_article(
     assert counts() == before
 
 
-def test_unexpected_image_unique_violation_is_not_a_duplicate(
+def test_unexpected_unique_violation_is_not_a_duplicate(
     scene: Scene,
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    original = save(scene, "image-collision", image_url="https://example.com/collision.jpg")
-    image = db.session.get(Image, original.image_id)
-    image_hash = image.source_url_hash
+    from app.models.categories import Category
+
+    original = save(scene, "unexpected-collision")
     before = counts()
 
-    def broken_registration(source_url: str | None) -> int | None:
-        db.session.add(Image(source_url=source_url, source_url_hash=image_hash, status="pending"))
+    def broken_recompute(*args, **kwargs):
+        db.session.add(Category(slug="politics", name="Duplicate"))
         db.session.flush()
-        return None
 
     with monkeypatch.context() as patch:
-        patch.setattr(articles, "_register_image", broken_registration)
+        patch.setattr(stories, "recompute_cluster", broken_recompute)
         with pytest.raises(IntegrityError):
-            save(scene, "not-an-article-duplicate", 1, image_url="https://example.com/other.jpg")
+            save(scene, "not-an-article-duplicate", 1)
     assert counts() == before
     assert save(scene, "image-recovery", 1).story_cluster_id == original.story_cluster_id
 
@@ -280,7 +273,7 @@ def test_failure_rolls_back_all_entry_writes_and_session_recovers(
 ) -> None:
     first = save(scene, "surviving")
     before = counts()
-    value = entry("fails", image_url="https://example.com/rollback.jpg", flags=["uncategorised"])
+    value = entry("fails", flags=["uncategorised"])
     selected = replace(scene.classification(), unmapped_labels=("unknown",))
     with monkeypatch.context() as patch:
         if failure == "after-links":
@@ -319,16 +312,16 @@ def test_failure_rolls_back_all_entry_writes_and_session_recovers(
     assert save(scene, "after-failure", 1).story_cluster_id == first.story_cluster_id
 
 
-def test_shared_pending_image_is_reused(scene: Scene) -> None:
-    first = save(scene, "image-one", image_url="https://example.com/shared.jpg")
-    second = save(scene, "image-two", 1, image_url="https://example.com/shared.jpg")
-    assert first.image_id == second.image_id
-    assert db.session.execute(select(func.count(Image.id))).scalar_one() == 1
-    assert db.session.get(Image, first.image_id).status == "pending"
+def test_saves_have_no_image_model(scene: Scene) -> None:
+    first = save(scene, "one")
+    second = save(scene, "two", 1)
+    assert first.id != second.id
+    assert "images" not in db.metadata.tables
+    assert not hasattr(first, "image_id")
 
 
 def test_locked_membership_and_manual_lead_survive_metadata_repair(scene: Scene) -> None:
-    first = save(scene, "quality-lead", image_url="https://example.com/lead.jpg")
+    first = save(scene, "quality-lead")
     second = save(scene, "manual-lead", 1)
     cluster_id = first.story_cluster_id
     cluster = db.session.get(StoryCluster, cluster_id)
@@ -522,7 +515,6 @@ def test_two_independent_connections_serialize_assignment(
                 result = articles.save_article(
                     entry(
                         "racing" if same_article else f"race-{index}",
-                        image_url="https://example.com/race.jpg",
                     ),
                     feed,
                     classification=scene.classification(),
@@ -558,4 +550,5 @@ def test_two_independent_connections_serialize_assignment(
     assert sum(result[0] for result in results) == (1 if same_article else 2)
     cluster = db.session.get(StoryCluster, results[0][2])
     assert cluster.article_count == cluster.publisher_count == (1 if same_article else 2)
-    assert counts()[:3] == (1 if same_article else 2, 1, 1)
+    # Article, story and category-link counts; publisher images no longer exist.
+    assert counts()[:3] == (1 if same_article else 2, 1, 1 if same_article else 2)

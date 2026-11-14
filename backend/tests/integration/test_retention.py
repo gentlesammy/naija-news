@@ -10,14 +10,12 @@ from freezegun import freeze_time
 from app.extensions import db
 from app.ingestion.retention import prune_expired_data
 from app.models.articles import Article
-from app.models.media import Image
 from app.models.publishers import FetchRun, RejectedItem
 from app.models.stories import StoryCluster
 from tests.factories import (
     create_article,
     create_feed,
     create_fetch_run,
-    create_image,
     create_publisher,
     create_rejected_item,
     create_story_cluster,
@@ -80,44 +78,11 @@ def test_retention_prunes_expired_articles_and_orphan_clusters(
     assert c1_id not in remaining_cluster_ids
 
 
-def test_retention_prunes_orphaned_images(integration_app: object, clean_database: None) -> None:
-    now = datetime(2026, 6, 1, 12, 0, tzinfo=UTC)
-    pub = create_publisher()
-    feed = create_feed(publisher=pub)
-
-    img_orphan_initial = create_image()
-    img_shared_live = create_image()
-    img_expired_only = create_image()
-
-    # Article live references img_shared_live
-    create_article(
-        publisher=pub,
-        feed=feed,
-        image_id=img_shared_live.id,
-        published_at=now - timedelta(days=30),
-    )
-    # Article expired references img_expired_only
-    create_article(
-        publisher=pub,
-        feed=feed,
-        image_id=img_expired_only.id,
-        published_at=now - timedelta(days=190),
-    )
-    db.session.commit()
-
-    img_shared_live_id = img_shared_live.id
-    img_orphan_id = img_orphan_initial.id
-    img_expired_id = img_expired_only.id
-
-    result = prune_expired_data(reference_time=now, dry_run=False)
-
-    # img_orphan_initial and img_expired_only should be pruned; img_shared_live survives
-    assert result.images_pruned == 2
-
-    remaining_img_ids = set(db.session.execute(db.select(Image.id)).scalars().all())
-    assert remaining_img_ids == {img_shared_live_id}
-    assert img_orphan_id not in remaining_img_ids
-    assert img_expired_id not in remaining_img_ids
+def test_retention_reports_retired_images_as_zero(
+    integration_app: object, clean_database: None
+) -> None:
+    assert prune_expired_data(dry_run=True).images_pruned == 0
+    assert prune_expired_data().images_pruned == 0
 
 
 def test_retention_prunes_old_logs(integration_app: object, clean_database: None) -> None:

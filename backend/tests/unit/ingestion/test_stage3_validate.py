@@ -48,7 +48,6 @@ def test_validate_entry_success() -> None:
         summary="<p>President Bola Tinubu laid the budget proposal on Tuesday.</p>",
         published_at="Tue, 03 Nov 2026 10:00:00 +0100",
         author="John Reporter",
-        image_candidates=["https://punchng.com/images/budget.jpg"],
     )
 
     result = validate_entry(raw, publisher=pub, fetched_at=now)
@@ -58,7 +57,6 @@ def test_validate_entry_success() -> None:
     assert result.title == "Tinubu presents 2027 budget proposal to National Assembly"
     assert result.summary == "President Bola Tinubu laid the budget proposal on Tuesday."
     assert result.author == "John Reporter"
-    assert result.image_url == "https://punchng.com/images/budget.jpg"
     assert len(result.url_hash) == 64
     assert len(result.content_hash) == 64
 

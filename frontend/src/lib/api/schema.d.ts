@@ -1501,7 +1501,7 @@ export interface components {
         Article: {
             categories: components["schemas"]["Category"][];
             id: number;
-            /** @description Always null until trusted media is implemented in Phase 6. */
+            /** @description Always null. Clients render category letter icons. */
             image?: Record<string, never> | null;
             /** Format: date-time */
             published_at: string;

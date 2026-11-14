@@ -11,7 +11,6 @@ from app.extensions import db
 from app.ingestion.stages.save import save_article
 from app.ingestion.stages.validate import ValidatedEntry
 from app.models.articles import ArticleCategory, ArticleFlag
-from app.models.media import Image
 from app.models.stories import StoryCluster
 from tests.factories import create_category, create_feed, create_publisher
 
@@ -21,7 +20,6 @@ pytestmark = [pytest.mark.integration]
 def _make_entry(
     url: str,
     title: str = "Test Headline for Save Stage",
-    image_url: str | None = None,
     flags: list[str] | None = None,
 ) -> ValidatedEntry:
     canonical = url.rstrip("/")
@@ -37,7 +35,6 @@ def _make_entry(
         published_at=now,
         guid=f"guid-{canonical}",
         author="Author",
-        image_url=image_url,
         flags=flags or [],
     )
 
@@ -53,7 +50,6 @@ def test_save_article_creates_cluster_and_links(
     entry = _make_entry(
         url="https://punchng.com/article-save-test",
         title="Headline to be saved with cluster",
-        image_url="https://punchng.com/images/headline.jpg",
     )
 
     result = save_article(entry, feed=feed)
@@ -72,12 +68,7 @@ def test_save_article_creates_cluster_and_links(
     assert cluster.publisher_count == 1
     assert cluster.primary_category_id == cat.id
 
-    # Verify image record created
-    assert art.image_id is not None
-    img = db.session.get(Image, art.image_id)
-    assert img is not None
-    assert img.source_url == "https://punchng.com/images/headline.jpg"
-    assert img.status == "pending"
+    assert not hasattr(art, "image_id")
 
     # Verify default category linked
     cat_link = (

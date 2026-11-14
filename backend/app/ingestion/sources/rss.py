@@ -3,90 +3,13 @@
 from __future__ import annotations
 
 import logging
-import re
 from typing import Any
-from urllib.parse import urlsplit
 
 import feedparser
 
 from app.ingestion.sources.base import RawEntry
 
 logger = logging.getLogger(__name__)
-
-_IMG_TAG_REGEX = re.compile(
-    r'<img\s+[^>]*?src=["\'](https?://[^"\'\s>]+)',
-    re.IGNORECASE,
-)
-
-
-def _is_http_url(url: str | None) -> bool:
-    if not url:
-        return False
-    clean = url.strip()
-    try:
-        scheme = urlsplit(clean).scheme.lower()
-        return scheme in ("http", "https")
-    except Exception:
-        return False
-
-
-def _extract_image_candidates(entry: dict[str, Any]) -> list[str]:
-    """Extract image candidate URLs in priority order per architecture.md §7:
-
-    1. media:content (image type or medium)
-    2. media:thumbnail
-    3. enclosure of image type
-    4. first <img> tag in summary / content HTML
-    """
-    candidates: list[str] = []
-    seen: set[str] = set()
-
-    def add_candidate(url: str | None) -> None:
-        if url and _is_http_url(url):
-            clean = url.strip()
-            if clean not in seen:
-                seen.add(clean)
-                candidates.append(clean)
-
-    # 1. media:content
-    for item in entry.get("media_content", []):
-        url = item.get("url")
-        media_type = item.get("type", "").lower()
-        medium = item.get("medium", "").lower()
-        if (
-            media_type.startswith("image/")
-            or medium == "image"
-            or (url and url.lower().endswith((".jpg", ".jpeg", ".png", ".webp", ".gif")))
-        ):
-            add_candidate(url)
-
-    # 2. media:thumbnail
-    for item in entry.get("media_thumbnail", []):
-        add_candidate(item.get("url"))
-
-    # 3. enclosure of image type
-    for enc in entry.get("enclosures", []):
-        enc_type = enc.get("type", "").lower()
-        if enc_type.startswith("image/"):
-            add_candidate(enc.get("href") or enc.get("url"))
-
-    # 4. First <img> tag in summary or content
-    html_sources: list[str] = []
-    summary = entry.get("summary") or entry.get("description")
-    if isinstance(summary, str):
-        html_sources.append(summary)
-
-    for content_item in entry.get("content", []):
-        if isinstance(content_item, dict) and isinstance(content_item.get("value"), str):
-            html_sources.append(content_item["value"])
-
-    for html_text in html_sources:
-        match = _IMG_TAG_REGEX.search(html_text)
-        if match:
-            add_candidate(match.group(1))
-            break
-
-    return candidates
 
 
 def _extract_categories(entry: dict[str, Any]) -> list[str]:
@@ -171,7 +94,6 @@ class RSSSourceAdapter:
                 author = author.strip()
 
             categories = _extract_categories(entry)
-            images = _extract_image_candidates(entry)
 
             results.append(
                 RawEntry(
@@ -182,7 +104,6 @@ class RSSSourceAdapter:
                     published_at=published_at,
                     author=author,
                     feed_categories=categories,
-                    image_candidates=images,
                 )
             )
 

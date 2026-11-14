@@ -25,7 +25,6 @@ from app.models.base import TimestampMixin
 
 if TYPE_CHECKING:
     from app.models.categories import Category
-    from app.models.media import Image
     from app.models.publishers import Feed, Publisher
     from app.models.stories import StoryCluster
     from app.models.tags import Tag
@@ -79,9 +78,6 @@ class Article(TimestampMixin, db.Model):  # type: ignore[name-defined]
         nullable=False,
         deferred=True,
     )
-    image_id: Mapped[int | None] = mapped_column(
-        BigInteger, ForeignKey("images.id", ondelete="SET NULL"), nullable=True, index=True
-    )
     visibility: Mapped[str] = mapped_column(
         String(32), nullable=False, server_default="visible", index=True
     )
@@ -99,7 +95,6 @@ class Article(TimestampMixin, db.Model):  # type: ignore[name-defined]
 
     publisher: Mapped[Publisher] = relationship("Publisher", back_populates="articles")
     feed: Mapped[Feed] = relationship("Feed", back_populates="articles")
-    image: Mapped[Image | None] = relationship("Image", back_populates="articles")
     story_cluster: Mapped[StoryCluster] = relationship(
         "StoryCluster", foreign_keys=[story_cluster_id], back_populates="articles"
     )

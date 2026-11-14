@@ -6,7 +6,6 @@ per architecture.md §5, §7, and §8.
 
 from __future__ import annotations
 
-import hashlib
 import logging
 from collections.abc import Callable
 from dataclasses import dataclass
@@ -30,7 +29,6 @@ from app.errors import Conflict, ValidationFailed
 from app.extensions import db
 from app.models.articles import Article, ArticleCategory, ArticleFlag, ArticleTag
 from app.models.categories import UnmappedLabelObservation
-from app.models.media import Image
 from app.models.publishers import Feed, Publisher
 from app.services import stories
 from app.services.arrivals import register_public_arrivals
@@ -232,7 +230,6 @@ def save_article(
                 title=entry.title,
                 title_normalised=entry.title_normalised,
                 summary=entry.summary,
-                image_id=_register_image(entry.image_url),
                 author=entry.author,
                 visibility="held" if held_flags else "visible",
                 hidden_reason=f"held_by_flag:{','.join(held_flags)}" if held_flags else None,
@@ -399,23 +396,6 @@ def _existing_article(
         .execution_options(populate_existing=True)
     ).scalar_one_or_none()
     return result
-
-
-def _register_image(source_url: str | None) -> int | None:
-    if not source_url:
-        return None
-    url_hash = hashlib.sha256(source_url.encode("utf-8")).hexdigest()
-    image_id = db.session.execute(
-        insert(Image)
-        .values(source_url=source_url, source_url_hash=url_hash, status="pending")
-        .on_conflict_do_nothing(index_elements=[Image.source_url_hash])
-        .returning(Image.id)
-    ).scalar_one_or_none()
-    if image_id is None:
-        image_id = db.session.execute(
-            db.select(Image.id).where(Image.source_url_hash == url_hash)
-        ).scalar_one()
-    return int(image_id)
 
 
 def _persist_classification(article_id: int, classification: ClassificationResult) -> None:

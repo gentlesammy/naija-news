@@ -137,7 +137,6 @@ def test_example_manual_links_and_no_persistence_or_autoflush(
         published_at=datetime(2026, 11, 5, tzinfo=UTC),
         guid=None,
         author=None,
-        image_url=None,
         feed_categories=["unmapped"],
         flags=["date_suspect"],
     )

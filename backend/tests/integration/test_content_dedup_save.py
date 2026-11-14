@@ -11,7 +11,6 @@ from app.core.entries import CategoryAssignment, ClassificationResult
 from app.extensions import db
 from app.models.articles import Article, ArticleCategory, ArticleFlag
 from app.models.categories import UnmappedLabelObservation
-from app.models.media import Image
 from app.models.reviews import ReviewItem
 from app.models.stories import StoryCluster
 from app.services.articles import find_duplicate, save_article
@@ -76,7 +75,6 @@ def test_content_skip_does_not_merge_or_create_auxiliary_rows(
         StoryCluster,
         ArticleCategory,
         ArticleFlag,
-        Image,
         ReviewItem,
         UnmappedLabelObservation,
     )
@@ -84,7 +82,6 @@ def test_content_skip_does_not_merge_or_create_auxiliary_rows(
     registered: list[set[str]] = []
     value = _make_entry(
         "https://example.com/copy",
-        image_url="https://example.com/image.jpg",
         flags=["spam_suspect"],
     )
     result = save_article(

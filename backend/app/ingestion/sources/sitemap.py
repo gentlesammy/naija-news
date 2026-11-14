@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 import logging
-from urllib.parse import urlsplit
 
 import defusedxml.ElementTree as DefusedET
 
@@ -17,17 +16,6 @@ _NAMESPACES = {
     "news": "http://www.google.com/schemas/sitemap-news/0.9",
     "image": "http://www.google.com/schemas/sitemap-image/1.1",
 }
-
-
-def _is_http_url(url: str | None) -> bool:
-    if not url:
-        return False
-    clean = url.strip()
-    try:
-        scheme = urlsplit(clean).scheme.lower()
-        return scheme in ("http", "https")
-    except Exception:
-        return False
 
 
 class NewsSitemapSourceAdapter:
@@ -57,7 +45,6 @@ class NewsSitemapSourceAdapter:
             title_text = ""
             pub_date_text: str | None = None
             author_text: str | None = None
-            image_candidates: list[str] = []
 
             for child in url_elem:
                 child_tag = child.tag
@@ -80,12 +67,6 @@ class NewsSitemapSourceAdapter:
                             for pub_child in news_child:
                                 if pub_child.tag.endswith("name"):
                                     author_text = (pub_child.text or "").strip() or None
-                elif child_tag.endswith("image"):
-                    for img_child in child:
-                        if img_child.tag.endswith("loc") and img_child.text:
-                            candidate = img_child.text.strip()
-                            if _is_http_url(candidate) and candidate not in image_candidates:
-                                image_candidates.append(candidate)
 
             if not loc_text:
                 continue
@@ -101,7 +82,6 @@ class NewsSitemapSourceAdapter:
                     published_at=published_at,
                     author=author_text,
                     feed_categories=[],
-                    image_candidates=image_candidates,
                 )
             )
 

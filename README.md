@@ -6,9 +6,12 @@ A Nigerian news aggregator: headlines from approved publishers, grouped by categ
 
 The [Milestone 6 plan](milestone6_plan.md) replaces publisher images with two-letter
 category icons, following [ADR 0011](docs/adr/0011-category-icons-replace-publisher-images.md).
-Stages 6.0–6.7 cover backend image retirement, a reusable accessible icon component,
-schema cleanup and acceptance. This is planned work; hosted CI and GitHub setup
-remain pending. No S3/CloudFront media or MinIO implementation is planned for Phase 6.
+Stages 6.0–6.7 implement backend image retirement, a reusable accessible icon component
+and legacy schema cleanup. See [verification](docs/phase-6-verification.md) and the
+[consumer/operator handoff](docs/phase-6-handoff.md). Migration **c650001 follows
+c510001**; stop old readers/writers and back up before applying it. The v1 image field
+remains null. Hosted CI, browser visual review and owner acceptance remain pending.
+No media storage or MinIO service is needed.
 
 The [Search implementation plan](milestone5_plan.md) breaks Phase 5 into dependent
 stages and implementation batches. [Stage 5.0](docs/phase-5-stage-5.0.md) delivers

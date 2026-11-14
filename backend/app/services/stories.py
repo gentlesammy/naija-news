@@ -175,7 +175,6 @@ def recompute_cluster(cluster_id: int, *, reference_time: datetime) -> StoryClus
             select(Article.id)
             .where(Article.id.in_(members))
             .order_by(
-                Article.image_id.is_not(None).desc(),
                 func.coalesce(func.length(func.trim(Article.summary)) > 0, False).desc(),
                 Article.published_at,
                 Article.id,

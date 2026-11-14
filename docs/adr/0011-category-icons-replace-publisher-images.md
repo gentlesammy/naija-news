@@ -1,6 +1,7 @@
 # ADR 0011: Category letter icons replace publisher images
 
-Date: 2026-11-14. Status: owner-selected product direction; implementation planned.
+Date: 2026-11-14. Status: implemented locally; acceptance tracked in
+[Phase 6 verification](../phase-6-verification.md).
 
 ## Context and decision
 
@@ -25,23 +26,25 @@ remain separate.
   combining marks and case expansion; do not split UTF-16 code units.
 - An article uses the first category in its existing public ordered `categories`
   list (currently sort_order, slug, ID). A category view uses that category. A story
-  uses its public primary category; if unavailable, use its public lead article's
-  first category, then `NN`. Filtering must not silently change an article's icon.
-  Verify actual story fields in Stage 6.0; no extra request per card is allowed.
+  uses a public primary category if the contract supplies one; current v1 stories
+  expose only their public lead, so use that article's first category, then `NN`.
+  Filtering must not silently change an article's icon. No extra request per card
+  is allowed. Stage 6.0 confirmed no public primary-category field exists.
 - Existing category names, slugs and IDs remain the API source. Derive the letters
   in the web client; document the same rules and fixtures for future mobile clients.
   Do not add handwritten API types, an icon URL, or stored generated icon data.
 - Keep the existing v1 `image` property present and null for compatibility. Remove
   descriptions that promise processed media in Phase 6. Removing the property would
   be a separate versioned contract decision.
-- Use a small fixed accessible palette with a neutral fallback, stable by category
-  slug. Letters need not be unique: the full category label remains authoritative.
+- Use a small fixed accessible palette, stable by API category slug; missing slugs
+  use a neutral fallback. Letters need not be unique: the full category label remains authoritative.
   Render with text/CSS, never HTML injection, fetched SVG or a data URL. When adjacent
   text already names the category, hide the decorative icon from assistive technology;
   otherwise expose the full category name as its accessible label.
 
-The first-category selection, fallback and Unicode rules are implementation defaults
-for the owner's direction, made explicit for review in Stage 6.0.
+The first-category selection, fallback and Unicode rules were confirmed for local
+implementation in [Stage 6.0](../phase-6-stage-6.0.md). Shared fixtures and the handoff
+define the exact current behavior.
 
 ## Retirement and compatibility
 

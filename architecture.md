@@ -3,7 +3,9 @@
 **Owner scope update (2026-11-14):** [ADR 0011](docs/adr/0011-category-icons-replace-publisher-images.md)
 replaces publisher-image processing/delivery with category letter icons. The
 [Milestone 6 plan](milestone6_plan.md) stages retirement of existing metadata and
-delivery of a text/CSS icon component; implementation is pending. Older media-specific
+delivery of a text/CSS icon component; implementation is local and tracked in
+[verification](docs/phase-6-verification.md) and the [handoff](docs/phase-6-handoff.md).
+Migration c650001 retires legacy image metadata after c510001. Older media-specific
 diagram, target-layout, schema, removal and AWS references below describe the
 superseded design, not authorization to build it. S3 backups remain a separate
 deployment requirement. Phase 3–5 acceptance obligations and hosted-CI deferral remain.
@@ -12,7 +14,7 @@ Stages 4.10–4.11 add mandatory Phase 4 acceptance cases, live OpenAPI validati
 
 Status: **Revision 27 (2026-11-12): Phases 0–2 are complete. Phase 3 implementation through Stages 3.0–3.10 is ready for review, including mandatory integration CI, persisted quality evidence, and real cross-process refresh verification. Local results and operational contracts are in the [Phase 3 handoff](docs/phase-3-handoff.md). Phase acceptance still requires a green hosted CI run and owner sign-off; this checkout has no Git remote, so no hosted result is claimed. Stage 4.1 public schema/cursor foundations are implemented at the owner's request; Stages 4.0-4.11 are implemented locally, with final acceptance pending, including ranked coverage, accurate polling, response caching, and HTTP validators. Earlier Stage 4.2 verification passed 560 backend tests (194 integration); the current batch evidence is linked above. Hosted CI is deferred by the owner. See [Stage 4.0 evidence](docs/phase-4-stage-4.0.md). See [Stage 4.1 evidence](docs/phase-4-stage-4.1.md) and [ADR 0003](docs/adr/0003-public-contract-foundations.md). The unchanged 300-pair fixture and 0.30/0.25 thresholds remain. D18 seed activation is deferred by the owner, and refresh delivery stays disabled until the Phase 7 receiver exists. Earlier baseline/live-publisher evidence is historical.**
 
-This document describes the target architecture and implemented foundations, core models/seeds, seven-stage ingestion, maintenance, and cache/refresh producers. The stack contains PostgreSQL, Redis, a migration service, Flask API, Celery worker, beat, and a Next.js health shell. Backend tooling, Makefile, pre-commit hooks, and CI exist. Article, discovery, story, and update read endpoints are implemented. Response caching, HTTP validators, distributed rate limits, and public CORS are implemented. The frontend refresh receiver, admin API, media storage, and production infrastructure remain planned. Milestones 1 and 2 are both part of **Phase 0**, not the later ingestion Phase 2.
+This document describes the target architecture and implemented foundations, core models/seeds, seven-stage ingestion, maintenance, and cache/refresh producers. The stack contains PostgreSQL, Redis, a migration service, Flask API, Celery worker, beat, and a Next.js health shell. Backend tooling, Makefile, pre-commit hooks, and CI exist. Article, discovery, story, and update read endpoints are implemented. Response caching, HTTP validators, distributed rate limits, and public CORS are implemented. The frontend refresh receiver, admin API and production infrastructure remain planned; publisher-image storage is retired. Milestones 1 and 2 are both part of **Phase 0**, not the later ingestion Phase 2.
 
 ## 1. Overview
 
@@ -72,7 +74,6 @@ These are target choices. Current dependency installation uses pinned `requireme
 | HTTP client | `httpx` | Timeouts, streaming, size limits. |
 | Feed parsing | `feedparser` | Tolerant of malformed real-world feeds. |
 | HTML sanitising | `nh3` | Strips summaries down to plain text. |
-| Image processing | Pillow (decompression-bomb guard enabled) | Re-encodes to WebP and strips metadata. |
 | Category visuals | Text/CSS letter icons | No media object storage; S3 backups remain later deployment work. |
 | Admin auth | Server-side sessions in Redis, `argon2-cffi` password hashing, `pyotp` TOTP | No JWTs in the browser. |
 | Rate limiting | Flask-Limiter (Redis backend) | |
@@ -384,7 +385,7 @@ All timestamps are `timestamptz`, stored in UTC. The UI displays West Africa Tim
 
 **fetch_runs**: `id`, `feed_id`, `started_at`, `finished_at`, `status` (`ok`, `not_modified`, `error`), `http_status`, `items_seen`, `items_new`, `error`. Retained for 30 days.
 
-**images**: `id`, `source_url_hash` (unique, so the same publisher image is stored once even if several articles share it), `source_url`, `status` (`pending`, `ready`, `failed`, `rejected`), `storage_key` (content-addressed: `img/<sha256-of-bytes>`), `width`, `height`, `bytes`, `error`, `created_at`. Variants are stored at fixed widths (320, 640) as `<storage_key>-<w>.webp`.
+**Retired image metadata:** migration c650001 removes `images` and `articles.image_id`. No replacement asset table is needed; existing category fields drive letter icons.
 
 **admin_users**: `id`, `email` (unique, citext), `role` (`viewer`, `editor`, `owner`), `password_hash` (argon2id), `totp_secret_enc` (AES-GCM), `totp_last_step` (replay protection), `is_active`, `last_login_at`, `last_login_country`, `failed_attempts`, `locked_until`, `created_by`, `created_at`.
 
@@ -426,7 +427,7 @@ beat (every 60s) ─► schedule_due_feeds ─► fetch_feed(feed_id) × N      
       visibility = held if any hold-flag, else visible; write article_flags + review_items
       stories.assign(article) → join a matching cluster or create a new one (§8a)
                                  grey-zone score → cluster_suggestion review item
-      recompute cluster counts, lead article and score; register image source (pending)
+      recompute cluster counts, lead article and score; no image registration
  └────────────────────────────────────────────────────────────────────────────────────────┘
  7. Invalidate cache and refresh feeds          (after commit, never before)
       bump cache versions: global, category:*, tag:*, publisher:*, story:*  (§10a)
@@ -438,7 +439,7 @@ beat (every 60s) ─► schedule_due_feeds ─► fetch_feed(feed_id) × N      
 
 **Failure isolation:** a bad entry is rejected in stage 3 or rolled back in stage 6 without affecting the other entries in the same fetch. A failure in stage 1 or 2 fails the whole run and triggers backoff. Stage 7 is best-effort: if Redis or Next.js is down, cached data simply expires on its normal TTL (60 s), so stale data is bounded.
 
-**Stage 3.8 runtime:** the pipeline calls all seven boundaries, with Stage 7's registrar passed into the save service so its intent is captured before commit. Stage 4 is read-only; level-1 GUID and level-3 content skips stop there, while URL duplicates proceed through Stage 5 and additive persistence. New category/tag links preserve manual provenance, recompute story metadata, and register refresh only when links change. Named uniqueness-race recovery follows the same policy. Pending images remain metadata only until Phase 6.
+**Stage 3.8 runtime:** the pipeline calls all seven boundaries, with Stage 7's registrar passed into the save service so its intent is captured before commit. Stage 4 is read-only; level-1 GUID and level-3 content skips stop there, while URL duplicates proceed through Stage 5 and additive persistence. New category/tag links preserve manual provenance, recompute story metadata, and register refresh only when links change. Named uniqueness-race recovery follows the same policy. Phase 6 removes pending-image metadata and registration.
 
 Fetch-run/feed-state/rejection writes now belong to `services.publishers`. Entry errors roll back and increment `PipelineResult.items_failed`, with feed/run/index/stage/exception-class diagnostics; other entries continue. Partial runs record error/backoff and retain old validators for retry. Parse failures share the 20-failure auto-disable policy. Auto-disable acquires the story lock before feed row locks, repairs affected public stories, and registers refresh. Redis/dispatcher errors after commit remain best-effort. See [Stage 3.8 contracts](docs/phase-3-stage-3.8.md).
 
@@ -465,7 +466,7 @@ Normalisation details:
 
 - **Canonical URL:** lowercase scheme and host, strip `www.`, strip fragment, drop tracking params (`utm_*`, `fbclid`, `gclid`, `amp`, `ref`), sort remaining query params, strip trailing `/amp/` and the trailing slash.
 - **Dates:** if `published_at` is missing, use `fetched_at`. If it is more than 10 minutes in the future, clamp to `fetched_at`. If the feed has no timezone, assume WAT, because Nigerian WordPress feeds often omit it.
-- **Images:** `media:content`, then `media:thumbnail`, then `enclosure` of image type, then the first `<img>` in the summary HTML. Only http(s) is accepted.
+- **Category icons:** adapters ignore image metadata; public category fields drive the client-rendered letters.
 - **Backoff:** on failure, `next_fetch_at = now + interval × 2^failures`, capped at 6 hours. After 20 consecutive failures the feed is auto-disabled and an error is logged.
 - **Politeness:** an identifying User-Agent (`NaijaNewsBot/1.0 (+contact URL)`), a minimum 5-minute interval per feed, and respect for `robots.txt` (cached daily).
 
@@ -484,8 +485,8 @@ the same contract and examples, using existing API category fields.
 
 Keep the public v1 image property null for compatibility. Phase 6 removes unused
 image candidate registration, image-based automatic lead preferences and legacy
-image schema in deployment order. Existing database metadata remains until that
-retirement is implemented; migration downgrade cannot restore deleted metadata.
+image schema through c650001 after c510001. Existing live metadata remains until
+operators apply the migration; downgrade cannot restore deleted metadata.
 
 S3/CloudFront media, MinIO and image processing tasks are canceled Phase 6 work.
 The separate deployment backup requirement is unaffected. News-page integration
@@ -814,11 +815,11 @@ There are three cache layers. Stage 7 keeps all of them fresh without scanning o
 | Event | Scopes bumped |
 |---|---|
 | Article saved (stage 6; implemented) | `global`, its story, and categories/tags/publishers of affected cluster members |
-| Image ready | That article's scopes |
+| Category label or story-lead metadata changes | Affected existing metadata/story/article scopes after commit; no image-ready events |
 | Admin hides or approves a held article, disables a publisher or feed, edits categories, mappings, or tags, merges or splits stories, executes a removal | All affected scopes (disabling a publisher or executing a removal bumps `global`). A removal also issues a CloudFront invalidation for the purged images. |
 | Retention prune (implemented) | `global` once plus affected story/member scopes captured before deletion; no effects for preview/no-op |
 
-The image/admin event producers above remain later-phase work. Stage 3.8 integrates URL duplicate metadata changes and service-owned retention. Retention captures affected scopes before deletion and recomputes surviving stories, including SET NULL duplicate references; the entire prune publishes `global` once. Dry run is SELECT-only and registers no intent. A no-op/log-only run has no public invalidation. Dictionary notifications use the internal `tag_dictionary` scope and do not send frontend tags.
+The admin event producers above remain later-phase work; image-ready events are retired. Stage 3.8 integrates URL duplicate metadata changes and service-owned retention. Retention captures affected scopes before deletion and recomputes surviving stories, including SET NULL duplicate references; the entire prune publishes `global` once. Dry run is SELECT-only and registers no intent. A no-op/log-only run has no public invalidation. Dictionary notifications use the internal `tag_dictionary` scope and do not send frontend tags.
 
 **Next.js revalidation (Stage 3.7 sender implemented):** after commit, Redis accumulates tags for ten seconds per tag and a thin Celery task sends at most 100 tags to the configured origin plus `/internal/revalidate` (default `http://frontend:3000`). `core/revalidate.py` signs compact UTF-8 JSON with HMAC-SHA256 over `timestamp + "." + exact body`; headers are `X-Revalidation-Timestamp` and `X-Revalidation-Signature`. The future receiver must compare signatures in constant time, reject timestamps outside the 60 s past/future window, and accept repeated requests idempotently. Per ADR 0002, actual HTTP uses the separate fixed-destination helper inside `core/security.py`; publisher `safe_fetch` is unchanged. Caller URLs, redirects, and environment proxies are prohibited; time and byte limits are enforced.
 
@@ -906,7 +907,7 @@ SQLite is not used for tests, because the schema depends on Postgres features (F
 
 ## 14a. Deployment: AWS EC2 (single server)
 
-EC2 is a good fit for this. One instance running Docker Compose matches the modular monolith and keeps operations simple. AWS also covers the pieces a single server shouldn't handle alone: S3 and CloudFront for images, S3 for backups, and IAM for credentials.
+EC2 is a good fit for this. One instance running Docker Compose matches the modular monolith and keeps operations simple. AWS also covers the pieces a single server shouldn't handle alone: S3 and category icons without media storage, S3 for backups, and IAM for credentials.
 
 | Item | Choice |
 |---|---|
@@ -1059,7 +1060,8 @@ FTS column and index, search service and endpoint, ranking, trigram publisher au
 ### Phase 6: Category icons and publisher-image retirement
 
 The owner replaced image proxying with two-letter category icons; see ADR 0011 and
-[the staged implementation plan](milestone6_plan.md). All stages are planned.
+[the staged implementation plan](milestone6_plan.md). Implementation is local;
+verification/visual, hosted and owner acceptance statuses are recorded separately.
 
 - Politics displays PO, Business BU: category letters rendered as text/CSS with no remote assets.
 - Category selection, Unicode casing and NN fallback follow the documented web/mobile contract.

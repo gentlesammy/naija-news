@@ -17,7 +17,6 @@ from tests.factories import (
     create_article,
     create_category,
     create_feed,
-    create_image,
     create_story_cluster,
 )
 
@@ -119,11 +118,9 @@ def test_dry_run_is_select_only_and_preserves_versions_until_real_prune(
     calls: list[tuple[str, ...]],
 ) -> None:
     feed = create_feed()
-    image = create_image()
     old = create_article(
         feed=feed,
         publisher=feed.publisher,
-        image_id=image.id,
         published_at=NOW - timedelta(days=190),
     )
     db.session.add_all(
@@ -164,19 +161,15 @@ def test_dry_run_is_select_only_and_preserves_versions_until_real_prune(
     finally:
         event.remove(db.engine, "before_cursor_execute", record)
     assert statements and all(s.lstrip().upper().startswith("SELECT") for s in statements)
-    assert preview.articles_pruned == preview.clusters_pruned == preview.images_pruned == 1
+    assert preview.articles_pruned == preview.clusters_pruned == 1
+    assert preview.images_pruned == 0
     assert preview.observations_pruned == 1
     assert cache.read_versions(["global", "tag_dictionary"]).identity == before and calls == []
     assert db.session.get(Article, old.id) is not None
     real = retention.prune_expired_data(reference_time=NOW, batch_size=1)
-    assert (
-        real.articles_pruned
-        == real.clusters_pruned
-        == real.images_pruned
-        == real.observations_pruned
-        == 1
-    )
+    assert real.articles_pruned == real.clusters_pruned == real.observations_pruned == 1
     assert db.session.execute(db.select(func.count(UnmappedLabelObservation.id))).scalar_one() == 1
+    assert real.images_pruned == 0
     assert len(calls) == 1
     calls.clear()
     second = retention.prune_expired_data(reference_time=NOW)

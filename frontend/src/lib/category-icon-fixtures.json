@@ -1,0 +1,15 @@
+[
+  { "name": "Politics", "expected": "PO" },
+  { "name": "Business", "expected": "BU" },
+  { "name": "Sports", "expected": "SP" },
+  { "name": "  science & tech", "expected": "SC" },
+  { "name": "123 - Arts", "expected": "AR" },
+  { "name": "Ọ̀yọ́", "expected": "Ọ̀Y" },
+  { "name": "Ọ̀yọ́", "expected": "Ọ̀Y" },
+  { "name": "ßport", "expected": "SS" },
+  { "name": "𐐨𐐩 News", "expected": "𐐀𐐁" },
+  { "name": "A", "expected": "NN" },
+  { "name": "123 -", "expected": "NN" },
+  { "name": "", "expected": "NN" },
+  { "name": null, "expected": "NN" }
+]

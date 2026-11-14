@@ -17,7 +17,6 @@ from app.extensions import db, redis_client
 from app.ingestion import pipeline
 from app.models.articles import Article, ArticleCategory, ArticleFlag, ArticleTag
 from app.models.categories import UnmappedLabelObservation
-from app.models.media import Image
 from app.models.publishers import FetchRun, RejectedItem
 from app.models.reviews import ReviewItem
 from app.models.stories import StoryCluster
@@ -76,7 +75,6 @@ def row_counts() -> tuple[int, ...]:
             ArticleFlag,
             ReviewItem,
             UnmappedLabelObservation,
-            Image,
         )
     )
 

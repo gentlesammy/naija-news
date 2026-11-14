@@ -189,7 +189,6 @@ def project_stories(story_ids: Sequence[int], *, reference_time: datetime) -> tu
                             ),
                             else_=1,
                         ),
-                        Article.image_id.is_not(None).desc(),
                         func.coalesce(func.length(func.trim(Article.summary)) > 0, False).desc(),
                         Article.published_at,
                         Article.id,

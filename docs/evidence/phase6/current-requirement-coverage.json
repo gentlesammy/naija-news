@@ -1,0 +1,1146 @@
+{
+  "basis": "Combined executed outcomes from the 1120-test full suite and final 5-test retirement module, plus current --require-integration collection. This is not a second full-suite execution.",
+  "current_collected_tests": 1121,
+  "requirements": {
+    "phase4:accurate-updates": {
+      "cases": [
+        "tests/integration/test_public_arrivals.py::test_first_publication_rollback_and_reenable",
+        "tests/integration/test_public_arrivals.py::test_independent_writers_cannot_publish_out_of_commit_order",
+        "tests/integration/test_stories_and_updates.py::test_article_baseline_rollback_and_metadata_only_changes",
+        "tests/integration/test_stories_and_updates.py::test_polling_count_uses_arrivals_and_surviving_visibility",
+        "tests/integration/test_stories_and_updates.py::test_reset_expiry_invalid_query_and_no_store_errors"
+      ],
+      "evidence": {
+        "tests/integration/test_public_arrivals.py::test_first_publication_rollback_and_reenable": [
+          "full-suite"
+        ],
+        "tests/integration/test_public_arrivals.py::test_independent_writers_cannot_publish_out_of_commit_order": [
+          "full-suite"
+        ],
+        "tests/integration/test_stories_and_updates.py::test_article_baseline_rollback_and_metadata_only_changes": [
+          "full-suite"
+        ],
+        "tests/integration/test_stories_and_updates.py::test_polling_count_uses_arrivals_and_surviving_visibility": [
+          "full-suite"
+        ],
+        "tests/integration/test_stories_and_updates.py::test_reset_expiry_invalid_query_and_no_store_errors": [
+          "full-suite"
+        ]
+      },
+      "status": "passed"
+    },
+    "phase4:bounded-freshness-and-navigation": {
+      "cases": [
+        "tests/integration/test_public_response_cache.py::test_cached_article_cursor_rechecks_database_generation",
+        "tests/integration/test_public_response_cache.py::test_cached_snapshot_cannot_bypass_missing_state_or_expired_cursor",
+        "tests/integration/test_public_response_cache.py::test_lost_invalidation_and_repeated_304_cannot_extend_old_data",
+        "tests/integration/test_public_response_cache.py::test_story_freshness_is_capped_at_epoch_boundary"
+      ],
+      "evidence": {
+        "tests/integration/test_public_response_cache.py::test_cached_article_cursor_rechecks_database_generation": [
+          "full-suite"
+        ],
+        "tests/integration/test_public_response_cache.py::test_cached_snapshot_cannot_bypass_missing_state_or_expired_cursor": [
+          "full-suite"
+        ],
+        "tests/integration/test_public_response_cache.py::test_lost_invalidation_and_repeated_304_cannot_extend_old_data": [
+          "full-suite"
+        ],
+        "tests/integration/test_public_response_cache.py::test_story_freshness_is_capped_at_epoch_boundary": [
+          "full-suite"
+        ]
+      },
+      "status": "passed"
+    },
+    "phase4:bounded-query-counts": {
+      "cases": [
+        "tests/integration/test_public_openapi.py::test_public_page_query_count_does_not_grow_with_limit",
+        "tests/integration/test_public_projections.py::test_read_queries_are_constant_and_do_not_autoflush",
+        "tests/integration/test_stories_and_updates.py::test_polling_is_one_read_only_sql_statement"
+      ],
+      "evidence": {
+        "tests/integration/test_public_openapi.py::test_public_page_query_count_does_not_grow_with_limit": [
+          "full-suite"
+        ],
+        "tests/integration/test_public_projections.py::test_read_queries_are_constant_and_do_not_autoflush": [
+          "full-suite"
+        ],
+        "tests/integration/test_stories_and_updates.py::test_polling_is_one_read_only_sql_statement": [
+          "full-suite"
+        ]
+      },
+      "status": "passed"
+    },
+    "phase4:chronological-traversal": {
+      "cases": [
+        "tests/integration/test_public_endpoints.py::test_500_article_traversal_excludes_concurrent_and_backdated_arrivals",
+        "tests/integration/test_public_endpoints.py::test_article_cursor_scope_and_utc_equivalence",
+        "tests/integration/test_public_endpoints.py::test_future_and_wrong_generation_article_cursors"
+      ],
+      "evidence": {
+        "tests/integration/test_public_endpoints.py::test_500_article_traversal_excludes_concurrent_and_backdated_arrivals": [
+          "full-suite"
+        ],
+        "tests/integration/test_public_endpoints.py::test_article_cursor_scope_and_utc_equivalence": [
+          "full-suite"
+        ],
+        "tests/integration/test_public_endpoints.py::test_future_and_wrong_generation_article_cursors": [
+          "full-suite"
+        ]
+      },
+      "status": "passed"
+    },
+    "phase4:committed-cache-and-rollback": {
+      "cases": [
+        "tests/integration/test_public_response_cache.py::test_cache_hit_version_race_does_not_return_the_discarded_payload",
+        "tests/integration/test_public_response_cache.py::test_committed_save_changes_next_article_read_and_rollback_does_not",
+        "tests/integration/test_public_response_cache.py::test_metadata_commit_changes_embedded_data_but_unrelated_scope_keeps_validator",
+        "tests/integration/test_public_response_cache.py::test_warm_metadata_reads_do_not_query_or_commit"
+      ],
+      "evidence": {
+        "tests/integration/test_public_response_cache.py::test_cache_hit_version_race_does_not_return_the_discarded_payload": [
+          "full-suite"
+        ],
+        "tests/integration/test_public_response_cache.py::test_committed_save_changes_next_article_read_and_rollback_does_not": [
+          "full-suite"
+        ],
+        "tests/integration/test_public_response_cache.py::test_metadata_commit_changes_embedded_data_but_unrelated_scope_keeps_validator": [
+          "full-suite"
+        ],
+        "tests/integration/test_public_response_cache.py::test_warm_metadata_reads_do_not_query_or_commit": [
+          "full-suite"
+        ]
+      },
+      "status": "passed"
+    },
+    "phase4:cors-and-conditional-security": {
+      "cases": [
+        "tests/integration/test_public_rate_limits.py::test_cached_and_conditional_reads_still_consume_quota",
+        "tests/integration/test_public_response_cache.py::test_conditional_get_and_head_keep_cors_and_age[multiple]",
+        "tests/integration/test_public_response_cache.py::test_conditional_get_and_head_keep_cors_and_age[strong]",
+        "tests/integration/test_public_response_cache.py::test_conditional_get_and_head_keep_cors_and_age[weak]",
+        "tests/integration/test_public_response_cache.py::test_conditional_get_and_head_keep_cors_and_age[wildcard]"
+      ],
+      "evidence": {
+        "tests/integration/test_public_rate_limits.py::test_cached_and_conditional_reads_still_consume_quota": [
+          "full-suite"
+        ],
+        "tests/integration/test_public_response_cache.py::test_conditional_get_and_head_keep_cors_and_age[multiple]": [
+          "full-suite"
+        ],
+        "tests/integration/test_public_response_cache.py::test_conditional_get_and_head_keep_cors_and_age[strong]": [
+          "full-suite"
+        ],
+        "tests/integration/test_public_response_cache.py::test_conditional_get_and_head_keep_cors_and_age[weak]": [
+          "full-suite"
+        ],
+        "tests/integration/test_public_response_cache.py::test_conditional_get_and_head_keep_cors_and_age[wildcard]": [
+          "full-suite"
+        ]
+      },
+      "status": "passed"
+    },
+    "phase4:filter-index-migration": {
+      "cases": [
+        "tests/integration/test_public_acceptance.py::test_filter_index_migration_round_trip_preserves_assignments"
+      ],
+      "evidence": {
+        "tests/integration/test_public_acceptance.py::test_filter_index_migration_round_trip_preserves_assignments": [
+          "full-suite"
+        ]
+      },
+      "status": "passed"
+    },
+    "phase4:public-disclosure": {
+      "cases": [
+        "tests/integration/test_public_endpoints.py::test_all_public_routes_and_nested_fields",
+        "tests/integration/test_public_endpoints.py::test_hidden_articles_and_inactive_nested_tags_never_leak",
+        "tests/integration/test_public_projections.py::test_filters_and_nested_tag_visibility"
+      ],
+      "evidence": {
+        "tests/integration/test_public_endpoints.py::test_all_public_routes_and_nested_fields": [
+          "full-suite"
+        ],
+        "tests/integration/test_public_endpoints.py::test_hidden_articles_and_inactive_nested_tags_never_leak": [
+          "full-suite"
+        ],
+        "tests/integration/test_public_projections.py::test_filters_and_nested_tag_visibility": [
+          "full-suite"
+        ]
+      },
+      "status": "passed"
+    },
+    "phase4:rank-and-live-coverage": {
+      "cases": [
+        "tests/integration/test_stories_and_updates.py::test_coverage_pages_locked_lead_fallback_and_story_cursor_binding",
+        "tests/integration/test_stories_and_updates.py::test_five_outlets_outrank_singleton_with_live_distinct_counts",
+        "tests/integration/test_stories_and_updates.py::test_rank_snapshot_freezes_order_and_scores_while_hiding_members",
+        "tests/integration/test_stories_and_updates.py::test_story_filters_apply_to_same_public_member"
+      ],
+      "evidence": {
+        "tests/integration/test_stories_and_updates.py::test_coverage_pages_locked_lead_fallback_and_story_cursor_binding": [
+          "full-suite"
+        ],
+        "tests/integration/test_stories_and_updates.py::test_five_outlets_outrank_singleton_with_live_distinct_counts": [
+          "full-suite"
+        ],
+        "tests/integration/test_stories_and_updates.py::test_rank_snapshot_freezes_order_and_scores_while_hiding_members": [
+          "full-suite"
+        ],
+        "tests/integration/test_stories_and_updates.py::test_story_filters_apply_to_same_public_member": [
+          "full-suite"
+        ]
+      },
+      "status": "passed"
+    },
+    "phase4:runtime-openapi-problems": {
+      "cases": [
+        "tests/integration/test_public_openapi.py::test_readiness_problem_matches_openapi[database]",
+        "tests/integration/test_public_openapi.py::test_readiness_problem_matches_openapi[redis]",
+        "tests/integration/test_public_openapi.py::test_runtime_problems_match_openapi[cursor]",
+        "tests/integration/test_public_openapi.py::test_runtime_problems_match_openapi[limit]",
+        "tests/integration/test_public_openapi.py::test_runtime_problems_match_openapi[missing]",
+        "tests/integration/test_public_openapi.py::test_runtime_problems_match_openapi[repeated]",
+        "tests/integration/test_public_openapi.py::test_runtime_problems_match_openapi[unknown]",
+        "tests/integration/test_public_openapi.py::test_runtime_problems_match_openapi[update-version]",
+        "tests/integration/test_public_openapi.py::test_security_problems_match_openapi[quota]",
+        "tests/integration/test_public_openapi.py::test_security_problems_match_openapi[storage]"
+      ],
+      "evidence": {
+        "tests/integration/test_public_openapi.py::test_readiness_problem_matches_openapi[database]": [
+          "full-suite"
+        ],
+        "tests/integration/test_public_openapi.py::test_readiness_problem_matches_openapi[redis]": [
+          "full-suite"
+        ],
+        "tests/integration/test_public_openapi.py::test_runtime_problems_match_openapi[cursor]": [
+          "full-suite"
+        ],
+        "tests/integration/test_public_openapi.py::test_runtime_problems_match_openapi[limit]": [
+          "full-suite"
+        ],
+        "tests/integration/test_public_openapi.py::test_runtime_problems_match_openapi[missing]": [
+          "full-suite"
+        ],
+        "tests/integration/test_public_openapi.py::test_runtime_problems_match_openapi[repeated]": [
+          "full-suite"
+        ],
+        "tests/integration/test_public_openapi.py::test_runtime_problems_match_openapi[unknown]": [
+          "full-suite"
+        ],
+        "tests/integration/test_public_openapi.py::test_runtime_problems_match_openapi[update-version]": [
+          "full-suite"
+        ],
+        "tests/integration/test_public_openapi.py::test_security_problems_match_openapi[quota]": [
+          "full-suite"
+        ],
+        "tests/integration/test_public_openapi.py::test_security_problems_match_openapi[storage]": [
+          "full-suite"
+        ]
+      },
+      "status": "passed"
+    },
+    "phase4:runtime-openapi-protocol": {
+      "cases": [
+        "tests/integration/test_public_openapi.py::test_head_and_304_match_openapi_protocol[articles-detail]",
+        "tests/integration/test_public_openapi.py::test_head_and_304_match_openapi_protocol[articles-list]",
+        "tests/integration/test_public_openapi.py::test_head_and_304_match_openapi_protocol[categories]",
+        "tests/integration/test_public_openapi.py::test_head_and_304_match_openapi_protocol[publishers-detail]",
+        "tests/integration/test_public_openapi.py::test_head_and_304_match_openapi_protocol[publishers-list]",
+        "tests/integration/test_public_openapi.py::test_head_and_304_match_openapi_protocol[stories-detail]",
+        "tests/integration/test_public_openapi.py::test_head_and_304_match_openapi_protocol[stories-list]",
+        "tests/integration/test_public_openapi.py::test_head_and_304_match_openapi_protocol[tags-detail]",
+        "tests/integration/test_public_openapi.py::test_head_and_304_match_openapi_protocol[tags-list]",
+        "tests/integration/test_public_openapi.py::test_uncacheable_head_matches_openapi_protocol[liveness]",
+        "tests/integration/test_public_openapi.py::test_uncacheable_head_matches_openapi_protocol[readiness]",
+        "tests/integration/test_public_openapi.py::test_uncacheable_head_matches_openapi_protocol[updates]"
+      ],
+      "evidence": {
+        "tests/integration/test_public_openapi.py::test_head_and_304_match_openapi_protocol[articles-detail]": [
+          "full-suite"
+        ],
+        "tests/integration/test_public_openapi.py::test_head_and_304_match_openapi_protocol[articles-list]": [
+          "full-suite"
+        ],
+        "tests/integration/test_public_openapi.py::test_head_and_304_match_openapi_protocol[categories]": [
+          "full-suite"
+        ],
+        "tests/integration/test_public_openapi.py::test_head_and_304_match_openapi_protocol[publishers-detail]": [
+          "full-suite"
+        ],
+        "tests/integration/test_public_openapi.py::test_head_and_304_match_openapi_protocol[publishers-list]": [
+          "full-suite"
+        ],
+        "tests/integration/test_public_openapi.py::test_head_and_304_match_openapi_protocol[stories-detail]": [
+          "full-suite"
+        ],
+        "tests/integration/test_public_openapi.py::test_head_and_304_match_openapi_protocol[stories-list]": [
+          "full-suite"
+        ],
+        "tests/integration/test_public_openapi.py::test_head_and_304_match_openapi_protocol[tags-detail]": [
+          "full-suite"
+        ],
+        "tests/integration/test_public_openapi.py::test_head_and_304_match_openapi_protocol[tags-list]": [
+          "full-suite"
+        ],
+        "tests/integration/test_public_openapi.py::test_uncacheable_head_matches_openapi_protocol[liveness]": [
+          "full-suite"
+        ],
+        "tests/integration/test_public_openapi.py::test_uncacheable_head_matches_openapi_protocol[readiness]": [
+          "full-suite"
+        ],
+        "tests/integration/test_public_openapi.py::test_uncacheable_head_matches_openapi_protocol[updates]": [
+          "full-suite"
+        ]
+      },
+      "status": "passed"
+    },
+    "phase4:runtime-openapi-success": {
+      "cases": [
+        "tests/integration/test_public_openapi.py::test_runtime_success_matches_openapi[articles-detail]",
+        "tests/integration/test_public_openapi.py::test_runtime_success_matches_openapi[articles-list]",
+        "tests/integration/test_public_openapi.py::test_runtime_success_matches_openapi[categories]",
+        "tests/integration/test_public_openapi.py::test_runtime_success_matches_openapi[liveness]",
+        "tests/integration/test_public_openapi.py::test_runtime_success_matches_openapi[publishers-detail]",
+        "tests/integration/test_public_openapi.py::test_runtime_success_matches_openapi[publishers-list]",
+        "tests/integration/test_public_openapi.py::test_runtime_success_matches_openapi[readiness]",
+        "tests/integration/test_public_openapi.py::test_runtime_success_matches_openapi[stories-detail]",
+        "tests/integration/test_public_openapi.py::test_runtime_success_matches_openapi[stories-list]",
+        "tests/integration/test_public_openapi.py::test_runtime_success_matches_openapi[tags-detail]",
+        "tests/integration/test_public_openapi.py::test_runtime_success_matches_openapi[tags-list]",
+        "tests/integration/test_public_openapi.py::test_runtime_success_matches_openapi[updates]"
+      ],
+      "evidence": {
+        "tests/integration/test_public_openapi.py::test_runtime_success_matches_openapi[articles-detail]": [
+          "full-suite"
+        ],
+        "tests/integration/test_public_openapi.py::test_runtime_success_matches_openapi[articles-list]": [
+          "full-suite"
+        ],
+        "tests/integration/test_public_openapi.py::test_runtime_success_matches_openapi[categories]": [
+          "full-suite"
+        ],
+        "tests/integration/test_public_openapi.py::test_runtime_success_matches_openapi[liveness]": [
+          "full-suite"
+        ],
+        "tests/integration/test_public_openapi.py::test_runtime_success_matches_openapi[publishers-detail]": [
+          "full-suite"
+        ],
+        "tests/integration/test_public_openapi.py::test_runtime_success_matches_openapi[publishers-list]": [
+          "full-suite"
+        ],
+        "tests/integration/test_public_openapi.py::test_runtime_success_matches_openapi[readiness]": [
+          "full-suite"
+        ],
+        "tests/integration/test_public_openapi.py::test_runtime_success_matches_openapi[stories-detail]": [
+          "full-suite"
+        ],
+        "tests/integration/test_public_openapi.py::test_runtime_success_matches_openapi[stories-list]": [
+          "full-suite"
+        ],
+        "tests/integration/test_public_openapi.py::test_runtime_success_matches_openapi[tags-detail]": [
+          "full-suite"
+        ],
+        "tests/integration/test_public_openapi.py::test_runtime_success_matches_openapi[tags-list]": [
+          "full-suite"
+        ],
+        "tests/integration/test_public_openapi.py::test_runtime_success_matches_openapi[updates]": [
+          "full-suite"
+        ]
+      },
+      "status": "passed"
+    },
+    "phase4:shared-rate-policy": {
+      "cases": [
+        "tests/integration/test_public_rate_limits.py::test_actual_default_is_120_and_invalid_news_paths_count",
+        "tests/integration/test_public_rate_limits.py::test_concurrent_workers_cannot_each_spend_a_full_quota",
+        "tests/integration/test_public_rate_limits.py::test_exempt_paths_work_during_limiter_outage",
+        "tests/integration/test_public_rate_limits.py::test_limiter_outages_fail_closed_and_recover[get_expiry]",
+        "tests/integration/test_public_rate_limits.py::test_limiter_outages_fail_closed_and_recover[incr]",
+        "tests/integration/test_public_rate_limits.py::test_peer_identity_ignores_forwarded_headers_and_separates_ips",
+        "tests/integration/test_public_rate_limits.py::test_quota_is_shared_across_apps_endpoints_and_methods"
+      ],
+      "evidence": {
+        "tests/integration/test_public_rate_limits.py::test_actual_default_is_120_and_invalid_news_paths_count": [
+          "full-suite"
+        ],
+        "tests/integration/test_public_rate_limits.py::test_concurrent_workers_cannot_each_spend_a_full_quota": [
+          "full-suite"
+        ],
+        "tests/integration/test_public_rate_limits.py::test_exempt_paths_work_during_limiter_outage": [
+          "full-suite"
+        ],
+        "tests/integration/test_public_rate_limits.py::test_limiter_outages_fail_closed_and_recover[get_expiry]": [
+          "full-suite"
+        ],
+        "tests/integration/test_public_rate_limits.py::test_limiter_outages_fail_closed_and_recover[incr]": [
+          "full-suite"
+        ],
+        "tests/integration/test_public_rate_limits.py::test_peer_identity_ignores_forwarded_headers_and_separates_ips": [
+          "full-suite"
+        ],
+        "tests/integration/test_public_rate_limits.py::test_quota_is_shared_across_apps_endpoints_and_methods": [
+          "full-suite"
+        ]
+      },
+      "status": "passed"
+    },
+    "phase4:snapshot-transaction-isolation": {
+      "cases": [
+        "tests/integration/test_public_acceptance.py::test_active_writer_cannot_publish_a_navigation_snapshot",
+        "tests/integration/test_public_acceptance.py::test_snapshot_retry_restarts_the_owning_transaction[insert-READ COMMITTED]",
+        "tests/integration/test_public_acceptance.py::test_snapshot_retry_restarts_the_owning_transaction[insert-REPEATABLE READ]",
+        "tests/integration/test_public_acceptance.py::test_snapshot_retry_restarts_the_owning_transaction[rename-READ COMMITTED]",
+        "tests/integration/test_public_acceptance.py::test_snapshot_retry_restarts_the_owning_transaction[rename-REPEATABLE READ]"
+      ],
+      "evidence": {
+        "tests/integration/test_public_acceptance.py::test_active_writer_cannot_publish_a_navigation_snapshot": [
+          "full-suite"
+        ],
+        "tests/integration/test_public_acceptance.py::test_snapshot_retry_restarts_the_owning_transaction[insert-READ COMMITTED]": [
+          "full-suite"
+        ],
+        "tests/integration/test_public_acceptance.py::test_snapshot_retry_restarts_the_owning_transaction[insert-REPEATABLE READ]": [
+          "full-suite"
+        ],
+        "tests/integration/test_public_acceptance.py::test_snapshot_retry_restarts_the_owning_transaction[rename-READ COMMITTED]": [
+          "full-suite"
+        ],
+        "tests/integration/test_public_acceptance.py::test_snapshot_retry_restarts_the_owning_transaction[rename-REPEATABLE READ]": [
+          "full-suite"
+        ]
+      },
+      "status": "passed"
+    },
+    "phase5:publisher-autocomplete": {
+      "cases": [
+        "tests/integration/test_publisher_search.py::test_500_publisher_traversal_skips_renamed_disabled_deleted_and_new_rows",
+        "tests/integration/test_publisher_search.py::test_accent_and_compatibility_folding[ \\u1ecc\\u0300y\\u1ecd\\u0301 ]",
+        "tests/integration/test_publisher_search.py::test_accent_and_compatibility_folding[Oyo]",
+        "tests/integration/test_publisher_search.py::test_accent_and_compatibility_folding[\\u1ecd\\u0300Y\\u1ecc\\u0301]",
+        "tests/integration/test_publisher_search.py::test_accent_and_compatibility_folding[\\uff2f\\uff59\\uff4f]",
+        "tests/integration/test_publisher_search.py::test_exact_prefix_order_and_fallback_suppression",
+        "tests/integration/test_publisher_search.py::test_fuzzy_fallback_uses_full_names_and_excludes_inactive_prefix",
+        "tests/integration/test_publisher_search.py::test_fuzzy_threshold_is_strict_at_float4_precision",
+        "tests/integration/test_publisher_search.py::test_policy_changes_invalidate_query_tokens[NORMALIZATION_VERSION]",
+        "tests/integration/test_publisher_search.py::test_policy_changes_invalidate_query_tokens[RANK_VERSION]",
+        "tests/integration/test_publisher_search.py::test_prefix_wildcards_backslash_and_punctuation_are_literal[!!!-!!! News-News]",
+        "tests/integration/test_publisher_search.py::test_prefix_wildcards_backslash_and_punctuation_are_literal[----- Daily-Daily]",
+        "tests/integration/test_publisher_search.py::test_prefix_wildcards_backslash_and_punctuation_are_literal[a%-a% News-abcd]",
+        "tests/integration/test_publisher_search.py::test_prefix_wildcards_backslash_and_punctuation_are_literal[a\\\\-a\\\\ News-ab News]",
+        "tests/integration/test_publisher_search.py::test_prefix_wildcards_backslash_and_punctuation_are_literal[a_-a_ News-ab News]"
+      ],
+      "evidence": {
+        "tests/integration/test_publisher_search.py::test_500_publisher_traversal_skips_renamed_disabled_deleted_and_new_rows": [
+          "full-suite"
+        ],
+        "tests/integration/test_publisher_search.py::test_accent_and_compatibility_folding[ \\u1ecc\\u0300y\\u1ecd\\u0301 ]": [
+          "full-suite"
+        ],
+        "tests/integration/test_publisher_search.py::test_accent_and_compatibility_folding[Oyo]": [
+          "full-suite"
+        ],
+        "tests/integration/test_publisher_search.py::test_accent_and_compatibility_folding[\\u1ecd\\u0300Y\\u1ecc\\u0301]": [
+          "full-suite"
+        ],
+        "tests/integration/test_publisher_search.py::test_accent_and_compatibility_folding[\\uff2f\\uff59\\uff4f]": [
+          "full-suite"
+        ],
+        "tests/integration/test_publisher_search.py::test_exact_prefix_order_and_fallback_suppression": [
+          "full-suite"
+        ],
+        "tests/integration/test_publisher_search.py::test_fuzzy_fallback_uses_full_names_and_excludes_inactive_prefix": [
+          "full-suite"
+        ],
+        "tests/integration/test_publisher_search.py::test_fuzzy_threshold_is_strict_at_float4_precision": [
+          "full-suite"
+        ],
+        "tests/integration/test_publisher_search.py::test_policy_changes_invalidate_query_tokens[NORMALIZATION_VERSION]": [
+          "full-suite"
+        ],
+        "tests/integration/test_publisher_search.py::test_policy_changes_invalidate_query_tokens[RANK_VERSION]": [
+          "full-suite"
+        ],
+        "tests/integration/test_publisher_search.py::test_prefix_wildcards_backslash_and_punctuation_are_literal[!!!-!!! News-News]": [
+          "full-suite"
+        ],
+        "tests/integration/test_publisher_search.py::test_prefix_wildcards_backslash_and_punctuation_are_literal[----- Daily-Daily]": [
+          "full-suite"
+        ],
+        "tests/integration/test_publisher_search.py::test_prefix_wildcards_backslash_and_punctuation_are_literal[a%-a% News-abcd]": [
+          "full-suite"
+        ],
+        "tests/integration/test_publisher_search.py::test_prefix_wildcards_backslash_and_punctuation_are_literal[a\\\\-a\\\\ News-ab News]": [
+          "full-suite"
+        ],
+        "tests/integration/test_publisher_search.py::test_prefix_wildcards_backslash_and_punctuation_are_literal[a_-a_ News-ab News]": [
+          "full-suite"
+        ]
+      },
+      "status": "passed"
+    },
+    "phase5:publisher-query-http-openapi-and-protocol": {
+      "cases": [
+        "tests/integration/test_publisher_search_http.py::test_invalid_mode_input_counts_before_validation[query0-400-invalid_publisher_query]",
+        "tests/integration/test_publisher_search_http.py::test_invalid_mode_input_counts_before_validation[query1-400-invalid_publisher_query]",
+        "tests/integration/test_publisher_search_http.py::test_invalid_mode_input_counts_before_validation[query2-400-invalid_publisher_query]",
+        "tests/integration/test_publisher_search_http.py::test_invalid_mode_input_counts_before_validation[query3-400-invalid_publisher_query]",
+        "tests/integration/test_publisher_search_http.py::test_invalid_mode_input_counts_before_validation[query4-400-invalid_publisher_query]",
+        "tests/integration/test_publisher_search_http.py::test_invalid_mode_input_counts_before_validation[query5-400-invalid_publisher_query]",
+        "tests/integration/test_publisher_search_http.py::test_invalid_mode_input_counts_before_validation[query6-422-validation_failed]",
+        "tests/integration/test_publisher_search_http.py::test_invalid_mode_input_counts_before_validation[query7-422-validation_failed]",
+        "tests/integration/test_publisher_search_http.py::test_invalid_mode_input_counts_before_validation[query8-422-validation_failed]",
+        "tests/integration/test_publisher_search_http.py::test_invalid_mode_input_counts_before_validation[query9-400-invalid_cursor]",
+        "tests/integration/test_publisher_search_http.py::test_query_cache_isolation_and_original_discovery_validators",
+        "tests/integration/test_publisher_search_http.py::test_query_navigation_and_bodyless_head_consume_dedicated_budget",
+        "tests/integration/test_publisher_search_http.py::test_query_success_matches_openapi[!!!-indexes4]",
+        "tests/integration/test_publisher_search_http.py::test_query_success_matches_openapi[Oyo-indexes1]",
+        "tests/integration/test_publisher_search_http.py::test_query_success_matches_openapi[Punch-indexes0]",
+        "tests/integration/test_publisher_search_http.py::test_query_success_matches_openapi[punchng-indexes2]",
+        "tests/integration/test_publisher_search_http.py::test_query_success_matches_openapi[q6-indexes6]",
+        "tests/integration/test_publisher_search_http.py::test_query_success_matches_openapi[xx-indexes5]",
+        "tests/integration/test_publisher_search_http.py::test_query_success_matches_openapi[zznomatch-indexes3]"
+      ],
+      "evidence": {
+        "tests/integration/test_publisher_search_http.py::test_invalid_mode_input_counts_before_validation[query0-400-invalid_publisher_query]": [
+          "full-suite"
+        ],
+        "tests/integration/test_publisher_search_http.py::test_invalid_mode_input_counts_before_validation[query1-400-invalid_publisher_query]": [
+          "full-suite"
+        ],
+        "tests/integration/test_publisher_search_http.py::test_invalid_mode_input_counts_before_validation[query2-400-invalid_publisher_query]": [
+          "full-suite"
+        ],
+        "tests/integration/test_publisher_search_http.py::test_invalid_mode_input_counts_before_validation[query3-400-invalid_publisher_query]": [
+          "full-suite"
+        ],
+        "tests/integration/test_publisher_search_http.py::test_invalid_mode_input_counts_before_validation[query4-400-invalid_publisher_query]": [
+          "full-suite"
+        ],
+        "tests/integration/test_publisher_search_http.py::test_invalid_mode_input_counts_before_validation[query5-400-invalid_publisher_query]": [
+          "full-suite"
+        ],
+        "tests/integration/test_publisher_search_http.py::test_invalid_mode_input_counts_before_validation[query6-422-validation_failed]": [
+          "full-suite"
+        ],
+        "tests/integration/test_publisher_search_http.py::test_invalid_mode_input_counts_before_validation[query7-422-validation_failed]": [
+          "full-suite"
+        ],
+        "tests/integration/test_publisher_search_http.py::test_invalid_mode_input_counts_before_validation[query8-422-validation_failed]": [
+          "full-suite"
+        ],
+        "tests/integration/test_publisher_search_http.py::test_invalid_mode_input_counts_before_validation[query9-400-invalid_cursor]": [
+          "full-suite"
+        ],
+        "tests/integration/test_publisher_search_http.py::test_query_cache_isolation_and_original_discovery_validators": [
+          "full-suite"
+        ],
+        "tests/integration/test_publisher_search_http.py::test_query_navigation_and_bodyless_head_consume_dedicated_budget": [
+          "full-suite"
+        ],
+        "tests/integration/test_publisher_search_http.py::test_query_success_matches_openapi[!!!-indexes4]": [
+          "full-suite"
+        ],
+        "tests/integration/test_publisher_search_http.py::test_query_success_matches_openapi[Oyo-indexes1]": [
+          "full-suite"
+        ],
+        "tests/integration/test_publisher_search_http.py::test_query_success_matches_openapi[Punch-indexes0]": [
+          "full-suite"
+        ],
+        "tests/integration/test_publisher_search_http.py::test_query_success_matches_openapi[punchng-indexes2]": [
+          "full-suite"
+        ],
+        "tests/integration/test_publisher_search_http.py::test_query_success_matches_openapi[q6-indexes6]": [
+          "full-suite"
+        ],
+        "tests/integration/test_publisher_search_http.py::test_query_success_matches_openapi[xx-indexes5]": [
+          "full-suite"
+        ],
+        "tests/integration/test_publisher_search_http.py::test_query_success_matches_openapi[zznomatch-indexes3]": [
+          "full-suite"
+        ]
+      },
+      "status": "passed"
+    },
+    "phase5:ranked-query-cache-and-freshness": {
+      "cases": [
+        "tests/integration/test_query_response_cache.py::test_admission_refusal_is_nostore_and_preserves_other_caches[count]",
+        "tests/integration/test_query_response_cache.py::test_admission_refusal_is_nostore_and_preserves_other_caches[entry]",
+        "tests/integration/test_query_response_cache.py::test_atomic_store_memory_bounds_expiry_and_duplicate_winner",
+        "tests/integration/test_query_response_cache.py::test_cache_and_304_cannot_bypass_quota_or_limiter_outage[publisher]",
+        "tests/integration/test_query_response_cache.py::test_cache_and_304_cannot_bypass_quota_or_limiter_outage[search]",
+        "tests/integration/test_query_response_cache.py::test_caller_writes_are_rejected_before_cache_reuse[publisher]",
+        "tests/integration/test_query_response_cache.py::test_caller_writes_are_rejected_before_cache_reuse[search]",
+        "tests/integration/test_query_response_cache.py::test_commit_and_rollback_publish_only_after_commit[publisher]",
+        "tests/integration/test_query_response_cache.py::test_commit_and_rollback_publish_only_after_commit[search]",
+        "tests/integration/test_query_response_cache.py::test_continuation_validation_precedes_cached_304[evicted-publisher]",
+        "tests/integration/test_query_response_cache.py::test_continuation_validation_precedes_cached_304[evicted-search]",
+        "tests/integration/test_query_response_cache.py::test_continuation_validation_precedes_cached_304[expired-publisher]",
+        "tests/integration/test_query_response_cache.py::test_continuation_validation_precedes_cached_304[expired-search]",
+        "tests/integration/test_query_response_cache.py::test_continuation_validation_precedes_cached_304[generation-publisher]",
+        "tests/integration/test_query_response_cache.py::test_continuation_validation_precedes_cached_304[generation-search]",
+        "tests/integration/test_query_response_cache.py::test_continuation_validation_precedes_cached_304[query-publisher]",
+        "tests/integration/test_query_response_cache.py::test_continuation_validation_precedes_cached_304[query-search]",
+        "tests/integration/test_query_response_cache.py::test_corrupt_cached_page_is_replaced_by_valid_materialization[checksum]",
+        "tests/integration/test_query_response_cache.py::test_corrupt_cached_page_is_replaced_by_valid_materialization[cursor]",
+        "tests/integration/test_query_response_cache.py::test_corrupt_cached_page_is_replaced_by_valid_materialization[projection]",
+        "tests/integration/test_query_response_cache.py::test_generation_reset_during_hit_is_checked_in_fresh_transaction[publisher]",
+        "tests/integration/test_query_response_cache.py::test_generation_reset_during_hit_is_checked_in_fresh_transaction[search]",
+        "tests/integration/test_query_response_cache.py::test_hits_head_and_304_preserve_original_age[multiple-publisher]",
+        "tests/integration/test_query_response_cache.py::test_hits_head_and_304_preserve_original_age[multiple-search]",
+        "tests/integration/test_query_response_cache.py::test_hits_head_and_304_preserve_original_age[strong-publisher]",
+        "tests/integration/test_query_response_cache.py::test_hits_head_and_304_preserve_original_age[strong-search]",
+        "tests/integration/test_query_response_cache.py::test_hits_head_and_304_preserve_original_age[weak-publisher]",
+        "tests/integration/test_query_response_cache.py::test_hits_head_and_304_preserve_original_age[weak-search]",
+        "tests/integration/test_query_response_cache.py::test_hits_head_and_304_preserve_original_age[wildcard-publisher]",
+        "tests/integration/test_query_response_cache.py::test_hits_head_and_304_preserve_original_age[wildcard-search]",
+        "tests/integration/test_query_response_cache.py::test_identity_races_restart_the_owning_read[get-publisher]",
+        "tests/integration/test_query_response_cache.py::test_identity_races_restart_the_owning_read[get-search]",
+        "tests/integration/test_query_response_cache.py::test_identity_races_restart_the_owning_read[put-publisher]",
+        "tests/integration/test_query_response_cache.py::test_identity_races_restart_the_owning_read[put-search]",
+        "tests/integration/test_query_response_cache.py::test_lost_invalidation_has_finite_original_deadline[publisher]",
+        "tests/integration/test_query_response_cache.py::test_lost_invalidation_has_finite_original_deadline[search]",
+        "tests/integration/test_query_response_cache.py::test_query_filter_limit_and_discovery_isolation",
+        "tests/integration/test_query_response_cache.py::test_response_store_outage_uses_nostore_without_304[get-publisher]",
+        "tests/integration/test_query_response_cache.py::test_response_store_outage_uses_nostore_without_304[get-search]",
+        "tests/integration/test_query_response_cache.py::test_response_store_outage_uses_nostore_without_304[put-publisher]",
+        "tests/integration/test_query_response_cache.py::test_response_store_outage_uses_nostore_without_304[put-search]",
+        "tests/integration/test_query_response_cache.py::test_search_dependencies_invalidate_after_committed_writes[article]",
+        "tests/integration/test_query_response_cache.py::test_search_dependencies_invalidate_after_committed_writes[category]",
+        "tests/integration/test_query_response_cache.py::test_search_dependencies_invalidate_after_committed_writes[feed]",
+        "tests/integration/test_query_response_cache.py::test_search_dependencies_invalidate_after_committed_writes[publisher]",
+        "tests/integration/test_query_response_cache.py::test_search_dependencies_invalidate_after_committed_writes[tag]",
+        "tests/integration/test_query_response_cache.py::test_search_dependencies_invalidate_after_committed_writes[visibility]",
+        "tests/integration/test_query_response_cache.py::test_unrelated_article_writes_do_not_invalidate_publisher_query"
+      ],
+      "evidence": {
+        "tests/integration/test_query_response_cache.py::test_admission_refusal_is_nostore_and_preserves_other_caches[count]": [
+          "full-suite"
+        ],
+        "tests/integration/test_query_response_cache.py::test_admission_refusal_is_nostore_and_preserves_other_caches[entry]": [
+          "full-suite"
+        ],
+        "tests/integration/test_query_response_cache.py::test_atomic_store_memory_bounds_expiry_and_duplicate_winner": [
+          "full-suite"
+        ],
+        "tests/integration/test_query_response_cache.py::test_cache_and_304_cannot_bypass_quota_or_limiter_outage[publisher]": [
+          "full-suite"
+        ],
+        "tests/integration/test_query_response_cache.py::test_cache_and_304_cannot_bypass_quota_or_limiter_outage[search]": [
+          "full-suite"
+        ],
+        "tests/integration/test_query_response_cache.py::test_caller_writes_are_rejected_before_cache_reuse[publisher]": [
+          "full-suite"
+        ],
+        "tests/integration/test_query_response_cache.py::test_caller_writes_are_rejected_before_cache_reuse[search]": [
+          "full-suite"
+        ],
+        "tests/integration/test_query_response_cache.py::test_commit_and_rollback_publish_only_after_commit[publisher]": [
+          "full-suite"
+        ],
+        "tests/integration/test_query_response_cache.py::test_commit_and_rollback_publish_only_after_commit[search]": [
+          "full-suite"
+        ],
+        "tests/integration/test_query_response_cache.py::test_continuation_validation_precedes_cached_304[evicted-publisher]": [
+          "full-suite"
+        ],
+        "tests/integration/test_query_response_cache.py::test_continuation_validation_precedes_cached_304[evicted-search]": [
+          "full-suite"
+        ],
+        "tests/integration/test_query_response_cache.py::test_continuation_validation_precedes_cached_304[expired-publisher]": [
+          "full-suite"
+        ],
+        "tests/integration/test_query_response_cache.py::test_continuation_validation_precedes_cached_304[expired-search]": [
+          "full-suite"
+        ],
+        "tests/integration/test_query_response_cache.py::test_continuation_validation_precedes_cached_304[generation-publisher]": [
+          "full-suite"
+        ],
+        "tests/integration/test_query_response_cache.py::test_continuation_validation_precedes_cached_304[generation-search]": [
+          "full-suite"
+        ],
+        "tests/integration/test_query_response_cache.py::test_continuation_validation_precedes_cached_304[query-publisher]": [
+          "full-suite"
+        ],
+        "tests/integration/test_query_response_cache.py::test_continuation_validation_precedes_cached_304[query-search]": [
+          "full-suite"
+        ],
+        "tests/integration/test_query_response_cache.py::test_corrupt_cached_page_is_replaced_by_valid_materialization[checksum]": [
+          "full-suite"
+        ],
+        "tests/integration/test_query_response_cache.py::test_corrupt_cached_page_is_replaced_by_valid_materialization[cursor]": [
+          "full-suite"
+        ],
+        "tests/integration/test_query_response_cache.py::test_corrupt_cached_page_is_replaced_by_valid_materialization[projection]": [
+          "full-suite"
+        ],
+        "tests/integration/test_query_response_cache.py::test_generation_reset_during_hit_is_checked_in_fresh_transaction[publisher]": [
+          "full-suite"
+        ],
+        "tests/integration/test_query_response_cache.py::test_generation_reset_during_hit_is_checked_in_fresh_transaction[search]": [
+          "full-suite"
+        ],
+        "tests/integration/test_query_response_cache.py::test_hits_head_and_304_preserve_original_age[multiple-publisher]": [
+          "full-suite"
+        ],
+        "tests/integration/test_query_response_cache.py::test_hits_head_and_304_preserve_original_age[multiple-search]": [
+          "full-suite"
+        ],
+        "tests/integration/test_query_response_cache.py::test_hits_head_and_304_preserve_original_age[strong-publisher]": [
+          "full-suite"
+        ],
+        "tests/integration/test_query_response_cache.py::test_hits_head_and_304_preserve_original_age[strong-search]": [
+          "full-suite"
+        ],
+        "tests/integration/test_query_response_cache.py::test_hits_head_and_304_preserve_original_age[weak-publisher]": [
+          "full-suite"
+        ],
+        "tests/integration/test_query_response_cache.py::test_hits_head_and_304_preserve_original_age[weak-search]": [
+          "full-suite"
+        ],
+        "tests/integration/test_query_response_cache.py::test_hits_head_and_304_preserve_original_age[wildcard-publisher]": [
+          "full-suite"
+        ],
+        "tests/integration/test_query_response_cache.py::test_hits_head_and_304_preserve_original_age[wildcard-search]": [
+          "full-suite"
+        ],
+        "tests/integration/test_query_response_cache.py::test_identity_races_restart_the_owning_read[get-publisher]": [
+          "full-suite"
+        ],
+        "tests/integration/test_query_response_cache.py::test_identity_races_restart_the_owning_read[get-search]": [
+          "full-suite"
+        ],
+        "tests/integration/test_query_response_cache.py::test_identity_races_restart_the_owning_read[put-publisher]": [
+          "full-suite"
+        ],
+        "tests/integration/test_query_response_cache.py::test_identity_races_restart_the_owning_read[put-search]": [
+          "full-suite"
+        ],
+        "tests/integration/test_query_response_cache.py::test_lost_invalidation_has_finite_original_deadline[publisher]": [
+          "full-suite"
+        ],
+        "tests/integration/test_query_response_cache.py::test_lost_invalidation_has_finite_original_deadline[search]": [
+          "full-suite"
+        ],
+        "tests/integration/test_query_response_cache.py::test_query_filter_limit_and_discovery_isolation": [
+          "full-suite"
+        ],
+        "tests/integration/test_query_response_cache.py::test_response_store_outage_uses_nostore_without_304[get-publisher]": [
+          "full-suite"
+        ],
+        "tests/integration/test_query_response_cache.py::test_response_store_outage_uses_nostore_without_304[get-search]": [
+          "full-suite"
+        ],
+        "tests/integration/test_query_response_cache.py::test_response_store_outage_uses_nostore_without_304[put-publisher]": [
+          "full-suite"
+        ],
+        "tests/integration/test_query_response_cache.py::test_response_store_outage_uses_nostore_without_304[put-search]": [
+          "full-suite"
+        ],
+        "tests/integration/test_query_response_cache.py::test_search_dependencies_invalidate_after_committed_writes[article]": [
+          "full-suite"
+        ],
+        "tests/integration/test_query_response_cache.py::test_search_dependencies_invalidate_after_committed_writes[category]": [
+          "full-suite"
+        ],
+        "tests/integration/test_query_response_cache.py::test_search_dependencies_invalidate_after_committed_writes[feed]": [
+          "full-suite"
+        ],
+        "tests/integration/test_query_response_cache.py::test_search_dependencies_invalidate_after_committed_writes[publisher]": [
+          "full-suite"
+        ],
+        "tests/integration/test_query_response_cache.py::test_search_dependencies_invalidate_after_committed_writes[tag]": [
+          "full-suite"
+        ],
+        "tests/integration/test_query_response_cache.py::test_search_dependencies_invalidate_after_committed_writes[visibility]": [
+          "full-suite"
+        ],
+        "tests/integration/test_query_response_cache.py::test_unrelated_article_writes_do_not_invalidate_publisher_query": [
+          "full-suite"
+        ]
+      },
+      "status": "passed"
+    },
+    "phase5:ranked-search-navigation": {
+      "cases": [
+        "tests/integration/test_publisher_search.py::test_query_count_is_bounded_for_small_and_large_pages",
+        "tests/integration/test_search_navigation.py::test_500_row_ranked_traversal_survives_mutations_and_limit_changes",
+        "tests/integration/test_search_navigation.py::test_active_writer_is_not_flushed_rolled_back_or_published",
+        "tests/integration/test_search_navigation.py::test_cursor_is_bound_to_query_and_filters[changed0]",
+        "tests/integration/test_search_navigation.py::test_cursor_is_bound_to_query_and_filters[changed1]",
+        "tests/integration/test_search_navigation.py::test_cursor_is_bound_to_query_and_filters[changed2]",
+        "tests/integration/test_search_navigation.py::test_cursor_is_bound_to_query_and_filters[changed3]",
+        "tests/integration/test_search_navigation.py::test_cursor_restart_conditions[evicted]",
+        "tests/integration/test_search_navigation.py::test_cursor_restart_conditions[expired]",
+        "tests/integration/test_search_navigation.py::test_cursor_restart_conditions[generation]",
+        "tests/integration/test_search_navigation.py::test_cursor_restart_conditions[tampered]",
+        "tests/integration/test_search_navigation.py::test_identity_drift_restarts_the_whole_read",
+        "tests/integration/test_search_service.py::test_raw_control_cursor_cancellation_is_503_and_recovers[publisher]",
+        "tests/integration/test_search_service.py::test_raw_control_cursor_cancellation_is_503_and_recovers[search]"
+      ],
+      "evidence": {
+        "tests/integration/test_publisher_search.py::test_query_count_is_bounded_for_small_and_large_pages": [
+          "full-suite"
+        ],
+        "tests/integration/test_search_navigation.py::test_500_row_ranked_traversal_survives_mutations_and_limit_changes": [
+          "full-suite"
+        ],
+        "tests/integration/test_search_navigation.py::test_active_writer_is_not_flushed_rolled_back_or_published": [
+          "full-suite"
+        ],
+        "tests/integration/test_search_navigation.py::test_cursor_is_bound_to_query_and_filters[changed0]": [
+          "full-suite"
+        ],
+        "tests/integration/test_search_navigation.py::test_cursor_is_bound_to_query_and_filters[changed1]": [
+          "full-suite"
+        ],
+        "tests/integration/test_search_navigation.py::test_cursor_is_bound_to_query_and_filters[changed2]": [
+          "full-suite"
+        ],
+        "tests/integration/test_search_navigation.py::test_cursor_is_bound_to_query_and_filters[changed3]": [
+          "full-suite"
+        ],
+        "tests/integration/test_search_navigation.py::test_cursor_restart_conditions[evicted]": [
+          "full-suite"
+        ],
+        "tests/integration/test_search_navigation.py::test_cursor_restart_conditions[expired]": [
+          "full-suite"
+        ],
+        "tests/integration/test_search_navigation.py::test_cursor_restart_conditions[generation]": [
+          "full-suite"
+        ],
+        "tests/integration/test_search_navigation.py::test_cursor_restart_conditions[tampered]": [
+          "full-suite"
+        ],
+        "tests/integration/test_search_navigation.py::test_identity_drift_restarts_the_whole_read": [
+          "full-suite"
+        ],
+        "tests/integration/test_search_service.py::test_raw_control_cursor_cancellation_is_503_and_recovers[publisher]": [
+          "full-suite"
+        ],
+        "tests/integration/test_search_service.py::test_raw_control_cursor_cancellation_is_503_and_recovers[search]": [
+          "full-suite"
+        ]
+      },
+      "status": "passed"
+    },
+    "phase5:search-http-openapi-and-protocol": {
+      "cases": [
+        "tests/integration/test_search_http.py::test_http_matching_filters_and_no_matches[query0-indexes0]",
+        "tests/integration/test_search_http.py::test_http_matching_filters_and_no_matches[query1-indexes1]",
+        "tests/integration/test_search_http.py::test_http_matching_filters_and_no_matches[query2-indexes2]",
+        "tests/integration/test_search_http.py::test_http_matching_filters_and_no_matches[query3-indexes3]",
+        "tests/integration/test_search_http.py::test_http_matching_filters_and_no_matches[query4-indexes4]",
+        "tests/integration/test_search_http.py::test_http_matching_filters_and_no_matches[query5-indexes5]",
+        "tests/integration/test_search_http.py::test_http_navigation_and_bodyless_head",
+        "tests/integration/test_search_http.py::test_http_problems_match_committed_contract[query0-400-invalid_search_query]",
+        "tests/integration/test_search_http.py::test_http_problems_match_committed_contract[query1-400-invalid_search_query]",
+        "tests/integration/test_search_http.py::test_http_problems_match_committed_contract[query10-422-validation_failed]",
+        "tests/integration/test_search_http.py::test_http_problems_match_committed_contract[query11-422-validation_failed]",
+        "tests/integration/test_search_http.py::test_http_problems_match_committed_contract[query12-422-validation_failed]",
+        "tests/integration/test_search_http.py::test_http_problems_match_committed_contract[query13-404-not_found]",
+        "tests/integration/test_search_http.py::test_http_problems_match_committed_contract[query14-404-not_found]",
+        "tests/integration/test_search_http.py::test_http_problems_match_committed_contract[query15-400-invalid_cursor]",
+        "tests/integration/test_search_http.py::test_http_problems_match_committed_contract[query2-400-invalid_search_query]",
+        "tests/integration/test_search_http.py::test_http_problems_match_committed_contract[query3-400-invalid_search_query]",
+        "tests/integration/test_search_http.py::test_http_problems_match_committed_contract[query4-400-invalid_search_query]",
+        "tests/integration/test_search_http.py::test_http_problems_match_committed_contract[query5-400-invalid_search_query]",
+        "tests/integration/test_search_http.py::test_http_problems_match_committed_contract[query6-400-invalid_search_query]",
+        "tests/integration/test_search_http.py::test_http_problems_match_committed_contract[query7-400-invalid_search_query]",
+        "tests/integration/test_search_http.py::test_http_problems_match_committed_contract[query8-400-invalid_search_query]",
+        "tests/integration/test_search_http.py::test_http_problems_match_committed_contract[query9-422-validation_failed]"
+      ],
+      "evidence": {
+        "tests/integration/test_search_http.py::test_http_matching_filters_and_no_matches[query0-indexes0]": [
+          "full-suite"
+        ],
+        "tests/integration/test_search_http.py::test_http_matching_filters_and_no_matches[query1-indexes1]": [
+          "full-suite"
+        ],
+        "tests/integration/test_search_http.py::test_http_matching_filters_and_no_matches[query2-indexes2]": [
+          "full-suite"
+        ],
+        "tests/integration/test_search_http.py::test_http_matching_filters_and_no_matches[query3-indexes3]": [
+          "full-suite"
+        ],
+        "tests/integration/test_search_http.py::test_http_matching_filters_and_no_matches[query4-indexes4]": [
+          "full-suite"
+        ],
+        "tests/integration/test_search_http.py::test_http_matching_filters_and_no_matches[query5-indexes5]": [
+          "full-suite"
+        ],
+        "tests/integration/test_search_http.py::test_http_navigation_and_bodyless_head": [
+          "full-suite"
+        ],
+        "tests/integration/test_search_http.py::test_http_problems_match_committed_contract[query0-400-invalid_search_query]": [
+          "full-suite"
+        ],
+        "tests/integration/test_search_http.py::test_http_problems_match_committed_contract[query1-400-invalid_search_query]": [
+          "full-suite"
+        ],
+        "tests/integration/test_search_http.py::test_http_problems_match_committed_contract[query10-422-validation_failed]": [
+          "full-suite"
+        ],
+        "tests/integration/test_search_http.py::test_http_problems_match_committed_contract[query11-422-validation_failed]": [
+          "full-suite"
+        ],
+        "tests/integration/test_search_http.py::test_http_problems_match_committed_contract[query12-422-validation_failed]": [
+          "full-suite"
+        ],
+        "tests/integration/test_search_http.py::test_http_problems_match_committed_contract[query13-404-not_found]": [
+          "full-suite"
+        ],
+        "tests/integration/test_search_http.py::test_http_problems_match_committed_contract[query14-404-not_found]": [
+          "full-suite"
+        ],
+        "tests/integration/test_search_http.py::test_http_problems_match_committed_contract[query15-400-invalid_cursor]": [
+          "full-suite"
+        ],
+        "tests/integration/test_search_http.py::test_http_problems_match_committed_contract[query2-400-invalid_search_query]": [
+          "full-suite"
+        ],
+        "tests/integration/test_search_http.py::test_http_problems_match_committed_contract[query3-400-invalid_search_query]": [
+          "full-suite"
+        ],
+        "tests/integration/test_search_http.py::test_http_problems_match_committed_contract[query4-400-invalid_search_query]": [
+          "full-suite"
+        ],
+        "tests/integration/test_search_http.py::test_http_problems_match_committed_contract[query5-400-invalid_search_query]": [
+          "full-suite"
+        ],
+        "tests/integration/test_search_http.py::test_http_problems_match_committed_contract[query6-400-invalid_search_query]": [
+          "full-suite"
+        ],
+        "tests/integration/test_search_http.py::test_http_problems_match_committed_contract[query7-400-invalid_search_query]": [
+          "full-suite"
+        ],
+        "tests/integration/test_search_http.py::test_http_problems_match_committed_contract[query8-400-invalid_search_query]": [
+          "full-suite"
+        ],
+        "tests/integration/test_search_http.py::test_http_problems_match_committed_contract[query9-422-validation_failed]": [
+          "full-suite"
+        ]
+      },
+      "status": "passed"
+    },
+    "phase5:search-query-contract": {
+      "cases": [
+        "tests/integration/test_search_http.py::test_http_matching_filters_and_no_matches[query0-indexes0]",
+        "tests/integration/test_search_http.py::test_http_matching_filters_and_no_matches[query1-indexes1]",
+        "tests/integration/test_search_http.py::test_http_matching_filters_and_no_matches[query2-indexes2]",
+        "tests/integration/test_search_http.py::test_http_matching_filters_and_no_matches[query3-indexes3]",
+        "tests/integration/test_search_http.py::test_http_matching_filters_and_no_matches[query4-indexes4]",
+        "tests/integration/test_search_http.py::test_http_matching_filters_and_no_matches[query5-indexes5]",
+        "tests/integration/test_search_http.py::test_http_problems_match_committed_contract[query0-400-invalid_search_query]",
+        "tests/integration/test_search_http.py::test_http_problems_match_committed_contract[query1-400-invalid_search_query]",
+        "tests/integration/test_search_http.py::test_http_problems_match_committed_contract[query10-422-validation_failed]",
+        "tests/integration/test_search_http.py::test_http_problems_match_committed_contract[query11-422-validation_failed]",
+        "tests/integration/test_search_http.py::test_http_problems_match_committed_contract[query12-422-validation_failed]",
+        "tests/integration/test_search_http.py::test_http_problems_match_committed_contract[query13-404-not_found]",
+        "tests/integration/test_search_http.py::test_http_problems_match_committed_contract[query14-404-not_found]",
+        "tests/integration/test_search_http.py::test_http_problems_match_committed_contract[query15-400-invalid_cursor]",
+        "tests/integration/test_search_http.py::test_http_problems_match_committed_contract[query2-400-invalid_search_query]",
+        "tests/integration/test_search_http.py::test_http_problems_match_committed_contract[query3-400-invalid_search_query]",
+        "tests/integration/test_search_http.py::test_http_problems_match_committed_contract[query4-400-invalid_search_query]",
+        "tests/integration/test_search_http.py::test_http_problems_match_committed_contract[query5-400-invalid_search_query]",
+        "tests/integration/test_search_http.py::test_http_problems_match_committed_contract[query6-400-invalid_search_query]",
+        "tests/integration/test_search_http.py::test_http_problems_match_committed_contract[query7-400-invalid_search_query]",
+        "tests/integration/test_search_http.py::test_http_problems_match_committed_contract[query8-400-invalid_search_query]",
+        "tests/integration/test_search_http.py::test_http_problems_match_committed_contract[query9-422-validation_failed]"
+      ],
+      "evidence": {
+        "tests/integration/test_search_http.py::test_http_matching_filters_and_no_matches[query0-indexes0]": [
+          "full-suite"
+        ],
+        "tests/integration/test_search_http.py::test_http_matching_filters_and_no_matches[query1-indexes1]": [
+          "full-suite"
+        ],
+        "tests/integration/test_search_http.py::test_http_matching_filters_and_no_matches[query2-indexes2]": [
+          "full-suite"
+        ],
+        "tests/integration/test_search_http.py::test_http_matching_filters_and_no_matches[query3-indexes3]": [
+          "full-suite"
+        ],
+        "tests/integration/test_search_http.py::test_http_matching_filters_and_no_matches[query4-indexes4]": [
+          "full-suite"
+        ],
+        "tests/integration/test_search_http.py::test_http_matching_filters_and_no_matches[query5-indexes5]": [
+          "full-suite"
+        ],
+        "tests/integration/test_search_http.py::test_http_problems_match_committed_contract[query0-400-invalid_search_query]": [
+          "full-suite"
+        ],
+        "tests/integration/test_search_http.py::test_http_problems_match_committed_contract[query1-400-invalid_search_query]": [
+          "full-suite"
+        ],
+        "tests/integration/test_search_http.py::test_http_problems_match_committed_contract[query10-422-validation_failed]": [
+          "full-suite"
+        ],
+        "tests/integration/test_search_http.py::test_http_problems_match_committed_contract[query11-422-validation_failed]": [
+          "full-suite"
+        ],
+        "tests/integration/test_search_http.py::test_http_problems_match_committed_contract[query12-422-validation_failed]": [
+          "full-suite"
+        ],
+        "tests/integration/test_search_http.py::test_http_problems_match_committed_contract[query13-404-not_found]": [
+          "full-suite"
+        ],
+        "tests/integration/test_search_http.py::test_http_problems_match_committed_contract[query14-404-not_found]": [
+          "full-suite"
+        ],
+        "tests/integration/test_search_http.py::test_http_problems_match_committed_contract[query15-400-invalid_cursor]": [
+          "full-suite"
+        ],
+        "tests/integration/test_search_http.py::test_http_problems_match_committed_contract[query2-400-invalid_search_query]": [
+          "full-suite"
+        ],
+        "tests/integration/test_search_http.py::test_http_problems_match_committed_contract[query3-400-invalid_search_query]": [
+          "full-suite"
+        ],
+        "tests/integration/test_search_http.py::test_http_problems_match_committed_contract[query4-400-invalid_search_query]": [
+          "full-suite"
+        ],
+        "tests/integration/test_search_http.py::test_http_problems_match_committed_contract[query5-400-invalid_search_query]": [
+          "full-suite"
+        ],
+        "tests/integration/test_search_http.py::test_http_problems_match_committed_contract[query6-400-invalid_search_query]": [
+          "full-suite"
+        ],
+        "tests/integration/test_search_http.py::test_http_problems_match_committed_contract[query7-400-invalid_search_query]": [
+          "full-suite"
+        ],
+        "tests/integration/test_search_http.py::test_http_problems_match_committed_contract[query8-400-invalid_search_query]": [
+          "full-suite"
+        ],
+        "tests/integration/test_search_http.py::test_http_problems_match_committed_contract[query9-422-validation_failed]": [
+          "full-suite"
+        ]
+      },
+      "status": "passed"
+    },
+    "phase5:search-rate-limits-and-cors": {
+      "cases": [
+        "tests/integration/test_publisher_search_http.py::test_query_mode_keeps_existing_cors_and_socket_identity_rules",
+        "tests/integration/test_publisher_search_http.py::test_search_and_publisher_mode_share_budget_across_apps",
+        "tests/integration/test_search_http.py::test_default_dedicated_quota_is_shared_across_apps",
+        "tests/integration/test_search_http.py::test_search_and_other_news_share_the_general_budget",
+        "tests/integration/test_search_http.py::test_search_cors_is_exact_and_excludes_admin[/api/v1/admin/search-http://localhost:3000-False]",
+        "tests/integration/test_search_http.py::test_search_cors_is_exact_and_excludes_admin[/api/v1/search-extra-http://localhost:3000-False]",
+        "tests/integration/test_search_http.py::test_search_cors_is_exact_and_excludes_admin[/api/v1/search-http://localhost:3000-True]",
+        "tests/integration/test_search_http.py::test_search_cors_is_exact_and_excludes_admin[/api/v1/search-http://localhost:3000.evil-False]",
+        "tests/integration/test_search_http.py::test_search_cors_is_exact_and_excludes_admin[/api/v1/search-https://untrusted.example-False]",
+        "tests/integration/test_search_http.py::test_search_limiter_outage_fails_closed_before_service[get_expiry]",
+        "tests/integration/test_search_http.py::test_search_limiter_outage_fails_closed_before_service[incr]",
+        "tests/integration/test_search_http.py::test_search_options_remains_exempt_during_limiter_outage"
+      ],
+      "evidence": {
+        "tests/integration/test_publisher_search_http.py::test_query_mode_keeps_existing_cors_and_socket_identity_rules": [
+          "full-suite"
+        ],
+        "tests/integration/test_publisher_search_http.py::test_search_and_publisher_mode_share_budget_across_apps": [
+          "full-suite"
+        ],
+        "tests/integration/test_search_http.py::test_default_dedicated_quota_is_shared_across_apps": [
+          "full-suite"
+        ],
+        "tests/integration/test_search_http.py::test_search_and_other_news_share_the_general_budget": [
+          "full-suite"
+        ],
+        "tests/integration/test_search_http.py::test_search_cors_is_exact_and_excludes_admin[/api/v1/admin/search-http://localhost:3000-False]": [
+          "full-suite"
+        ],
+        "tests/integration/test_search_http.py::test_search_cors_is_exact_and_excludes_admin[/api/v1/search-extra-http://localhost:3000-False]": [
+          "full-suite"
+        ],
+        "tests/integration/test_search_http.py::test_search_cors_is_exact_and_excludes_admin[/api/v1/search-http://localhost:3000-True]": [
+          "full-suite"
+        ],
+        "tests/integration/test_search_http.py::test_search_cors_is_exact_and_excludes_admin[/api/v1/search-http://localhost:3000.evil-False]": [
+          "full-suite"
+        ],
+        "tests/integration/test_search_http.py::test_search_cors_is_exact_and_excludes_admin[/api/v1/search-https://untrusted.example-False]": [
+          "full-suite"
+        ],
+        "tests/integration/test_search_http.py::test_search_limiter_outage_fails_closed_before_service[get_expiry]": [
+          "full-suite"
+        ],
+        "tests/integration/test_search_http.py::test_search_limiter_outage_fails_closed_before_service[incr]": [
+          "full-suite"
+        ],
+        "tests/integration/test_search_http.py::test_search_options_remains_exempt_during_limiter_outage": [
+          "full-suite"
+        ]
+      },
+      "status": "passed"
+    },
+    "phase6:category-only-ingestion-and-http": {
+      "cases": [
+        "tests/integration/test_image_retirement.py::test_fixture_ingestion_to_http_uses_categories_without_images"
+      ],
+      "evidence": {
+        "tests/integration/test_image_retirement.py::test_fixture_ingestion_to_http_uses_categories_without_images": [
+          "full-suite",
+          "final-retirement"
+        ]
+      },
+      "status": "passed"
+    },
+    "phase6:lead-selection-and-manual-locks": {
+      "cases": [
+        "tests/integration/test_atomic_assignment.py::test_locked_membership_and_manual_lead_survive_metadata_repair",
+        "tests/integration/test_atomic_assignment.py::test_unexpected_unique_violation_is_not_a_duplicate",
+        "tests/integration/test_image_retirement.py::test_bounded_lead_reconciliation_preserves_manual_choices[False]",
+        "tests/integration/test_image_retirement.py::test_bounded_lead_reconciliation_preserves_manual_choices[True]",
+        "tests/integration/test_image_retirement.py::test_reconciliation_is_bounded_and_rollback_discards_invalidation"
+      ],
+      "evidence": {
+        "tests/integration/test_atomic_assignment.py::test_locked_membership_and_manual_lead_survive_metadata_repair": [
+          "full-suite"
+        ],
+        "tests/integration/test_atomic_assignment.py::test_unexpected_unique_violation_is_not_a_duplicate": [
+          "full-suite"
+        ],
+        "tests/integration/test_image_retirement.py::test_bounded_lead_reconciliation_preserves_manual_choices[False]": [
+          "full-suite",
+          "final-retirement"
+        ],
+        "tests/integration/test_image_retirement.py::test_bounded_lead_reconciliation_preserves_manual_choices[True]": [
+          "full-suite",
+          "final-retirement"
+        ],
+        "tests/integration/test_image_retirement.py::test_reconciliation_is_bounded_and_rollback_discards_invalidation": [
+          "final-retirement"
+        ]
+      },
+      "status": "passed"
+    },
+    "phase6:populated-image-schema-retirement": {
+      "cases": [
+        "tests/integration/test_image_retirement.py::test_image_retirement_populated_round_trip"
+      ],
+      "evidence": {
+        "tests/integration/test_image_retirement.py::test_image_retirement_populated_round_trip": [
+          "full-suite",
+          "final-retirement"
+        ]
+      },
+      "status": "passed"
+    },
+    "phase6:retention-without-image-storage": {
+      "cases": [
+        "tests/integration/test_retention.py::test_retention_reports_retired_images_as_zero",
+        "tests/integration/test_stage38_retention.py::test_dry_run_is_select_only_and_preserves_versions_until_real_prune"
+      ],
+      "evidence": {
+        "tests/integration/test_retention.py::test_retention_reports_retired_images_as_zero": [
+          "full-suite"
+        ],
+        "tests/integration/test_stage38_retention.py::test_dry_run_is_select_only_and_preserves_versions_until_real_prune": [
+          "full-suite"
+        ]
+      },
+      "status": "passed"
+    }
+  },
+  "unique_integration_cases": 553
+}

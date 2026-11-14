@@ -11,6 +11,7 @@ from pluggy import Result
 
 from tests.phase4_requirements import PHASE4_REQUIREMENTS
 from tests.phase5_requirements import PHASE5_REQUIREMENTS
+from tests.phase6_requirements import PHASE6_REQUIREMENTS
 
 REQUIRED_MODULES = frozenset(
     {
@@ -80,7 +81,7 @@ def pytest_addoption(parser: pytest.Parser) -> None:
     group.addoption(
         "--require-integration",
         action="store_true",
-        help="Require all Phase 3, Phase 4 and Phase 5 gates, without skips/xfails.",
+        help="Require all Phase 3, Phase 4, Phase 5 and Phase 6 gates, without skips/xfails.",
     )
     group.addoption(
         "--phase3-evidence-dir",
@@ -131,6 +132,10 @@ class Phase3Gates:
         missing_phase5 = sorted(case for case in required_phase5 if not self._matching(case))
         if missing_phase5:
             raise pytest.UsageError("Missing required Phase 5 gates: " + ", ".join(missing_phase5))
+        required_phase6 = {case for cases in PHASE6_REQUIREMENTS.values() for case in cases}
+        missing_phase6 = sorted(case for case in required_phase6 if not self._matching(case))
+        if missing_phase6:
+            raise pytest.UsageError("Missing required Phase 6 gates: " + ", ".join(missing_phase6))
 
     def _matching(self, case: str) -> list[str]:
         return [
@@ -192,6 +197,38 @@ class Phase3Gates:
                 "cases": nodes,
             }
         output.mkdir(parents=True, exist_ok=True)
+        phase6_requirements = {}
+        for name, cases in PHASE6_REQUIREMENTS.items():
+            nodes = sorted({node for case in cases for node in self._matching(case)})
+            passed = (
+                all(self._matching(case) for case in cases)
+                and bool(nodes)
+                and all(
+                    self.reports.get(node)
+                    == {"setup": "passed", "call": "passed", "teardown": "passed"}
+                    for node in nodes
+                )
+            )
+            phase6_requirements[name] = {
+                "status": "passed" if passed else "incomplete-or-failed",
+                "cases": nodes,
+            }
+        (output / "phase6-acceptance.json").write_text(
+            json.dumps(
+                {
+                    "schema_version": 1,
+                    "exit_status": int(exitstatus),
+                    "duration_seconds": time.perf_counter() - self.started,
+                    "selected_integration_cases": len(self.selected),
+                    "requirements": phase6_requirements,
+                    "cases": self.reports,
+                },
+                indent=2,
+                sort_keys=True,
+            )
+            + "\n",
+            encoding="utf-8",
+        )
         (output / "phase4-acceptance.json").write_text(
             json.dumps(
                 {

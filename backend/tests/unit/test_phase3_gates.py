@@ -27,6 +27,7 @@ def test_required_gate_rejects_false_success(
         # Isolate the reporting guard from module-presence checks in these synthetic cases.
         setup += (
             "from tests import phase3_gates\n"
+            "phase3_gates.PHASE6_REQUIREMENTS = {}\n"
             "phase3_gates.REQUIRED_MODULES = frozenset()\n"
             "phase3_gates.REQUIRED_CASES = frozenset()\n"
             "phase3_gates.PHASE4_REQUIREMENTS = {}\n"
@@ -75,6 +76,7 @@ def test_phase4_gate_requires_variants_and_records_evidence(
     pytester.makeconftest(
         'pytest_plugins = ("tests.phase3_gates",)\n'
         "from tests import phase3_gates\n"
+        "phase3_gates.PHASE6_REQUIREMENTS = {}\n"
         "phase3_gates.REQUIRED_MODULES = frozenset()\n"
         "phase3_gates.REQUIRED_CASES = frozenset()\n"
         "phase3_gates.PHASE4_REQUIREMENTS = {'protocol': "
@@ -116,8 +118,9 @@ def test_phase4_gate_requires_variants_and_records_evidence(
 
 
 @pytest.mark.parametrize("omit_variant", [False, True])
-def test_phase5_gate_requires_search_variants_and_records_evidence(
-    pytester: pytest.Pytester, monkeypatch: pytest.MonkeyPatch, omit_variant: bool
+@pytest.mark.parametrize("phase", [5, 6])
+def test_query_and_retirement_gates_require_variants_and_record_evidence(
+    pytester: pytest.Pytester, monkeypatch: pytest.MonkeyPatch, omit_variant: bool, phase: int
 ) -> None:
     monkeypatch.setenv("PYTHONPATH", str(Path(__file__).resolve().parents[2]))
     monkeypatch.setenv("TEST_DATABASE_URL", "postgresql+psycopg://test:test@localhost/test")
@@ -125,10 +128,12 @@ def test_phase5_gate_requires_search_variants_and_records_evidence(
     pytester.makeconftest(
         'pytest_plugins = ("tests.phase3_gates",)\n'
         "from tests import phase3_gates\n"
+        "phase3_gates.PHASE6_REQUIREMENTS = {}\n"
         "phase3_gates.REQUIRED_MODULES = frozenset()\n"
         "phase3_gates.REQUIRED_CASES = frozenset()\n"
         "phase3_gates.PHASE4_REQUIREMENTS = {}\n"
-        "phase3_gates.PHASE5_REQUIREMENTS = {'search': "
+        "phase3_gates.PHASE5_REQUIREMENTS = {}\n"
+        f"phase3_gates.PHASE{phase}_REQUIREMENTS = {{'search': "
         "('test_search.py::test_search_contract[matching]', "
         "'test_search.py::test_search_contract[validator]')}\n"
     )
@@ -149,10 +154,10 @@ def test_phase5_gate_requires_search_variants_and_records_evidence(
         "-o",
         "markers=integration: synthetic integration gate",
     )
-    evidence = json.loads((output / "phase5-acceptance.json").read_text())
+    evidence = json.loads((output / f"phase{phase}-acceptance.json").read_text())
     if omit_variant:
         assert result.ret == pytest.ExitCode.USAGE_ERROR
-        assert "Missing required Phase 5 gates" in result.stderr.str()
+        assert f"Missing required Phase {phase} gates" in result.stderr.str()
         assert evidence["requirements"]["search"]["status"] == "incomplete-or-failed"
     else:
         result.assert_outcomes(passed=2)

@@ -9,7 +9,6 @@ from typing import Any
 from app.extensions import db
 from app.models.articles import Article
 from app.models.categories import Category
-from app.models.media import Image
 from app.models.publishers import Feed, FetchRun, Publisher, RejectedItem
 from app.models.stories import StoryCluster
 from app.models.tags import Tag
@@ -97,24 +96,6 @@ def create_tag(
     db.session.add(tag)
     db.session.flush()
     return tag
-
-
-def create_image(
-    source_url: str | None = None,
-    status: str = "pending",
-    **kwargs: Any,
-) -> Image:
-    uid = _next_id()
-    url = source_url or f"https://example.com/images/img-{uid}.jpg"
-    img = Image(
-        source_url=url,
-        source_url_hash=hashlib.sha256(url.encode("utf-8")).hexdigest(),
-        status=status,
-        **kwargs,
-    )
-    db.session.add(img)
-    db.session.flush()
-    return img
 
 
 def create_story_cluster(

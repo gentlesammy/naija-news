@@ -12,7 +12,6 @@ from app.errors import Conflict, ValidationFailed
 from app.extensions import db
 from app.models.articles import Article
 from app.models.categories import UnmappedLabelObservation
-from app.models.media import Image
 from app.models.publishers import FetchRun, RejectedItem
 from app.models.stories import StoryCluster
 from app.services.cache_scopes import cluster_scopes
@@ -28,7 +27,7 @@ logger = logging.getLogger(__name__)
 class RetentionResult:
     articles_pruned: int
     clusters_pruned: int
-    images_pruned: int
+    images_pruned: int  # Deprecated report field, always zero after image retirement.
     fetch_runs_pruned: int
     rejected_items_pruned: int
     dry_run: bool
@@ -85,7 +84,6 @@ def prune_expired_data(
             live_cluster_members = (
                 db.select(1).where(Article.story_cluster_id == StoryCluster.id, ~expired).exists()
             )
-            live_image_members = db.select(1).where(Article.image_id == Image.id, ~expired).exists()
             preview = RetentionResult(
                 articles_pruned=db.session.execute(
                     db.select(func.count(Article.id)).where(expired)
@@ -93,9 +91,7 @@ def prune_expired_data(
                 clusters_pruned=db.session.execute(
                     db.select(func.count(StoryCluster.id)).where(~live_cluster_members)
                 ).scalar_one(),
-                images_pruned=db.session.execute(
-                    db.select(func.count(Image.id)).where(~live_image_members)
-                ).scalar_one(),
+                images_pruned=0,
                 fetch_runs_pruned=db.session.execute(
                     db.select(func.count(FetchRun.id)).where(FetchRun.started_at < log_cutoff)
                 ).scalar_one(),
@@ -145,10 +141,6 @@ def prune_expired_data(
         clusters_count = _delete_batches(
             empty_query, db.delete(StoryCluster), StoryCluster.id, batch_size
         )
-        has_image_members = db.select(1).where(Article.image_id == Image.id).exists()
-        images_count = _delete_batches(
-            db.select(Image.id).where(~has_image_members), db.delete(Image), Image.id, batch_size
-        )
         fetch_count = _delete_batches(
             db.select(FetchRun.id).where(FetchRun.started_at < log_cutoff),
             db.delete(FetchRun),
@@ -172,7 +164,7 @@ def prune_expired_data(
         result = RetentionResult(
             articles_count,
             clusters_count,
-            images_count,
+            0,
             fetch_count,
             rejected_count,
             False,

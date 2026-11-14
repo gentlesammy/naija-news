@@ -42,7 +42,6 @@ def _make_entry(
         published_at=published_at,
         guid=guid,
         author="Reporter",
-        image_url=None,
     )
 
 
