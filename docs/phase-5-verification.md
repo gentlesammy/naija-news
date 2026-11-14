@@ -3,6 +3,11 @@
 **Status:** Implementation and local backend correctness are delivered. Search
 latency/resource acceptance is failing; formal phase completion remains pending.
 
+The [Stage 5.10 consumer/operator handoff](phase-5-handoff.md) adds current usage,
+rollout/recovery guidance and the acceptance ledger. The measurements and historical
+source/artifact hashes below remain the Stage 5.9 evidence; no new runtime run is
+claimed by the documentation stage.
+
 Stage 5.9 extends the standalone benchmark with the workload agreed in
 [ADR 0010](adr/0010-search-contracts.md). Correctness, latency, hosted CI and owner
 sign-off have separate acceptance statuses. The evidence is based on commit

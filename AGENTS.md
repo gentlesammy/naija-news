@@ -8,6 +8,10 @@ Conventions for anyone (human or AI agent) working in this repository. Read [arc
 
 ## Current milestone checkpoint
 
+- **Phase 6 direction (2026-11-14):** The owner replaced publisher images with two-letter category icons. Follow [ADR 0011](docs/adr/0011-category-icons-replace-publisher-images.md) and [Stages 6.0–6.7](milestone6_plan.md), all planned. Render category letters as text/CSS; keep the v1 image field null. Retire image registration, image-based lead preferences and legacy schema in the staged order. Earlier image-proxy/MinIO/S3-media plans are superseded; do not implement them. Feed SSRF protection, backup infrastructure requirements and existing phase acceptance obligations remain in force.
+
+- **Stage 5.10:** The [consumer/operator handoff](docs/phase-5-handoff.md) documents current search/autocomplete contracts, c510001 rollout/recovery, bounded diagnostics and remaining GitHub/owner actions. Documentation is delivered locally; recorded correctness passed, search performance failed, hosted CI is deferred and owner sign-off is pending. Preserve historical evidence hashes and Phase 3/4 obligations. Ordinary ingestion maintains generated vectors without manual reindexing; normalization/dictionary changes require reviewed recomputation and index maintenance. No live migration or deployment is performed by this documentation stage.
+
 - **Stage 5.9:** The standalone 100k benchmark now supports `--suite phase4|phase5|all` (PowerShell: `-Suite`). It verifies independent search membership and equivalent parsed cold variants, coordinates setup/timed batches/cleanup, records actual query-cache hits and snapshot captures, and retains raw samples/profiles/plans. Full search acceptance requires both concurrency levels, 300 samples, 20 warmups, selective GIN use and every p95 below 150 ms. Current measured targets fail; do not mark performance or phase sign-off complete. Ranked SQL reuses the shared eligibility SELECT directly to avoid a redundant Article self-join. No migration, dependency, quota or budget change is introduced. See [verification and evidence](docs/phase-5-verification.md).
 
 - **Stage 5.8:** `tests/phase5_requirements.py` adds mandatory parameter-aware Phase 5 integration requirements to the existing gate while retaining Phase 3/4 registries. Required runs reject absent integration modules/cases, missing disposable service URLs, skips and xfails, and write both `phase4-acceptance.json` and `phase5-acceptance.json`. Search and publisher query runtime OpenAPI/HTTP protocol cases are required through the existing integration modules. See [Stage 5.8 verification](docs/phase-5-stage-5.8.md) for local checks and the hosted-CI deferral.
@@ -72,7 +76,7 @@ is SELECT-only. Auto-disable uses the same lock/aggregate/refresh protocol.
 - `backend/`: **Flask** REST API (final decision, see `docs/adr/0001-flask-backend.md`; do not introduce FastAPI or other ASGI frameworks). Flask-Smorest + Marshmallow for the API and OpenAPI, Flask-SQLAlchemy + Flask-Migrate on PostgreSQL 16, Celery + Redis for background jobs.
 - `frontend/`: Next.js App Router, TypeScript strict, Tailwind. It is a pure API client.
 - `infra/`: Postgres init exists; nginx, Terraform for AWS (EC2, S3, CloudFront), deploy and backup scripts are planned. `docs/`: ADR 0001 and the generated public OpenAPI spec exist; the admin spec is planned.
-- Target production architecture: one AWS EC2 instance with Docker Compose, with images served from S3 via CloudFront. Deployment and image storage are not implemented yet.
+- Target production architecture: one AWS EC2 instance with Docker Compose. Category letter icons replace publisher-image delivery under ADR 0011; deployment and backup infrastructure remain planned.
 - A future React Native app will consume the same API. Never build frontend-only shortcuts into the backend.
 
 ## Architecture rules (local import checks and CI workflow configured)
@@ -140,8 +144,8 @@ Backend layout (architecture.md §5): `app/models/`, `app/schemas/`, `app/servic
 - Operational settings belong in database tables editable from the dashboard, not in code or env, unless they are security- or quality-gated (e.g. clustering thresholds).
 - Every admin mutation calls `audit.record(...)` inside the same transaction.
 - Publishers and feeds are soft-deleted (`is_active = false`) from the dashboard. Hard delete is CLI-only.
-- Storage: `app/services/storage.py` is the single abstraction for all application S3 operations. No other module may call `boto3` or the S3 API directly. Keep its interface modular and provider-independent where practical (`put`, `delete`, `public_url`), with provider-specific details confined to storage backends. This is a future design boundary for Phase 6; S3 integration is outside both foundation milestones.
-- Images: media business logic lives in `app/services/media.py` and calls `services/storage.py` for storage operations. Never serve or return publisher-origin image URLs. Never accept SVG. Always re-encode.
+- Storage: Phase 6 no longer introduces application S3 operations. If future separately approved work needs them, `app/services/storage.py` remains the single provider abstraction; no other module may call `boto3` or the S3 API directly. Backup infrastructure remains a separate deployment concern.
+- Icons: render the first two category-name letters using the ADR 0011 selection, Unicode and accessibility rules. Never fetch, serve or return publisher-origin image URLs. Do not introduce image processing or uploaded SVG support. The former media pipeline is superseded.
 - There is no endpoint that fetches an arbitrary URL on request, except the admin-only, rate-limited `feeds/test` dry run.
 - Only `approved` sources are ever scheduled. Article links must match the publisher's `allowed_domains`. Rejected entries go to `rejected_items`, never silently dropped.
 - The revalidation webhook must stay HMAC-signed and internal-only (`/internal/*` is denied at nginx).
@@ -229,7 +233,7 @@ uv run flask admin reset-2fa <email>             # recovery for a lost TOTP devi
 uv run flask retention run --dry-run             # preview the 180-day prune
 ```
 
-Phase 6 will add MinIO to Docker Compose as the development S3 stand-in. Image tests must use it, never real AWS; MinIO is not in the current stack.
+Phase 6 uses category letter icons and does not add MinIO or media storage services. Test icon rendering locally; publisher network calls remain mocked and tests must never use real AWS.
 
 ### Infrastructure (planned)
 ```bash

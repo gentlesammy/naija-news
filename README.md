@@ -4,6 +4,12 @@ Stages 4.10–4.11 add mandatory Phase 4 acceptance cases, live OpenAPI validati
 
 A Nigerian news aggregator: headlines from approved publishers, grouped by category and story, always linking back to the source. Design: [architecture.md](architecture.md). Conventions: [AGENTS.md](AGENTS.md).
 
+The [Milestone 6 plan](milestone6_plan.md) replaces publisher images with two-letter
+category icons, following [ADR 0011](docs/adr/0011-category-icons-replace-publisher-images.md).
+Stages 6.0–6.7 cover backend image retirement, a reusable accessible icon component,
+schema cleanup and acceptance. This is planned work; hosted CI and GitHub setup
+remain pending. No S3/CloudFront media or MinIO implementation is planned for Phase 6.
+
 The [Search implementation plan](milestone5_plan.md) breaks Phase 5 into dependent
 stages and implementation batches. [Stage 5.0](docs/phase-5-stage-5.0.md) delivers
 the baseline and [search contracts](docs/adr/0010-search-contracts.md).
@@ -31,8 +37,11 @@ records parameter-aware Phase 5 acceptance evidence, and retains the existing Ph
 benchmark and measured query-plan tuning. Its latency targets currently fail;
 performance acceptance and phase sign-off remain pending. Use `-Suite phase5` for
 search or `-Suite all` to include the existing Phase 4 regression scenarios.
-Phase 4 acceptance is pending, and GitHub
-remote/hosted CI setup is deferred.
+[Stage 5.10](docs/phase-5-handoff.md) delivers the web/mobile consumer contract,
+migration/backup/rollback procedures, bounded diagnostics and acceptance ledger.
+The recorded local correctness result is 1,111 passing backend tests; search
+performance acceptance failed. Phase 4 obligations, hosted CI and owner sign-off
+remain pending. The handoff lists the remaining GitHub and owner actions.
 
 **Status:** Phases 0–2 are complete. Phase 3 implementation through Stages 3.0–3.10 is ready for review: classified seven-stage ingestion, additive duplicate updates, atomic story maintenance, cache/refresh hooks, mandatory integration CI, and real cross-process delivery verification. See [the Phase 3 handoff](docs/phase-3-handoff.md). Hosted CI and owner phase sign-off remain pending because this checkout has no Git remote. Stage 4.1 public schema/cursor foundations are implemented at the owner's request; Stages 4.0-4.11 are implemented locally, with final acceptance pending, including ranked coverage, accurate polling, response caching, and HTTP validators. Earlier Stage 4.2 verification passed 560 backend tests (194 integration); the current batch evidence is linked above. Hosted CI is deferred by the owner. See [Stage 4.0 evidence](docs/phase-4-stage-4.0.md). See [Stage 4.1 evidence](docs/phase-4-stage-4.1.md) and [ADR 0003](docs/adr/0003-public-contract-foundations.md). Refresh delivery stays disabled until the Phase 7 receiver exists. D18 seed drafts remain inactive. The public frontend is still a health shell.
 
@@ -149,7 +158,7 @@ On Windows, prefer the isolated runner from the repository root (requires the ex
 
 It creates a unique test-only Compose project, PostgreSQL/Redis in memory-backed storage, and temporary credentials, applies migrations, runs pytest, and removes its test containers afterward. It publishes no ports and mounts no development data volumes. Do not combine `docker-compose.test.yml` with the development Compose file. Manual integration targets must be disposable: fixtures truncate tables and reset identities.
 
-Full runs enforce Phase 3 and Phase 4 acceptance without skipped gates. Linux/macOS use
+Full runs enforce Phase 3, Phase 4 and Phase 5 acceptance without skipped gates. Linux/macOS use
 `bash ./infra/scripts/test-backend.sh` or `make test-integration` (Docker Compose
 and OpenSSL required). `make ci` now includes this isolated integration target.
 Explicit targeted runs may omit strict coverage; see the handoff for artifact flags.

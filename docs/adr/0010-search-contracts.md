@@ -3,6 +3,13 @@
 Date: 2026-11-13. Status: selected for local implementation in Stage 5.0;
 runtime implementation begins in Stage 5.1. Phase acceptance remains pending.
 
+Current checkpoint (2026-11-14): Stages 5.1–5.9 implement these decisions locally;
+the original Stage 5.0 context below records the authorization at that time.
+[Stage 5.10 handoff](../phase-5-handoff.md) describes the current consumer/operator
+contract and acceptance ledger. Local correctness passed; measured performance
+failed, hosted CI remains deferred and owner phase sign-off is pending. This
+documentation stage adds no new architectural decision or acceptance waiver.
+
 ## Context and authorization
 
 Phase 5 adds PostgreSQL search to the Flask public API. The owner requested

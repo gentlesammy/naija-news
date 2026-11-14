@@ -1,6 +1,6 @@
 # Milestone 5 — Phase 5 implementation plan
 
-> **Status (2026-11-13):** Stages 5.0–5.7 are implemented locally. See [the Stage 5.0 report](docs/phase-5-stage-5.0.md), [Stage 5.1 verification/operations](docs/phase-5-stage-5.1.md), [Stage 5.2 schemas and errors](docs/phase-5-stage-5.2.md), [Stage 5.3 search services](docs/phase-5-stage-5.3.md), [Stage 5.4 ranked navigation](docs/phase-5-stage-5.4.md), [Stage 5.5 protected HTTP search](docs/phase-5-stage-5.5.md), [Stage 5.6 publisher autocomplete](docs/phase-5-stage-5.6.md), [Stage 5.7 bounded query caching](docs/phase-5-stage-5.7.md) and [ADR 0010](docs/adr/0010-search-contracts.md). Migration c510001 follows c410001; apply it before updated ORM writers. Stages 5.8–5.10 remain planned. Phase 4 latency acceptance and owner sign-off remain pending. See [verification](docs/phase-4-verification.md), [handoff](docs/phase-4-handoff.md), and the [operator checklist](docs/phase-0-4-operator-checklist.md).
+> **Status (2026-11-14):** Stages 5.0–5.9 are implemented locally; Stage 5.10 documentation is delivered for review in the [consumer/operator handoff](docs/phase-5-handoff.md). See [local correctness and failed benchmark evidence](docs/phase-5-verification.md) and [ADR 0010](docs/adr/0010-search-contracts.md); historical per-stage reports remain linked below. Migration c510001 follows c410001; apply it before updated ORM writers. Local correctness passed, but search performance acceptance failed; hosted CI is owner-deferred and owner sign-off is pending. Formal Phase 5 completion is not claimed. Phase 4 latency and sign-off obligations remain open: see [verification](docs/phase-4-verification.md), [handoff](docs/phase-4-handoff.md), and the [operator checklist](docs/phase-0-4-operator-checklist.md).
 > **Scope:** Phase 5: Search in [architecture.md](architecture.md), especially §§5, 6, 9, 10, 10a, 13 and 15. Follow [AGENTS.md](AGENTS.md) and [README.md](README.md). This plan follows the structure of [milestone4_plan.md](milestone4_plan.md).
 > **CI and GitHub:** Workflow definitions and local runners exist in this checkout, but a GitHub remote and hosted CI execution are not set up. Hosted checks remain explicitly deferred. Local results are not hosted acceptance, and this plan does not configure GitHub or authorize a push.
 
@@ -19,9 +19,9 @@ The news UI and search page remain Phase 7. Media/storage remains Phase 6; admin
 
 ### Selected endpoint contracts
 
-Stage 5.0 settles these additions in ADR 0010; implement them in their dependent stages.
+Stage 5.0 settled these additions in ADR 0010; the dependent stages implement them locally.
 
-| Endpoint | Proposed behavior | Compatibility requirement |
+| Endpoint | Implemented behavior | Compatibility requirement |
 |---|---|---|
 | `GET /api/v1/search` | Required `q`, optional `category`, `publisher`, `cursor`, `limit`; article-shaped results with page metadata | New additive route; default limit 20, maximum 100 |
 | `GET /api/v1/publishers?q=...` | Optional query enables name autocomplete with deterministic ranking and paging | Preserve existing response fields and the behavior/order of requests without `q` |
@@ -30,6 +30,9 @@ Stage 5.0 settles these additions in ADR 0010; implement them in their dependent
 Do not add undocumented `tag`, offset, highlighting HTML, total counts or arbitrary sort modes. ADR 0010 scopes fuzzy fallback to publisher names; article search uses PostgreSQL full-text matching.
 
 ## Existing implementation to build on
+
+The table preserves the planning observations and work allocation; current delivery
+and acceptance statuses are recorded above and in each stage below.
 
 | Existing foundation | Verified planning observation | Required work |
 |---|---|---|
@@ -44,11 +47,11 @@ Do not add undocumented `tag`, offset, highlighting HTML, total counts or arbitr
 | `schemas/public.py`, `errors.py` | Strict keys, page limits and central problem responses | Preserve general 422 validation; deliberately implement search query 400 requirements |
 | Test/benchmark runners and `.github/workflows/` | Local tooling and workflow definitions already exist | Extend local mandatory coverage; hosted execution remains deferred |
 
-The existing article trigram index serves clustering; it is not the planned full-text index and must not be repurposed or removed.
+The existing article trigram index serves clustering; it is separate from the search full-text index and must not be repurposed or removed.
 
 ## Stage overview and dependencies
 
-Stages **5.0–5.7 are implemented locally**; later stages are **planned**. The owner's explicit stage requests authorize this work under the named pending gates. Local implementation readiness and formal phase acceptance remain separate.
+Stages **5.0–5.9 are implemented locally** and **5.10 documentation is delivered for review**. The owner's explicit stage requests authorize this work under the named pending gates. Local correctness passed; performance acceptance failed, hosted CI is deferred and owner sign-off remains pending. Local implementation readiness and formal phase acceptance remain separate.
 
 | Stage | Deliverable | Depends on |
 |---|---|---|
@@ -290,9 +293,11 @@ Stages **5.0–5.7 are implemented locally**; later stages are **planned**. The 
 
 ## Stage 5.10 — Document operations, consumer behavior and handoff
 
+**Status:** Documentation delivered locally; see [consumer/operator handoff and acceptance ledger](docs/phase-5-handoff.md). Consumer contracts, migration/recovery guidance, evidence and remaining GitHub/owner actions are documented. Recorded local correctness passed; performance failed, hosted CI remains deferred and owner sign-off is pending. Final phase acceptance remains open.
+
 **Goal:** Leave a usable contract and an accurate acceptance ledger.
 
-**Primary files:** Proposed `docs/phase-5-handoff.md`, verification/evidence, this plan, README, architecture, AGENTS and the search ADR.
+**Primary files:** `docs/phase-5-handoff.md`, verification/evidence, this plan, README, architecture, AGENTS and the search ADR.
 
 ### Steps
 

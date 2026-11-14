@@ -1,5 +1,13 @@
 # NaijaNews Architecture
 
+**Owner scope update (2026-11-14):** [ADR 0011](docs/adr/0011-category-icons-replace-publisher-images.md)
+replaces publisher-image processing/delivery with category letter icons. The
+[Milestone 6 plan](milestone6_plan.md) stages retirement of existing metadata and
+delivery of a text/CSS icon component; implementation is pending. Older media-specific
+diagram, target-layout, schema, removal and AWS references below describe the
+superseded design, not authorization to build it. S3 backups remain a separate
+deployment requirement. Phase 3–5 acceptance obligations and hosted-CI deferral remain.
+
 Stages 4.10–4.11 add mandatory Phase 4 acceptance cases, live OpenAPI validation, an isolated 100k-article HTTP benchmark and the consumer handoff. See [current verification](docs/phase-4-verification.md), [handoff](docs/phase-4-handoff.md) and [ADR 0009](docs/adr/0009-public-api-acceptance-and-isolated-benchmarks.md). Apply new index migration **c410001** after existing **c430001**. Hosted CI is deferred by the owner; Phase 4 sign-off remains pending.
 
 Status: **Revision 27 (2026-11-12): Phases 0–2 are complete. Phase 3 implementation through Stages 3.0–3.10 is ready for review, including mandatory integration CI, persisted quality evidence, and real cross-process refresh verification. Local results and operational contracts are in the [Phase 3 handoff](docs/phase-3-handoff.md). Phase acceptance still requires a green hosted CI run and owner sign-off; this checkout has no Git remote, so no hosted result is claimed. Stage 4.1 public schema/cursor foundations are implemented at the owner's request; Stages 4.0-4.11 are implemented locally, with final acceptance pending, including ranked coverage, accurate polling, response caching, and HTTP validators. Earlier Stage 4.2 verification passed 560 backend tests (194 integration); the current batch evidence is linked above. Hosted CI is deferred by the owner. See [Stage 4.0 evidence](docs/phase-4-stage-4.0.md). See [Stage 4.1 evidence](docs/phase-4-stage-4.1.md) and [ADR 0003](docs/adr/0003-public-contract-foundations.md). The unchanged 300-pair fixture and 0.30/0.25 thresholds remain. D18 seed activation is deferred by the owner, and refresh delivery stays disabled until the Phase 7 receiver exists. Earlier baseline/live-publisher evidence is historical.**
@@ -8,11 +16,13 @@ This document describes the target architecture and implemented foundations, cor
 
 ## 1. Overview
 
+**Current handoff:** [Stage 5.10](docs/phase-5-handoff.md) documents web/mobile search consumption, migration and recovery, bounded diagnostics, evidence and explicit remaining GitHub/owner actions. Documentation is delivered locally; failed performance acceptance, deferred hosted CI and pending owner sign-off prevent formal Phase 5 completion. Existing Phase 3/4 obligations remain open as recorded.
+
 **Current local verification:** [Stage 5.9](docs/phase-5-verification.md) records 1111 passing backend tests (548 integration), final benchmark tooling checks, strict mypy on 103 app files and six kept import contracts. Measured search latency/resource failures remain acceptance blockers; hosted CI and owner sign-off remain pending.
 
 **Earlier local verification:** [Stage 5.7](docs/phase-5-stage-5.7.md) passes 1104 backend tests (546 integration), strict mypy on 103 application files and all six import contracts. Stage 5.8 extends the mandatory Phase 3/4 acceptance gate with Phase 5 parameter variants and a separate evidence ledger; see [Stage 5.8 verification](docs/phase-5-stage-5.8.md) for execution results and hosted-CI limits. The Stage 5.7 report retains the initial failures, recheck and final full run. See the [Stages 4.10–4.11 report](docs/phase-4-verification.md) for measured performance and remaining Phase 4 acceptance work. The prior 726-test checkpoint belongs to [Stage 4.9](docs/phase-4-stage-4.9.md); earlier reports retain their historical results.
 
-NaijaNews aggregates headlines from admin-approved Nigerian news sources (RSS/Atom first, with other source types added through adapters). It presents them NewsNow-style: fast-updating headline lists by category, tag, and story, each linking out to the original publisher. Coverage of the same event from different outlets is grouped into story clusters, so readers see who is reporting on what. We store metadata, short excerpts, and resized thumbnails served from our own storage. We never store full article bodies. Administrators run the platform from a secured operations dashboard without code changes. They register and disable sources, inspect feed failures, change category mappings, review questionable articles, resolve duplicate clusters, and process publisher removal requests.
+NaijaNews aggregates headlines from admin-approved Nigerian news sources (RSS/Atom first, with other source types added through adapters). It presents them NewsNow-style: fast-updating headline lists by category, tag, and story, each linking out to the original publisher. Coverage of the same event from different outlets is grouped into story clusters, so readers see who is reporting on what. We store metadata and short excerpts; category letter icons replace publisher thumbnails. We never store full article bodies. Administrators run the platform from a secured operations dashboard without code changes. They register and disable sources, inspect feed failures, change category mappings, review questionable articles, resolve duplicate clusters, and process publisher removal requests.
 
 Guiding principles:
 
@@ -40,7 +50,7 @@ Guiding principles:
  Browser ───HTTPS───► CloudFront (media.<domain>) ── origin access control ──┘
 ```
 
-Target Docker Compose services: `postgres`, `redis`, `migrate` (one-shot), `api`, `worker`, `beat`, `frontend`, and `nginx` (the single public entry point in production). The first seven services exist today; nginx belongs to production deployment. In the target deployment, nginx serves the frontend and the API on **the same origin**, which keeps admin session cookies first-party and lets them be `SameSite=Strict`. Images will be served from S3 through CloudFront, not from the instance (see §7a).
+Target Docker Compose services: `postgres`, `redis`, `migrate` (one-shot), `api`, `worker`, `beat`, `frontend`, and `nginx` (the single public entry point in production). The first seven services exist today; nginx belongs to production deployment. In the target deployment, nginx serves the frontend and the API on **the same origin**, which keeps admin session cookies first-party and lets them be `SameSite=Strict`. Category visuals will use text/CSS letter icons (see §7a).
 
 ## 3. Technology choices
 
@@ -63,7 +73,7 @@ These are target choices. Current dependency installation uses pinned `requireme
 | Feed parsing | `feedparser` | Tolerant of malformed real-world feeds. |
 | HTML sanitising | `nh3` | Strips summaries down to plain text. |
 | Image processing | Pillow (decompression-bomb guard enabled) | Re-encodes to WebP and strips metadata. |
-| Object storage | AWS S3 + CloudFront, via `boto3` | Storage sits behind an interface. MinIO in dev and tests. |
+| Category visuals | Text/CSS letter icons | No media object storage; S3 backups remain later deployment work. |
 | Admin auth | Server-side sessions in Redis, `argon2-cffi` password hashing, `pyotp` TOTP | No JWTs in the browser. |
 | Rate limiting | Flask-Limiter (Redis backend) | |
 | Frontend | Next.js (App Router), TypeScript strict, Tailwind CSS, pnpm, Node 22 LTS | |
@@ -420,7 +430,7 @@ beat (every 60s) ─► schedule_due_feeds ─► fetch_feed(feed_id) × N      
  └────────────────────────────────────────────────────────────────────────────────────────┘
  7. Invalidate cache and refresh feeds          (after commit, never before)
       bump cache versions: global, category:*, tag:*, publisher:*, story:*  (§10a)
-      enqueue process_image(image_id) for new images (planned Phase 6)      [queue: media]
+      no media tasks; Phase 6 retires legacy image metadata
       enqueue debounced Next.js revalidation for affected paths             [queue: celery]
 
  finally: write fetch_runs row; update etag, next_fetch_at, consecutive_failures
@@ -432,7 +442,7 @@ beat (every 60s) ─► schedule_due_feeds ─► fetch_feed(feed_id) × N      
 
 Fetch-run/feed-state/rejection writes now belong to `services.publishers`. Entry errors roll back and increment `PipelineResult.items_failed`, with feed/run/index/stage/exception-class diagnostics; other entries continue. Partial runs record error/backoff and retain old validators for retry. Parse failures share the 20-failure auto-disable policy. Auto-disable acquires the story lock before feed row locks, repairs affected public stories, and registers refresh. Redis/dispatcher errors after commit remain best-effort. See [Stage 3.8 contracts](docs/phase-3-stage-3.8.md).
 
-Image processing runs on its own queue, so slow image hosts never delay headline ingestion. Articles show immediately with a placeholder and gain their thumbnail when processing finishes. That also bumps the article's cache scopes.
+ADR 0011 cancels image processing. Articles use category letter icons without waiting for media; Phase 6 retires the currently unused image metadata path.
 
 **Source types (adapters):** v1 ships `rss` (RSS 2.0 and Atom) and `news_sitemap` (Google News sitemap XML, which many Nigerian WordPress sites publish even when their RSS feeds are broken). Every adapter implements the same `SourceAdapter` protocol and returns `RawEntry` objects. Stages 3–7 never know which adapter ran. A new adapter (e.g. a publisher's JSON API) needs an ADR and fixture tests. HTML scraping is not an approved source type.
 
@@ -459,25 +469,27 @@ Normalisation details:
 - **Backoff:** on failure, `next_fetch_at = now + interval × 2^failures`, capped at 6 hours. After 20 consecutive failures the feed is auto-disabled and an error is logged.
 - **Politeness:** an identifying User-Agent (`NaijaNewsBot/1.0 (+contact URL)`), a minimum 5-minute interval per feed, and respect for `robots.txt` (cached daily).
 
-## 7a. Image proxy
+## 7a. Category letter icons
 
-Images are fetched **at ingestion time** and stored. Nothing is proxied on demand. That means there is no proxy endpoint that accepts a URL, so this can never be abused as an open proxy, and readers' IPs are never sent to publisher servers.
+ADR 0011 supersedes the former image proxy. The owner selected the first two letters
+of the category name as the visual: Politics displays PO, Business BU. The client
+renders text in a fixed-size CSS icon; no publisher image is fetched or processed,
+and no icon image file is generated or stored. See the Milestone 6 plan for stages.
 
-```
-process_image(image_id)
-  1. Fetch     same SSRF guard as feeds; 10 s timeout; max 10 MB; Content-Type must be image/*
-  2. Sniff     verify magic bytes (JPEG, PNG, WebP, GIF only; SVG rejected: it can carry scripts)
-  3. Decode    Pillow with MAX_IMAGE_PIXELS = 40 MP (decompression-bomb guard); first frame only
-  4. Re-encode strip EXIF/ICC metadata → WebP at 320 and 640 px wide, quality 80
-  5. Store     S3 put to img/<sha256>-<w>.webp with Cache-Control: public, max-age=31536000, immutable
-  6. Mark      images.status = ready (or failed/rejected with reason; retried 3× with backoff)
-```
+Use the first category in an article's public ordered categories list; category
+views use their category and stories prefer their public primary category, then the
+lead article's first category. Missing/insufficient names use NN. The ADR specifies
+Unicode handling, stable slug colors and accessible labels. Web and mobile share
+the same contract and examples, using existing API category fields.
 
-- **Delivery:** a private S3 bucket fronted by CloudFront with Origin Access Control on `media.<domain>`. CloudFront has a Lagos edge location, which helps Nigerian readers on mobile networks. The API returns `image: { url_320, url_640, width, height }` or `null`.
-- **Storage interface:** `app/services/storage.py` is the single abstraction responsible for all application S3 operations and defines `put`, `delete`, and `public_url`. Keep this interface modular and provider-independent where practical, with provider-specific details confined to storage backends. The planned `S3Storage` backend is used in production, and `LocalStorage` (or MinIO) in dev and tests. No other module may call `boto3` or the S3 API directly.
-- **Media boundary:** media-related business logic lives in `app/services/media.py` and calls `services/storage.py` whenever storage operations are required. Other application services also use the storage abstraction rather than accessing S3 directly. These are design boundaries for Phase 6; neither foundation milestone implements S3 integration.
-- **Retention:** when articles are pruned, images that no article references any more are deleted from S3 in batches.
-- **Estimated volume:** about 500k articles in the 180-day window × about 50 KB for both variants ≈ 25 GB in S3. That costs a few dollars a month, and the EC2 disk does not fill up.
+Keep the public v1 image property null for compatibility. Phase 6 removes unused
+image candidate registration, image-based automatic lead preferences and legacy
+image schema in deployment order. Existing database metadata remains until that
+retirement is implemented; migration downgrade cannot restore deleted metadata.
+
+S3/CloudFront media, MinIO and image processing tasks are canceled Phase 6 work.
+The separate deployment backup requirement is unaffected. News-page integration
+and the signed frontend revalidation receiver remain Phase 7.
 
 ## 7b. Admin dashboard (operations)
 
@@ -672,6 +684,8 @@ ADR 0002 restricts automatic assignment to publicly eligible articles (visible, 
 
 ## 9. Search
 
+The [Phase 5 consumer/operator handoff](docs/phase-5-handoff.md) describes the current combined behavior of the stages below, including query syntax, filter errors, ranked cursor restarts, quotas and conditional HTTP. It records c510001 rollout/rollback, backup/restore limits, extension privileges and vector maintenance. Ordinary inserts/edits maintain the generated vector automatically; normalization/dictionary changes need reviewed recomputation and index rebuilding. Stage 5.10 changes documentation only and does not claim a new runtime verification or phase sign-off.
+
 Stage 5.9 extends the isolated benchmark with the ADR 0010 search matrix, actual cache/capture classification, equivalent-query cold variants and coordinated setup/timed batches. Its SQL tuning ranks directly from the shared eligible-article SELECT, retaining the same score and visibility policy while eliminating a redundant Article self-join. Selective GIN plans, failed targets, correctness results and historical Phase 4 comparisons are recorded in [verification](docs/phase-5-verification.md). Performance and owner sign-off remain pending.
 
 Stage 5.0 selects the implementation contracts in [ADR 0010](docs/adr/0010-search-contracts.md): versioned accent folding, strict query errors, weighted six-hour-decay ranking, 60-second ranked snapshots, publisher-only fuzzy fallback, a shared dedicated 30/minute query budget and bounded search response admission. See [the baseline report](docs/phase-5-stage-5.0.md). Stage 5.1 implements search storage at the owner's explicit request: migration **c510001 after c410001**, stored article vectors and GIN indexes, including the normalized publisher expression `lower(public.search_fold_v1(name) COLLATE "C")`. See [verification and maintenance guidance](docs/phase-5-stage-5.1.md). Stages 5.3 and 5.4 supply search and navigation services below; Stage 5.5 exposes the protected HTTP route. Phase 4 acceptance and hosted CI remain pending.
@@ -825,7 +839,7 @@ The `frontend/` scaffold now has a server-rendered health placeholder using the 
 - `/stories/[id]` lists every outlet's version of one story, so readers can compare coverage.
 - Server Component fetches are tagged (`articles`, `category:<slug>`, `story:<id>`, …) so `/internal/revalidate` can refresh exactly the affected pages (§10a).
 - Headlines link directly to the publisher with `rel="noopener noreferrer"` and `target="_blank"`. Publisher name and relative time are always shown.
-- Thumbnails use `next/image` with the CloudFront domain allowlisted, explicit width/height (no layout shift), and a neutral placeholder when `image` is `null`. Alt text is the article title.
+- Category icons use the Phase 6 text/CSS component with reserved dimensions and a neutral NN fallback. Provide the full category label when the icon conveys information; hide decorative duplicates from assistive technology.
 - `/admin/*` pages are client-rendered against the same-origin API. They get `noindex`, `Cache-Control: no-store`, and a stricter CSP, and are never statically generated.
 - Accessibility: semantic lists and headings, visible focus states, AA colour contrast, keyboard-navigable category nav, and an axe check in Playwright. Full WCAG conformance still needs manual testing with assistive technology.
 
@@ -873,7 +887,7 @@ The `frontend/` scaffold now has a server-rendered health placeholder using the 
 | Pipeline stages | pytest, one test module per stage | Each of the 7 stages tested in isolation with table-driven cases, plus one end-to-end pipeline test per adapter |
 | Clustering quality | pytest + `tests/fixtures/clustering/labelled.yaml` (about 300 real headline pairs labelled same/different story) | Precision ≥ 0.9 and recall ≥ 0.7 enforced as a test. Threshold changes must keep it green. |
 | Cache invalidation | pytest + Redis | Versions bump only after commit (not on rollback). Every event in the §10a table bumps the expected scopes. The revalidation debounce collapses a burst into one call. |
-| Images | pytest + fixture images + MinIO | Valid JPEG/PNG/WebP, SVG, decompression bomb, polyglot, oversized, wrong Content-Type, EXIF-stripping check |
+| Category icons / image retirement | Vitest + Testing Library; pytest + PostgreSQL | Unicode/selection fixtures, accessibility/contrast, no asset fetch, null API compatibility, lead and schema retirement |
 | Admin security | pytest | **Route × role matrix:** every admin route against anonymous, viewer, editor, owner, and owner without step-up, asserting the expected 401/403/2xx. 403 without a CSRF token. The app refuses to start when a route lacks a permission. TOTP replay rejected. Lockout, session expiry and rotation. Role change revokes sessions. The last owner cannot be demoted. Invite tokens are single-use and expire. |
 | Audit | pytest | Every mutating admin route writes exactly one audit row in the same transaction (a parametrised test over all routes). `UPDATE`/`DELETE` on `audit_log` fails under the app's database role. |
 | Admin workflows | pytest + Playwright | Each of the six workflows in §7b end to end, including the removal execution job running twice with the same result (idempotent). |
@@ -1042,23 +1056,28 @@ FTS column and index, search service and endpoint, ranking, trigram publisher au
 - `EXPLAIN` shows the GIN index is used, and p95 is under 150 ms on 100k rows.
 - Empty, 1-character, and >200-character queries return 400.
 
-### Phase 6: Image proxy
-`services/media.py` + `services/storage.py` (S3 + MinIO), `tasks/media.py` `process_image` task on the `media` queue, API `image` field, orphan cleanup in retention.
-- New articles appear in the API before their images finish. The `image` field goes from `null` to CDN URLs after processing.
-- The same publisher image used by 3 articles is downloaded and stored once.
-- SVG, decompression-bomb, polyglot, >10 MB, non-image Content-Type, and private-IP image URLs are all rejected with a recorded reason, and the worker never crashes.
-- Stored WebP files contain no EXIF data (asserted in tests).
-- No API response contains a publisher-origin image URL (asserted in API tests).
-- Retention deletes S3 objects that no article references any more. Shared images survive until their last article expires.
+### Phase 6: Category icons and publisher-image retirement
+
+The owner replaced image proxying with two-letter category icons; see ADR 0011 and
+[the staged implementation plan](milestone6_plan.md). All stages are planned.
+
+- Politics displays PO, Business BU: category letters rendered as text/CSS with no remote assets.
+- Category selection, Unicode casing and NN fallback follow the documented web/mobile contract.
+- Icons have reserved dimensions, AA contrast and appropriate decorative/accessible labeling.
+- Ingestion stops image candidate collection and metadata registration; article availability and the seven stages are preserved.
+- Automatic leads no longer prefer images; valid locked manual leads and clustering quality remain intact.
+- The v1 `image` property remains null; publisher-image URLs never appear in public responses.
+- Legacy image schema and retention queries are retired only after compatible code is deployed, with migration/recovery evidence.
+- No media storage, MinIO, processing workers or AWS media provisioning is introduced. Local acceptance, hosted CI and owner sign-off remain distinct.
 
 ### Phase 7: Public frontend MVP
-Home (top stories + latest), category, tag, story, publisher, and search pages. Generated API client. Tagged fetches, the `/internal/revalidate` route, and the "N new headlines" poller. Responsive headline lists with thumbnails. Error and empty states.
+Home (top stories + latest), category, tag, story, publisher, and search pages. Generated API client. Tagged fetches, the `/internal/revalidate` route, and the "N new headlines" poller. Responsive headline lists with category letter icons. Error and empty states.
 - Pages are server-rendered and work with JavaScript disabled, except "load more", live search, and the new-headlines banner.
 - A new article appears on its category page within 15 s of commit with no manual refresh of the server cache (revalidation webhook). The open page shows the "N new headlines" banner within 60 s.
 - An unsigned, wrongly signed, or expired revalidation request is rejected. `/internal/*` returns 403 through nginx.
 - Polling stops while the tab is hidden. The banner is announced by screen readers and does not move focus.
 - Every headline shows publisher and relative time, and opens the publisher URL in a new tab.
-- Images load from the CDN domain only, with no layout shift (CLS < 0.1). A placeholder shows when there is no image.
+- Headlines use the Phase 6 category letter component, with no image fetch and no layout shift (CLS < 0.1).
 - Lighthouse scores on mobile: Performance ≥ 90, Accessibility ≥ 95. The Playwright axe scan reports no violations.
 - Playwright E2E passes in CI against the compose stack.
 
