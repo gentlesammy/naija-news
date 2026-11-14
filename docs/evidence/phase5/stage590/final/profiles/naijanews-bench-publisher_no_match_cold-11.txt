@@ -1,0 +1,55 @@
+Sat Nov 14 10:47:40 2026    /app/test-results/stage590-measured/profiles/naijanews-bench-publisher_no_match_cold-11.prof
+
+         14513 function calls (14333 primitive calls) in 0.076 seconds
+
+   Ordered by: cumulative time
+   List reduced from 1152 to 45 due to restriction <45>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+        1    0.000    0.000    0.076    0.076 app.py:1479(wsgi_app)
+        1    0.000    0.000    0.074    0.074 app.py:904(full_dispatch_request)
+        1    0.000    0.000    0.070    0.070 app.py:879(dispatch_request)
+        1    0.000    0.000    0.070    0.070 core.py:633(wrapper)
+        1    0.000    0.000    0.069    0.069 arguments.py:83(wrapper)
+      6/1    0.000    0.000    0.069    0.069 response.py:195(wrapper)
+        1    0.000    0.000    0.069    0.069 response.py:85(wrapper)
+        1    0.000    0.000    0.069    0.069 publishers.py:20(list_resources)
+        1    0.000    0.000    0.069    0.069 publishers.py:241(list_public_publishers)
+        1    0.000    0.000    0.069    0.069 publisher_search.py:169(list_publisher_query)
+        6    0.000    0.000    0.034    0.006 scoping.py:733(execute)
+        6    0.000    0.000    0.034    0.006 session.py:2406(execute)
+        6    0.000    0.000    0.034    0.006 session.py:2201(_execute_internal)
+        8    0.000    0.000    0.033    0.004 base.py:1782(_execute_context)
+        6    0.000    0.000    0.033    0.005 base.py:1419(execute)
+        6    0.000    0.000    0.033    0.005 elements.py:524(_execute_on_connection)
+        6    0.000    0.000    0.033    0.005 base.py:1633(_execute_clauseelement)
+        8    0.000    0.000    0.032    0.004 base.py:1841(_exec_single_context)
+       28    0.010    0.000    0.032    0.001 connection.py:479(wait)
+       16    0.000    0.000    0.028    0.002 cursor.py:100(execute)
+        1    0.000    0.000    0.027    0.027 public_cache.py:77(read_ranked)
+        1    0.000    0.000    0.027    0.027 query_cache.py:76(read_representation)
+        4    0.000    0.000    0.027    0.007 context.py:310(orm_execute_statement)
+        8    0.000    0.000    0.020    0.003 default.py:1191(do_execute)
+       35    0.000    0.000    0.020    0.001 _cursor_base.py:195(_execute_gen)
+        2    0.000    0.000    0.019    0.010 arrivals.py:22(read_state)
+        1    0.000    0.000    0.018    0.018 public_cache.py:155(<lambda>)
+        1    0.000    0.000    0.018    0.018 publisher_search.py:225(materialize)
+        1    0.000    0.000    0.018    0.018 publisher_search.py:76(_capture)
+       17    0.000    0.000    0.015    0.001 _cursor_base.py:461(_convert_query)
+       17    0.000    0.000    0.015    0.001 _queries.py:59(convert)
+       17    0.000    0.000    0.014    0.001 _queries.py:165(_ensure_bytes)
+       17    0.000    0.000    0.014    0.001 client.py:620(execute_command)
+       33    0.014    0.000    0.014    0.000 _encodings.py:81(conn_encoding)
+       17    0.000    0.000    0.014    0.001 client.py:623(_execute_command)
+       15    0.000    0.000    0.013    0.001 core.py:5863(eval)
+       15    0.000    0.000    0.012    0.001 core.py:5858(_eval)
+       17    0.000    0.000    0.011    0.001 retry.py:90(call_with_retry)
+       17    0.000    0.000    0.011    0.001 client.py:633(<lambda>)
+       17    0.000    0.000    0.011    0.001 client.py:599(_send_command_parse_response)
+        7    0.002    0.000    0.009    0.001 search.py:136(_set_timeout)
+       14    0.000    0.000    0.009    0.001 events.py:182(wrap_before_cursor_execute)
+        6    0.000    0.000    0.009    0.001 search.py:121(before_statement)
+        9    0.000    0.000    0.009    0.001 publisher_search.py:64(_identity)
+    33/23    0.000    0.000    0.008    0.000 {built-in method builtins.next}
+
+

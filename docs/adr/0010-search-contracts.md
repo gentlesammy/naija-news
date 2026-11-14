@@ -363,6 +363,15 @@ Stage 5.0 establishes this protocol; it supplies no search timing evidence yet.
 
 ## Sources and consequences
 
+Stage 5.9 implements the matrix in the standalone lab. Cold variants use quoted
+whitespace and preflight verifies identical parsed tsquery values with distinct
+canonical identities. All setup finishes before timed request batches; warm
+variants remain resident within each cell. Actual cache hits/captures classify
+samples, with epoch misses retained separately. Ranked SQL adds its columns to
+the shared eligibility SELECT, preserving the score/public policy while removing
+a redundant Article self-join. No index scan is forced and no quota or SQL budget
+is raised. See [verification and recorded failed targets](../phase-5-verification.md).
+
 PostgreSQL 16 documents [web-search parsing and weighted ranking](https://www.postgresql.org/docs/16/textsearch-controls.html),
 [indexable query-tree checks](https://www.postgresql.org/docs/16/functions-textsearch.html),
 [immutable generated expressions](https://www.postgresql.org/docs/16/ddl-generated-columns.html),

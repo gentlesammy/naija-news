@@ -1,0 +1,55 @@
+Sat Nov 14 10:38:29 2026    /app/test-results/stage590-measured/profiles/naijanews-bench-search_no_match_cold-11.prof
+
+         18751 function calls (18444 primitive calls) in 0.033 seconds
+
+   Ordered by: cumulative time
+   List reduced from 1157 to 45 due to restriction <45>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+        1    0.000    0.000    0.033    0.033 app.py:1479(wsgi_app)
+        1    0.000    0.000    0.032    0.032 app.py:904(full_dispatch_request)
+        1    0.000    0.000    0.029    0.029 app.py:879(dispatch_request)
+        1    0.000    0.000    0.029    0.029 core.py:633(wrapper)
+        1    0.000    0.000    0.029    0.029 arguments.py:83(wrapper)
+      6/1    0.000    0.000    0.029    0.029 response.py:195(wrapper)
+        1    0.000    0.000    0.028    0.028 response.py:85(wrapper)
+        1    0.000    0.000    0.028    0.028 search.py:15(list_resources)
+        1    0.000    0.000    0.028    0.028 search.py:303(list_search)
+        1    0.000    0.000    0.028    0.028 search_navigation.py:143(list_search_page)
+        1    0.000    0.000    0.014    0.014 public_cache.py:77(read_ranked)
+        1    0.000    0.000    0.014    0.014 query_cache.py:76(read_representation)
+        1    0.000    0.000    0.010    0.010 public_cache.py:155(<lambda>)
+        1    0.000    0.000    0.009    0.009 search_navigation.py:203(materialize)
+        1    0.000    0.000    0.009    0.009 search_navigation.py:86(_capture)
+        5    0.000    0.000    0.009    0.002 scoping.py:733(execute)
+        5    0.000    0.000    0.009    0.002 session.py:2406(execute)
+        5    0.000    0.000    0.008    0.002 session.py:2201(_execute_internal)
+       17    0.000    0.000    0.008    0.000 client.py:620(execute_command)
+       17    0.000    0.000    0.008    0.000 client.py:623(_execute_command)
+        5    0.000    0.000    0.008    0.002 base.py:1419(execute)
+        5    0.000    0.000    0.008    0.002 elements.py:524(_execute_on_connection)
+        5    0.000    0.000    0.008    0.002 base.py:1633(_execute_clauseelement)
+       26    0.004    0.000    0.008    0.000 connection.py:479(wait)
+        7    0.000    0.000    0.008    0.001 base.py:1782(_execute_context)
+       15    0.000    0.000    0.007    0.000 core.py:5863(eval)
+       15    0.000    0.000    0.007    0.000 core.py:5858(_eval)
+        7    0.000    0.000    0.007    0.001 base.py:1841(_exec_single_context)
+       17    0.000    0.000    0.007    0.000 retry.py:90(call_with_retry)
+       17    0.000    0.000    0.007    0.000 client.py:633(<lambda>)
+       17    0.000    0.000    0.007    0.000 client.py:599(_send_command_parse_response)
+        9    0.000    0.000    0.006    0.001 search_navigation.py:74(_identity)
+        3    0.000    0.000    0.006    0.002 context.py:310(orm_execute_statement)
+        9    0.000    0.000    0.005    0.001 cache.py:120(read_versions)
+        9    0.000    0.000    0.005    0.001 cache.py:105(_versions)
+        8    0.000    0.000    0.005    0.001 search_navigation.py:81(_stable)
+       14    0.000    0.000    0.004    0.000 cursor.py:100(execute)
+       17    0.000    0.000    0.004    0.000 client.py:644(parse_response)
+       17    0.000    0.000    0.004    0.000 connection.py:633(read_response)
+       17    0.000    0.000    0.004    0.000 resp2.py:12(read_response)
+        7    0.000    0.000    0.004    0.001 default.py:1191(do_execute)
+    30/20    0.000    0.000    0.004    0.000 {built-in method builtins.next}
+    98/17    0.000    0.000    0.004    0.000 resp2.py:24(_read_response)
+        4    0.000    0.000    0.004    0.001 search.py:243(search_read)
+        2    0.000    0.000    0.003    0.002 arrivals.py:22(read_state)
+
+

@@ -1,11 +1,13 @@
 """Benchmark safety, deterministic data, and cache-state assertions are CI gates."""
 
+from concurrent.futures import ThreadPoolExecutor
 from datetime import UTC, datetime
 
 import pytest
 
 from benchmarks.fixture import article_row, require_disposable_database
 from benchmarks.run import measured_case, percentile
+from benchmarks.search_workload import SEARCH_CASES, coordinated_batch, query_variant, release
 
 LAB = "postgresql+psycopg://naijanews_benchmark@postgres-benchmark/naijanews_benchmark"
 
@@ -27,6 +29,35 @@ def test_benchmark_refuses_non_lab_destinations(uri, confirmed):
 
 def test_benchmark_accepts_only_the_explicit_lab():
     require_disposable_database(LAB, disposable=True)
+
+
+def test_completed_request_cleanup_refuses_development_database(app):
+    app.config["SQLALCHEMY_DATABASE_URI"] = LAB.replace("/naijanews_benchmark", "/naijanews")
+    with pytest.raises(RuntimeError, match="disposable"):
+        release(app, [])
+
+
+def test_cold_query_variants_fit_input_and_identity_bounds():
+    for query in SEARCH_CASES.values():
+        variants = {query_variant(query["q"], i) for i in range(4900)}
+        assert len(variants) == 4900
+        assert all(2 <= len(q) <= 200 and q == q.strip() for q in variants)
+
+
+def test_concurrent_timing_waits_for_all_setup_requests():
+    prepared = []
+
+    def prepare(index):
+        prepared.append(index)
+        return {"index": index}
+
+    def measure(value):
+        assert len(prepared) == 4
+        return value
+
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        setup, measured = coordinated_batch(pool, prepare, measure, 4)
+    assert setup == measured == [{"index": i} for i in range(4)]
 
 
 def test_synthetic_rows_are_deterministic_and_bounded():

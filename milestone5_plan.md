@@ -249,7 +249,7 @@ Stages **5.0–5.7 are implemented locally**; later stages are **planned**. The 
 
 ## Stage 5.8 — Enforce local correctness and contract acceptance
 
-**Status:** Implemented locally; see [verification and acceptance evidence](docs/phase-5-stage-5.8.md). The required integration gate now checks Phase 5 cases and parameter variants while retaining the Phase 3/4 registries, rejects missing services/cases and skipped/xfail cases, and emits separate Phase 4 and Phase 5 ledgers. Local correctness and contract checks passed; hosted CI remains deferred, and Stage 5.9 performance acceptance has not run.
+**Status:** Implemented locally; see [verification and acceptance evidence](docs/phase-5-stage-5.8.md). The required integration gate now checks Phase 5 cases and parameter variants while retaining the Phase 3/4 registries, rejects missing services/cases and skipped/xfail cases, and emits separate Phase 4 and Phase 5 ledgers. Local correctness and contract checks passed; hosted CI remains deferred, and Stage 5.9 performance acceptance is tracked separately.
 
 **Goal:** Make omitted acceptance cases fail explicitly while hosted CI is unavailable.
 
@@ -267,6 +267,8 @@ Stages **5.0–5.7 are implemented locally**; later stages are **planned**. The 
 - **Done locally when:** All mandatory correctness checks execute without skips and evidence is committed or linked. This does not satisfy hosted or performance acceptance by itself.
 
 ## Stage 5.9 — Measure search on an isolated 100k-article dataset
+
+**Status:** Implemented locally; see [measurement method, results and retained failures](docs/phase-5-verification.md). The harness supports the complete search/autocomplete matrix and existing Phase 4 regressions, with independent preflight semantics, actual cache/capture classification and coordinated setup/timing. Local correctness passed. Measured latency targets currently fail; performance acceptance and formal phase completion remain pending.
 
 **Goal:** Demonstrate the architecture's search p95 target and index behavior with reproducible evidence.
 
@@ -363,8 +365,8 @@ pnpm --dir frontend types
 ./infra/scripts/check-contracts.ps1
 
 # Run independently after other checks finish.
-# Until 5.9 extends it, this measures Phase 4 scenarios only.
-./infra/scripts/benchmark-backend.ps1 -Samples 300 -Warmup 20 -Concurrency @(1, 4) -PauseDevelopment
+# Search/autocomplete plus the retained Phase 4 regression scenarios.
+./infra/scripts/benchmark-backend.ps1 -Suite all -Samples 300 -Warmup 20 -Concurrency @(1, 4) -PauseDevelopment
 ```
 
 Use the matching `.sh` runners on Linux/macOS; `make ci` runs the local aggregate and is not proof of hosted execution. Follow AGENTS.md for frontend/audit/history-scan commands. Install locked frontend dependencies before those checks. Record checks that could not run instead of marking them passed.

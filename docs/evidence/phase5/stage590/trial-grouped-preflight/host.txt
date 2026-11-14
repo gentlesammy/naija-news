@@ -1,0 +1,1 @@
+﻿4|8267546624|linux|x86_64|6.18.58.1-microsoft-standard-WSL2|29.1.2|0

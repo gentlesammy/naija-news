@@ -1,0 +1,7 @@
+{
+  "result": "failed-before-timing",
+  "error_type": "SearchUnavailable",
+  "stage": "manifest",
+  "reason": "Grouped independent query-equivalence checks exceeded one shared SearchBudget; subsequent harness separates owning reads.",
+  "exit_code": 1
+}

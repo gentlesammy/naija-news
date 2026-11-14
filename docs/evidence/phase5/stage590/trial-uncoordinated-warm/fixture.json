@@ -1,0 +1,23 @@
+{
+  "article_categories": 200000,
+  "article_tags": 296600,
+  "articles": 100000,
+  "as_of": "2026-11-14T09:09:00+00:00",
+  "categories": 10,
+  "duplicates": 2000,
+  "feeds": 40,
+  "inactive_feeds": 1,
+  "inactive_publishers": 1,
+  "inactive_tags": 4,
+  "model_state": "one committed synthetic transaction; VACUUM (ANALYZE) afterwards",
+  "public_articles": 87500,
+  "publishers": 20,
+  "seed": 410,
+  "stories": 20000,
+  "tags": 100,
+  "visibility": {
+    "held": 3000,
+    "hidden": 1000,
+    "visible": 96000
+  }
+}

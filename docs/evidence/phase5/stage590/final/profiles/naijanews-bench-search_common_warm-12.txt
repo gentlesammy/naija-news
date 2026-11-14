@@ -1,0 +1,55 @@
+Sat Nov 14 10:20:54 2026    /app/test-results/stage590-measured/profiles/naijanews-bench-search_common_warm-12.prof
+
+         55773 function calls (55575 primitive calls) in 2.035 seconds
+
+   Ordered by: cumulative time
+   List reduced from 1153 to 45 due to restriction <45>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+        1    0.000    0.000    2.035    2.035 app.py:1479(wsgi_app)
+        1    0.005    0.005    2.034    2.034 app.py:904(full_dispatch_request)
+        1    0.000    0.000    2.017    2.017 app.py:879(dispatch_request)
+        1    0.000    0.000    2.017    2.017 core.py:633(wrapper)
+        1    0.000    0.000    2.016    2.016 arguments.py:83(wrapper)
+      6/1    0.000    0.000    2.016    2.016 response.py:195(wrapper)
+        1    0.000    0.000    2.016    2.016 response.py:85(wrapper)
+        1    0.008    0.008    2.016    2.016 search.py:15(list_resources)
+        1    0.000    0.000    2.007    2.007 search.py:303(list_search)
+        1    0.000    0.000    2.007    2.007 search_navigation.py:143(list_search_page)
+        1    0.000    0.000    1.973    1.973 public_cache.py:77(read_ranked)
+        1    0.000    0.000    1.973    1.973 query_cache.py:76(read_representation)
+        1    0.000    0.000    1.971    1.971 public_cache.py:155(<lambda>)
+        1    0.000    0.000    1.971    1.971 search_navigation.py:203(materialize)
+        1    0.030    0.030    1.971    1.971 search_navigation.py:86(_capture)
+        4    0.000    0.000    1.751    0.438 scoping.py:733(execute)
+        4    0.000    0.000    1.751    0.438 session.py:2406(execute)
+        4    0.000    0.000    1.751    0.438 session.py:2201(_execute_internal)
+       32    1.736    0.054    1.751    0.055 connection.py:479(wait)
+        4    0.000    0.000    1.741    0.435 base.py:1419(execute)
+        4    0.000    0.000    1.741    0.435 elements.py:524(_execute_on_connection)
+        4    0.000    0.000    1.741    0.435 base.py:1633(_execute_clauseelement)
+        5    0.000    0.000    1.731    0.346 base.py:1782(_execute_context)
+        5    0.000    0.000    1.731    0.346 base.py:1841(_exec_single_context)
+        9    0.000    0.000    1.730    0.192 _server_cursor.py:117(fetchmany)
+        2    0.000    0.000    1.728    0.864 context.py:310(orm_execute_statement)
+        5    0.000    0.000    1.721    0.344 default.py:2104(_setup_result_proxy)
+        1    0.000    0.000    1.721    1.721 cursor.py:1355(__init__)
+     3510    0.039    0.000    0.114    0.000 __init__.py:183(dumps)
+     3510    0.012    0.000    0.060    0.000 encoder.py:183(encode)
+     16/8    0.014    0.001    0.056    0.007 result.py:947(fetchmany)
+        8    0.001    0.000    0.044    0.005 result.py:1966(_fetchmany_impl)
+        8    0.000    0.000    0.043    0.005 result.py:1902(_fetchmany_impl)
+       18    0.010    0.001    0.043    0.002 loading.py:214(chunks)
+        8    0.000    0.000    0.031    0.004 cursor.py:2379(_fetchmany_impl)
+     3510    0.031    0.000    0.031    0.000 encoder.py:205(iterencode)
+        8    0.008    0.001    0.031    0.004 cursor.py:1440(fetchmany)
+     8413    0.016    0.000    0.017    0.000 {built-in method builtins.isinstance}
+     3507    0.016    0.000    0.016    0.000 encoder.py:105(__init__)
+       17    0.000    0.000    0.015    0.001 cursor.py:100(execute)
+       12    0.000    0.000    0.014    0.001 search.py:136(_set_timeout)
+     7418    0.013    0.000    0.013    0.000 {built-in method builtins.len}
+     4002    0.013    0.000    0.013    0.000 {method 'popleft' of 'collections.deque' objects}
+        8    0.000    0.000    0.012    0.002 search.py:146(refresh_timeout)
+        1    0.000    0.000    0.012    0.012 search.py:209(fold)
+
+

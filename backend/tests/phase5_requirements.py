@@ -6,6 +6,8 @@ PHASE5_REQUIREMENTS = {
         "test_search_http.py::test_http_problems_match_committed_contract",
     ),
     "ranked-search-navigation": (
+        "test_search_service.py::test_raw_control_cursor_cancellation_is_503_and_recovers[search]",
+        "test_search_service.py::test_raw_control_cursor_cancellation_is_503_and_recovers[publisher]",
         "test_search_navigation.py::test_500_row_ranked_traversal_survives_mutations_and_limit_changes",
         "test_search_navigation.py::test_cursor_is_bound_to_query_and_filters",
         "test_search_navigation.py::test_cursor_restart_conditions",

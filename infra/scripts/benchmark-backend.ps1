@@ -4,7 +4,8 @@ param(
     [ValidateRange(1, 100)][int]$Warmup = 20,
     [int[]]$Concurrency = @(1, 4),
     [switch]$PauseDevelopment,
-    [string]$OutputName = ('phase4-' + [DateTime]::UtcNow.ToString('yyyyMMddTHHmmss') + '-' + [Guid]::NewGuid().ToString('N').Substring(0, 6)),
+    [ValidateSet('phase4', 'phase5', 'all')][string]$Suite = 'phase4',
+    [string]$OutputName = ('benchmark-' + [DateTime]::UtcNow.ToString('yyyyMMddTHHmmss') + '-' + [Guid]::NewGuid().ToString('N').Substring(0, 6)),
     [string]$AsOf = ''
 )
 
@@ -56,7 +57,7 @@ try {
     Set-Content -LiteralPath (Join-Path $outputPath 'host.txt') -Value $hardware -Encoding UTF8
     & docker @composeArgs up -d --wait postgres-benchmark redis-benchmark
     if ($LASTEXITCODE -ne 0) { throw 'Disposable benchmark services failed to start' }
-    $runArgs = @('--samples', "$Samples", '--warmup', "$Warmup", '--concurrency')
+    $runArgs = @('--suite', $Suite, '--samples', "$Samples", '--warmup', "$Warmup", '--concurrency')
     $runArgs += @($Concurrency | ForEach-Object { "$_" })
     $runArgs += @('--output', ('test-results/' + $OutputName))
     if ($AsOf) { $runArgs += @('--as-of', $AsOf) }

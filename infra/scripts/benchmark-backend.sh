@@ -3,7 +3,7 @@
 set -euo pipefail
 repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 project_name="naijanews-bench-$(openssl rand -hex 6)"
-output_name="phase4-$(date -u +%Y%m%dT%H%M%S)-$(openssl rand -hex 3)"
+output_name="benchmark-$(date -u +%Y%m%dT%H%M%S)-$(openssl rand -hex 3)"
 output_path="$repo_root/backend/test-results/$output_name"
 pause_development=false
 args=()

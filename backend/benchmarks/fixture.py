@@ -77,6 +77,17 @@ def article_row(index: int, as_of: datetime) -> dict[str, Any]:
     visibility = "held" if index % 100 < 3 else "hidden" if index % 100 == 3 else "visible"
     url = f"https://publisher-{publisher - 1:02d}.example/news/{index}"
     title = f"Nigerian regional news event {story}: outlet {publisher} coverage {index}"
+    # Independent deterministic predicates are recorded by the Phase 5 manifest.
+    if index % 10 == 7:
+        title += " economybench"
+    if index % 1000 == 7:
+        title += " selectivebench"
+    if index % 20 == 7:
+        title += " fuel subsidy"
+    if index % 40 == 7:
+        title += " petrol"
+    if index % 100 == 17:
+        title += " Ọ̀yọ́"
     return {
         "id": index,
         "publisher_id": publisher,

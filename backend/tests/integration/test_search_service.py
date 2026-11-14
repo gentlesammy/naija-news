@@ -191,6 +191,46 @@ def test_real_statement_timeout_recovers_owned_session(monkeypatch, integration_
     assert db.session.execute(text("SHOW transaction_read_only")).scalar_one() == "off"
 
 
+@pytest.mark.parametrize(
+    "path",
+    ["/api/v1/search?q=Tinubu", "/api/v1/publishers?q=Punch"],
+    ids=["search", "publisher"],
+)
+def test_raw_control_cursor_cancellation_is_503_and_recovers(integration_app, monkeypatch, path):
+    from psycopg import Error as DriverError
+
+    from app.services.search import SearchReader
+    from tests.contracts import validate_response
+
+    states = []
+
+    def cancelled_control(reader):
+        connection = db.session.connection().connection
+        with connection.cursor() as control:
+            control.execute("SELECT set_config('statement_timeout', '10', true)")
+            try:
+                control.execute("SELECT pg_sleep(0.1)")
+            except DriverError as error:
+                states.append(error.sqlstate)
+                raise
+
+    client = integration_app.test_client()
+    with monkeypatch.context() as patch:
+        patch.setattr(SearchReader, "refresh_timeout", cancelled_control)
+        response = client.get(path)
+    assert states == ["57014"]
+    assert response.status_code == 503
+    assert response.json["code"] == "service_unavailable"
+    assert response.headers["Retry-After"] == "5"
+    assert response.headers["Cache-Control"] == "no-store"
+    assert "pg_sleep" not in response.get_data(as_text=True)
+    validate_response(response, path.split("?")[0])
+    assert not db.session().in_transaction()
+    assert db.session.execute(text("SHOW statement_timeout")).scalar_one() == "0"
+    db.session.rollback()
+    assert client.get(path).status_code == 200
+
+
 def test_filter_conjunction_and_known_empty_category():
     pub = create_publisher(slug="chosen")
     cat = create_category(slug="chosen")

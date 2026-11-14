@@ -1,0 +1,11 @@
+{
+  "backend/app/services/search.py": "b99b5414bf9bef5e63afe61d941eacfbf5c579b0c828fb4ec680879bfa7fa890",
+  "backend/benchmarks/fixture.py": "8762ae408b32c2684536e88e759c4aacaefc51d703df48ee88e9f4a702ee0106",
+  "backend/benchmarks/run.py": "ebe60ad0a605a71bce7494083a0cb2fdff3a8cd0632323275c314b183bc2d200",
+  "backend/benchmarks/server.py": "e6a3d5508e13a6898c1ba3ed27dfee8cef23ab822393f6f005892b48c162fafa",
+  "backend/benchmarks/search_workload.py": "5f670d3d909ea87e9b714e30846397bf35b5b189ab219fbfd93b6343d36ef4af",
+  "backend/benchmarks/plans.py": "3f68c37a4f75ee0ea8555a01f054a18ab50179dffad108e9db23c21c12a444b5",
+  "docker-compose.benchmark.yml": "08e73bc082ec0eec146f28e1df5ff55660323a6f2448a20f5b4de519af5de00f",
+  "infra/scripts/benchmark-backend.ps1": "824d261ba95e0a38f1f831cce61cc27ddb5d3d35ef1081fd8c126d89d0f2eea1",
+  "infra/scripts/benchmark-backend.sh": "a256692cdff77f2042bada5f133588da26727d32ed287421836e5ae09a794e1c"
+}

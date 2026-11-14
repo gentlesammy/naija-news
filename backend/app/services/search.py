@@ -10,6 +10,7 @@ from time import monotonic
 from typing import Any
 
 from flask import current_app
+from psycopg import Error as DriverError
 from sqlalchemy import DateTime, Numeric, Select, cast, event, extract, func, literal, select
 from sqlalchemy.dialects.postgresql import ARRAY, REAL, REGCONFIG, TSQUERY
 from sqlalchemy.engine import Connection
@@ -100,13 +101,9 @@ def ranked_query(spec: SearchSpec) -> Select[tuple[int, Decimal, datetime]]:
         12,
     ).label("score")
     return (
-        select(Article.id, score, Article.published_at)
-        .where(
-            Article.id.in_(
-                eligible_article_ids(category_id=spec.category_id, publisher_id=spec.publisher_id)
-            ),
-            _matches(spec),
-        )
+        eligible_article_ids(category_id=spec.category_id, publisher_id=spec.publisher_id)
+        .add_columns(score, Article.published_at)
+        .where(_matches(spec))
         .order_by(score.desc(), Article.published_at.desc(), Article.id.desc())
         .limit(MAX_SNAPSHOT_ITEMS + 1)
     )
@@ -264,7 +261,8 @@ def search_read(*, budget: SearchBudget | None = None) -> Iterator[SearchReader]
             listening = True
             yield reader
             reader.check()
-    except (DBAPIError, PoolTimeout) as exc:
+    except (DBAPIError, DriverError, PoolTimeout) as exc:
+        # Timeout-control cursors run directly through psycopg, outside SQLAlchemy.
         # Expected failures carry no SQL, bound query text or chained driver details.
         cause = exc.orig if isinstance(exc, DBAPIError) else exc
         logger.warning(

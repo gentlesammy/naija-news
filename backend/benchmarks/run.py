@@ -29,6 +29,7 @@ from app.extensions import db
 from app.services.arrivals import read_state
 from benchmarks.fixture import load_fixture
 from benchmarks.plans import capture_plans
+from benchmarks.search_workload import manifest, run_matrix
 
 _REQUESTS = itertools.count()
 _NONCES = itertools.count()
@@ -42,7 +43,8 @@ def write_json(path: Path, data: object) -> None:
 
 
 def http_get(path: str, *, headers: dict[str, str] | None = None) -> dict[str, Any]:
-    peer = f"127.1.0.{next(_REQUESTS) % 250 + 1}"
+    peer_id = next(_REQUESTS) % 60_000
+    peer = f"127.1.{peer_id // 250}.{peer_id % 250 + 1}"
     connection = HTTPConnection("127.0.0.1", 8000, timeout=60, source_address=(peer, 0))
     try:
         started = time.perf_counter_ns()
@@ -177,7 +179,21 @@ def run(args: argparse.Namespace) -> bool:
     fixture = load_fixture(app, disposable=args.disposable, as_of=as_of)
     write_json(output / "fixture.json", fixture)
     logger.info("fixture_committed_and_analyzed")
-    write_json(output / "query-plans.json", capture_plans(app))
+    try:
+        expected = manifest(app, as_of) if args.suite != "phase4" else {}
+        write_json(output / "search-manifest.json", expected)
+        plans = capture_plans(app, search_enabled=bool(expected))
+    except Exception as exc:
+        write_json(
+            output / "preflight-error.json",
+            {
+                "error_type": type(exc).__name__,
+                "phase": "semantics-and-plans",
+                "at": datetime.now(UTC).isoformat(),
+            },
+        )
+        raise
+    write_json(output / "query-plans.json", plans)
     logger.info("query_plans_captured")
     environment = resource_info()
     host = output / "host.txt"
@@ -185,7 +201,7 @@ def run(args: argparse.Namespace) -> bool:
         host.read_text(encoding="utf-8-sig").strip() if host.exists() else None
     )
     report: dict[str, Any] = {
-        "schema_version": 1,
+        "schema_version": 2,
         "started_at": datetime.now(UTC).isoformat(),
         "fixture": fixture,
         "environment": environment,
@@ -198,10 +214,21 @@ def run(args: argparse.Namespace) -> bool:
             "response_cache_enabled": True,
         },
         "timing": "client connect/send through full body receipt; JSON validation afterwards",
-        "rate_policy": "120/minute, enabled; 250 rotating bound loopback socket peers",
+        "rate_policy": "120/minute news and 30/minute search; 60000 bound loopback socket peers",
         "cache_policy": "enabled; cold variants use unique valid since/cursors",
         "primary_concurrency": 1,
         "runs": [],
+        "suite": args.suite,
+        "fts_selective_gin_used": plans["fts_selective_gin_used"],
+        "search_runs": [],
+        "search_measurement": {
+            "query_variants": "quoted whitespace; PostgreSQL verifies identical tsquery",
+            "cold": "fresh query variant and capture; continuation setup outside timing",
+            "warm": "stable lane variants; all priming completes before each timed batch",
+            "cleanup": "outside timed batches; warm entries retained within each cell",
+            "epoch_misses": "retained in raw attempts; extra samples obtain requested hit count",
+            "sql_counts": "SQLAlchemy statement events; excludes DBAPI timeout controls and FETCH",
+        },
     }
     server_log = output / "gunicorn.log"
     profile_dir = output.resolve() / "profiles"
@@ -258,7 +285,7 @@ def run(args: argparse.Namespace) -> bool:
                 }
                 db.session.remove()
             http_get("/api/v1/articles?limit=20")
-            for concurrency in args.concurrency:
+            for concurrency in args.concurrency if args.suite != "phase5" else []:
                 for name in (
                     "articles_cached",
                     "articles_uncached",
@@ -337,6 +364,21 @@ def run(args: argparse.Namespace) -> bool:
                             "target_passed": result["target_passed"],
                         },
                     )
+            if expected:
+
+                def save_search(result: dict[str, Any]) -> None:
+                    report["search_runs"].append(result)
+                    write_json(output / "report.json", report)
+                    logger.info(
+                        "search_benchmark_result",
+                        extra={
+                            "scenario": result["name"],
+                            "p95_ms": result["p95_ms"],
+                            "target_passed": result["target_passed"],
+                        },
+                    )
+
+                run_matrix(app, args, expected, http_get, output, save_search)
         except Exception as exc:
             report["error_type"] = type(exc).__name__
             raise
@@ -348,9 +390,20 @@ def run(args: argparse.Namespace) -> bool:
                 process.kill()
                 process.wait(timeout=5)
             report["finished_at"] = datetime.now(UTC).isoformat()
-            report["targets_passed"] = len(report["runs"]) == 8 * len(args.concurrency) and all(
-                r["target_passed"] for r in report["runs"]
+            report["phase4_targets_passed"] = len(report["runs"]) == 8 * len(
+                args.concurrency
+            ) and all(r["target_passed"] for r in report["runs"])
+            report["search_targets_passed"] = (
+                args.samples >= 300
+                and args.warmup >= 20
+                and set(args.concurrency) == {1, 4}
+                and plans["fts_selective_gin_used"]
+                and len(report["search_runs"]) == 22 * len(args.concurrency)
+                and all(r["target_passed"] for r in report["search_runs"])
             )
+            report["targets_passed"] = (
+                args.suite == "phase5" or report["phase4_targets_passed"]
+            ) and (args.suite == "phase4" or report["search_targets_passed"])
             write_json(output / "report.json", report)
             for source in profile_dir.glob("naijanews-bench-*.prof"):
                 with (output / (source.stem + ".txt")).open(
@@ -370,6 +423,7 @@ def main() -> None:
     parser.add_argument("--concurrency", type=int, nargs="+", default=[1, 4])
     parser.add_argument("--output", required=True)
     parser.add_argument("--as-of")
+    parser.add_argument("--suite", choices=("phase4", "phase5", "all"), default="phase4")
     args = parser.parse_args()
     if not 20 <= args.samples <= 1000 or not 1 <= args.warmup <= 100:
         parser.error("samples must be 20..1000 and warmup 1..100")

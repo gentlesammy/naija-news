@@ -9,11 +9,27 @@ from sqlalchemy import event, text
 
 from app.core.public_versions import encode_update_version
 from app.extensions import db
-from app.services import public_articles, public_stories, updates
+from app.services import (
+    public_articles,
+    public_stories,
+    publisher_search,
+    search_navigation,
+    updates,
+)
 from app.services.arrivals import read_state
 
 
-def capture_plans(app: Flask) -> dict[str, Any]:
+def uses_search_gin(node: Any) -> bool:
+    if isinstance(node, dict):
+        return node.get("Index Name") == "ix_articles_search_vector" or any(
+            uses_search_gin(value) for value in node.values()
+        )
+    if isinstance(node, list):
+        return any(uses_search_gin(value) for value in node)
+    return False
+
+
+def capture_plans(app: Flask, *, search_enabled: bool = False) -> dict[str, Any]:
     with app.app_context():
         state = read_state()
         boundary = max(0, state.watermark - 100)
@@ -43,6 +59,19 @@ def capture_plans(app: Flask) -> dict[str, Any]:
             "updates_10000_arrivals": lambda: updates.poll_updates(since=catchup_token),
         }
         result: dict[str, Any] = {}
+        if search_enabled:
+            operations.update(
+                {
+                    "fts_selective": lambda: search_navigation.list_search_page(q="selectivebench"),
+                    "fts_common": lambda: search_navigation.list_search_page(q="economybench"),
+                    "publisher_prefix": lambda: publisher_search.list_publisher_query(
+                        q="Publisher 01"
+                    ),
+                    "publisher_fuzzy": lambda: publisher_search.list_publisher_query(
+                        q="Publiser 01"
+                    ),
+                }
+            )
         for name, operation in operations.items():
             captured: list[tuple[str, Any]] = []
 
@@ -80,4 +109,5 @@ def capture_plans(app: Flask) -> dict[str, Any]:
             "format": "EXPLAIN (ANALYZE, BUFFERS, FORMAT JSON)",
             "settings": settings,
             "operations": result,
+            "fts_selective_gin_used": uses_search_gin(result.get("fts_selective", {})),
         }

@@ -1,2 +1,7 @@
 # The quality fixture has a raw byte digest; preserve LF across checkout/archive.
 backend/tests/fixtures/clustering/corpus.json text eol=lf
+
+# Benchmark evidence has byte digests; preserve raw Windows CRLF and Linux LF.
+docs/evidence/phase5/stage590/** -text whitespace=cr-at-eol
+# pstats intentionally ends its verbatim reports with blank lines.
+docs/evidence/phase5/stage590/**/profiles/*.txt whitespace=cr-at-eol,-blank-at-eof

@@ -1,0 +1,55 @@
+Sat Nov 14 10:29:54 2026    /app/test-results/stage590-measured/profiles/naijanews-bench-search_phrase_warm-12.prof
+
+         154690 function calls (135267 primitive calls) in 0.127 seconds
+
+   Ordered by: cumulative time
+   List reduced from 1043 to 45 due to restriction <45>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+        1    0.000    0.000    0.127    0.127 app.py:1479(wsgi_app)
+        1    0.000    0.000    0.126    0.126 app.py:904(full_dispatch_request)
+        1    0.000    0.000    0.123    0.123 app.py:879(dispatch_request)
+        1    0.000    0.000    0.123    0.123 core.py:633(wrapper)
+        1    0.000    0.000    0.122    0.122 arguments.py:83(wrapper)
+      6/1    0.000    0.000    0.122    0.122 response.py:195(wrapper)
+        1    0.000    0.000    0.122    0.122 response.py:85(wrapper)
+        1    0.000    0.000    0.118    0.118 search.py:15(list_resources)
+        1    0.000    0.000    0.118    0.118 search.py:303(list_search)
+        1    0.000    0.000    0.118    0.118 search_navigation.py:143(list_search_page)
+        1    0.000    0.000    0.079    0.079 public_cache.py:77(read_ranked)
+    426/6    0.000    0.000    0.046    0.008 schema.py:707(load)
+    426/6    0.002    0.000    0.046    0.008 schema.py:842(_do_load)
+    426/6    0.007    0.000    0.046    0.008 schema.py:597(_deserialize)
+  1935/21    0.001    0.000    0.045    0.002 schema.py:510(_call_and_store)
+  1935/21    0.002    0.000    0.045    0.002 schema.py:670(getter)
+  2293/22    0.006    0.000    0.045    0.002 fields.py:362(deserialize)
+    123/3    0.001    0.000    0.045    0.015 fields.py:780(_deserialize)
+   420/63    0.001    0.000    0.044    0.001 fields.py:650(_deserialize)
+   420/63    0.001    0.000    0.044    0.001 fields.py:637(_load)
+        1    0.000    0.000    0.044    0.044 query_cache.py:76(read_representation)
+        2    0.000    0.000    0.043    0.022 snapshots.py:158(load_snapshot)
+        2    0.004    0.002    0.041    0.021 snapshots.py:77(_parse)
+        2    0.002    0.001    0.034    0.017 public_cache.py:115(validate)
+ 10041/41    0.008    0.000    0.033    0.001 {built-in method builtins.any}
+    10002    0.015    0.000    0.027    0.000 snapshots.py:102(<genexpr>)
+        1    0.000    0.000    0.024    0.024 response_cache.py:70(_parse)
+     2222    0.003    0.000    0.012    0.000 fields.py:278(_validate)
+       11    0.000    0.000    0.007    0.001 client.py:620(execute_command)
+       11    0.000    0.000    0.007    0.001 client.py:623(_execute_command)
+    25/15    0.000    0.000    0.006    0.000 {built-in method builtins.next}
+        9    0.000    0.000    0.006    0.001 core.py:5863(eval)
+        9    0.000    0.000    0.006    0.001 core.py:5858(_eval)
+        6    0.000    0.000    0.006    0.001 base.py:1782(_execute_context)
+       20    0.002    0.000    0.006    0.000 connection.py:479(wait)
+       11    0.000    0.000    0.006    0.001 retry.py:90(call_with_retry)
+       11    0.000    0.000    0.006    0.001 client.py:633(<lambda>)
+       11    0.000    0.000    0.006    0.001 client.py:599(_send_command_parse_response)
+        4    0.000    0.000    0.006    0.002 search.py:243(search_read)
+        6    0.000    0.000    0.006    0.001 base.py:1841(_exec_single_context)
+       12    0.000    0.000    0.006    0.000 cursor.py:100(execute)
+     2222    0.002    0.000    0.005    0.000 validate.py:71(__call__)
+        4    0.000    0.000    0.005    0.001 scoping.py:733(execute)
+        6    0.000    0.000    0.005    0.001 search_navigation.py:74(_identity)
+        4    0.000    0.000    0.005    0.001 session.py:2406(execute)
+
+

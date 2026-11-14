@@ -1,0 +1,162 @@
+{
+  "application_config": {
+    "mode": "testing",
+    "rate_limit_enabled": true,
+    "request_log_level": "WARNING",
+    "response_cache_enabled": true
+  },
+  "cache_policy": "enabled; cold variants use unique valid since/cursors",
+  "environment": {
+    "architecture": "x86_64",
+    "cgroup_cpu_max": "200000 100000",
+    "cgroup_memory_max": "2147483648",
+    "configured_limits": {
+      "api_and_driver": {
+        "cpus": 2,
+        "memory_bytes": 2147483648
+      },
+      "postgres": {
+        "cpus": 1.5,
+        "memory_bytes": 2147483648
+      },
+      "redis": {
+        "cpus": 0.5,
+        "memory_bytes": 268435456
+      }
+    },
+    "cpu_model": "Intel(R) Core(TM) i7-7600U CPU @ 2.80GHz",
+    "docker_host": "4|8267546624|linux|x86_64|6.18.58.1-microsoft-standard-WSL2|29.1.2|0",
+    "logical_cpus": 4,
+    "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.41",
+    "python": "3.12.16",
+    "versions": {
+      "flask": "3.1.3",
+      "flask-limiter": "4.1.1",
+      "gunicorn": "26.2.0",
+      "psycopg": "3.3.6",
+      "redis": "6.4.0",
+      "sqlalchemy": "2.1.6"
+    }
+  },
+  "finished_at": "2026-11-14T09:22:59.841503+00:00",
+  "fixture": {
+    "article_categories": 200000,
+    "article_tags": 296600,
+    "articles": 100000,
+    "as_of": "2026-11-14T09:09:00+00:00",
+    "categories": 10,
+    "duplicates": 2000,
+    "feeds": 40,
+    "inactive_feeds": 1,
+    "inactive_publishers": 1,
+    "inactive_tags": 4,
+    "model_state": "one committed synthetic transaction; VACUUM (ANALYZE) afterwards",
+    "public_articles": 87500,
+    "publishers": 20,
+    "seed": 410,
+    "stories": 20000,
+    "tags": 100,
+    "visibility": {
+      "held": 3000,
+      "hidden": 1000,
+      "visible": 96000
+    }
+  },
+  "fts_selective_gin_used": true,
+  "gunicorn": {
+    "threads": 1,
+    "worker_class": "sync",
+    "workers": 3
+  },
+  "phase4_targets_passed": false,
+  "primary_concurrency": 1,
+  "rate_policy": "120/minute news and 30/minute search; 60000 bound loopback socket peers",
+  "runs": [],
+  "schema_version": 2,
+  "search_measurement": {
+    "cleanup": "completed request's response/snapshot fields only, outside timing",
+    "cold": "fresh query variant and capture; continuation setup outside timing",
+    "epoch_misses": "retained in raw attempts; extra samples obtain requested hit count",
+    "query_variants": "quoted whitespace; PostgreSQL verifies identical tsquery",
+    "sql_counts": "SQLAlchemy statement events; excludes DBAPI timeout controls and FETCH",
+    "warm": "one priming request outside timing; actual cache-hit classification"
+  },
+  "search_runs": [
+    {
+      "attempts": 300,
+      "cache_mode": "cold",
+      "concurrency": 1,
+      "correctness_passed": true,
+      "domain": "search",
+      "http_statuses": {
+        "200": 300
+      },
+      "measurement_complete": true,
+      "median_ms": 96.96070399999999,
+      "name": "search_selective_cold_c1",
+      "p95_ms": 217.645528,
+      "raw_samples": "search_selective_cold_c1.json",
+      "samples": 300,
+      "sql_statement_counts": {
+        "11": 300
+      },
+      "target_passed": false,
+      "threshold_ms": 150,
+      "warmup": 20
+    },
+    {
+      "attempts": 308,
+      "cache_mode": "warm",
+      "concurrency": 1,
+      "correctness_passed": true,
+      "domain": "search",
+      "http_statuses": {
+        "200": 308
+      },
+      "measurement_complete": true,
+      "median_ms": 40.909437499999996,
+      "name": "search_selective_warm_c1",
+      "p95_ms": 129.621884,
+      "raw_samples": "search_selective_warm_c1.json",
+      "samples": 300,
+      "sql_statement_counts": {
+        "6": 300
+      },
+      "target_passed": true,
+      "threshold_ms": 150,
+      "warmup": 20
+    },
+    {
+      "attempts": 300,
+      "cache_mode": "cold",
+      "concurrency": 1,
+      "correctness_passed": false,
+      "domain": "search",
+      "http_statuses": {
+        "200": 287,
+        "503": 13
+      },
+      "measurement_complete": false,
+      "median_ms": 880.2301335,
+      "name": "search_common_cold_c1",
+      "p95_ms": 1661.616252,
+      "raw_samples": "search_common_cold_c1.json",
+      "samples": 292,
+      "sql_statement_counts": {
+        "11": 287,
+        "5": 2,
+        "7": 1,
+        "9": 2
+      },
+      "target_passed": false,
+      "threshold_ms": 150,
+      "warmup": 20
+    }
+  ],
+  "search_targets_passed": false,
+  "started_at": "2026-11-14T09:10:56.483226+00:00",
+  "suite": "phase5",
+  "targets_passed": false,
+  "timing": "client connect/send through full body receipt; JSON validation afterwards",
+  "transport": "HTTP/1.1 over Linux loopback; DB/Redis on isolated bridge"
+}

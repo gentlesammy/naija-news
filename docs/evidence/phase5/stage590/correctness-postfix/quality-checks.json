@@ -1,0 +1,18 @@
+{
+  "ruff_lint": "passed",
+  "ruff_format": "passed (210 files)",
+  "mypy": "passed (103 app files)",
+  "import_contracts": "6 kept, 0 broken; 395 dependencies",
+  "bandit": "passed",
+  "contract_regeneration": "OpenAPI and frontend types byte-identical",
+  "bash_runner_syntax": "passed with bash -n; functional measurements used PowerShell",
+  "gitleaks": {
+    "status": "passed",
+    "commits": 28,
+    "bytes": 3951691,
+    "network": "none",
+    "mount": "read-only"
+  },
+  "git_diff_check": "passed",
+  "frontend_and_dependency_checks": "Unchanged; latest full checks and dependency audits recorded in Stage 5.8."
+}

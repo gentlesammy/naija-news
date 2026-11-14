@@ -27,6 +27,10 @@ without `q` keeps its existing policy.
 [Stage 5.8](docs/phase-5-stage-5.8.md) makes Phase 5 integration cases mandatory,
 records parameter-aware Phase 5 acceptance evidence, and retains the existing Phase
 3/4 gates. Local correctness is separate from hosted CI, which remains deferred.
+[Stage 5.9](docs/phase-5-verification.md) adds the isolated 100k search/autocomplete
+benchmark and measured query-plan tuning. Its latency targets currently fail;
+performance acceptance and phase sign-off remain pending. Use `-Suite phase5` for
+search or `-Suite all` to include the existing Phase 4 regression scenarios.
 Phase 4 acceptance is pending, and GitHub
 remote/hosted CI setup is deferred.
 

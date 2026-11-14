@@ -1,0 +1,55 @@
+Sat Nov 14 10:16:15 2026    /app/test-results/stage590-measured/profiles/naijanews-bench-search_common_cold-12.prof
+
+         42981 function calls (42787 primitive calls) in 2.033 seconds
+
+   Ordered by: cumulative time
+   List reduced from 1153 to 45 due to restriction <45>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+        1    0.000    0.000    2.033    2.033 app.py:1479(wsgi_app)
+        1    0.000    0.000    2.032    2.032 app.py:904(full_dispatch_request)
+        1    0.000    0.000    2.017    2.017 app.py:879(dispatch_request)
+        1    0.000    0.000    2.017    2.017 core.py:633(wrapper)
+        1    0.000    0.000    2.016    2.016 arguments.py:83(wrapper)
+      6/1    0.000    0.000    2.016    2.016 response.py:195(wrapper)
+        1    0.000    0.000    2.016    2.016 response.py:85(wrapper)
+        1    0.000    0.000    2.016    2.016 search.py:15(list_resources)
+        1    0.000    0.000    2.016    2.016 search.py:303(list_search)
+        1    0.000    0.000    2.016    2.016 search_navigation.py:143(list_search_page)
+        1    0.000    0.000    1.995    1.995 public_cache.py:77(read_ranked)
+        1    0.000    0.000    1.995    1.995 query_cache.py:76(read_representation)
+        1    0.000    0.000    1.993    1.993 public_cache.py:155(<lambda>)
+        1    0.000    0.000    1.993    1.993 search_navigation.py:203(materialize)
+        1    0.017    0.017    1.993    1.993 search_navigation.py:86(_capture)
+       28    1.863    0.067    1.887    0.067 connection.py:479(wait)
+        7    0.000    0.000    1.871    0.267 _server_cursor.py:117(fetchmany)
+        4    0.000    0.000    1.868    0.467 scoping.py:733(execute)
+        4    0.000    0.000    1.868    0.467 session.py:2406(execute)
+        4    0.000    0.000    1.868    0.467 session.py:2201(_execute_internal)
+        4    0.000    0.000    1.867    0.467 base.py:1419(execute)
+        4    0.000    0.000    1.867    0.467 elements.py:524(_execute_on_connection)
+        4    0.000    0.000    1.867    0.467 base.py:1633(_execute_clauseelement)
+        5    0.000    0.000    1.866    0.373 base.py:1782(_execute_context)
+        5    0.000    0.000    1.865    0.373 base.py:1841(_exec_single_context)
+        2    0.000    0.000    1.864    0.932 context.py:310(orm_execute_statement)
+        5    0.000    0.000    1.855    0.371 default.py:2104(_setup_result_proxy)
+        1    0.000    0.000    1.855    1.855 cursor.py:1355(__init__)
+     2510    0.010    0.000    0.058    0.000 __init__.py:183(dumps)
+     2510    0.008    0.000    0.046    0.000 encoder.py:183(encode)
+     12/6    0.004    0.000    0.030    0.005 result.py:947(fetchmany)
+        6    0.001    0.000    0.027    0.005 result.py:1966(_fetchmany_impl)
+        6    0.000    0.000    0.027    0.004 result.py:1902(_fetchmany_impl)
+       14    0.005    0.000    0.026    0.002 loading.py:214(chunks)
+     2510    0.020    0.000    0.020    0.000 encoder.py:205(iterencode)
+        6    0.000    0.000    0.020    0.003 cursor.py:2379(_fetchmany_impl)
+        6    0.002    0.000    0.020    0.003 cursor.py:1440(fetchmany)
+     6387    0.018    0.000    0.018    0.000 {built-in method builtins.isinstance}
+       32    0.001    0.000    0.015    0.000 _server_cursor_base.py:165(_fetch_gen)
+       40    0.004    0.000    0.015    0.000 _connection_base.py:443(_exec_command)
+        1    0.000    0.000    0.012    0.012 app.py:779(handle_user_exception)
+        1    0.009    0.009    0.012    0.012 errors.py:131(_handle_app_error)
+    84/75    0.000    0.000    0.010    0.000 {method 'join' of 'bytes' objects}
+        9    0.000    0.000    0.010    0.001 sql.py:138(as_bytes)
+       47    0.010    0.000    0.010    0.000 sql.py:139(<genexpr>)
+
+

@@ -1,0 +1,231 @@
+{
+  "previous_report": "docs/evidence/phase4/performance-20261112.json",
+  "current_report": "docs/evidence/phase5/stage590/trial-negative-variants/report.json",
+  "previous_environment": {
+    "architecture": "x86_64",
+    "cgroup_cpu_max": "200000 100000",
+    "cgroup_memory_max": "2147483648",
+    "configured_limits": {
+      "api_and_driver": {
+        "cpus": 2,
+        "memory_bytes": 2147483648
+      },
+      "postgres": {
+        "cpus": 1.5,
+        "memory_bytes": 2147483648
+      },
+      "redis": {
+        "cpus": 0.5,
+        "memory_bytes": 268435456
+      }
+    },
+    "cpu_model": "Intel(R) Core(TM) i7-7600U CPU @ 2.80GHz",
+    "docker_host": "4|8267550720|linux|x86_64|6.18.58.1-microsoft-standard-WSL2|29.1.2|0",
+    "logical_cpus": 4,
+    "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.41",
+    "python": "3.12.16",
+    "versions": {
+      "flask": "3.1.3",
+      "flask-limiter": "4.1.1",
+      "gunicorn": "26.2.0",
+      "psycopg": "3.3.6",
+      "redis": "6.4.0",
+      "sqlalchemy": "2.1.6"
+    }
+  },
+  "current_environment": {
+    "architecture": "x86_64",
+    "cgroup_cpu_max": "200000 100000",
+    "cgroup_memory_max": "2147483648",
+    "configured_limits": {
+      "api_and_driver": {
+        "cpus": 2,
+        "memory_bytes": 2147483648
+      },
+      "postgres": {
+        "cpus": 1.5,
+        "memory_bytes": 2147483648
+      },
+      "redis": {
+        "cpus": 0.5,
+        "memory_bytes": 268435456
+      }
+    },
+    "cpu_model": "Intel(R) Core(TM) i7-7600U CPU @ 2.80GHz",
+    "docker_host": "4|8267546624|linux|x86_64|6.18.58.1-microsoft-standard-WSL2|29.1.2|0",
+    "logical_cpus": 4,
+    "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.41",
+    "python": "3.12.16",
+    "versions": {
+      "flask": "3.1.3",
+      "flask-limiter": "4.1.1",
+      "gunicorn": "26.2.0",
+      "psycopg": "3.3.6",
+      "redis": "6.4.0",
+      "sqlalchemy": "2.1.6"
+    }
+  },
+  "comparison_limits": "Separate runs; Phase 5 adds search text/vectors. Percentages are observations, not isolated causal estimates.",
+  "runs": [
+    {
+      "name": "articles_cached",
+      "concurrency": 1,
+      "samples": 300,
+      "previous_p95_ms": 82.312605,
+      "current_p95_ms": 22.418535,
+      "change_percent": -72.76415319379093,
+      "threshold_ms": 100.0,
+      "current_target_passed": true
+    },
+    {
+      "name": "articles_uncached",
+      "concurrency": 1,
+      "samples": 300,
+      "previous_p95_ms": 234.507515,
+      "current_p95_ms": 68.895699,
+      "change_percent": -70.62111250464618,
+      "threshold_ms": 100.0,
+      "current_target_passed": true
+    },
+    {
+      "name": "articles_filtered_uncached",
+      "concurrency": 1,
+      "samples": 300,
+      "previous_p95_ms": 333.301655,
+      "current_p95_ms": 81.553504,
+      "change_percent": -75.53162344783436,
+      "threshold_ms": 100.0,
+      "current_target_passed": true
+    },
+    {
+      "name": "articles_page_uncached",
+      "concurrency": 1,
+      "samples": 300,
+      "previous_p95_ms": 216.596735,
+      "current_p95_ms": 119.527682,
+      "change_percent": -44.81556612568514,
+      "threshold_ms": 100.0,
+      "current_target_passed": false
+    },
+    {
+      "name": "articles_conditional",
+      "concurrency": 1,
+      "samples": 300,
+      "previous_p95_ms": 99.386674,
+      "current_p95_ms": 53.885244,
+      "change_percent": -45.78222428491772,
+      "threshold_ms": 100.0,
+      "current_target_passed": true
+    },
+    {
+      "name": "updates_quiet",
+      "concurrency": 1,
+      "samples": 300,
+      "previous_p95_ms": 44.957252,
+      "current_p95_ms": 25.088642,
+      "change_percent": -44.19444942942686,
+      "threshold_ms": 20.0,
+      "current_target_passed": false
+    },
+    {
+      "name": "updates_recent",
+      "concurrency": 1,
+      "samples": 300,
+      "previous_p95_ms": 53.861586,
+      "current_p95_ms": 41.140186,
+      "change_percent": -23.618688094331276,
+      "threshold_ms": 20.0,
+      "current_target_passed": false
+    },
+    {
+      "name": "updates_catchup",
+      "concurrency": 1,
+      "samples": 300,
+      "previous_p95_ms": 85.765081,
+      "current_p95_ms": 29.289443,
+      "change_percent": -65.84922131654022,
+      "threshold_ms": 20.0,
+      "current_target_passed": false
+    },
+    {
+      "name": "articles_cached",
+      "concurrency": 4,
+      "samples": 300,
+      "previous_p95_ms": 302.563154,
+      "current_p95_ms": 136.526553,
+      "change_percent": -54.87667576336806,
+      "threshold_ms": 100.0,
+      "current_target_passed": false
+    },
+    {
+      "name": "articles_uncached",
+      "concurrency": 4,
+      "samples": 300,
+      "previous_p95_ms": 418.839439,
+      "current_p95_ms": 211.924007,
+      "change_percent": -49.40208889927389,
+      "threshold_ms": 100.0,
+      "current_target_passed": false
+    },
+    {
+      "name": "articles_filtered_uncached",
+      "concurrency": 4,
+      "samples": 300,
+      "previous_p95_ms": 600.054386,
+      "current_p95_ms": 233.569343,
+      "change_percent": -61.075304430822044,
+      "threshold_ms": 100.0,
+      "current_target_passed": false
+    },
+    {
+      "name": "articles_page_uncached",
+      "concurrency": 4,
+      "samples": 300,
+      "previous_p95_ms": 547.597105,
+      "current_p95_ms": 190.353106,
+      "change_percent": -65.23847473591009,
+      "threshold_ms": 100.0,
+      "current_target_passed": false
+    },
+    {
+      "name": "articles_conditional",
+      "concurrency": 4,
+      "samples": 300,
+      "previous_p95_ms": 178.047511,
+      "current_p95_ms": 99.640852,
+      "change_percent": -44.0369306819459,
+      "threshold_ms": 100.0,
+      "current_target_passed": true
+    },
+    {
+      "name": "updates_quiet",
+      "concurrency": 4,
+      "samples": 300,
+      "previous_p95_ms": 98.982627,
+      "current_p95_ms": 30.088158,
+      "change_percent": -69.6025869266937,
+      "threshold_ms": 20.0,
+      "current_target_passed": false
+    },
+    {
+      "name": "updates_recent",
+      "concurrency": 4,
+      "samples": 300,
+      "previous_p95_ms": 92.569667,
+      "current_p95_ms": 33.005207,
+      "change_percent": -64.3455485261711,
+      "threshold_ms": 20.0,
+      "current_target_passed": false
+    },
+    {
+      "name": "updates_catchup",
+      "concurrency": 4,
+      "samples": 300,
+      "previous_p95_ms": 194.175638,
+      "current_p95_ms": 84.712858,
+      "change_percent": -56.373076008639146,
+      "threshold_ms": 20.0,
+      "current_target_passed": false
+    }
+  ]
+}

@@ -22,6 +22,8 @@ celerybeat-schedule*
 # pip-audit's container cache when the checkout is bind-mounted.
 /backend/.cache/
 /backend/test-results/
+# Gunicorn's local control socket for disposable benchmark servers.
+/backend/.gunicorn/
 
 # Node (frontend)
 node_modules/
