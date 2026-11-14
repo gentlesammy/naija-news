@@ -30,6 +30,7 @@ def test_required_gate_rejects_false_success(
             "phase3_gates.REQUIRED_MODULES = frozenset()\n"
             "phase3_gates.REQUIRED_CASES = frozenset()\n"
             "phase3_gates.PHASE4_REQUIREMENTS = {}\n"
+            "phase3_gates.PHASE5_REQUIREMENTS = {}\n"
         )
     pytester.makeconftest(setup)
     marker = "" if mode == "empty-selection" else "@pytest.mark.integration\n"
@@ -78,6 +79,7 @@ def test_phase4_gate_requires_variants_and_records_evidence(
         "phase3_gates.REQUIRED_CASES = frozenset()\n"
         "phase3_gates.PHASE4_REQUIREMENTS = {'protocol': "
         "('test_protocol.py::test_response[head]', 'test_protocol.py::test_response[304]')}\n"
+        "phase3_gates.PHASE5_REQUIREMENTS = {}\n"
     )
     variants = "['head']" if omit_variant else "['head', '304']"
     pytester.makepyfile(
@@ -111,3 +113,50 @@ def test_phase4_gate_requires_variants_and_records_evidence(
             phases == {"setup": "passed", "call": "passed", "teardown": "passed"}
             for phases in evidence["cases"].values()
         )
+
+
+@pytest.mark.parametrize("omit_variant", [False, True])
+def test_phase5_gate_requires_search_variants_and_records_evidence(
+    pytester: pytest.Pytester, monkeypatch: pytest.MonkeyPatch, omit_variant: bool
+) -> None:
+    monkeypatch.setenv("PYTHONPATH", str(Path(__file__).resolve().parents[2]))
+    monkeypatch.setenv("TEST_DATABASE_URL", "postgresql+psycopg://test:test@localhost/test")
+    monkeypatch.setenv("TEST_REDIS_URL", "redis://localhost/15")
+    pytester.makeconftest(
+        'pytest_plugins = ("tests.phase3_gates",)\n'
+        "from tests import phase3_gates\n"
+        "phase3_gates.REQUIRED_MODULES = frozenset()\n"
+        "phase3_gates.REQUIRED_CASES = frozenset()\n"
+        "phase3_gates.PHASE4_REQUIREMENTS = {}\n"
+        "phase3_gates.PHASE5_REQUIREMENTS = {'search': "
+        "('test_search.py::test_search_contract[matching]', "
+        "'test_search.py::test_search_contract[validator]')}\n"
+    )
+    variants = "['matching']" if omit_variant else "['matching', 'validator']"
+    pytester.makepyfile(
+        test_search=(
+            "import pytest\n@pytest.mark.integration\n"
+            f"@pytest.mark.parametrize('variant', {variants})\n"
+            "def test_search_contract(variant):\n    assert variant in {'matching', 'validator'}\n"
+        )
+    )
+    output = pytester.path / "evidence"
+    result = pytester.runpytest_subprocess(
+        "--require-integration",
+        "--phase3-evidence-dir",
+        str(output),
+        "-q",
+        "-o",
+        "markers=integration: synthetic integration gate",
+    )
+    evidence = json.loads((output / "phase5-acceptance.json").read_text())
+    if omit_variant:
+        assert result.ret == pytest.ExitCode.USAGE_ERROR
+        assert "Missing required Phase 5 gates" in result.stderr.str()
+        assert evidence["requirements"]["search"]["status"] == "incomplete-or-failed"
+    else:
+        result.assert_outcomes(passed=2)
+        assert evidence["exit_status"] == 0
+        assert evidence["selected_integration_cases"] == 2
+        assert evidence["requirements"]["search"]["status"] == "passed"
+        assert len(evidence["requirements"]["search"]["cases"]) == 2

@@ -249,6 +249,8 @@ Stages **5.0–5.7 are implemented locally**; later stages are **planned**. The 
 
 ## Stage 5.8 — Enforce local correctness and contract acceptance
 
+**Status:** Implemented locally; see [verification and acceptance evidence](docs/phase-5-stage-5.8.md). The required integration gate now checks Phase 5 cases and parameter variants while retaining the Phase 3/4 registries, rejects missing services/cases and skipped/xfail cases, and emits separate Phase 4 and Phase 5 ledgers. Local correctness and contract checks passed; hosted CI remains deferred, and Stage 5.9 performance acceptance has not run.
+
 **Goal:** Make omitted acceptance cases fail explicitly while hosted CI is unavailable.
 
 **Primary files:** Proposed `tests/phase5_requirements.py`, integration/API tests, existing gate/runner integration, workflow definitions, proposed `docs/phase-5-verification.md`.

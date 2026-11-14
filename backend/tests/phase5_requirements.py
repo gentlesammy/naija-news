@@ -1,0 +1,62 @@
+"""Stable Phase 5 acceptance IDs mapped to required integration cases."""
+
+PHASE5_REQUIREMENTS = {
+    "search-query-contract": (
+        "test_search_http.py::test_http_matching_filters_and_no_matches",
+        "test_search_http.py::test_http_problems_match_committed_contract",
+    ),
+    "ranked-search-navigation": (
+        "test_search_navigation.py::test_500_row_ranked_traversal_survives_mutations_and_limit_changes",
+        "test_search_navigation.py::test_cursor_is_bound_to_query_and_filters",
+        "test_search_navigation.py::test_cursor_restart_conditions",
+        "test_search_navigation.py::test_active_writer_is_not_flushed_rolled_back_or_published",
+        "test_search_navigation.py::test_identity_drift_restarts_the_whole_read",
+        "test_publisher_search.py::test_query_count_is_bounded_for_small_and_large_pages",
+    ),
+    "publisher-autocomplete": (
+        "test_publisher_search.py::test_exact_prefix_order_and_fallback_suppression",
+        "test_publisher_search.py::test_fuzzy_fallback_uses_full_names_and_excludes_inactive_prefix",
+        "test_publisher_search.py::test_fuzzy_threshold_is_strict_at_float4_precision",
+        "test_publisher_search.py::test_prefix_wildcards_backslash_and_punctuation_are_literal",
+        "test_publisher_search.py::test_accent_and_compatibility_folding",
+        "test_publisher_search.py::test_500_publisher_traversal_skips_renamed_disabled_deleted_and_new_rows",
+        "test_publisher_search.py::test_policy_changes_invalidate_query_tokens",
+    ),
+    "search-http-openapi-and-protocol": (
+        "test_search_http.py::test_http_matching_filters_and_no_matches",
+        "test_search_http.py::test_http_navigation_and_bodyless_head",
+        "test_search_http.py::test_http_problems_match_committed_contract",
+    ),
+    "publisher-query-http-openapi-and-protocol": (
+        "test_publisher_search_http.py::test_query_success_matches_openapi",
+        "test_publisher_search_http.py::test_query_cache_isolation_and_original_discovery_validators",
+        "test_publisher_search_http.py::test_query_navigation_and_bodyless_head_consume_dedicated_budget",
+        "test_publisher_search_http.py::test_invalid_mode_input_counts_before_validation",
+    ),
+    "search-rate-limits-and-cors": (
+        "test_search_http.py::test_default_dedicated_quota_is_shared_across_apps",
+        "test_search_http.py::test_search_and_other_news_share_the_general_budget",
+        "test_search_http.py::test_search_limiter_outage_fails_closed_before_service",
+        "test_search_http.py::test_search_options_remains_exempt_during_limiter_outage",
+        "test_search_http.py::test_search_cors_is_exact_and_excludes_admin",
+        "test_publisher_search_http.py::test_search_and_publisher_mode_share_budget_across_apps",
+        "test_publisher_search_http.py::test_query_mode_keeps_existing_cors_and_socket_identity_rules",
+    ),
+    "ranked-query-cache-and-freshness": (
+        "test_query_response_cache.py::test_hits_head_and_304_preserve_original_age",
+        "test_query_response_cache.py::test_query_filter_limit_and_discovery_isolation",
+        "test_query_response_cache.py::test_identity_races_restart_the_owning_read",
+        "test_query_response_cache.py::test_generation_reset_during_hit_is_checked_in_fresh_transaction",
+        "test_query_response_cache.py::test_continuation_validation_precedes_cached_304",
+        "test_query_response_cache.py::test_response_store_outage_uses_nostore_without_304",
+        "test_query_response_cache.py::test_lost_invalidation_has_finite_original_deadline",
+        "test_query_response_cache.py::test_commit_and_rollback_publish_only_after_commit",
+        "test_query_response_cache.py::test_search_dependencies_invalidate_after_committed_writes",
+        "test_query_response_cache.py::test_unrelated_article_writes_do_not_invalidate_publisher_query",
+        "test_query_response_cache.py::test_caller_writes_are_rejected_before_cache_reuse",
+        "test_query_response_cache.py::test_admission_refusal_is_nostore_and_preserves_other_caches",
+        "test_query_response_cache.py::test_atomic_store_memory_bounds_expiry_and_duplicate_winner",
+        "test_query_response_cache.py::test_cache_and_304_cannot_bypass_quota_or_limiter_outage",
+        "test_query_response_cache.py::test_corrupt_cached_page_is_replaced_by_valid_materialization",
+    ),
+}

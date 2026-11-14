@@ -24,6 +24,9 @@ stable ranked cursors and the same dedicated search quota.
 Search freshness ends at its next five-second rank epoch; publisher query freshness
 ends within 60 seconds and the original snapshot deadline. Publisher discovery
 without `q` keeps its existing policy.
+[Stage 5.8](docs/phase-5-stage-5.8.md) makes Phase 5 integration cases mandatory,
+records parameter-aware Phase 5 acceptance evidence, and retains the existing Phase
+3/4 gates. Local correctness is separate from hosted CI, which remains deferred.
 Phase 4 acceptance is pending, and GitHub
 remote/hosted CI setup is deferred.
 

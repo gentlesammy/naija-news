@@ -10,6 +10,7 @@ import pytest
 from pluggy import Result
 
 from tests.phase4_requirements import PHASE4_REQUIREMENTS
+from tests.phase5_requirements import PHASE5_REQUIREMENTS
 
 REQUIRED_MODULES = frozenset(
     {
@@ -24,6 +25,11 @@ REQUIRED_MODULES = frozenset(
         "test_stories_and_updates.py",
         "test_public_response_cache.py",
         "test_public_rate_limits.py",
+        "test_search_http.py",
+        "test_search_navigation.py",
+        "test_publisher_search.py",
+        "test_publisher_search_http.py",
+        "test_query_response_cache.py",
         "test_public_acceptance.py",
         "test_public_openapi.py",
         "test_metadata_versions.py",
@@ -74,7 +80,7 @@ def pytest_addoption(parser: pytest.Parser) -> None:
     group.addoption(
         "--require-integration",
         action="store_true",
-        help="Require all Phase 3 and Phase 4 gates, without skips/xfails.",
+        help="Require all Phase 3, Phase 4 and Phase 5 gates, without skips/xfails.",
     )
     group.addoption(
         "--phase3-evidence-dir",
@@ -121,6 +127,10 @@ class Phase3Gates:
         missing_phase4 = sorted(case for case in required if not self._matching(case))
         if missing_phase4:
             raise pytest.UsageError("Missing required Phase 4 gates: " + ", ".join(missing_phase4))
+        required_phase5 = {case for cases in PHASE5_REQUIREMENTS.values() for case in cases}
+        missing_phase5 = sorted(case for case in required_phase5 if not self._matching(case))
+        if missing_phase5:
+            raise pytest.UsageError("Missing required Phase 5 gates: " + ", ".join(missing_phase5))
 
     def _matching(self, case: str) -> list[str]:
         return [
@@ -165,6 +175,22 @@ class Phase3Gates:
                 "status": "passed" if passed else "incomplete-or-failed",
                 "cases": nodes,
             }
+        phase5_requirements = {}
+        for name, cases in PHASE5_REQUIREMENTS.items():
+            nodes = sorted({node for case in cases for node in self._matching(case)})
+            passed = (
+                all(self._matching(case) for case in cases)
+                and bool(nodes)
+                and all(
+                    self.reports.get(node)
+                    == {"setup": "passed", "call": "passed", "teardown": "passed"}
+                    for node in nodes
+                )
+            )
+            phase5_requirements[name] = {
+                "status": "passed" if passed else "incomplete-or-failed",
+                "cases": nodes,
+            }
         output.mkdir(parents=True, exist_ok=True)
         (output / "phase4-acceptance.json").write_text(
             json.dumps(
@@ -174,6 +200,22 @@ class Phase3Gates:
                     "duration_seconds": time.perf_counter() - self.started,
                     "selected_integration_cases": len(self.selected),
                     "requirements": requirements,
+                    "cases": self.reports,
+                },
+                indent=2,
+                sort_keys=True,
+            )
+            + "\n",
+            encoding="utf-8",
+        )
+        (output / "phase5-acceptance.json").write_text(
+            json.dumps(
+                {
+                    "schema_version": 1,
+                    "exit_status": int(exitstatus),
+                    "duration_seconds": time.perf_counter() - self.started,
+                    "selected_integration_cases": len(self.selected),
+                    "requirements": phase5_requirements,
                     "cases": self.reports,
                 },
                 indent=2,

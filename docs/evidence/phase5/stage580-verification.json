@@ -1,0 +1,124 @@
+{
+    "schema_version":  1,
+    "stage":  "5.8",
+    "recorded_at_utc":  "2026-11-13T23:15:49Z",
+    "based_on_commit":  "9fdfc572d5e81e28fcd31ef74706160dac2b5fd5",
+    "local_changes_committed":  false,
+    "result":  "passed-locally",
+    "acceptance":  {
+                       "full_backend_suite":  {
+                                                  "tests":  1106,
+                                                  "failures":  0,
+                                                  "errors":  0,
+                                                  "skipped":  0,
+                                                  "duration_seconds":  1182.367,
+                                                  "integration_cases_selected":  546,
+                                                  "junit_sha256":  "5d2e4db966df1c0d237538a65690e7ec7b6e4f85ef268a777d71151d51845ad8",
+                                                  "warnings":  54
+                                              },
+                       "phase4":  {
+                                      "exit_status":  0,
+                                      "requirement_groups":  14,
+                                      "failed_groups":  [
+
+                                                        ],
+                                      "artifact_sha256":  "641794165c6030badc2fcddf113130354afe577d4b4d1d918516356041decda2"
+                                  },
+                       "phase5":  {
+                                      "exit_status":  0,
+                                      "requirement_groups":  7,
+                                      "unique_selected_cases":  129,
+                                      "groups":  {
+                                                     "publisher-autocomplete":  {
+                                                                                    "status":  "passed",
+                                                                                    "selected_cases":  15
+                                                                                },
+                                                     "publisher-query-http-openapi-and-protocol":  {
+                                                                                                       "status":  "passed",
+                                                                                                       "selected_cases":  19
+                                                                                                   },
+                                                     "ranked-query-cache-and-freshness":  {
+                                                                                              "status":  "passed",
+                                                                                              "selected_cases":  48
+                                                                                          },
+                                                     "ranked-search-navigation":  {
+                                                                                      "status":  "passed",
+                                                                                      "selected_cases":  12
+                                                                                  },
+                                                     "search-http-openapi-and-protocol":  {
+                                                                                              "status":  "passed",
+                                                                                              "selected_cases":  23
+                                                                                          },
+                                                     "search-query-contract":  {
+                                                                                   "status":  "passed",
+                                                                                   "selected_cases":  22
+                                                                               },
+                                                     "search-rate-limits-and-cors":  {
+                                                                                         "status":  "passed",
+                                                                                         "selected_cases":  12
+                                                                                     }
+                                                 },
+                                      "failed_groups":  [
+
+                                                        ],
+                                      "artifact_sha256":  "4dd4576fa5a2c1c7765eb9e411dd20835c514f1bf20326d3511775e7ba735fd0"
+                                  },
+                       "gate_unit_tests":  {
+                                               "result":  "passed",
+                                               "passed":  11,
+                                               "duration_seconds":  65.19
+                                           },
+                       "strict_collection":  {
+                                                 "final_result":  "passed",
+                                                 "collected_tests":  1106,
+                                                 "initial_failure":  "One incorrectly mapped bounded-query-count test ID was rejected; registry corrected before full run."
+                                             }
+                   },
+    "checks":  {
+                   "backend_ruff":  "passed",
+                   "backend_format":  "passed",
+                   "strict_mypy":  "passed (103 app files)",
+                   "import_contracts":  "passed (6 kept, 0 broken; 103 files, 395 dependencies)",
+                   "bandit":  "passed",
+                   "frontend_lint_type_format":  "passed",
+                   "frontend_vitest":  "passed (2 tests)",
+                   "frontend_production_build":  "passed",
+                   "openapi_and_types_byte_identical":  "passed",
+                   "backend_pip_audit":  "passed (no known vulnerabilities)",
+                   "frontend_pnpm_audit":  "passed at high threshold; 1 existing moderate minimatch GHSA-g3hv-75wg-m249",
+                   "gitleaks":  "passed (27 commits; network disabled; read-only repository; no leaks)",
+                   "diff_check":  "passed"
+               },
+    "deferred":  [
+                     "Hosted CI: owner deferred; no remote configured.",
+                     "Stage 5.9 100k-article performance acceptance: not run.",
+                     "Formal Phase 5 and outstanding Phase 4 owner sign-off: pending."
+                 ],
+    "source_sha256":  {
+                          ".github/workflows/ci.yml":  "9a1c3a228e7cdf0daf914c59fd7a0973af3f5012df6d3675bf9437467faf75b4",
+                          "AGENTS.md":  "a5fe29d8463bbeaaa0c4f250a51145480ac40667b1b38be077cfaa8aacc9e99b",
+                          "README.md":  "12a228b7f9c02f5aede71909c28762d1747a23ae975ce513f3e87bcd66ad47c6",
+                          "architecture.md":  "87048e1fd2ab539e9cc8bbb06685533380ac971bef3f2c3a01a387fe314b5189",
+                          "backend/tests/phase5_requirements.py":  "e2e7d738fc470157d483f79ddd05aaabb9f2dc4caae7ecd699bcdc1aa80bdf85",
+                          "backend/tests/phase3_gates.py":  "13f8537f19bc71da1a0fef905424776b7ac7c79912978896cae1f0bbc8bdc164",
+                          "backend/tests/unit/test_phase3_gates.py":  "c9e6eab0d5a9eb236224d99da12c865a4f77897bf20ecd1bf46bccc79146c0dc",
+                          "milestone5_plan.md":  "1b153332604bd21ecec2952776b4badc010ff493aff24701961a6f5f1b1ec12c",
+                          "docs/phase-5-stage-5.8.md":  "8972552f2820c9159570b784a2a91da837c6d354246158de81930de1c475c437"
+                      },
+    "raw_artifact_sha256":  {
+                                "backend/test-results/phase580-final/all.xml":  "5d2e4db966df1c0d237538a65690e7ec7b6e4f85ef268a777d71151d51845ad8",
+                                "backend/test-results/phase580-final/phase4-acceptance.json":  "641794165c6030badc2fcddf113130354afe577d4b4d1d918516356041decda2",
+                                "backend/test-results/phase580-final/phase5-acceptance.json":  "4dd4576fa5a2c1c7765eb9e411dd20835c514f1bf20326d3511775e7ba735fd0"
+                            },
+    "commands":  [
+                     "docker compose run --rm --no-deps api pytest tests/unit/test_phase3_gates.py -q",
+                     "./infra/scripts/test-backend.ps1 -PytestArgs @(\u0027--require-integration\u0027, \u0027--collect-only\u0027, \u0027-q\u0027)",
+                     "./infra/scripts/test-backend.ps1 -PytestArgs @(\u0027--require-integration\u0027, \u0027--phase3-evidence-dir=test-results/phase580-final\u0027, \u0027--junitxml=test-results/phase580-final/all.xml\u0027, \u0027-o\u0027, \u0027junit_family=xunit1\u0027, \u0027-q\u0027, \u0027--tb=short\u0027, \u0027--show-capture=log\u0027)",
+                     "docker compose run --rm --no-deps api sh -c \"ruff check . \u0026\u0026 ruff format --check . \u0026\u0026 python -m mypy app \u0026\u0026 lint-imports \u0026\u0026 bandit -r app -q\"",
+                     "pnpm --dir frontend lint; pnpm --dir frontend typecheck; pnpm --dir frontend format:check; pnpm --dir frontend test; pnpm --dir frontend build",
+                     "docker compose run --rm --no-deps api pip-audit -r requirements.txt -r requirements-dev.txt",
+                     "docker compose run --rm --no-deps -e COREPACK_ENABLE_DOWNLOAD_PROMPT=0 -v \u0027./frontend:/app:ro\u0027 frontend corepack pnpm audit --audit-level high",
+                     "./infra/scripts/check-contracts.ps1",
+                     "ghcr.io/gitleaks/gitleaks@sha256:691af3c7c5a48b16f187ce3446d5f194838f91238f27270ed36eef6359a574d9 git --redact --verbose --no-banner . (Docker: network none, read-only mount)"
+                 ]
+}
