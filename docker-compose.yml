@@ -89,6 +89,7 @@ services:
     environment:
       API_INTERNAL_URL: http://api:5000
       NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL-http://127.0.0.1:5000}
+      SITE_URL: ${SITE_URL-http://localhost:3000}
     volumes:
       - ./frontend/src:/app/src
     ports:

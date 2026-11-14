@@ -44,26 +44,7 @@ export function PublicShell({
             </Link>
           </nav>
         </div>
-        {categories.length > 0 && (
-          <nav className="category-nav site-width" aria-label="News categories">
-            <ul>
-              {categories.map((category) => {
-                const href = `/categories/${encodeURIComponent(category.slug)}`;
-                return (
-                  <li key={category.id}>
-                    <Link
-                      prefetch={false}
-                      href={href}
-                      aria-current={activePath === href ? "page" : undefined}
-                    >
-                      {category.name}
-                    </Link>
-                  </li>
-                );
-              })}
-            </ul>
-          </nav>
-        )}
+        <CategoryNavigation categories={categories} activePath={activePath} />
       </header>
       <main id="main-content" tabIndex={-1} className="site-width site-main">
         {children}
@@ -73,4 +54,33 @@ export function PublicShell({
       </footer>
     </>
   );
+}
+
+export function CategoryNavigation({
+  categories,
+  activePath,
+}: {
+  categories: readonly Category[];
+  activePath?: string;
+}) {
+  return categories.length > 0 ? (
+    <nav className="category-nav site-width" aria-label="News categories">
+      <ul>
+        {categories.map((category) => {
+          const href = `/categories/${encodeURIComponent(category.slug)}`;
+          return (
+            <li key={category.id}>
+              <Link
+                prefetch={false}
+                href={href}
+                aria-current={activePath === href ? "page" : undefined}
+              >
+                {category.name}
+              </Link>
+            </li>
+          );
+        })}
+      </ul>
+    </nav>
+  ) : null;
 }

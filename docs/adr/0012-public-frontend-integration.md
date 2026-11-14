@@ -200,3 +200,32 @@ Future stages must demonstrate the cache wrapper in production mode; this ADR is
 not proof that the framework already meets deadlines. Acceptance IDs, fixture and
 resource budgets are in the baseline report. Owner phase sign-off, prior performance
 failures and hosted CI remain separate gates.
+
+## Stages 7.3-7.4 implementation checkpoint
+
+[Page verification](../phase-7-stages-7.3-7.4.md) tracks the local implementation.
+Request-scoped React cache shares metadata/page reads; API requests remain no-store.
+SITE_URL configures the trusted canonical origin; absent configuration omits it,
+invalid configuration fails metadata, and deployment must set the actual origin.
+Next htmlLimitedBots matches every user agent so metadata resolves before streaming:
+this preserves real missing-resource HTTP404 and initial canonical/robots metadata.
+The tradeoff is waiting for bounded page/resource reads before the first response.
+Server-rendered cursor links provide ordinary no-JavaScript coverage traversal;
+interactive accumulated lists remain Stage7.6. Later refresh and acceptance gates
+remain pending. See [generateMetadata](https://nextjs.org/docs/app/api-reference/functions/generate-metadata)
+and [connection](https://nextjs.org/docs/app/api-reference/functions/connection)
+for the framework APIs; installed Next16.4.3 is the tested implementation target.
+
+The root loading.tsx streaming boundary is removed in Stages 7.3-7.4: production
+HTML regression checks showed longer coverage pages arriving in hidden Suspense
+containers requiring JavaScript to reveal them. Request-time news pages now wait
+for their full server content; the reusable LoadingState remains available for
+future interactive pagination. Visible initial response text is checked separately
+from script payloads and hidden containers. This preserves the required no-JavaScript
+journey at the cost of showing no route fallback during a cold server read.
+
+The installed framework still fails visible no-JavaScript dynamic404 error views:
+HTTP status/noindex are correct, but the error shell contains only hydration data.
+The production smoke retains four failing cases and exits nonzero. This is a known
+acceptance gap, not an exception to the no-JavaScript goal; details and follow-up
+are in the stage report. Successful coverage pages pass the visibility check.

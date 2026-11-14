@@ -22,11 +22,30 @@ function Headline({ article, now }: { article: Article; now: number }) {
         )}
       </h3>
       <p className="headline-meta">
-        <span>{article.publisher.name}</span>
+        <Link
+          prefetch={false}
+          href={`/publishers/${encodeURIComponent(article.publisher.slug)}`}
+        >
+          {article.publisher.name}
+        </Link>
         <span aria-hidden="true"> / </span>
         <PublishedTime publishedAt={article.published_at} now={now} />
       </p>
       {article.summary && <p className="headline-summary">{article.summary}</p>}
+      {article.tags.length > 0 && (
+        <ul className="headline-tags" aria-label="Related topics">
+          {article.tags.slice(0, 3).map((tag) => (
+            <li key={tag.id}>
+              <Link
+                prefetch={false}
+                href={`/tags/${encodeURIComponent(tag.slug)}`}
+              >
+                {tag.name}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      )}
     </div>
   );
 }
@@ -35,9 +54,11 @@ export function HeadlineList({
   title,
   articles,
   now,
+  emptyTitle,
 }: {
   id: string;
   title: string;
+  emptyTitle?: string;
   articles: readonly Article[];
   now: number;
 }) {
@@ -52,7 +73,18 @@ export function HeadlineList({
               <li key={article.id} className="headline-row">
                 <CategoryIcon category={category} decorative />
                 <div className="headline-content">
-                  <p className="category-label">{category?.name ?? "News"}</p>
+                  <p className="category-label">
+                    {category ? (
+                      <Link
+                        prefetch={false}
+                        href={`/categories/${encodeURIComponent(category.slug)}`}
+                      >
+                        {category.name}
+                      </Link>
+                    ) : (
+                      "News"
+                    )}
+                  </p>
                   <Headline article={article} now={now} />
                 </div>
               </li>
@@ -60,7 +92,9 @@ export function HeadlineList({
           })}
         </ul>
       ) : (
-        <EmptyState>New reports will appear here when available.</EmptyState>
+        <EmptyState title={emptyTitle}>
+          New reports will appear here when available.
+        </EmptyState>
       )}
     </section>
   );
@@ -87,7 +121,18 @@ export function StoryList({
               <li key={story.id} className="headline-row">
                 <CategoryIcon category={category} decorative />
                 <div className="headline-content">
-                  <p className="category-label">{category?.name ?? "News"}</p>
+                  <p className="category-label">
+                    {category ? (
+                      <Link
+                        prefetch={false}
+                        href={`/categories/${encodeURIComponent(category.slug)}`}
+                      >
+                        {category.name}
+                      </Link>
+                    ) : (
+                      "News"
+                    )}
+                  </p>
                   <Headline article={story.lead_article} now={now} />
                   <Link
                     prefetch={false}

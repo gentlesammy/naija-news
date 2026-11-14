@@ -5,13 +5,17 @@ Stages 4.10–4.11 add mandatory Phase 4 acceptance cases, live OpenAPI validati
 A Nigerian news aggregator: headlines from approved publishers, grouped by category and story, always linking back to the source. Design: [architecture.md](architecture.md). Conventions: [AGENTS.md](AGENTS.md).
 
 The [Milestone 7 plan](milestone7_plan.md) breaks the public frontend MVP into
-Stages 7.0?7.11 with dependencies, implementation batches and local acceptance gates.
+Stages 7.0-7.11 with dependencies, implementation batches and local acceptance gates.
 Stage 7.0 delivers the [baseline](docs/phase-7-stage-7.0.md) and
 [integration decisions](docs/adr/0012-public-frontend-integration.md); later stages,
 GitHub remote setup and hosted CI execution remain pending.
 [Stages 7.1-7.2](docs/phase-7-stages-7.1-7.2.md) add the generated-type public API
-client and shared accessible shell/headline/story components; news routes follow
-in later stages. Browser visual review remains pending.
+client and shared accessible shell/headline/story components.
+[Stages 7.3-7.4](docs/phase-7-stages-7.3-7.4.md) add server-rendered home, category,
+tag, story coverage and publisher pages, ordinary cursor links and trusted-origin
+metadata. Search, interactive pagination and live refresh follow in later stages.
+Browser visual review and a known Next.js dynamic 404 view failure without
+JavaScript remain acceptance follow-ups.
 
 The [Milestone 6 plan](milestone6_plan.md) replaces publisher images with two-letter
 category icons, following [ADR 0011](docs/adr/0011-category-icons-replace-publisher-images.md).
@@ -55,7 +59,7 @@ The recorded local correctness result is 1,111 passing backend tests; search
 performance acceptance failed. Phase 4 obligations, hosted CI and owner sign-off
 remain pending. The handoff lists the remaining GitHub and owner actions.
 
-**Status:** Phases 0–2 are complete. Phase 3 implementation through Stages 3.0–3.10 is ready for review: classified seven-stage ingestion, additive duplicate updates, atomic story maintenance, cache/refresh hooks, mandatory integration CI, and real cross-process delivery verification. See [the Phase 3 handoff](docs/phase-3-handoff.md). Hosted CI and owner phase sign-off remain pending because this checkout has no Git remote. Stage 4.1 public schema/cursor foundations are implemented at the owner's request; Stages 4.0-4.11 are implemented locally, with final acceptance pending, including ranked coverage, accurate polling, response caching, and HTTP validators. Earlier Stage 4.2 verification passed 560 backend tests (194 integration); the current batch evidence is linked above. Hosted CI is deferred by the owner. See [Stage 4.0 evidence](docs/phase-4-stage-4.0.md). See [Stage 4.1 evidence](docs/phase-4-stage-4.1.md) and [ADR 0003](docs/adr/0003-public-contract-foundations.md). Refresh delivery stays disabled until the Phase 7 receiver exists. D18 seed drafts remain inactive. The public frontend is still a health shell.
+**Status:** Phases 0–2 are complete. Phase 3 implementation through Stages 3.0–3.10 is ready for review: classified seven-stage ingestion, additive duplicate updates, atomic story maintenance, cache/refresh hooks, mandatory integration CI, and real cross-process delivery verification. See [the Phase 3 handoff](docs/phase-3-handoff.md). Hosted CI and owner phase sign-off remain pending because this checkout has no Git remote. Stage 4.1 public schema/cursor foundations are implemented at the owner's request; Stages 4.0-4.11 are implemented locally, with final acceptance pending, including ranked coverage, accurate polling, response caching, and HTTP validators. Earlier Stage 4.2 verification passed 560 backend tests (194 integration); the current batch evidence is linked above. Hosted CI is deferred by the owner. See [Stage 4.0 evidence](docs/phase-4-stage-4.0.md). See [Stage 4.1 evidence](docs/phase-4-stage-4.1.md) and [ADR 0003](docs/adr/0003-public-contract-foundations.md). Refresh delivery stays disabled until the Phase 7 receiver exists. D18 seed drafts remain inactive. The public frontend now includes the Stage 7.3-7.4 news pages; later frontend stages and acceptance remain pending.
 
 Historical Stage 4.1 verification: **539 backend tests pass, including 173 integration tests**, in a byte-verified temporary source/fixture copy. Strict mypy passes on 72 files and all six import contracts pass. [Current evidence](docs/phase-4-stage-4.1.md) records the initial workspace worker timeout, fixture portability issue, and remaining hosted acceptance. The [Phase 3 handoff](docs/phase-3-handoff.md) preserves the earlier checkpoint.
 
@@ -78,7 +82,11 @@ docker compose up --build
 | http://localhost:5000/api/v1/publishers | Active publisher discovery |
 | http://localhost:5000/api/v1/stories | Ranked stories with current public coverage |
 | http://localhost:5000/api/v1/updates?since=initial | Start a global new-headline polling baseline |
-| http://localhost:3000 | Frontend health placeholder |
+| http://localhost:3000 | Public news: top stories and latest headlines |
+| http://localhost:3000/categories/politics | Category news |
+| http://localhost:3000/tags/oyo | Tag news (when active) |
+| http://localhost:3000/stories/1 | Story coverage (use an existing public story ID) |
+| http://localhost:3000/publishers/punch | Publisher headlines |
 | http://localhost:5000/api/v1/health/ready | Readiness (PostgreSQL + Redis) |
 | http://localhost:5000/docs | Swagger UI |
 | http://localhost:5000/api/v1/openapi.json | OpenAPI 3 document |

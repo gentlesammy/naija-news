@@ -1,28 +1,28 @@
-import { HealthStatus } from "@/components/health-status";
-import { getHealth } from "@/lib/api/server";
+﻿import { connection } from "next/server";
+import { feedPage, feedMetadata, FeedPage } from "@/lib/news/pages";
+import {
+  pageQuery,
+  unavailableMetadata,
+  type SearchParams,
+} from "@/lib/news/route-state";
+import { QueryFeedback } from "@/components/news-pages";
 
-export default async function Home() {
-  let available = false;
-  try {
-    const health = await getHealth();
-    available = health.data.status === "ok";
-  } catch {
-    // Keep the shell available while the API is starting or unreachable.
-  }
-
+type Props = { searchParams: Promise<SearchParams> };
+export async function generateMetadata({ searchParams }: Props) {
+  await connection();
+  const query = pageQuery(await searchParams);
+  return query.ok
+    ? feedMetadata(await feedPage("home", "", query.cursor))
+    : unavailableMetadata("Invalid page request");
+}
+export default async function Home({ searchParams }: Props) {
+  await connection();
+  const query = pageQuery(await searchParams);
+  if (!query.ok) return <QueryFeedback restart="/" />;
   return (
-    <div className="welcome-panel">
-      <span className="text-sm font-semibold uppercase tracking-widest text-emerald-700">
-        NaijaNews.com.ng
-      </span>
-      <h1 className="mt-3 text-4xl font-bold tracking-tight">
-        News from Nigeria, in one place.
-      </h1>
-      <p className="mt-4 text-lg text-slate-600">
-        The frontend shell is running. News and publisher pages will arrive in
-        later milestones.
-      </p>
-      <HealthStatus available={available} />
-    </div>
+    <FeedPage
+      state={await feedPage("home", "", query.cursor)}
+      cursor={query.cursor}
+    />
   );
 }
