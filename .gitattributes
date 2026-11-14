@@ -6,3 +6,6 @@ docs/evidence/phase5/stage590/** -text whitespace=cr-at-eol
 docs/evidence/phase6/** -text
 # pstats intentionally ends its verbatim reports with blank lines.
 docs/evidence/phase5/stage590/**/profiles/*.txt whitespace=cr-at-eol,-blank-at-eof
+
+# Keep the generated browser response contract reproducible across platforms.
+frontend/src/lib/api/response-contract.json text eol=lf

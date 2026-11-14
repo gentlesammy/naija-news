@@ -831,9 +831,16 @@ Revision snapshots, owner leases, per-tag cooldowns, and bounded retry preserve 
 
 ## 11. Frontend
 
-The `frontend/` scaffold now has a server-rendered health placeholder using the generated public OpenAPI types. The news UI below belongs to later phases.
+**Stage 7.0 decisions:** [ADR 0012](docs/adr/0012-public-frontend-integration.md)
+and [baseline](docs/phase-7-stage-7.0.md) specify the subsequent implementation.
+They refine ?10a's generic cache/polling descriptions: guard original representation
+age outside a tagged envelope cache; use immediate webhook expiration, dynamic
+no-store HTML, uncached discovery/search/continuations, and global-only no-store
+updates every 45 seconds while visible. No runtime frontend change is claimed.
 
-- Pages are Server Components that fetch from the API on the server, using the internal Docker URL `API_INTERNAL_URL`, with `revalidate: 60`. Client components (search box, "load more") use `NEXT_PUBLIC_API_URL`.
+The frontend now has the Stage 7.1 typed public API client and Stage 7.2 shared shell, headline/story lists and time/state components; see [verification](docs/phase-7-stages-7.1-7.2.md). The home content remains a server-rendered health placeholder; public news pages belong to Stages 7.3 onward. Runtime response rules are generated from OpenAPI alongside TypeScript declarations. Browser-safe client.ts exposes fixed public operations; server.ts supplies the internal origin under server-only. All current requests are no-store; tagged caching/receiver remain Stage 7.7. Common time snapshots prevent initial relative-time hydration drift.
+
+- Pages are Server Components using `API_INTERNAL_URL` through a server-only adapter. ADR 0012 defines guarded tagged freshness instead of a blanket `revalidate: 60`; browser operations use the shared typed client with a public same-origin or explicit development base.
 - The frontend never talks to the database or Redis. It is just another API client, like the mobile app will be.
 - The typed client is generated from OpenAPI, so a contract change breaks the frontend build, not production.
 - Home page: "Top stories" (clusters by score, each showing the lead headline plus "+N outlets") above the latest chronological headlines. Category and tag pages use the same two sections, filtered.

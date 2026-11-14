@@ -4,6 +4,15 @@ Stages 4.10–4.11 add mandatory Phase 4 acceptance cases, live OpenAPI validati
 
 A Nigerian news aggregator: headlines from approved publishers, grouped by category and story, always linking back to the source. Design: [architecture.md](architecture.md). Conventions: [AGENTS.md](AGENTS.md).
 
+The [Milestone 7 plan](milestone7_plan.md) breaks the public frontend MVP into
+Stages 7.0?7.11 with dependencies, implementation batches and local acceptance gates.
+Stage 7.0 delivers the [baseline](docs/phase-7-stage-7.0.md) and
+[integration decisions](docs/adr/0012-public-frontend-integration.md); later stages,
+GitHub remote setup and hosted CI execution remain pending.
+[Stages 7.1-7.2](docs/phase-7-stages-7.1-7.2.md) add the generated-type public API
+client and shared accessible shell/headline/story components; news routes follow
+in later stages. Browser visual review remains pending.
+
 The [Milestone 6 plan](milestone6_plan.md) replaces publisher images with two-letter
 category icons, following [ADR 0011](docs/adr/0011-category-icons-replace-publisher-images.md).
 Stages 6.0–6.7 implement backend image retirement, a reusable accessible icon component

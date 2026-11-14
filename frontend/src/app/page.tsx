@@ -1,5 +1,5 @@
 import { HealthStatus } from "@/components/health-status";
-import { getHealth } from "@/lib/api/client";
+import { getHealth } from "@/lib/api/server";
 
 export default async function Home() {
   let available = false;
@@ -11,7 +11,7 @@ export default async function Home() {
   }
 
   return (
-    <main className="mx-auto flex min-h-screen max-w-3xl flex-col justify-center px-6 py-20">
+    <div className="welcome-panel">
       <span className="text-sm font-semibold uppercase tracking-widest text-emerald-700">
         NaijaNews.com.ng
       </span>
@@ -23,6 +23,6 @@ export default async function Home() {
         later milestones.
       </p>
       <HealthStatus available={available} />
-    </main>
+    </div>
   );
 }

@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "stage": "7.0",
+  "date": "2026-11-14",
+  "base_commit": "586c11c9d2c3d594abf4ba527f8823067793db7d",
+  "entry_dirty_paths": [
+    "README.md",
+    "milestone7_plan.md"
+  ],
+  "database_revision_observed": "c410001",
+  "checkout_migration_head": "c650001",
+  "runtime_implementation": "pending stages 7.1?7.11",
+  "hosted_ci": "pending; no remote",
+  "acceptance": {
+    "P7-01": "pending",
+    "P7-02": "pending",
+    "P7-03": "pending",
+    "P7-04": "pending",
+    "P7-05": "pending",
+    "P7-06": "pending",
+    "P7-07": "pending",
+    "P7-08": "pending",
+    "P7-09": "pending",
+    "P7-10": "pending",
+    "P7-11": "pending",
+    "P7-12": "pending",
+    "P7-13": "pending",
+    "P7-14": "pending",
+    "P7-15": "pending"
+  },
+  "source_hash_format": "UTF-8 text normalized to LF",
+  "source_sha256": {
+    "docs/openapi/v1.json": "6c8a071d0d86be4de92778034bab43853c793bb9f15b557a8474993e52760a28",
+    "frontend/src/lib/api/schema.d.ts": "72e20dac4690641c00aececc5efa94596a098796b2b469ae09f820fa143cf90a",
+    "frontend/src/lib/api/client.ts": "52998cd20f0f0661e12e6a6bc4215e6c0cd61465fd0a152f6194dca82c1605c0",
+    "frontend/package.json": "c73fa947fbaf96b9f2d332c10b64979e7bf23501cbaa78874f4a7d11848c25d1",
+    "frontend/pnpm-lock.yaml": "2a0286274181e0990dfdaa888852db7484abe75655c7a1e29f87461da4ab0aec",
+    "frontend/next.config.ts": "9c0b03df2351c0ed455dbef10f36e567a7d1933c22a42c03b2870d992b60b826",
+    "backend/app/core/cache.py": "adb3a4239f83cc905ea3930b0ea54db594aa20c2f1903eba9169af61b34a5006",
+    "backend/app/core/revalidate.py": "bd3a7cfeb5757ea90d8ea129547a7e89c6c1406e499801bf31488642a1f99e63",
+    "backend/app/core/security.py": "82076520f0f80fa13fad691ebd79cde6d741443e7f1e249a172fe0477c279158",
+    "docker-compose.yml": "249ee8a06ec632f4a0a91e03feec4361529dd16efdd01c100b315c243aea6e4d",
+    "backend/migrations/versions/c650001_retire_publisher_images.py": "900aab1b2505aee764786529ec848f1f4073c33f63a44fad22606e0bb2e6fe06"
+  }
+}

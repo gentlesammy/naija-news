@@ -1,0 +1,561 @@
+{
+  "Article": {
+    "additionalProperties": false,
+    "properties": {
+      "categories": {
+        "items": {
+          "$ref": "#/components/schemas/Category"
+        },
+        "type": "array"
+      },
+      "id": {
+        "type": "integer"
+      },
+      "image": {
+        "description": "Always null. Clients render category letter icons.",
+        "nullable": true,
+        "type": "object"
+      },
+      "published_at": {
+        "format": "date-time",
+        "type": "string"
+      },
+      "publisher": {
+        "$ref": "#/components/schemas/Publisher"
+      },
+      "story_id": {
+        "type": "integer"
+      },
+      "summary": {
+        "nullable": true,
+        "type": "string"
+      },
+      "tags": {
+        "items": {
+          "$ref": "#/components/schemas/Tag"
+        },
+        "type": "array"
+      },
+      "title": {
+        "type": "string"
+      },
+      "url": {
+        "format": "url",
+        "type": "string"
+      }
+    },
+    "required": [
+      "categories",
+      "id",
+      "published_at",
+      "publisher",
+      "story_id",
+      "summary",
+      "tags",
+      "title",
+      "url"
+    ],
+    "type": "object"
+  },
+  "ArticleDetail": {
+    "additionalProperties": false,
+    "properties": {
+      "data": {
+        "$ref": "#/components/schemas/Article"
+      },
+      "meta": {
+        "$ref": "#/components/schemas/EmptyMeta"
+      }
+    },
+    "required": ["data", "meta"],
+    "type": "object"
+  },
+  "ArticleList": {
+    "additionalProperties": false,
+    "properties": {
+      "data": {
+        "items": {
+          "$ref": "#/components/schemas/Article"
+        },
+        "type": "array"
+      },
+      "meta": {
+        "$ref": "#/components/schemas/ArticlePageMeta"
+      }
+    },
+    "required": ["data", "meta"],
+    "type": "object"
+  },
+  "ArticlePageMeta": {
+    "additionalProperties": false,
+    "properties": {
+      "has_more": {
+        "type": "boolean"
+      },
+      "next_cursor": {
+        "nullable": true,
+        "type": "string"
+      },
+      "updates_version": {
+        "maxLength": 4096,
+        "minLength": 1,
+        "type": "string"
+      }
+    },
+    "required": ["has_more", "next_cursor", "updates_version"],
+    "type": "object"
+  },
+  "Category": {
+    "additionalProperties": false,
+    "properties": {
+      "id": {
+        "type": "integer"
+      },
+      "name": {
+        "type": "string"
+      },
+      "slug": {
+        "maxLength": 100,
+        "minLength": 1,
+        "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*\\Z",
+        "type": "string"
+      }
+    },
+    "required": ["id", "name", "slug"],
+    "type": "object"
+  },
+  "CategoryList": {
+    "additionalProperties": false,
+    "properties": {
+      "data": {
+        "items": {
+          "$ref": "#/components/schemas/Category"
+        },
+        "type": "array"
+      },
+      "meta": {
+        "$ref": "#/components/schemas/PageMeta"
+      }
+    },
+    "required": ["data", "meta"],
+    "type": "object"
+  },
+  "DependencyCheck": {
+    "additionalProperties": false,
+    "properties": {
+      "error": {
+        "description": "Error class, never details",
+        "type": "string"
+      },
+      "latency_ms": {
+        "nullable": true,
+        "type": "number"
+      },
+      "status": {
+        "enum": ["ok", "down"],
+        "type": "string"
+      }
+    },
+    "required": ["latency_ms", "status"],
+    "type": "object"
+  },
+  "DependencyChecks": {
+    "additionalProperties": false,
+    "properties": {
+      "database": {
+        "$ref": "#/components/schemas/DependencyCheck"
+      },
+      "redis": {
+        "$ref": "#/components/schemas/DependencyCheck"
+      }
+    },
+    "required": ["database", "redis"],
+    "type": "object"
+  },
+  "EmptyMeta": {
+    "additionalProperties": false,
+    "properties": {},
+    "type": "object"
+  },
+  "Liveness": {
+    "additionalProperties": false,
+    "properties": {
+      "data": {
+        "$ref": "#/components/schemas/LivenessData"
+      },
+      "meta": {
+        "additionalProperties": {},
+        "type": "object"
+      }
+    },
+    "required": ["data", "meta"],
+    "type": "object"
+  },
+  "LivenessData": {
+    "additionalProperties": false,
+    "properties": {
+      "service": {
+        "type": "string"
+      },
+      "status": {
+        "enum": ["ok"],
+        "type": "string"
+      },
+      "time": {
+        "description": "Server time (UTC)",
+        "format": "date-time",
+        "type": "string"
+      },
+      "version": {
+        "type": "string"
+      }
+    },
+    "required": ["service", "status", "time", "version"],
+    "type": "object"
+  },
+  "PageMeta": {
+    "additionalProperties": false,
+    "properties": {
+      "has_more": {
+        "type": "boolean"
+      },
+      "next_cursor": {
+        "nullable": true,
+        "type": "string"
+      }
+    },
+    "required": ["has_more", "next_cursor"],
+    "type": "object"
+  },
+  "Problem": {
+    "additionalProperties": false,
+    "properties": {
+      "code": {
+        "description": "Stable machine-readable error code",
+        "type": "string"
+      },
+      "detail": {
+        "description": "Explanation specific to this occurrence",
+        "type": "string"
+      },
+      "errors": {
+        "additionalProperties": {},
+        "description": "Field-level validation errors, if any",
+        "type": "object"
+      },
+      "instance": {
+        "description": "Request path that produced the error",
+        "type": "string"
+      },
+      "request_id": {
+        "description": "Correlates with server logs",
+        "type": "string"
+      },
+      "status": {
+        "description": "HTTP status code",
+        "type": "integer"
+      },
+      "title": {
+        "description": "Short, human-readable summary",
+        "type": "string"
+      },
+      "type": {
+        "description": "URI identifying the problem type",
+        "type": "string"
+      }
+    },
+    "type": "object"
+  },
+  "Publisher": {
+    "additionalProperties": false,
+    "properties": {
+      "id": {
+        "type": "integer"
+      },
+      "name": {
+        "type": "string"
+      },
+      "slug": {
+        "maxLength": 100,
+        "minLength": 1,
+        "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*\\Z",
+        "type": "string"
+      },
+      "website_url": {
+        "format": "url",
+        "type": "string"
+      }
+    },
+    "required": ["id", "name", "slug", "website_url"],
+    "type": "object"
+  },
+  "PublisherDetail": {
+    "additionalProperties": false,
+    "properties": {
+      "data": {
+        "$ref": "#/components/schemas/Publisher"
+      },
+      "meta": {
+        "$ref": "#/components/schemas/EmptyMeta"
+      }
+    },
+    "required": ["data", "meta"],
+    "type": "object"
+  },
+  "PublisherList": {
+    "additionalProperties": false,
+    "properties": {
+      "data": {
+        "items": {
+          "$ref": "#/components/schemas/Publisher"
+        },
+        "type": "array"
+      },
+      "meta": {
+        "$ref": "#/components/schemas/PageMeta"
+      }
+    },
+    "required": ["data", "meta"],
+    "type": "object"
+  },
+  "Readiness": {
+    "additionalProperties": false,
+    "properties": {
+      "data": {
+        "$ref": "#/components/schemas/ReadinessData"
+      },
+      "meta": {
+        "additionalProperties": {},
+        "type": "object"
+      }
+    },
+    "required": ["data", "meta"],
+    "type": "object"
+  },
+  "ReadinessData": {
+    "additionalProperties": false,
+    "properties": {
+      "checks": {
+        "$ref": "#/components/schemas/DependencyChecks"
+      },
+      "status": {
+        "enum": ["ok"],
+        "type": "string"
+      }
+    },
+    "required": ["checks", "status"],
+    "type": "object"
+  },
+  "SearchList": {
+    "additionalProperties": false,
+    "properties": {
+      "data": {
+        "items": {
+          "$ref": "#/components/schemas/Article"
+        },
+        "type": "array"
+      },
+      "meta": {
+        "$ref": "#/components/schemas/PageMeta"
+      }
+    },
+    "required": ["data", "meta"],
+    "type": "object"
+  },
+  "Story": {
+    "additionalProperties": false,
+    "properties": {
+      "id": {
+        "type": "integer"
+      },
+      "last_updated_at": {
+        "format": "date-time",
+        "type": "string"
+      },
+      "lead_article": {
+        "$ref": "#/components/schemas/Article"
+      },
+      "other_outlets": {
+        "items": {
+          "$ref": "#/components/schemas/Publisher"
+        },
+        "maxItems": 3,
+        "type": "array"
+      },
+      "publisher_count": {
+        "type": "integer"
+      },
+      "score": {
+        "description": "List scores are frozen with the ranking snapshot; current counts and lead remain live.",
+        "minimum": 0,
+        "type": "number"
+      }
+    },
+    "required": [
+      "id",
+      "last_updated_at",
+      "lead_article",
+      "other_outlets",
+      "publisher_count",
+      "score"
+    ],
+    "type": "object"
+  },
+  "StoryCoverage": {
+    "additionalProperties": false,
+    "properties": {
+      "articles": {
+        "items": {
+          "$ref": "#/components/schemas/Article"
+        },
+        "maxItems": 100,
+        "type": "array"
+      },
+      "id": {
+        "type": "integer"
+      },
+      "last_updated_at": {
+        "format": "date-time",
+        "type": "string"
+      },
+      "lead_article": {
+        "$ref": "#/components/schemas/Article"
+      },
+      "other_outlets": {
+        "items": {
+          "$ref": "#/components/schemas/Publisher"
+        },
+        "maxItems": 3,
+        "type": "array"
+      },
+      "publisher_count": {
+        "type": "integer"
+      },
+      "score": {
+        "description": "List scores are frozen with the ranking snapshot; current counts and lead remain live.",
+        "minimum": 0,
+        "type": "number"
+      }
+    },
+    "required": [
+      "articles",
+      "id",
+      "last_updated_at",
+      "lead_article",
+      "other_outlets",
+      "publisher_count",
+      "score"
+    ],
+    "type": "object"
+  },
+  "StoryDetail": {
+    "additionalProperties": false,
+    "properties": {
+      "data": {
+        "$ref": "#/components/schemas/StoryCoverage"
+      },
+      "meta": {
+        "$ref": "#/components/schemas/PageMeta"
+      }
+    },
+    "required": ["data", "meta"],
+    "type": "object"
+  },
+  "StoryList": {
+    "additionalProperties": false,
+    "properties": {
+      "data": {
+        "items": {
+          "$ref": "#/components/schemas/Story"
+        },
+        "type": "array"
+      },
+      "meta": {
+        "$ref": "#/components/schemas/PageMeta"
+      }
+    },
+    "required": ["data", "meta"],
+    "type": "object"
+  },
+  "Tag": {
+    "additionalProperties": false,
+    "properties": {
+      "id": {
+        "type": "integer"
+      },
+      "kind": {
+        "enum": ["person", "place", "organisation", "topic"],
+        "type": "string"
+      },
+      "name": {
+        "type": "string"
+      },
+      "slug": {
+        "maxLength": 100,
+        "minLength": 1,
+        "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*\\Z",
+        "type": "string"
+      }
+    },
+    "required": ["id", "kind", "name", "slug"],
+    "type": "object"
+  },
+  "TagDetail": {
+    "additionalProperties": false,
+    "properties": {
+      "data": {
+        "$ref": "#/components/schemas/Tag"
+      },
+      "meta": {
+        "$ref": "#/components/schemas/EmptyMeta"
+      }
+    },
+    "required": ["data", "meta"],
+    "type": "object"
+  },
+  "TagList": {
+    "additionalProperties": false,
+    "properties": {
+      "data": {
+        "items": {
+          "$ref": "#/components/schemas/Tag"
+        },
+        "type": "array"
+      },
+      "meta": {
+        "$ref": "#/components/schemas/PageMeta"
+      }
+    },
+    "required": ["data", "meta"],
+    "type": "object"
+  },
+  "Updates": {
+    "additionalProperties": false,
+    "properties": {
+      "data": {
+        "$ref": "#/components/schemas/UpdatesData"
+      },
+      "meta": {
+        "$ref": "#/components/schemas/EmptyMeta"
+      }
+    },
+    "required": ["data", "meta"],
+    "type": "object"
+  },
+  "UpdatesData": {
+    "additionalProperties": false,
+    "properties": {
+      "new_count": {
+        "minimum": 0,
+        "type": "integer"
+      },
+      "version": {
+        "maxLength": 4096,
+        "minLength": 1,
+        "type": "string"
+      }
+    },
+    "required": ["new_count", "version"],
+    "type": "object"
+  }
+}

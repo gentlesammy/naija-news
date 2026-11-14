@@ -147,7 +147,7 @@ jobs:
       - name: Check generated API types
         run: |
           pnpm --dir frontend types
-          git diff --exit-code -- frontend/src/lib/api/schema.d.ts
+          git diff --exit-code -- frontend/src/lib/api/schema.d.ts frontend/src/lib/api/response-contract.json
 
   secrets:
     runs-on: ubuntu-latest
