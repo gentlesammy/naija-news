@@ -90,6 +90,8 @@ services:
       API_INTERNAL_URL: http://api:5000
       NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL-http://127.0.0.1:5000}
       SITE_URL: ${SITE_URL-http://localhost:3000}
+      # Server-only receiver secret. Sender delivery remains disabled by default.
+      REVALIDATION_SECRET: ${REVALIDATION_SECRET:-}
     volumes:
       - ./frontend/src:/app/src
     ports:

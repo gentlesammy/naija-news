@@ -1,7 +1,7 @@
 # Milestone 7 — Public frontend MVP
 
-> **Status (2026-11-15):** Stage 7.0 baseline and integration decisions are delivered locally; see [report](docs/phase-7-stage-7.0.md) and [ADR 0012](docs/adr/0012-public-frontend-integration.md). Stages 7.1-7.2 foundations and 7.3-7.4 public pages are implemented locally; see [foundation verification](docs/phase-7-stages-7.1-7.2.md) and [page verification](docs/phase-7-stages-7.3-7.4.md). Stages 7.5-7.11, browser review and phase acceptance remain pending; production HTTP checks retain a known failing no-JavaScript dynamic 404 view in Next.js.
-> **UI checkpoint:** Stage **7.4a** is implemented locally; see [verification and previews](docs/phase-7-stage-7.4a.md). Browser visual/zoom acceptance remains pending. **Stage 7.4b is implemented locally**; see [handoff verification](docs/phase-7-stage-7.4b.md). Next implementation is **7.7 tagged caching and signed refresh receiver**; see [ADR 0013](docs/adr/0013-modern-ui-and-branded-publisher-handoff.md).
+> **Status (2026-11-15):** Stage 7.0 baseline and integration decisions are delivered locally; see [report](docs/phase-7-stage-7.0.md) and [ADR 0012](docs/adr/0012-public-frontend-integration.md). Stages 7.1-7.2 foundations and 7.3-7.4 public pages are implemented locally; see [foundation verification](docs/phase-7-stages-7.1-7.2.md) and [page verification](docs/phase-7-stages-7.3-7.4.md). Stages 7.5-7.8 are implemented locally; see the [current verification](docs/phase-7-stages-7.7-7.8.md). Stages 7.9-7.11, browser review and phase acceptance remain pending; production HTTP checks retain a known failing no-JavaScript dynamic 404 view in Next.js.
+> **UI checkpoint:** Stage **7.4a** is implemented locally; see [verification and previews](docs/phase-7-stage-7.4a.md). Browser visual/zoom acceptance remains pending. **Stage 7.4b is implemented locally**; see [handoff verification](docs/phase-7-stage-7.4b.md). Next implementation is **7.9 network boundary and live refresh proof**; see [ADR 0013](docs/adr/0013-modern-ui-and-branded-publisher-handoff.md).
 > **Design revision:** 7.4c implements the owner-approved news-wire rules in AGENTS.md and architecture.md section 11; see [verification](docs/phase-7-stage-7.4c.md). Implementation is local; browser visual acceptance remains pending. Completed stage descriptions and evidence remain historical records.
 > **Guidance:** [architecture.md](architecture.md) §§10a, 11, 13 and 15; [AGENTS.md](AGENTS.md); [README.md](README.md); structure follows [milestone6_plan.md](milestone6_plan.md).
 > **Dependencies:** [Phase 4 handoff](docs/phase-4-handoff.md), [Phase 5 handoff](docs/phase-5-handoff.md), [Phase 6 handoff](docs/phase-6-handoff.md). Existing failed performance, visual-review and owner sign-off gates remain open.
@@ -272,6 +272,12 @@ Implement load more with opaque cursors and stable item identity. Disable duplic
 
 ## Stage 7.7 — Tagged caching and signed refresh receiver
 
+**Status:** Implemented locally; [verification](docs/phase-7-stages-7.7-7.8.md)
+and [ADR 0017](docs/adr/0017-guarded-news-cache-and-global-update-banner.md) record
+guarded tagged envelopes, exact-byte receiver authentication and 10 passing real
+production cache/receiver cases. P7-07/P7-08 have local evidence; activation and
+network/commit timing proof remain Stage 7.9. Earlier executed sections are unchanged.
+
 **Primary files:** API fetch policies, `app/internal/revalidate/route.ts`, shared protocol fixtures and receiver tests.
 
 Implement the exact existing Python signing protocol: HMAC-SHA256 over ASCII timestamp, a dot and raw body bytes. Verify actual sender header names, constant-time comparison and the 60-second timestamp window (including future timestamps). Bound body size and tags; require the sender's allowed scope grammar and 1–100 unique tags. Reject malformed signatures, encoding, JSON, methods and unauthorized scopes before invalidation. Keep secrets server-only; log no secrets/signatures. Define safe idempotent duplicate delivery behavior consistent with sender retries.
@@ -281,6 +287,12 @@ Tag all public cached dependencies from the 7.0 matrix. Select the installed fra
 **Done when:** Python-produced exact-byte fixtures verify in the receiver; tampered body, missing/wrong/expired/future signatures, oversized input and invalid tags cause no invalidation. Tests prove affected pages refresh and unrelated cached scopes retain their intended behavior.
 
 ## Stage 7.8 — New-headlines banner
+
+**Status:** Implemented locally; [verification](docs/phase-7-stages-7.7-7.8.md)
+records global-only checks, fixed displayed-feed baselines, visibility/cancellation,
+backoff, explicit recovery and native whole-feed refresh. P7-09 has clock-controlled
+evidence within the passing 347-test suite; live normal-path/browser timing remains
+pending. Next is 7.9; backend delivery remains disabled.
 
 **Primary files:** Polling client component, updates operation and fake-clock tests.
 

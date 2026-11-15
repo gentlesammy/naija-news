@@ -2,6 +2,7 @@ import "server-only";
 import { cache } from "react";
 import { ApiError, type ApiBody } from "@/lib/api/client";
 import { serverApi } from "@/lib/api/server";
+import { cachedNews } from "@/lib/api/news-cache";
 
 export type ReadResult<T> =
   | { ok: true; value: T }
@@ -25,7 +26,7 @@ export function isMissing(error: ApiError) {
 }
 
 // React cache is request-scoped: metadata and page share reads, including failures.
-// Primitive arguments keep identity stable; no cross-request news cache is added.
+// Primitive arguments keep identity stable; news envelopes also enforce origin deadlines.
 export const readCategories = cache(
   async (cursor?: string) =>
     (await serverApi().request("categories", { query: { limit: 100, cursor } }))
@@ -82,7 +83,7 @@ export const readArticles = cache(
     attempt(
       async () =>
         (
-          await serverApi().request("articles", {
+          await cachedNews("articles", {
             query: { limit: 20, category, tag, publisher, cursor },
           })
         ).body,
@@ -93,7 +94,7 @@ export const readStories = cache(
     attempt(
       async () =>
         (
-          await serverApi().request("stories", {
+          await cachedNews("stories", {
             query: { limit: 10, category, tag, cursor },
           })
         ).body,
@@ -117,7 +118,7 @@ export const readFeed = cache(
 export const readStory = cache((id: number, cursor?: string) =>
   attempt(async (): Promise<ApiBody<"story">> => {
     const body = (
-      await serverApi().request("story", {
+      await cachedNews("story", {
         path: { id },
         query: { limit: 20, cursor },
       })

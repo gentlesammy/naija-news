@@ -1,0 +1,41 @@
+{
+  "generator": "backend.app.core.revalidate.sign_revalidation",
+  "secret": "phase7-public-protocol-fixture-phase7-public-protocol-fixture-",
+  "cases": [
+    {
+      "name": "sorted-deduplicated",
+      "body_base64": "eyJ0YWdzIjpbImFydGljbGVzIiwidGFnOnRpbnVidSJdfQ==",
+      "timestamp": "1700000000",
+      "signature": "sha256=70b952781609ed41839af6bc90e0475a51684f7eccf4bb37c5a450808e353231",
+      "tags": ["articles", "tag:tinubu"]
+    },
+    {
+      "name": "unicode",
+      "body_base64": "eyJ0YWdzIjpbImNhdGVnb3J5OsOSecOzIiwicHVibGlzaGVycyIsInN0b3J5OjAwMDUiLCJ0YWc68J+Hs/Cfh6wiXX0=",
+      "timestamp": "1700000000",
+      "signature": "sha256=cfbdc332d218acfd2a670ae4d5d789837f290cf6dc8c045959cb87a414ca44fb",
+      "tags": [
+        "category:\u00d2y\u00f3",
+        "publishers",
+        "story:0005",
+        "tag:\ud83c\uddf3\ud83c\uddec"
+      ]
+    },
+    {
+      "name": "all-scopes",
+      "body_base64": "eyJ0YWdzIjpbImFydGljbGVzIiwiY2F0ZWdvcmllcyIsImNhdGVnb3J5OnBvbGl0aWNzIiwicHVibGlzaGVyOnB1bmNoIiwicHVibGlzaGVycyIsInN0b3J5OjUiLCJ0YWc6b3lvIiwidGFncyJdfQ==",
+      "timestamp": "1700000000",
+      "signature": "sha256=67e92837be978352993d8179015d365f32267f7e6f408dc9583b37434a98109d",
+      "tags": [
+        "articles",
+        "categories",
+        "category:politics",
+        "publisher:punch",
+        "publishers",
+        "story:5",
+        "tag:oyo",
+        "tags"
+      ]
+    }
+  ]
+}

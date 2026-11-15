@@ -830,3 +830,27 @@ time,
   color: var(--muted);
   cursor: wait;
 }
+
+.new-headlines {
+  padding: 0.65rem 0;
+  border-block: 1px solid var(--line);
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
+}
+.new-headlines p {
+  margin: 0 0 0.45rem;
+}
+.new-headlines a,
+.new-headlines button {
+  margin-right: 1rem;
+}
+.new-headlines button {
+  font: inherit;
+  cursor: pointer;
+  background: transparent;
+  border: 0;
+}
+.new-headlines button[aria-disabled="true"] {
+  color: var(--muted);
+  cursor: default;
+}

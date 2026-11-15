@@ -32,6 +32,7 @@ import { PublishedTime } from "@/components/published-time";
 import { articleHref } from "@/lib/article-link";
 import { FeedDensity } from "@/components/feed-density";
 import { PageIntro } from "@/components/page-intro";
+import { NewHeadlines } from "@/components/new-headlines";
 
 type FeedKind = "home" | "category" | "tag";
 export const feedPage = cache(
@@ -113,6 +114,12 @@ export function FeedPage({
         title={state.title}
         description="Top stories and the latest headlines from approved publishers."
       />
+      {state.feed.articles.ok && (
+        <NewHeadlines
+          baseline={state.feed.articles.value.meta.updates_version}
+          base={state.base}
+        />
+      )}
       <FeedSections
         stories={state.feed.stories}
         articles={state.feed.articles}

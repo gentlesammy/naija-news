@@ -1,5 +1,14 @@
 # NaijaNews
 
+**Current frontend checkpoint:** [Stages 7.7–7.8](docs/phase-7-stages-7.7-7.8.md)
+implement guarded tagged news caching, the Python-compatible signed receiver and
+global-only new-headlines checks on home/category/tag feeds. Refresh navigation
+replaces both sections and their baseline together. 347 frontend tests/build and
+10 production cache/receiver cases pass; page HTTP checks retain five inherited
+visible-404 failures. Delivery stays disabled until 7.9 proves protected ingress
+and normal commit timing. The high-severity audit gate passes with one moderate
+finding; browser, prior phase, hosted-CI and owner acceptance remain open.
+
 Stages 4.10–4.11 add mandatory Phase 4 acceptance cases, live OpenAPI validation, an isolated 100k-article HTTP benchmark and the consumer handoff. See [current verification](docs/phase-4-verification.md), [handoff](docs/phase-4-handoff.md) and [ADR 0009](docs/adr/0009-public-api-acceptance-and-isolated-benchmarks.md). Apply new index migration **c410001** after existing **c430001**. Hosted CI is deferred by the owner; Phase 4 sign-off remains pending.
 
 A Nigerian news aggregator: headlines from approved publishers, grouped by category and story, always linking back to the source. Design: [architecture.md](architecture.md). Conventions: [AGENTS.md](AGENTS.md).

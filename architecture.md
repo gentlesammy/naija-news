@@ -798,6 +798,15 @@ The public API never exposes inactive publishers, inactive feeds' internals, `he
 
 ## 10a. Caching and invalidation (stage 7)
 
+**Stages 7.7–7.8 current implementation:** [ADR 0017](docs/adr/0017-guarded-news-cache-and-global-update-banner.md)
+and [verification](docs/phase-7-stages-7.7-7.8.md) implement the Stage 7.0 refinement
+of the target descriptions below: original-deadline guarded tagged news envelopes,
+immediate authenticated invalidation and global-only no-store polling every
+45 seconds plus at most two seconds jitter. Discovery/search/continuations/handoff
+and errors remain uncached. The API updates response is always no-store, not 304
+polling. Delivery is still disabled pending Stage 7.9 external denial and normal
+commit/dispatcher proof; no production network boundary is claimed.
+
 There are three cache layers. Stage 7 keeps all of them fresh without scanning or deleting keys.
 
 | Layer | What | Freshness mechanism |
@@ -830,6 +839,22 @@ Revision snapshots, owner leases, per-tag cooldowns, and bounded retry preserve 
 **Freshness contract for Phase 4/7:** successful version publication should make committed changes visible on the next API read; healthy debounced delivery targets about 10 s for server-rendered pages. Failure falls back to a hard 60 s data age across cache layers, preserving age rather than restarting it at each layer (ADR 0002). These consumer guarantees are not implemented by the backend sender alone.
 
 ## 11. Frontend
+
+**Stages 7.7–7.8 checkpoint (2026-11-15):** [Verification](docs/phase-7-stages-7.7-7.8.md)
+and [ADR 0017](docs/adr/0017-guarded-news-cache-and-global-update-banner.md) record
+first-page tagged envelopes with API-origin/variant identities, original deadline
+checks outside Next cache and no stale serving after expiration. The Node-only
+receiver validates Python exact-byte HMAC, past/future timestamps and bounded
+UTF-8/tag batches before revalidateTag(tag, {expire: 0}); duplicate delivery is
+idempotent. Compose shares the existing server-only secret without enabling delivery.
+Home/category/tag update checks retain the rendered article baseline, suspend
+hidden work, honor shared backoff and announce global counts without moving focus
+or inserting rows. Explicit recovery requires feed replacement before new history;
+native refresh resets both sections/cursors/baseline. 347 tests/build and 10 real
+production cache/receiver cases pass. The 53-case page smoke retains five inherited
+404 visibility failures; audit high gate passes with one moderate finding. Browser,
+full inherited acceptance, hosted CI and owner sign-off remain pending. Next is 7.9
+protected ingress and normal commit timing; worker delivery remains disabled.
 
 **Stage 7.6 checkpoint (2026-11-15):** [Verification](docs/phase-7-stage-7.6.md)
 and [ADR 0016](docs/adr/0016-bounded-progressive-pagination.md) record a shared,
