@@ -1,0 +1,17 @@
+{
+  "repository": "https://github.com/google/fonts",
+  "revision": "25a276f3bd3151971e8af3d56f43c9f9a168ee07",
+  "license": "SIL Open Font License 1.1",
+  "files": {
+    "PlusJakartaSans-Variable.ttf": {
+      "source": "https://raw.githubusercontent.com/google/fonts/25a276f3bd3151971e8af3d56f43c9f9a168ee07/ofl/plusjakartasans/PlusJakartaSans%5Bwght%5D.ttf",
+      "sha256": "89b3fb38aa0d275d7a731d0d817a4f1622b316b4d7fbdedcf02ee9099ff68bc8",
+      "bytes": 176288
+    },
+    "OFL.txt": {
+      "source": "https://raw.githubusercontent.com/google/fonts/25a276f3bd3151971e8af3d56f43c9f9a168ee07/ofl/plusjakartasans/OFL.txt",
+      "sha256": "995c7199cab65954f545996326755daee7b63cc6b42b06c13da1f9502ab08a99",
+      "bytes": 4402
+    }
+  }
+}

@@ -32,6 +32,7 @@ import { CategoryIcon } from "@/components/category-icon";
 import { storyCategory } from "@/lib/category-icon";
 import { PublishedTime } from "@/components/published-time";
 import { articleHref } from "@/lib/article-link";
+import { FeedDensity } from "@/components/feed-density";
 import { PageIntro } from "@/components/page-intro";
 
 type FeedKind = "home" | "category" | "tag";
@@ -185,14 +186,16 @@ export function PublisherPage({
           <span className="sr-only"> (opens publisher in a new tab)</span>
         </a>
       </PageIntro>
-      <div className="publisher-feed">
-        <ArticlesSection
-          result={state.articles}
-          base={state.base}
-          now={now}
-          cursor={cursor}
-        />
-      </div>
+      <FeedDensity>
+        <div className="publisher-feed">
+          <ArticlesSection
+            result={state.articles}
+            base={state.base}
+            now={now}
+            cursor={cursor}
+          />
+        </div>
+      </FeedDensity>
     </>
   );
 }
@@ -286,25 +289,27 @@ export function StoryPage({
           Lead publisher: {story.lead_article.publisher.name}
         </Link>
       </header>
-      {story.articles.length ? (
-        <HeadlineList
-          id="coverage"
-          title="Coverage from publishers"
-          articles={story.articles}
-          now={now}
+      <FeedDensity>
+        {story.articles.length ? (
+          <HeadlineList
+            id="coverage"
+            title="Coverage from publishers"
+            articles={story.articles}
+            now={now}
+          />
+        ) : (
+          <section aria-labelledby="coverage">
+            <h2 id="coverage">Coverage from publishers</h2>
+            <EmptyCoverage />
+          </section>
+        )}
+        <NextPage
+          meta={state.story.meta}
+          base={state.base}
+          label="Story coverage pages"
+          continuation={!!cursor}
         />
-      ) : (
-        <section aria-labelledby="coverage">
-          <h2 id="coverage">Coverage from publishers</h2>
-          <EmptyCoverage />
-        </section>
-      )}
-      <NextPage
-        meta={state.story.meta}
-        base={state.base}
-        label="Story coverage pages"
-        continuation={!!cursor}
-      />
+      </FeedDensity>
     </>
   );
 }

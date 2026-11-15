@@ -23,7 +23,7 @@ export function PublisherHandoff({
   resolvedAt: number;
 }) {
   return (
-    <section className="handoff-card" aria-labelledby="handoff-title">
+    <section className="handoff-sheet" aria-labelledby="handoff-title">
       <Brand />
       <div className="handoff-rule" />
       <p className="eyebrow">THE STORY CONTINUES AT THE SOURCE</p>

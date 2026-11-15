@@ -11,9 +11,9 @@ const frontend = path.resolve(
   path.dirname(fileURLToPath(import.meta.url)),
   "..",
 );
-const stage = process.argv[2] ?? "7.4a";
-if (!["7.4a", "7.4b"].includes(stage))
-  throw new Error("Expected preview stage 7.4a or 7.4b");
+const stage = process.argv[2] ?? "7.4c";
+if (!["7.4a", "7.4b", "7.4c"].includes(stage))
+  throw new Error("Expected preview stage 7.4a, 7.4b or 7.4c");
 const require = createRequire(import.meta.url);
 const loaded = new Map();
 function sourceModule(filename) {
@@ -188,14 +188,14 @@ if (!fs.existsSync(cssDirectory))
   throw new Error(
     "Run the production frontend build before generating the preview.",
   );
-const css = fs
+let css = fs
   .readdirSync(cssDirectory)
   .filter((file) => file.endsWith(".css"))
   .map((file) => fs.readFileSync(path.join(cssDirectory, file), "utf8"))
   .join("\n");
 if (!css || /url\(\s*["']?https?:/i.test(css))
   throw new Error("Expected local, self-contained production styles.");
-if (stage === "7.4b") {
+if (["7.4b", "7.4c"].includes(stage)) {
   const { PublisherHandoff } = component("publisher-handoff");
   examples.handoff = [
     "Publisher handoff (manual preview)",
@@ -204,6 +204,43 @@ if (stage === "7.4b") {
       resolvedAt: now,
     }),
   ];
+}
+if (stage === "7.4c") {
+  const font = fs.readFileSync(
+    path.join(
+      frontend,
+      "public/fonts/plus-jakarta-sans/PlusJakartaSans-Variable.ttf",
+    ),
+  );
+  css = css.replace(
+    /url\(\s*["']?\/fonts\/plus-jakarta-sans\/PlusJakartaSans-Variable\.ttf["']?\s*\)/g,
+    `url(data:font/ttf;base64,${font.toString("base64")})`,
+  );
+  if (!css.includes("data:font/ttf;base64,"))
+    throw new Error("Expected the bundled production font");
+  const { FeedDensity } = component("feed-density");
+  const { HeadlineList, StoryList } = component("headline-list");
+  for (const density of ["compact", "comfortable"]) {
+    examples[`density-${density}`] = [
+      `${density} density (server-rendered fixture)`,
+      React.createElement(
+        FeedDensity,
+        { initialDensity: density },
+        React.createElement(StoryList, {
+          id: "top-stories",
+          title: "Top stories",
+          stories,
+          now,
+        }),
+        React.createElement(HeadlineList, {
+          id: "latest",
+          title: "Latest headlines",
+          articles,
+          now,
+        }),
+      ),
+    ];
+  }
 }
 const destination = path.resolve(
   frontend,
@@ -234,7 +271,7 @@ const links = Object.entries(examples)
 fs.writeFileSync(
   path.join(destination, "index.html"),
   `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>NaijaNews UI review - fixture content</title><style>
-body{margin:0;padding:24px;background:#e7ebdf;color:#182d23;font:15px/1.5 system-ui}a{color:#143d2d;display:inline-block;padding:8px}h1{margin:0 0 8px}nav{margin:16px 0}label{display:inline-block;padding:10px;background:white;margin-right:10px;cursor:pointer}input{margin-left:8px}iframe{display:block;height:1100px;border:1px solid #9aac97;background:white;max-width:none}.preview-area{overflow:auto;max-width:100%;margin-top:20px}#phone:checked~.preview-area iframe{width:360px}#tablet:checked~.preview-area iframe{width:768px}#desktop:checked~.preview-area iframe{width:1440px}:focus-visible{outline:3px solid #276544;outline-offset:3px}
+body{margin:0;padding:24px;background:#faf9f6;color:#111827;font:15px/1.5 system-ui}a{color:#006b3f;display:inline-block;padding:8px}h1{margin:0 0 8px}nav{margin:16px 0}label{display:inline-block;padding:10px;background:white;margin-right:10px;cursor:pointer}input{margin-left:8px}iframe{display:block;height:1100px;border:1px solid #e5e7eb;background:white;max-width:none}.preview-area{overflow:auto;max-width:100%;margin-top:20px}#phone:checked~.preview-area iframe{width:360px}#tablet:checked~.preview-area iframe{width:768px}#desktop:checked~.preview-area iframe{width:1440px}:focus-visible{outline:3px solid #006b3f;outline-offset:3px}
 </style></head><body><h1>NaijaNews / design review</h1><p>Fixture content only. These are actual server-rendered components and production CSS, not live news. Article links are illustrative. Select a page and viewport; use browser zoom at 200% for manual review. The not-found example previews its component, not the framework's known failing no-JS 404 response.</p><nav aria-label="Preview pages">${links}</nav><input type="radio" name="viewport" id="phone"><label for="phone">360px / phone</label><input type="radio" name="viewport" id="tablet"><label for="tablet">768px / tablet</label><input type="radio" name="viewport" id="desktop" checked><label for="desktop">1440px / desktop</label><div class="preview-area"><iframe name="news-preview" title="NaijaNews fixture design preview" src="home.html"></iframe></div></body></html>`,
 );
 process.stdout.write(

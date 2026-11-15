@@ -19,17 +19,6 @@ export function PageIntro({
         {description && <p className="page-description">{description}</p>}
         {children}
       </div>
-      <aside className="intro-note" aria-label="About NaijaNews">
-        <span className="intro-note-mark" aria-hidden="true">
-          N.
-        </span>
-        <p>
-          More perspectives.
-          <br />
-          <strong>A clearer picture.</strong>
-        </p>
-        <span>Discover the news. Read it at the source.</span>
-      </aside>
     </header>
   );
 }

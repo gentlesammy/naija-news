@@ -4,6 +4,7 @@ import type { ReadResult } from "@/lib/news/reads";
 import { HeadlineList, StoryList } from "./headline-list";
 import { CategoryNavigation } from "./public-shell";
 import { EmptyState, UnavailableState } from "./news-states";
+import { FeedDensity } from "./feed-density";
 import { PageIntro } from "./page-intro";
 
 export function PageNavigation({
@@ -165,33 +166,35 @@ export function FeedSections({
   cursor?: string;
 }) {
   return (
-    <div className="feed-layout">
-      <div className="feed-stories">
-        {stories.ok ? (
-          <StoryList
-            id="top-stories"
-            title="Top stories"
-            stories={stories.value.data}
+    <FeedDensity>
+      <div className="feed-layout">
+        <div className="feed-stories">
+          {stories.ok ? (
+            <StoryList
+              id="top-stories"
+              title="Top stories"
+              stories={stories.value.data}
+              now={now}
+            />
+          ) : (
+            <section className="news-section" aria-labelledby="top-stories">
+              <div className="section-heading">
+                <h2 id="top-stories">Top stories</h2>
+              </div>
+              <ReadFailure error={stories.error} restart={base} />
+            </section>
+          )}
+        </div>
+        <div className="feed-latest">
+          <ArticlesSection
+            result={articles}
+            base={base}
             now={now}
+            cursor={cursor}
           />
-        ) : (
-          <section className="news-section" aria-labelledby="top-stories">
-            <div className="section-heading">
-              <h2 id="top-stories">Top stories</h2>
-            </div>
-            <ReadFailure error={stories.error} restart={base} />
-          </section>
-        )}
+        </div>
       </div>
-      <div className="feed-latest">
-        <ArticlesSection
-          result={articles}
-          base={base}
-          now={now}
-          cursor={cursor}
-        />
-      </div>
-    </div>
+    </FeedDensity>
   );
 }
 

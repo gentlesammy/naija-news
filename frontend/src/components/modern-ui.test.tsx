@@ -132,6 +132,9 @@ describe("modern public UI", () => {
         `${foreground}/${background}`,
       ).toBeGreaterThanOrEqual(4.5);
     }
-    expect(css).not.toMatch(/url\(/i);
+    expect(css).not.toMatch(/url\(\s*["']?https?:/i);
+    expect(css).toContain(
+      "/fonts/plus-jakarta-sans/PlusJakartaSans-Variable.ttf",
+    );
   });
 });

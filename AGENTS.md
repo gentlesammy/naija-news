@@ -8,6 +8,8 @@ Conventions for anyone (human or AI agent) working in this repository. Read [arc
 
 ## Current milestone checkpoint
 
+- **Stage 7.4c (2026-11-15):** [Verification/previews](docs/phase-7-stage-7.4c.md) and [ADR 0014](docs/adr/0014-news-wire-ui-and-reading-density.md) record the owner news-wire revision: flat compact rows, exact interface palette, local licensed Plus Jakarta Sans, horizontal API-driven categories and actual other-outlet identities without coverage reads per cluster. FeedDensity preserves server children/Cosy markup and enables accessible spacing-only controls after matching hydration; selection is per mounted feed with no storage/tracking/requests. The Phase 6 icon contract and 7.4b handoff logic remain unchanged. 194 frontend tests/build pass; HTTP retains five visible-404 failures and browser review is blocked by Windows sandbox startup. Prior evidence/executed stage sections are unchanged. Next is 7.5 search.
+
 - **Stage 7.4b (2026-11-15):** [Verification](docs/phase-7-stage-7.4b.md) records the `/out/[id]` publisher handoff. All headline surfaces use lib/article-link.ts; API article.url remains the publisher URL. The server resolves only a safe ID through the typed no-store article read and checks response identity; every query parameter is rejected before API access. The two-visible-second client timer pauses while hidden, cancels on manual Continue/Stop/unmount, and stays stopped on Back/restoration. Automatic continuation uses location.replace; manual Continue stays in the handoff tab. Route headers enforce no-store/noindex/no-referrer. HandoffAdSlot is inactive/collapsed; no ad integration, tracking, environment switches or new quota exists. Frontend checks pass locally; browser transition review and five dynamic no-JavaScript 404 views (including missing handoff) remain acceptance gaps. Next is 7.5 search.
 
 - **Stage 7.4a (2026-11-15):** [Verification/previews](docs/phase-7-stage-7.4a.md) record the modern public UI, original asset-free Brand/BrandMark, shared tokens and responsive coverage/latest layouts. 148 frontend tests and production build pass. Offline populated previews use typed fixture props and built CSS; fixtures never enter live page loaders. Search navigation is hidden until 7.5 exists. Browser visual/zoom review, inherited dynamic404 failures, audit and hosted/owner gates remain open. Stage 7.4b subsequently adds the handoff documented above.
@@ -297,12 +299,12 @@ public UI work, including the publisher handoff and future search pages. It
 supersedes the earlier card/featured-panel styling and system/serif typography
 recorded for 7.4a and in ADR 0013; that ADR's handoff behavior remains in force.
 [architecture.md section 11](architecture.md#11-frontend) records the same direction.
-This documentation change does not implement the redesign or change acceptance
-status. Preserve executed/cleared milestone plans, checkpoints, verification reports
+This owner revision defines visual requirements; implementation evidence is separate
+from acceptance status. Preserve executed/cleared milestone plans, checkpoints, verification reports
 and evidence as historical records; do not rewrite or reopen them to apply this
 revision. Record subsequent visual work and its verification separately.
-[Stage 7.4c](milestone7_plan.md#stage-74c---apply-the-news-wire-ui-revision) plans
-this revision before 7.5 search; it is not implemented yet.
+[Stage 7.4c](docs/phase-7-stage-7.4c.md) implements this revision locally before
+7.5 search; browser visual/zoom acceptance remains pending.
 
 ### Aesthetic direction
 

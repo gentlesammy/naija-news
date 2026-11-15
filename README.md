@@ -27,8 +27,15 @@ Back behavior. Headline links open it in a new tab; the publisher opens in that 
 Advertising remains inactive. [Handoff preview](docs/evidence/phase7/stage7.4b/preview/handoff.html)
 and [ADR 0013](docs/adr/0013-modern-ui-and-branded-publisher-handoff.md) describe the
 journey. Browser transition review and five no-JavaScript dynamic 404 views remain
-acceptance gaps. Next implementation is **7.4c news-wire UI revision**, followed by **7.5 search**;
-see the [7.4c plan](milestone7_plan.md#stage-74c---apply-the-news-wire-ui-revision).
+acceptance gaps.
+
+[Stage 7.4c](docs/phase-7-stage-7.4c.md) applies the owner news-wire direction:
+compact rows, local Plus Jakarta Sans, real topic/source links and working
+Compact/Cosy/Comfortable spacing controls. Category icons and the handoff behavior
+are preserved. [Updated populated previews](docs/evidence/phase7/stage7.4c/preview/index.html)
+include all densities and the flat handoff. Implementation and 194 passing tests
+are local; browser visual/zoom acceptance and inherited failures remain open.
+Next implementation is **7.5 search**.
 
 The [Milestone 6 plan](milestone6_plan.md) replaces publisher images with two-letter
 category icons, following [ADR 0011](docs/adr/0011-category-icons-replace-publisher-images.md).

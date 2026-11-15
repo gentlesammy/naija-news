@@ -9,3 +9,8 @@ docs/evidence/phase5/stage590/**/profiles/*.txt whitespace=cr-at-eol,-blank-at-e
 
 # Keep the generated browser response contract reproducible across platforms.
 frontend/src/lib/api/response-contract.json text eol=lf
+
+# Preserve vendored font/licence/provenance bytes used by the SHA-256 checks.
+frontend/public/fonts/plus-jakarta-sans/* -text whitespace=cr-at-eol
+# The upstream OFL licence has trailing spaces; retain its original licensed text.
+frontend/public/fonts/plus-jakarta-sans/OFL.txt whitespace=cr-at-eol,-blank-at-eol

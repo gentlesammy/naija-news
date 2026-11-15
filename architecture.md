@@ -841,12 +841,17 @@ It also supersedes those visual choices in ADR 0013, while preserving that ADR's
 publisher-handoff behavior. The detailed contributor rules are in
 [AGENTS.md](AGENTS.md#design-system--ui-rules-nigerian-news-aggregator).
 
-This is a documentation decision, not an implemented redesign or new acceptance
-result. Executed/cleared milestone plans, checkpoints, verification reports and
+[Stage 7.4c verification](docs/phase-7-stage-7.4c.md) records the local implementation:
+compact rows, locally licensed Plus Jakarta Sans, actual category/source links and
+client spacing controls around server-rendered children. [ADR 0014](docs/adr/0014-news-wire-ui-and-reading-density.md)
+records the font provenance, hydration and no-extra-read decisions. 194 frontend
+tests and production build pass; browser visual/zoom acceptance and the five
+dynamic404 no-JavaScript failures remain open. Executed/cleared milestone plans,
+checkpoints, verification reports and
 evidence remain historical records; do not rewrite or reopen them. Subsequent
 visual implementation and verification must be recorded separately.
-[Stage 7.4c](milestone7_plan.md#stage-74c---apply-the-news-wire-ui-revision) plans
-this revision before 7.5 search; implementation remains pending. The existing
+[Stage 7.4c](milestone7_plan.md#stage-74c---apply-the-news-wire-ui-revision) implements
+this revision before 7.5 search, which is next. The existing
 implementation checkpoints below describe what was delivered before this revision.
 
 - **Layout:** Compact headline and story-cluster rows separated by crisp 1px

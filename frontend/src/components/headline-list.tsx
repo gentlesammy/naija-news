@@ -143,41 +143,50 @@ export function StoryList({
         <span className="section-caption">The bigger picture</span>
       </div>
       {stories.length ? (
-        <ul className="story-grid">
-          {stories.map((story, index) => {
+        <ul className="cluster-list">
+          {stories.map((story) => {
             const category = storyCategory(story);
+            const sources = story.other_outlets.filter(
+              (outlet, index, all) =>
+                outlet.id !== story.lead_article.publisher.id &&
+                all.findIndex((other) => other.id === outlet.id) === index,
+            );
             return (
-              <li
-                key={story.id}
-                className={`story-card${index === 0 ? " story-card--featured" : ""}`}
-              >
-                <div className="story-card-top">
-                  <CategoryIcon category={category} decorative />
-                  <span className="story-kicker">
-                    {index === 0 ? "In focus" : "Story coverage"}
-                  </span>
-                </div>
+              <li key={story.id} className="cluster-row">
+                <CategoryIcon category={category} decorative size="compact" />
                 <div className="headline-content">
                   <CategoryLabel category={category} />
                   <Headline article={story.lead_article} now={now} />
-                </div>
-                <div className="story-card-bottom">
+                  {sources.length > 0 && (
+                    <div className="cluster-sources">
+                      <span>Also reporting</span>
+                      <ul
+                        aria-label={`Other publishers reporting: ${story.lead_article.title}`}
+                      >
+                        {sources.map((outlet) => (
+                          <li key={outlet.id}>
+                            <Link
+                              prefetch={false}
+                              href={`/publishers/${encodeURIComponent(outlet.slug)}`}
+                            >
+                              {outlet.name}
+                            </Link>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
                   <Link
                     prefetch={false}
                     className="coverage-link"
                     href={`/stories/${story.id}`}
                   >
-                    <span className="coverage-dots" aria-hidden="true">
-                      <i />
-                      <i />
-                      <i />
-                    </span>
                     Compare {story.publisher_count}{" "}
                     {story.publisher_count === 1 ? "outlet" : "outlets"}
                     <span className="sr-only">
                       : {story.lead_article.title}
                     </span>
-                    <span aria-hidden="true">&nbsp;&rarr;</span>
+                    <span aria-hidden="true"> &rarr;</span>
                   </Link>
                 </div>
               </li>

@@ -1,4 +1,4 @@
-﻿import Link from "next/link";
+import Link from "next/link";
 import type { components } from "@/lib/api/schema";
 import type { ReactNode } from "react";
 import { Brand } from "./brand";
@@ -20,10 +20,7 @@ export function PublicShell({
       </a>
       <div className="site-kicker">
         <div className="site-width kicker-content">
-          <span>
-            <span className="kicker-dot" aria-hidden="true" />
-            Your window on Nigerian news
-          </span>
+          <span>Your window on Nigerian news</span>
           <span className="kicker-detail">
             Different sources. Shared perspectives.
           </span>
@@ -94,23 +91,30 @@ export function CategoryNavigation({
   activePath?: string;
 }) {
   return categories.length > 0 ? (
-    <nav className="category-nav" aria-label="News categories">
+    <nav className="category-nav" aria-label="News categories" tabIndex={0}>
       <span className="category-nav-label">Explore topics</span>
       <ul>
-        {categories.map((category) => {
-          const href = `/categories/${encodeURIComponent(category.slug)}`;
-          return (
-            <li key={category.id}>
-              <Link
-                prefetch={false}
-                href={href}
-                aria-current={activePath === href ? "page" : undefined}
-              >
-                {category.name}
-              </Link>
-            </li>
-          );
-        })}
+        <li>
+          <Link prefetch={false} href="/#top-stories">
+            Top stories
+          </Link>
+        </li>
+        {categories
+          .filter((category) => category.slug !== "top-stories")
+          .map((category) => {
+            const href = `/categories/${encodeURIComponent(category.slug)}`;
+            return (
+              <li key={category.id}>
+                <Link
+                  prefetch={false}
+                  href={href}
+                  aria-current={activePath === href ? "page" : undefined}
+                >
+                  {category.name}
+                </Link>
+              </li>
+            );
+          })}
       </ul>
     </nav>
   ) : null;

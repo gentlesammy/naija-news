@@ -1,8 +1,8 @@
 # Milestone 7 — Public frontend MVP
 
 > **Status (2026-11-15):** Stage 7.0 baseline and integration decisions are delivered locally; see [report](docs/phase-7-stage-7.0.md) and [ADR 0012](docs/adr/0012-public-frontend-integration.md). Stages 7.1-7.2 foundations and 7.3-7.4 public pages are implemented locally; see [foundation verification](docs/phase-7-stages-7.1-7.2.md) and [page verification](docs/phase-7-stages-7.3-7.4.md). Stages 7.5-7.11, browser review and phase acceptance remain pending; production HTTP checks retain a known failing no-JavaScript dynamic 404 view in Next.js.
-> **UI checkpoint:** Stage **7.4a** is implemented locally; see [verification and previews](docs/phase-7-stage-7.4a.md). Browser visual/zoom acceptance remains pending. **Stage 7.4b is implemented locally**; see [handoff verification](docs/phase-7-stage-7.4b.md). Next implementation is **7.4c news-wire UI revision**, followed by 7.5 search; see [ADR 0013](docs/adr/0013-modern-ui-and-branded-publisher-handoff.md).
-> **Design revision:** 7.4c implements the owner-approved news-wire rules in AGENTS.md and architecture.md section 11. It is planned, not delivered. Completed stage descriptions and evidence remain historical records.
+> **UI checkpoint:** Stage **7.4a** is implemented locally; see [verification and previews](docs/phase-7-stage-7.4a.md). Browser visual/zoom acceptance remains pending. **Stage 7.4b is implemented locally**; see [handoff verification](docs/phase-7-stage-7.4b.md). Next implementation is **7.5 search**; see [ADR 0013](docs/adr/0013-modern-ui-and-branded-publisher-handoff.md).
+> **Design revision:** 7.4c implements the owner-approved news-wire rules in AGENTS.md and architecture.md section 11; see [verification](docs/phase-7-stage-7.4c.md). Implementation is local; browser visual acceptance remains pending. Completed stage descriptions and evidence remain historical records.
 > **Guidance:** [architecture.md](architecture.md) §§10a, 11, 13 and 15; [AGENTS.md](AGENTS.md); [README.md](README.md); structure follows [milestone6_plan.md](milestone6_plan.md).
 > **Dependencies:** [Phase 4 handoff](docs/phase-4-handoff.md), [Phase 5 handoff](docs/phase-5-handoff.md), [Phase 6 handoff](docs/phase-6-handoff.md). Existing failed performance, visual-review and owner sign-off gates remain open.
 > **GitHub/CI:** No Git remote or hosted execution is configured. Workflow files and local runners already exist. Local work can proceed; configuring a remote, pushing, enabling hosted checks and accepting the phase are separate owner actions.
@@ -171,7 +171,7 @@ handoff views. Advertising stays inactive and branding uses the 7.4a visual syst
 
 ## Stage 7.4c - Apply the news-wire UI revision
 
-**Status:** Planned; next implementation before 7.5 search. This is new work, not
+**Status:** Implemented locally; [verification](docs/phase-7-stage-7.4c.md) and [ADR 0014](docs/adr/0014-news-wire-ui-and-reading-density.md) record component/HTTP evidence and pending browser/404 acceptance. Next is 7.5 search. This is new work, not
 an amendment to executed/cleared stages 7.4a or 7.4b. Their plans, checkpoints,
 verification reports and evidence stay unchanged.
 
@@ -355,5 +355,6 @@ or waiving the current dynamic404/browser gates.
   coverage request per cluster. Existing safe handoff/manual/automatic behavior
   and headers pass their regression checks with advertising inactive.
 
-These cases are planned for 7.4c. They supplement P7-01 through P7-18 without
-rewriting completed-stage evidence or claiming the visual revision is delivered.
+These cases have 7.4c implementation and local component/HTTP evidence; browser
+visual/zoom/assistive acceptance remains pending. They supplement P7-01 through
+P7-18 without rewriting completed-stage evidence or clearing inherited failures.
