@@ -1,7 +1,7 @@
 # Milestone 7 — Public frontend MVP
 
 > **Status (2026-11-15):** Stage 7.0 baseline and integration decisions are delivered locally; see [report](docs/phase-7-stage-7.0.md) and [ADR 0012](docs/adr/0012-public-frontend-integration.md). Stages 7.1-7.2 foundations and 7.3-7.4 public pages are implemented locally; see [foundation verification](docs/phase-7-stages-7.1-7.2.md) and [page verification](docs/phase-7-stages-7.3-7.4.md). Stages 7.5-7.11, browser review and phase acceptance remain pending; production HTTP checks retain a known failing no-JavaScript dynamic 404 view in Next.js.
-> **UI checkpoint:** Stage **7.4a** is implemented locally; see [verification and previews](docs/phase-7-stage-7.4a.md). Browser visual/zoom acceptance remains pending. **Stage 7.4b is implemented locally**; see [handoff verification](docs/phase-7-stage-7.4b.md). Next implementation is **7.5 search**; see [ADR 0013](docs/adr/0013-modern-ui-and-branded-publisher-handoff.md).
+> **UI checkpoint:** Stage **7.4a** is implemented locally; see [verification and previews](docs/phase-7-stage-7.4a.md). Browser visual/zoom acceptance remains pending. **Stage 7.4b is implemented locally**; see [handoff verification](docs/phase-7-stage-7.4b.md). Next implementation is **7.6 pagination and progressive interaction**; see [ADR 0013](docs/adr/0013-modern-ui-and-branded-publisher-handoff.md).
 > **Design revision:** 7.4c implements the owner-approved news-wire rules in AGENTS.md and architecture.md section 11; see [verification](docs/phase-7-stage-7.4c.md). Implementation is local; browser visual acceptance remains pending. Completed stage descriptions and evidence remain historical records.
 > **Guidance:** [architecture.md](architecture.md) §§10a, 11, 13 and 15; [AGENTS.md](AGENTS.md); [README.md](README.md); structure follows [milestone6_plan.md](milestone6_plan.md).
 > **Dependencies:** [Phase 4 handoff](docs/phase-4-handoff.md), [Phase 5 handoff](docs/phase-5-handoff.md), [Phase 6 handoff](docs/phase-6-handoff.md). Existing failed performance, visual-review and owner sign-off gates remain open.
@@ -243,6 +243,12 @@ Search in 7.5 reuses the revised components. No earlier milestone is reopened or
 retroactively marked as implementing this revision.
 
 ## Stage 7.5 — Search and publisher autocomplete
+
+**Status:** Implemented locally; [verification](docs/phase-7-stage-7.5.md) and
+[ADR 0015](docs/adr/0015-public-search-and-publisher-autocomplete.md) record the
+native GET form, server results, exact query/filter/cursor navigation and
+progressive publisher combobox. P7-05 component/HTTP evidence is local; browser
+and inherited phase gates remain pending. Next is 7.6.
 
 **Primary files:** Search route/form, publisher selector, client operations and tests.
 

@@ -35,7 +35,13 @@ Compact/Cosy/Comfortable spacing controls. Category icons and the handoff behavi
 are preserved. [Updated populated previews](docs/evidence/phase7/stage7.4c/preview/index.html)
 include all densities and the flat handoff. Implementation and 194 passing tests
 are local; browser visual/zoom acceptance and inherited failures remain open.
-Next implementation is **7.5 search**.
+[Stage 7.5](docs/phase-7-stage-7.5.md) adds **[search](http://localhost:3000/search)**:
+a native GET form, server-rendered results, query/category/publisher filters,
+ordinary cursor navigation and accessible publisher autocomplete with debounce,
+cancellation and Retry-After recovery. [Search previews](docs/evidence/phase7/stage7.5/preview/search.html)
+use fixtures; live data/migration prerequisites remain in the existing handoffs.
+244 frontend tests/build pass locally; browser and inherited gates remain open.
+Next implementation is **7.6 pagination and progressive interaction**.
 
 The [Milestone 6 plan](milestone6_plan.md) replaces publisher images with two-letter
 category icons, following [ADR 0011](docs/adr/0011-category-icons-replace-publisher-images.md).

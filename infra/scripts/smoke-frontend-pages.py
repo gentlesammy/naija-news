@@ -78,7 +78,7 @@ def visible_text(html: str) -> str:
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
-        "--stage", choices=["7.3-7.4", "7.4a", "7.4b", "7.4c"], default="7.3-7.4"
+        "--stage", choices=["7.3-7.4", "7.4a", "7.4b", "7.4c", "7.5"], default="7.3-7.4"
     )
     stage = parser.parse_args().stage
     source_loader = """
@@ -99,7 +99,7 @@ process.stdout.write(JSON.stringify(moduleValue.exports));
     # Local fixture destination only; the runner never follows publisher links.
     article = {**article, "url": "http://127.0.0.1:9/fixture-publisher-report"}
     story = {**story, "lead_article": article}
-    if stage == "7.4c":
+    if stage in {"7.4c", "7.5"}:
         story["other_outlets"] = [
             {
                 **fixtures["publisher"],
@@ -131,6 +131,38 @@ process.stdout.write(JSON.stringify(moduleValue.exports));
             content_type = "application/json"
             if parsed.path == "/api/v1/categories":
                 body = {"data": [category], "meta": meta}
+            elif parsed.path == "/api/v1/search":
+                q = query.get("q", [""])[0]
+                if q in {"quota", "busy"}:
+                    status = 429 if q == "quota" else 503
+                    body = {
+                        "status": status,
+                        "code": "rate_limited"
+                        if status == 429
+                        else "service_unavailable",
+                    }
+                elif query.get("publisher") == ["inactive"]:
+                    status = 404
+                    body = {"status": 404, "code": "not_found"}
+                elif q in {"!!", "-negative-only"} or cursor == "expired":
+                    status = 400
+                    body = {
+                        "status": 400,
+                        "code": "invalid_cursor"
+                        if cursor == "expired"
+                        else "invalid_search_query",
+                    }
+                else:
+                    body = {
+                        "data": []
+                        if q == "empty"
+                        else [{**article, "title": "Second search result", "id": 11}]
+                        if cursor
+                        else [article],
+                        "meta": meta
+                        if cursor or q == "empty"
+                        else {"has_more": True, "next_cursor": "search-page2"},
+                    }
             elif parsed.path == "/api/v1/tags/oyo":
                 body = {"data": fixtures["tag"], "meta": {}}
             elif parsed.path == "/api/v1/publishers/punch":
@@ -312,7 +344,7 @@ process.stdout.write(JSON.stringify(moduleValue.exports));
             ]:
                 html = check(path, calls=calls)
                 assert "New report from Oyo" in visible_text(html)
-                if stage == "7.4c":
+                if stage in {"7.4c", "7.5"}:
                     assert "Reading density: Cosy" in " ".join(
                         visible_text(html).split()
                     ), path
@@ -354,7 +386,7 @@ process.stdout.write(JSON.stringify(moduleValue.exports));
                 and "try again in" in html
                 and "noindex" in html
             )
-            if stage in {"7.4b", "7.4c"}:
+            if stage in {"7.4b", "7.4c", "7.5"}:
                 for path, calls, status in [
                     ("/out/4", 1, 200),
                     ("/out/0", 0, 200),
@@ -394,8 +426,67 @@ process.stdout.write(JSON.stringify(moduleValue.exports));
                 # Surface checks above must continue to send headlines to the shared handoff.
                 html = check("/stories/5", calls=2)
                 assert 'href="/out/4"' in html and 'href="/out/100"' in html
+            if stage == "7.5":
+                for path, calls, text in [
+                    ("/search", 1, "Enter a query"),
+                    ("/search?q=Oyo", 2, "New report from Oyo"),
+                    (
+                        "/search?q=%E1%BB%8C%CC%80y%E1%BB%8D%CC%81",
+                        2,
+                        "New report from Oyo",
+                    ),
+                    (
+                        "/search?q=%22fuel+subsidy%22+-petrol&category=politics&publisher=punch",
+                        2,
+                        "New report from Oyo",
+                    ),
+                    (
+                        "/search?q=Oyo&category=politics&publisher=punch&cursor=search-page2",
+                        2,
+                        "Second search result",
+                    ),
+                    ("/search?q=empty", 2, "No matching headlines"),
+                    ("/search?q=!!", 2, "Check your search terms"),
+                    ("/search?q=-negative-only", 2, "Check your search terms"),
+                    (
+                        "/search?q=news&publisher=inactive",
+                        2,
+                        "A search filter is unavailable",
+                    ),
+                    ("/search?q=quota", 2, "try again in 5 seconds"),
+                    ("/search?q=busy", 2, "try again in 5 seconds"),
+                    (
+                        "/search?q=news&category=politics&publisher=punch&cursor=expired",
+                        2,
+                        "Restart this search",
+                    ),
+                    ("/search?q=", 1, "Check this search request"),
+                    ("/search?q=a", 1, "Check this search request"),
+                    ("/search?q=one&q=two", 1, "Check this search request"),
+                    ("/search?q=news&tag=oyo", 1, "Check this search request"),
+                    (
+                        "/search?q=news&publisher=bad+slug",
+                        1,
+                        "Check this search request",
+                    ),
+                    (
+                        "/search?q=%3Cscript%3Etext%3C%2Fscript%3E",
+                        2,
+                        "<script>text</script>",
+                    ),
+                ]:
+                    html = check(path, calls=calls)
+                    assert text in " ".join(visible_text(html).split()), (path, text)
+                    assert response_headers.get("referrer-policy") == "no-referrer"
+                    assert response_headers.get("x-robots-tag") == "noindex, nofollow"
+                    assert 'action="/search"' in html and 'method="get"' in html
+                    assert 'name="cursor"' not in html
+                    assert "<script>text</script>" not in html
+                    if path == "/search?q=Oyo":
+                        assert 'href="/search?q=Oyo&amp;cursor=search-page2"' in html
+                        assert 'href="/out/4"' in html
             static_assets: list[dict[str, object]] = []
-            if stage == "7.4c":
+            if stage in {"7.4c", "7.5"}:
                 font_path = "/fonts/plus-jakarta-sans/PlusJakartaSans-Variable.ttf"
                 with urlopen(
                     f"http://127.0.0.1:{port}{font_path}", timeout=20
@@ -419,7 +510,7 @@ process.stdout.write(JSON.stringify(moduleValue.exports));
                 / "docs/evidence/phase7"
                 / (
                     f"stage{stage}"
-                    if stage in {"7.4a", "7.4b", "7.4c"}
+                    if stage in {"7.4a", "7.4b", "7.4c", "7.5"}
                     else "stages7.3-7.4"
                 )
                 / "http-smoke.json"
@@ -440,6 +531,9 @@ process.stdout.write(JSON.stringify(moduleValue.exports));
                         FRONTEND / "src/components/brand.tsx",
                         FRONTEND / "src/components/page-intro.tsx",
                         FRONTEND / "src/components/feed-density.tsx",
+                        FRONTEND / "src/components/publisher-picker.tsx",
+                        FRONTEND / "src/components/search-form.tsx",
+                        FRONTEND / "src/lib/api/query-gate.ts",
                         FRONTEND / "src/components/news-states.tsx",
                         FRONTEND / "src/app/globals.css",
                         FRONTEND / "scripts/preview-public-ui.mjs",
@@ -472,7 +566,7 @@ process.stdout.write(JSON.stringify(moduleValue.exports));
                                 (FRONTEND / "public/fonts/plus-jakarta-sans").glob("*")
                             )
                         }
-                        if stage == "7.4c"
+                        if stage in {"7.4c", "7.5"}
                         else {},
                         "scope": "production SSR/protocol against owned local fixture API; no browser or database acceptance",
                         "coverage_ids_seen": len(reports),

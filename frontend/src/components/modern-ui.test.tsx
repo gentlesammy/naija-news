@@ -24,7 +24,7 @@ describe("modern public UI", () => {
       "NN",
     );
   });
-  it("provides working news navigation instead of an inactive search link", () => {
+  it("provides working news navigation including the implemented search route", () => {
     render(
       <PublicShell categories={[category]}>
         <h1>News</h1>
@@ -39,8 +39,11 @@ describe("modern public UI", () => {
       [...navigation.querySelectorAll("a")].map((link) =>
         link.getAttribute("href"),
       ),
-    ).toEqual(["/", "/#top-stories", "/#latest"]);
-    expect(screen.queryByRole("link", { name: "Search" })).toBeNull();
+    ).toEqual(["/", "/#top-stories", "/search", "/#latest"]);
+    expect(screen.getByRole("link", { name: "Search" })).toHaveAttribute(
+      "href",
+      "/search",
+    );
     expect(screen.getByRole("link", { name: "Back to top" })).toHaveAttribute(
       "href",
       "#site-top",

@@ -831,6 +831,20 @@ Revision snapshots, owner leases, per-tag cooldowns, and bounded retry preserve 
 
 ## 11. Frontend
 
+**Stage 7.5 checkpoint (2026-11-15):** [Verification](docs/phase-7-stage-7.5.md)
+and [ADR 0015](docs/adr/0015-public-search-and-publisher-autocomplete.md) record the
+dynamic /search page, native GET form and server-rendered article results through
+the typed API client. Exact submitted q and category/publisher filters bind ordinary
+next/restart links; the form omits cursors. NFC/Unicode text bounds follow the API,
+while SQL syntax, accent folding, eligibility and ranking remain backend-owned.
+An optional, cancellable publisher combobox uses literal API query mode, canonical
+slugs and a browser-memory Retry-After gate; no storage, credential forwarding or
+quota bypass is added. Search HTML stays no-store/noindex/no-referrer. Native
+search/manual pagination work without scripts. Live article search/load-more,
+tagged caching and polling remain later stages. 244 tests/build pass locally;
+44 production HTTP cases retain five inherited dynamic404 visibility failures.
+Browser/assistive and formal phase acceptance remain pending. Next is 7.6.
+
 ### Public UI design direction - owner revision (2026-11-15)
 
 The target public UI is a utility-first, high-density editorial news wire with
@@ -851,7 +865,7 @@ checkpoints, verification reports and
 evidence remain historical records; do not rewrite or reopen them. Subsequent
 visual implementation and verification must be recorded separately.
 [Stage 7.4c](milestone7_plan.md#stage-74c---apply-the-news-wire-ui-revision) implements
-this revision before 7.5 search, which is next. The existing
+this revision before 7.5 search; the current search checkpoint is above. The existing
 implementation checkpoints below describe what was delivered before this revision.
 
 - **Layout:** Compact headline and story-cluster rows separated by crisp 1px

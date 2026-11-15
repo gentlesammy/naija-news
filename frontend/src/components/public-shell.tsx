@@ -47,6 +47,13 @@ export function PublicShell({
             <Link prefetch={false} href="/#top-stories">
               Top stories
             </Link>
+            <Link
+              prefetch={false}
+              href="/search"
+              aria-current={activePath === "/search" ? "page" : undefined}
+            >
+              Search
+            </Link>
             <Link prefetch={false} className="nav-action" href="/#latest">
               Latest headlines<span aria-hidden="true">&nbsp;&rarr;</span>
             </Link>

@@ -11,9 +11,9 @@ const frontend = path.resolve(
   path.dirname(fileURLToPath(import.meta.url)),
   "..",
 );
-const stage = process.argv[2] ?? "7.4c";
-if (!["7.4a", "7.4b", "7.4c"].includes(stage))
-  throw new Error("Expected preview stage 7.4a, 7.4b or 7.4c");
+const stage = process.argv[2] ?? "7.5";
+if (!["7.4a", "7.4b", "7.4c", "7.5"].includes(stage))
+  throw new Error("Expected preview stage 7.4a, 7.4b, 7.4c or 7.5");
 const require = createRequire(import.meta.url);
 const loaded = new Map();
 function sourceModule(filename) {
@@ -195,7 +195,7 @@ let css = fs
   .join("\n");
 if (!css || /url\(\s*["']?https?:/i.test(css))
   throw new Error("Expected local, self-contained production styles.");
-if (["7.4b", "7.4c"].includes(stage)) {
+if (["7.4b", "7.4c", "7.5"].includes(stage)) {
   const { PublisherHandoff } = component("publisher-handoff");
   examples.handoff = [
     "Publisher handoff (manual preview)",
@@ -205,7 +205,7 @@ if (["7.4b", "7.4c"].includes(stage)) {
     }),
   ];
 }
-if (stage === "7.4c") {
+if (["7.4c", "7.5"].includes(stage)) {
   const font = fs.readFileSync(
     path.join(
       frontend,
@@ -241,6 +241,56 @@ if (stage === "7.4c") {
       ),
     ];
   }
+}
+if (stage === "7.5") {
+  const { SearchPage } = sourceModule(
+    path.join(frontend, "src/lib/news/search.tsx"),
+  );
+  const values = {
+    q: '"fuel subsidy" -petrol',
+    category: "politics",
+    publisher: "punch",
+  };
+  const searchState = { navigation, now, idle: false };
+  examples.search = [
+    "Search results",
+    React.createElement(SearchPage, {
+      values,
+      state: { ...searchState, results: ok({ data: articles, meta }) },
+    }),
+  ];
+  examples["search-empty"] = [
+    "Search empty",
+    React.createElement(SearchPage, {
+      values,
+      state: { ...searchState, results: ok({ data: [], meta }) },
+    }),
+  ];
+  examples["search-idle"] = [
+    "Search form without scripts",
+    React.createElement(SearchPage, {
+      values: { q: "" },
+      state: { ...searchState, idle: true, results: null },
+    }),
+  ];
+  examples["search-rate-limit"] = [
+    "Search rate limit",
+    React.createElement(SearchPage, {
+      values,
+      state: {
+        ...searchState,
+        results: {
+          ok: false,
+          error: new ApiError(
+            "problem",
+            429,
+            { status: 429, code: "rate_limited" },
+            5,
+          ),
+        },
+      },
+    }),
+  ];
 }
 const destination = path.resolve(
   frontend,
