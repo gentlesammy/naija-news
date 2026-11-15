@@ -1,4 +1,4 @@
-﻿import type { Metadata } from "next";
+import type { Metadata } from "next";
 
 export type SearchParams = Record<string, string | string[] | undefined>;
 export type PageQuery = { ok: true; cursor?: string } | { ok: false };
@@ -62,4 +62,27 @@ export function newsMetadata(
 }
 export function unavailableMetadata(title = "News unavailable") {
   return newsMetadata(title, "Please try again shortly.", "/", false);
+}
+
+/** Feed sections own separate endpoint-bound cursors; other routes stay strict. */
+export function feedQuery(
+  params: SearchParams,
+): { ok: true; cursor?: string; storiesCursor?: string } | { ok: false } {
+  if (
+    Object.keys(params).some(
+      (key) => !["cursor", "stories_cursor"].includes(key),
+    )
+  )
+    return { ok: false };
+  const articles = pageQuery(
+    params.cursor === undefined ? {} : { cursor: params.cursor },
+  );
+  const stories = pageQuery(
+    params.stories_cursor === undefined
+      ? {}
+      : { cursor: params.stories_cursor },
+  );
+  return articles.ok && stories.ok
+    ? { ok: true, cursor: articles.cursor, storiesCursor: stories.cursor }
+    : { ok: false };
 }

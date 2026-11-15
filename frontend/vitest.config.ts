@@ -6,6 +6,9 @@ export default defineConfig({
   plugins: [react()],
   resolve: { alias: { "@": path.resolve(__dirname, "src") } },
   test: {
+    // Bound fork memory on the shared Windows/Docker development machine.
+    maxWorkers: 1,
+    fileParallelism: false,
     environment: "jsdom",
     setupFiles: ["./vitest.setup.ts"],
   },

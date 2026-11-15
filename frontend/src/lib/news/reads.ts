@@ -88,20 +88,26 @@ export const readArticles = cache(
         ).body,
     ),
 );
-export const readStories = cache((category?: string, tag?: string) =>
-  attempt(
-    async () =>
-      (
-        await serverApi().request("stories", {
-          query: { limit: 10, category, tag },
-        })
-      ).body,
-  ),
+export const readStories = cache(
+  (category?: string, tag?: string, cursor?: string) =>
+    attempt(
+      async () =>
+        (
+          await serverApi().request("stories", {
+            query: { limit: 10, category, tag, cursor },
+          })
+        ).body,
+    ),
 );
 export const readFeed = cache(
-  async (category?: string, tag?: string, cursor?: string) => {
+  async (
+    category?: string,
+    tag?: string,
+    cursor?: string,
+    storiesCursor?: string,
+  ) => {
     const [stories, articles, navigation] = await Promise.all([
-      readStories(category, tag),
+      readStories(category, tag, storiesCursor),
       readArticles(category, tag, undefined, cursor),
       readNavigation(),
     ]);

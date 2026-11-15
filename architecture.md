@@ -831,6 +831,25 @@ Revision snapshots, owner leases, per-tag cooldowns, and bounded retry preserve 
 
 ## 11. Frontend
 
+**Stage 7.6 checkpoint (2026-11-15):** [Verification](docs/phase-7-stage-7.6.md)
+and [ADR 0016](docs/adr/0016-bounded-progressive-pagination.md) record a shared,
+bounded load-more client boundary over server-rendered public rows. Typed scopes
+select fixed API operations; generation/seed identity guards discard obsolete
+responses. ID deduplication preserves first-seen rows and API order. Five pages,
+100 articles or 50 stories bound each list without evicting focused content or
+silently truncating pages. Explicit Next/restart links remain the recovery path.
+Home/category/tag frontend URLs separate cursor (latest) from stories_cursor
+(ranked), each mapping only to its own endpoint's API cursor and preserving the
+other section's server token in native links. Publisher/coverage/search contracts
+remain strict. Search keeps explicit GET submission; no first-page auto-arrival
+insertion, snapshot merge, polling or cache activation is introduced.
+Shared Retry-After backoff, stable focus, native no-JavaScript links, coverage
+identity and server read reuse are tested. One-worker Vitest now bounds local test
+memory after startup timeouts; all 267 tests/21 files and production build pass.
+53 HTTP cases retain five inherited dynamic404 failures; browser/assistive and
+formal acceptance remain pending. Next is 7.7; refresh delivery remains disabled
+until later receiver and external-path denial verification.
+
 **Stage 7.5 checkpoint (2026-11-15):** [Verification](docs/phase-7-stage-7.5.md)
 and [ADR 0015](docs/adr/0015-public-search-and-publisher-autocomplete.md) record the
 dynamic /search page, native GET form and server-rendered article results through

@@ -24,10 +24,8 @@ import {
   PageNavigation,
   PageUnavailable,
   ArticlesSection,
-  NextPage,
-  EmptyCoverage,
 } from "@/components/news-pages";
-import { HeadlineList } from "@/components/headline-list";
+import { ProgressiveList } from "@/components/progressive-list";
 import { CategoryIcon } from "@/components/category-icon";
 import { storyCategory } from "@/lib/category-icon";
 import { PublishedTime } from "@/components/published-time";
@@ -37,7 +35,12 @@ import { PageIntro } from "@/components/page-intro";
 
 type FeedKind = "home" | "category" | "tag";
 export const feedPage = cache(
-  async (kind: FeedKind, slug: string, cursor?: string) => {
+  async (
+    kind: FeedKind,
+    slug: string,
+    cursor?: string,
+    storiesCursor?: string,
+  ) => {
     const base =
       kind === "home"
         ? "/"
@@ -62,6 +65,7 @@ export const feedPage = cache(
       kind === "category" ? slug : undefined,
       kind === "tag" ? slug : undefined,
       cursor,
+      storiesCursor,
     );
     return { kind: "ready", title, base, feed, now: Date.now() } as const;
   },
@@ -82,9 +86,11 @@ export function feedMetadata(state: FeedState) {
 export function FeedPage({
   state,
   cursor,
+  storiesCursor,
 }: {
   state: FeedState;
   cursor?: string;
+  storiesCursor?: string;
 }) {
   if (state.kind === "missing") notFound();
   if (state.kind === "unavailable")
@@ -112,6 +118,7 @@ export function FeedPage({
         articles={state.feed.articles}
         base={state.base}
         cursor={cursor}
+        storiesCursor={storiesCursor}
         now={state.now}
       />
     </>
@@ -290,24 +297,20 @@ export function StoryPage({
         </Link>
       </header>
       <FeedDensity>
-        {story.articles.length ? (
-          <HeadlineList
-            id="coverage"
-            title="Coverage from publishers"
-            articles={story.articles}
-            now={now}
-          />
-        ) : (
-          <section aria-labelledby="coverage">
-            <h2 id="coverage">Coverage from publishers</h2>
-            <EmptyCoverage />
-          </section>
-        )}
-        <NextPage
-          meta={state.story.meta}
+        <ProgressiveList
+          scope={{ kind: "coverage", id: story.id }}
+          initial={{
+            kind: "articles",
+            data: story.articles,
+            meta: state.story.meta,
+          }}
           base={state.base}
-          label="Story coverage pages"
-          continuation={!!cursor}
+          cursor={cursor}
+          id="coverage"
+          title="Coverage from publishers"
+          emptyTitle="No reports on this coverage page"
+          navigationLabel="Story coverage pages"
+          now={now}
         />
       </FeedDensity>
     </>

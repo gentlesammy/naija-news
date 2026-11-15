@@ -82,12 +82,14 @@ export function HeadlineList({
   articles,
   now,
   emptyTitle,
+  countLabel,
 }: {
   id: string;
   title: string;
   articles: readonly Article[];
   now: number;
   emptyTitle?: string;
+  countLabel?: string;
 }) {
   return (
     <section
@@ -97,9 +99,10 @@ export function HeadlineList({
       <div className="section-heading">
         <h2 id={id}>{title}</h2>
         <span className="section-caption">
-          {articles.length
-            ? `${articles.length} on this page`
-            : "From the source"}
+          {countLabel ??
+            (articles.length
+              ? articles.length + " on this page"
+              : "From the source")}
         </span>
       </div>
       {articles.length ? (

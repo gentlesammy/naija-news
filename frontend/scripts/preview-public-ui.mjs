@@ -11,9 +11,9 @@ const frontend = path.resolve(
   path.dirname(fileURLToPath(import.meta.url)),
   "..",
 );
-const stage = process.argv[2] ?? "7.5";
-if (!["7.4a", "7.4b", "7.4c", "7.5"].includes(stage))
-  throw new Error("Expected preview stage 7.4a, 7.4b, 7.4c or 7.5");
+const stage = process.argv[2] ?? "7.6";
+if (!["7.4a", "7.4b", "7.4c", "7.5", "7.6"].includes(stage))
+  throw new Error("Expected preview stage 7.4a, 7.4b, 7.4c, 7.5 or 7.6");
 const require = createRequire(import.meta.url);
 const loaded = new Map();
 function sourceModule(filename) {
@@ -195,7 +195,7 @@ let css = fs
   .join("\n");
 if (!css || /url\(\s*["']?https?:/i.test(css))
   throw new Error("Expected local, self-contained production styles.");
-if (["7.4b", "7.4c", "7.5"].includes(stage)) {
+if (["7.4b", "7.4c", "7.5", "7.6"].includes(stage)) {
   const { PublisherHandoff } = component("publisher-handoff");
   examples.handoff = [
     "Publisher handoff (manual preview)",
@@ -205,7 +205,7 @@ if (["7.4b", "7.4c", "7.5"].includes(stage)) {
     }),
   ];
 }
-if (["7.4c", "7.5"].includes(stage)) {
+if (["7.4c", "7.5", "7.6"].includes(stage)) {
   const font = fs.readFileSync(
     path.join(
       frontend,
@@ -242,7 +242,7 @@ if (["7.4c", "7.5"].includes(stage)) {
     ];
   }
 }
-if (stage === "7.5") {
+if (["7.5", "7.6"].includes(stage)) {
   const { SearchPage } = sourceModule(
     path.join(frontend, "src/lib/news/search.tsx"),
   );
@@ -289,6 +289,60 @@ if (stage === "7.5") {
           ),
         },
       },
+    }),
+  ];
+}
+if (stage === "7.6") {
+  const { ProgressiveList } = component("progressive-list");
+  examples.pagination = [
+    "Independent feed cursors (no scripts)",
+    React.createElement(FeedPage, {
+      cursor: "articles-current",
+      storiesCursor: "stories-current",
+      state: {
+        kind: "ready",
+        base: "/",
+        title: "Nigerian news",
+        now,
+        feed: {
+          navigation,
+          articles: ok({
+            data: articles,
+            meta: {
+              has_more: true,
+              next_cursor: "articles-next",
+              updates_version: "fixture",
+            },
+          }),
+          stories: ok({
+            data: stories,
+            meta: { has_more: true, next_cursor: "stories-next" },
+          }),
+        },
+      },
+    }),
+  ];
+  examples["search-pagination"] = [
+    "Search continuation (no scripts)",
+    React.createElement(ProgressiveList, {
+      scope: {
+        kind: "search",
+        query: {
+          q: '"fuel subsidy" -petrol',
+          category: "politics",
+          publisher: "punch",
+        },
+      },
+      initial: {
+        kind: "articles",
+        data: articles,
+        meta: { has_more: true, next_cursor: "opaque-next-page" },
+      },
+      base: "/search",
+      cursor: "current-page",
+      now,
+      id: "search-results",
+      title: "Search results",
     }),
   ];
 }

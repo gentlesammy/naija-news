@@ -1,7 +1,8 @@
 import Link from "next/link";
 import type { ApiError, ApiBody } from "@/lib/api/client";
 import type { ReadResult } from "@/lib/news/reads";
-import { HeadlineList, StoryList } from "./headline-list";
+import { ProgressiveList } from "./progressive-list";
+import { articleScope, pageHref } from "@/lib/news/pagination";
 import { CategoryNavigation } from "./public-shell";
 import { EmptyState, UnavailableState } from "./news-states";
 import { FeedDensity } from "./feed-density";
@@ -37,8 +38,8 @@ export function QueryFeedback({ restart }: { restart: string }) {
       <p className="eyebrow">Page request</p>
       <h1>Check this page request</h1>
       <p>
-        Use a single cursor to navigate these headlines. Other page filters are
-        not supported here.
+        Use one cursor per news section to navigate these headlines. Other
+        filters are not supported here.
       </p>
       <Link prefetch={false} className="text-action" href={restart}>
         Open the first page
@@ -120,36 +121,41 @@ export function ArticlesSection({
   now,
   cursor,
   title = "Latest headlines",
+  storiesCursor,
 }: {
   result: ReadResult<ApiBody<"articles">>;
   base: string;
   now: number;
   cursor?: string;
   title?: string;
+  storiesCursor?: string;
 }) {
   if (!result.ok)
     return (
       <section className="news-section" aria-labelledby="latest">
         <h2 id="latest">{title}</h2>
-        <ReadFailure error={result.error} restart={base} />
+        <ReadFailure
+          error={result.error}
+          restart={pageHref(base, "cursor", undefined, storiesCursor)}
+        />
       </section>
     );
   return (
-    <>
-      <HeadlineList
-        id="latest"
-        title={title}
-        articles={result.value.data}
-        now={now}
-        emptyTitle={cursor ? "No reports on this page" : undefined}
-      />
-      <NextPage
-        meta={result.value.meta}
-        base={base}
-        label={`${title} pages`}
-        continuation={!!cursor}
-      />
-    </>
+    <ProgressiveList
+      scope={articleScope(base)}
+      initial={{
+        kind: "articles",
+        data: result.value.data,
+        meta: result.value.meta,
+      }}
+      base={base}
+      cursor={cursor}
+      otherCursor={storiesCursor}
+      now={now}
+      id="latest"
+      title={title}
+      emptyTitle={cursor ? "No reports on this page" : undefined}
+    />
   );
 }
 export function FeedSections({
@@ -157,9 +163,11 @@ export function FeedSections({
   articles,
   base,
   cursor,
+  storiesCursor,
   now,
 }: {
   now: number;
+  storiesCursor?: string;
   stories: ReadResult<ApiBody<"stories">>;
   articles: ReadResult<ApiBody<"articles">>;
   base: string;
@@ -170,10 +178,24 @@ export function FeedSections({
       <div className="feed-layout">
         <div className="feed-stories">
           {stories.ok ? (
-            <StoryList
+            <ProgressiveList
+              scope={{
+                kind: "stories",
+                query: {
+                  category: articleScope(base).query.category,
+                  tag: articleScope(base).query.tag,
+                },
+              }}
+              initial={{
+                kind: "stories",
+                data: stories.value.data,
+                meta: stories.value.meta,
+              }}
+              base={base}
+              cursor={storiesCursor}
+              otherCursor={cursor}
               id="top-stories"
               title="Top stories"
-              stories={stories.value.data}
               now={now}
             />
           ) : (
@@ -181,7 +203,10 @@ export function FeedSections({
               <div className="section-heading">
                 <h2 id="top-stories">Top stories</h2>
               </div>
-              <ReadFailure error={stories.error} restart={base} />
+              <ReadFailure
+                error={stories.error}
+                restart={pageHref(base, "stories_cursor", undefined, cursor)}
+              />
             </section>
           )}
         </div>
@@ -191,6 +216,7 @@ export function FeedSections({
             base={base}
             now={now}
             cursor={cursor}
+            storiesCursor={storiesCursor}
           />
         </div>
       </div>

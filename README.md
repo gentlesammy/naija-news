@@ -41,7 +41,13 @@ ordinary cursor navigation and accessible publisher autocomplete with debounce,
 cancellation and Retry-After recovery. [Search previews](docs/evidence/phase7/stage7.5/preview/search.html)
 use fixtures; live data/migration prerequisites remain in the existing handoffs.
 244 frontend tests/build pass locally; browser and inherited gates remain open.
-Next implementation is **7.6 pagination and progressive interaction**.
+[Stage 7.6](docs/phase-7-stage-7.6.md) adds explicit Load more to article, story,
+search and coverage lists. It preserves native next-page links, API order and
+focus, with scoped cursor recovery and five-page retention bounds. Home/topic
+feeds use separate article/story cursors. [Pagination previews](docs/evidence/phase7/stage7.6/preview/pagination.html)
+are fixture-only; browser and inherited acceptance gates remain open. The default
+frontend test runner uses one worker; 267 tests and production build pass locally.
+Next implementation is **7.7 tagged caching and signed refresh receiver**.
 
 The [Milestone 6 plan](milestone6_plan.md) replaces publisher images with two-letter
 category icons, following [ADR 0011](docs/adr/0011-category-icons-replace-publisher-images.md).

@@ -2,7 +2,7 @@ import { connection } from "next/server";
 import { notFound } from "next/navigation";
 import { feedPage, feedMetadata, FeedPage } from "@/lib/news/pages";
 import {
-  pageQuery,
+  feedQuery,
   validSlug,
   unavailableMetadata,
   type SearchParams,
@@ -17,24 +17,32 @@ export async function generateMetadata({ params, searchParams }: Props) {
   await connection();
   const { slug } = await params;
   if (!validSlug(slug)) return unavailableMetadata("Page not found");
-  const query = pageQuery(await searchParams);
+  const query = feedQuery(await searchParams);
   return query.ok
-    ? feedMetadata(await feedPage("category", slug, query.cursor))
+    ? feedMetadata(
+        await feedPage("category", slug, query.cursor, query.storiesCursor),
+      )
     : unavailableMetadata("Invalid page request");
 }
 export default async function ResourcePage({ params, searchParams }: Props) {
   await connection();
   const { slug } = await params;
   if (!validSlug(slug)) notFound();
-  const query = pageQuery(await searchParams);
+  const query = feedQuery(await searchParams);
   if (!query.ok)
     return (
       <QueryFeedback restart={`/categories/${encodeURIComponent(slug)}`} />
     );
   return (
     <FeedPage
-      state={await feedPage("category", slug, query.cursor)}
+      state={await feedPage(
+        "category",
+        slug,
+        query.cursor,
+        query.storiesCursor,
+      )}
       cursor={query.cursor}
+      storiesCursor={query.storiesCursor}
     />
   );
 }

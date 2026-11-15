@@ -8,7 +8,7 @@ import { searchHref, type SearchValues } from "./search-state";
 import { SearchForm } from "@/components/search-form";
 import { PageIntro } from "@/components/page-intro";
 import { PageNavigation } from "@/components/news-pages";
-import { HeadlineList } from "@/components/headline-list";
+import { ProgressiveList } from "@/components/progressive-list";
 import { FeedDensity } from "@/components/feed-density";
 import { UnavailableState } from "@/components/news-states";
 
@@ -144,14 +144,28 @@ export function SearchPage({
             <p className="search-terms">
               Results for <strong>{values.q}</strong>
             </p>
-            <HeadlineList
+            <ProgressiveList
+              scope={{
+                kind: "search",
+                query: {
+                  q: values.q,
+                  category: values.category,
+                  publisher: values.publisher,
+                },
+              }}
+              initial={{
+                kind: "articles",
+                data: state.results.value.data,
+                meta: state.results.value.meta,
+              }}
+              base="/search"
+              cursor={values.cursor}
+              now={state.now}
               id="search-results"
               title="Search results"
-              articles={state.results.value.data}
-              now={state.now}
               emptyTitle="No matching headlines"
+              navigationLabel="Search result pages"
             />
-            <SearchPagination meta={state.results.value.meta} values={values} />
           </FeedDensity>
         )
       )}
