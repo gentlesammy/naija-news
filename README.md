@@ -17,6 +17,19 @@ metadata. Search, interactive pagination and live refresh follow in later stages
 Browser visual review and a known Next.js dynamic 404 view failure without
 JavaScript remain acceptance follow-ups.
 
+[Stage 7.4a](docs/phase-7-stage-7.4a.md) implements the modern green/ivory UI,
+original NN identity, featured coverage cards and responsive headline layouts.
+[Populated design previews](docs/evidence/phase7/stage7.4a/preview/index.html) are
+available offline; browser visual/zoom acceptance remains pending.
+[Stage 7.4b](docs/phase-7-stage-7.4b.md) adds the ID-resolved `/out/[id]` branded
+publisher handoff: two visible seconds, immediate Continue, cancellation and safe
+Back behavior. Headline links open it in a new tab; the publisher opens in that tab.
+Advertising remains inactive. [Handoff preview](docs/evidence/phase7/stage7.4b/preview/handoff.html)
+and [ADR 0013](docs/adr/0013-modern-ui-and-branded-publisher-handoff.md) describe the
+journey. Browser transition review and five no-JavaScript dynamic 404 views remain
+acceptance gaps. Next implementation is **7.4c news-wire UI revision**, followed by **7.5 search**;
+see the [7.4c plan](milestone7_plan.md#stage-74c---apply-the-news-wire-ui-revision).
+
 The [Milestone 6 plan](milestone6_plan.md) replaces publisher images with two-letter
 category icons, following [ADR 0011](docs/adr/0011-category-icons-replace-publisher-images.md).
 Stages 6.0–6.7 implement backend image retirement, a reusable accessible icon component

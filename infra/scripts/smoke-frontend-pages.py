@@ -6,6 +6,7 @@ This is an SSR/protocol check, not browser, axe, SQL, or full Phase 7 acceptance
 
 from __future__ import annotations
 
+import argparse
 import hashlib
 import json
 import os
@@ -75,6 +76,11 @@ def visible_text(html: str) -> str:
 
 
 def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--stage", choices=["7.3-7.4", "7.4a", "7.4b"], default="7.3-7.4"
+    )
+    stage = parser.parse_args().stage
     source_loader = """
 const fs = require('node:fs');
 const ts = require('typescript');
@@ -90,6 +96,9 @@ process.stdout.write(JSON.stringify(moduleValue.exports));
     article, category, story = (
         fixtures[name] for name in ("article", "category", "story")
     )
+    # Local fixture destination only; the runner never follows publisher links.
+    article = {**article, "url": "http://127.0.0.1:9/fixture-publisher-report"}
+    story = {**story, "lead_article": article}
     rows = [
         {**article, "id": 100 + i, "title": f"Coverage report {i + 1}"}
         for i in range(45)
@@ -119,6 +128,28 @@ process.stdout.write(JSON.stringify(moduleValue.exports));
                 body = {"data": fixtures["publisher"], "meta": {}}
             elif parsed.path == "/api/v1/stories" and not mode["fail_stories"]:
                 body = {"data": [story], "meta": meta}
+            elif parsed.path.startswith("/api/v1/articles/"):
+                raw_id = parsed.path.rsplit("/", 1)[1]
+                if raw_id == "4":
+                    body = {"data": article, "meta": {}}
+                elif raw_id in {"429", "503"}:
+                    status = int(raw_id)
+                    body = {
+                        "status": status,
+                        "code": "rate_limited"
+                        if status == 429
+                        else "service_unavailable",
+                    }
+                elif raw_id == "7":
+                    body = {
+                        "data": {**article, "id": 7, "url": "javascript:alert(1)"},
+                        "meta": {},
+                    }
+                elif raw_id == "8":
+                    body = {"data": {**article, "id": 9}, "meta": {}}
+                else:
+                    status = 404
+                    body = {"status": 404, "code": "not_found"}
             elif parsed.path == "/api/v1/articles":
                 body = {
                     "data": [article],
@@ -158,7 +189,7 @@ process.stdout.write(JSON.stringify(moduleValue.exports));
             self.send_header("Content-Type", content_type)
             self.send_header("Cache-Control", "no-store")
             self.send_header("Content-Length", str(len(encoded)))
-            if status == 503:
+            if status in {429, 503}:
                 self.send_header("Retry-After", "5")
             self.end_headers()
             self.wfile.write(encoded)
@@ -178,6 +209,7 @@ process.stdout.write(JSON.stringify(moduleValue.exports));
     log_path.parent.mkdir(parents=True, exist_ok=True)
     results: list[dict[str, object]] = []
     known_failures: list[str] = []
+    response_headers: dict[str, str] = {}
     server = None
     try:
         with log_path.open("w", encoding="utf-8") as log:
@@ -210,6 +242,10 @@ process.stdout.write(JSON.stringify(moduleValue.exports));
                 except HTTPError as error:
                     response = error
                 with response:
+                    response_headers.clear()
+                    response_headers.update(
+                        {key.lower(): value for key, value in response.headers.items()}
+                    )
                     return (
                         response.status,
                         response.headers.get("Cache-Control", ""),
@@ -253,6 +289,8 @@ process.stdout.write(JSON.stringify(moduleValue.exports));
                         "cache_control": control,
                         "api_requests": sorted(seen),
                         "visible_shell": shell_visible,
+                        "referrer_policy": response_headers.get("referrer-policy"),
+                        "x_robots_tag": response_headers.get("x-robots-tag"),
                     }
                 )
                 return html
@@ -298,7 +336,52 @@ process.stdout.write(JSON.stringify(moduleValue.exports));
                 and "try again in" in html
                 and "noindex" in html
             )
-            output = ROOT / "docs/evidence/phase7/stages7.3-7.4/http-smoke.json"
+            if stage == "7.4b":
+                for path, calls, status in [
+                    ("/out/4", 1, 200),
+                    ("/out/0", 0, 200),
+                    ("/out/9007199254740992", 0, 200),
+                    ("/out/4?url=https%3A%2F%2Fevil.example", 0, 200),
+                    ("/out/4?next=https%3A%2F%2Fevil.example", 0, 200),
+                    ("/out/4?returnTo=x&returnTo=y", 0, 200),
+                    ("/out/429", 1, 200),
+                    ("/out/503", 1, 200),
+                    ("/out/7", 1, 200),
+                    ("/out/8", 1, 200),
+                    ("/out/6", 1, 404),
+                ]:
+                    html = check(path, expected=status, calls=calls)
+                    assert response_headers.get("referrer-policy") == "no-referrer", (
+                        path
+                    )
+                    assert (
+                        response_headers.get("x-robots-tag") == "noindex, nofollow"
+                    ), path
+                    assert "noindex" in html, path
+                    visible = visible_text(html)
+                    if path == "/out/4":
+                        assert (
+                            "Every angle. One place." in visible
+                            and article["title"] in visible
+                        )
+                        assert "127.0.0.1" in visible and "Continue now" in visible
+                        assert f'href="{article["url"]}"' in html
+                        assert 'http-equiv="refresh"' not in html.lower()
+                        assert 'aria-label="Advertisement"' not in html
+                    else:
+                        assert "Continue now" not in visible, path
+                        if path in {"/out/429", "/out/503"}:
+                            assert "try again in 5 seconds" in visible, path
+                    assert "evil.example" not in visible
+                # Surface checks above must continue to send headlines to the shared handoff.
+                html = check("/stories/5", calls=2)
+                assert 'href="/out/4"' in html and 'href="/out/100"' in html
+            output = (
+                ROOT
+                / "docs/evidence/phase7"
+                / (f"stage{stage}" if stage in {"7.4a", "7.4b"} else "stages7.3-7.4")
+                / "http-smoke.json"
+            )
             output.parent.mkdir(parents=True, exist_ok=True)
             source_files = sorted(
                 set(
@@ -309,6 +392,14 @@ process.stdout.write(JSON.stringify(moduleValue.exports));
                         Path(__file__).resolve(),
                         FRONTEND / "next.config.ts",
                         FRONTEND / "src/components/news-pages.tsx",
+                        FRONTEND / "src/lib/article-link.ts",
+                        FRONTEND / "src/components/handoff-controls.tsx",
+                        FRONTEND / "src/components/publisher-handoff.tsx",
+                        FRONTEND / "src/components/brand.tsx",
+                        FRONTEND / "src/components/page-intro.tsx",
+                        FRONTEND / "src/components/news-states.tsx",
+                        FRONTEND / "src/app/globals.css",
+                        FRONTEND / "scripts/preview-public-ui.mjs",
                         FRONTEND / "src/components/headline-list.tsx",
                         FRONTEND / "src/components/public-shell.tsx",
                         FRONTEND / "src/lib/api/fixtures.test-support.ts",
@@ -324,7 +415,7 @@ process.stdout.write(JSON.stringify(moduleValue.exports));
             output.write_text(
                 json.dumps(
                     {
-                        "stage": "7.3-7.4",
+                        "stage": stage,
                         "recorded_at_utc": datetime.now(UTC).isoformat(),
                         "base_commit": subprocess.check_output(
                             ["git", "rev-parse", "HEAD"], cwd=ROOT, text=True

@@ -8,6 +8,12 @@ Conventions for anyone (human or AI agent) working in this repository. Read [arc
 
 ## Current milestone checkpoint
 
+- **Stage 7.4b (2026-11-15):** [Verification](docs/phase-7-stage-7.4b.md) records the `/out/[id]` publisher handoff. All headline surfaces use lib/article-link.ts; API article.url remains the publisher URL. The server resolves only a safe ID through the typed no-store article read and checks response identity; every query parameter is rejected before API access. The two-visible-second client timer pauses while hidden, cancels on manual Continue/Stop/unmount, and stays stopped on Back/restoration. Automatic continuation uses location.replace; manual Continue stays in the handoff tab. Route headers enforce no-store/noindex/no-referrer. HandoffAdSlot is inactive/collapsed; no ad integration, tracking, environment switches or new quota exists. Frontend checks pass locally; browser transition review and five dynamic no-JavaScript 404 views (including missing handoff) remain acceptance gaps. Next is 7.5 search.
+
+- **Stage 7.4a (2026-11-15):** [Verification/previews](docs/phase-7-stage-7.4a.md) record the modern public UI, original asset-free Brand/BrandMark, shared tokens and responsive coverage/latest layouts. 148 frontend tests and production build pass. Offline populated previews use typed fixture props and built CSS; fixtures never enter live page loaders. Search navigation is hidden until 7.5 exists. Browser visual/zoom review, inherited dynamic404 failures, audit and hosted/owner gates remain open. Stage 7.4b subsequently adds the handoff documented above.
+
+- **Owner scope update (2026-11-15):** Stages 7.4a (modern UI, delivered above) and 7.4b (branded publisher handoff, delivered above) precede search 7.5; see [ADR 0013](docs/adr/0013-modern-ui-and-branded-publisher-handoff.md). The /out/[id] route resolves only public article IDs through the API; arbitrary destination parameters and publisher proxy-fetching are forbidden. Manual Continue stays available and future advertising remains inactive. Earlier acceptance gates are unchanged.
+
 - **Stages 7.3-7.4:** [Verification](docs/phase-7-stages-7.3-7.4.md) covers the public home/category/tag/story/publisher pages, bounded category resolution, request-scoped metadata/read reuse and server-rendered cursor links. Missing resources use explicit public not_found or exhaustive category discovery; outages and cursor errors remain distinct. SITE_URL is the only canonical origin. Blocking metadata preserves actual 404 statuses; reads remain no-store. Production smoke exits nonzero for four dynamic 404 views absent from no-JavaScript HTML in Next.js; do not claim those acceptance cases passed. No API/schema/migration/quota change. Search, enhanced load-more, tagged refresh, browser acceptance, hosted CI and owner sign-off remain pending.
 
 - **Stages 7.1-7.2:** [Verification](docs/phase-7-stages-7.1-7.2.md) records the typed public transport, OpenAPI-derived runtime response rules, server-only origin adapter and shared public shell/news components. All API access stays in lib/api/client.ts via fixed operations; server.ts supplies the private origin. Requests remain no-store with no conditional validators or retries. Run pnpm types for schema.d.ts and response-contract.json; local/hosted contract checks compare both. Category icons and common server time snapshots are reused. Later pages, tagged cache/receiver, browser visual acceptance, hosted CI and owner sign-off remain pending.
@@ -118,7 +124,7 @@ Backend layout (architecture.md §5): `app/models/`, `app/schemas/`, `app/servic
 - Server Components by default. Add `"use client"` only for interactivity.
 - All API access goes through `src/lib/api/client.ts`, which uses types generated from OpenAPI. Never hand-write API types.
 - Never use `dangerouslySetInnerHTML`. Article text is plain text.
-- Outbound article links: `target="_blank" rel="noopener noreferrer"`.
+- Outbound article links: `target="_blank" rel="noopener noreferrer"`. Stage 7.4b opens the ID-based branded handoff in that new tab; its validated publisher Continue link then uses the same tab with noreferrer/noopener retained. See ADR 0013; never accept arbitrary destination query URLs.
 - Accessibility: semantic HTML, visible focus, labelled controls, AA contrast.
 
 ### Database and migrations
@@ -283,3 +289,79 @@ make ci                              # backend lint/tests/audits + frontend lint
 - Branch from `main`: `feat/…`, `fix/…`, `chore/…`, `docs/…`.
 - Conventional Commits (`feat(ingestion): add conditional GET`).
 - Never push directly to `main`. Every change goes through a PR with green CI.
+
+## Design System & UI Rules (Nigerian News Aggregator)
+
+**Owner revision (2026-11-15):** This is the target visual direction for subsequent
+public UI work, including the publisher handoff and future search pages. It
+supersedes the earlier card/featured-panel styling and system/serif typography
+recorded for 7.4a and in ADR 0013; that ADR's handoff behavior remains in force.
+[architecture.md section 11](architecture.md#11-frontend) records the same direction.
+This documentation change does not implement the redesign or change acceptance
+status. Preserve executed/cleared milestone plans, checkpoints, verification reports
+and evidence as historical records; do not rewrite or reopen them to apply this
+revision. Record subsequent visual work and its verification separately.
+[Stage 7.4c](milestone7_plan.md#stage-74c---apply-the-news-wire-ui-revision) plans
+this revision before 7.5 search; it is not implemented yet.
+
+### Aesthetic direction
+
+- Use a utility-first, high-density editorial news wire inspired by NewsNow.co.uk
+  and Bloomberg Terminal light mode, with original NaijaNews branding.
+- No generic SaaS cards, drop shadows, glassmorphism, hero banners or stock thumbnail
+  grids. Use compact story rows and crisp 1px horizontal rules (`border-neutral-200`).
+- Apply the same visual language to home/category/tag/publisher/story views, the
+  branded publisher handoff and their empty/loading/error states. Preserve readable
+  mobile layouts, visible focus, keyboard access, AA contrast and 200% zoom usability.
+
+### Colour palette
+
+- Canvas: `#FAF9F6` (warm newsprint) and `#FFFFFF` (feed surface).
+- Primary ink: `#111827` (unread headlines); `#6B7280` (visited headlines and metadata).
+- Brand accent: `#006B3F` (active filters and section rules; live indicators only
+  when backed by real functionality).
+- Breaking alert: `#B91C1C`, as a subtle inline text badge only when supported by
+  actual editorial data; no full-width loud banner or inferred breaking status.
+- These tokens govern interface styling. Keep the Phase 6 deterministic category
+  icon colours, two-letter rules, reserved dimensions and NN fallback unchanged;
+  changing that shared web/mobile contract requires separately reviewed work.
+- Use CSS `:visited` for visited-link styling without inspecting or storing browsing
+  history. Recheck contrast for every actual foreground/background/state pairing.
+
+### Typography
+
+- Primary UI/headlines: IBM Plex Sans or Plus Jakarta Sans; headline line-height 1.35.
+  Bundle the selected font locally with a system sans-serif fallback; do not add
+  third-party font requests or copy another site's assets.
+- Timestamps/counters: locally bundled JetBrains Mono or `font-variant-numeric:
+  tabular-nums`. Preserve the existing semantic time values and WAT presentation.
+
+### Key UI components
+
+1. **Top topic bar:** A horizontally scrollable, keyboard-accessible strip.
+   Suggested labels include Top Stories, Politics, Economy & Naira, Super Eagles,
+   NPFL, Tech & Startups, Entertainment and States. Resolve working destinations
+   from actual public API categories/tags; these examples do not authorize invented
+   slugs, hardcoded unavailable routes or implicit taxonomy/seed changes. Top Stories
+   may target the existing ranked-feed section. Additional topics require real
+   editorial configuration before links are shown.
+2. **Density switcher:** Working Compact | Cosy | Comfortable controls with an
+   accessible selected state and stable focus. Change row spacing only; preserve
+   API ranking, counts, cursor bindings and content. Supply a readable server-rendered
+   default without JavaScript; no inert toggle may ship.
+3. **Story cluster row:** Show the lead headline, actual publisher/count/time data,
+   indented sub-sources and inline topic tags. Story-list `other_outlets` supplies
+   publisher identities, not their article headlines. Use existing story coverage
+   for individual reports, preserving eligibility and pagination. Do not invent
+   headlines or fetch every cluster's coverage during the initial feed render;
+   retain the ordinary Compare link without JavaScript.
+
+### Functional boundaries to preserve
+
+- Keep Flask/API-first access, server-rendered core content, safe text and the Phase 6
+  no-publisher-image policy. No API, taxonomy, storage or migration change is implied.
+- Preserve 7.4b's ID-resolved handoff, two visible seconds, immediate same-tab Continue,
+  Stop, hidden/stale/Back safeguards and no-store/noindex/no-referrer protections.
+  Headline links retain the new-tab safety attributes; API article.url stays intact.
+- Advertising remains inactive/collapsed. Density controls and visual changes must
+  not add tracking, change quotas or enable refresh/campaign delivery.

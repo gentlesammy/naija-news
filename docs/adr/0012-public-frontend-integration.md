@@ -229,3 +229,11 @@ HTTP status/noindex are correct, but the error shell contains only hydration dat
 The production smoke retains four failing cases and exits nonzero. This is a known
 acceptance gap, not an exception to the no-JavaScript goal; details and follow-up
 are in the stage report. Successful coverage pages pass the visibility check.
+
+## Owner update: visual modernization and outbound branding
+
+On 2026-11-15, [ADR 0013](0013-modern-ui-and-branded-publisher-handoff.md) adds
+Stages 7.4a-7.4b before 7.5. It supersedes the direct web headline-link presentation
+with an ID-resolved NaijaNews-branded handoff, preserving v1 article.url, typed API
+boundaries, quotas and safe text/no-image rules. Runtime links have not changed;
+future advertising remains inactive. All earlier acceptance limitations remain.

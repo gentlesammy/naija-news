@@ -31,6 +31,8 @@ import { HeadlineList } from "@/components/headline-list";
 import { CategoryIcon } from "@/components/category-icon";
 import { storyCategory } from "@/lib/category-icon";
 import { PublishedTime } from "@/components/published-time";
+import { articleHref } from "@/lib/article-link";
+import { PageIntro } from "@/components/page-intro";
 
 type FeedKind = "home" | "category" | "tag";
 export const feedPage = cache(
@@ -95,10 +97,15 @@ export function FeedPage({
   return (
     <>
       <PageNavigation result={state.feed.navigation} activePath={state.base} />
-      <header className="page-intro">
-        <h1 className="page-title">{state.title}</h1>
-        <p>Top stories and the latest headlines from approved publishers.</p>
-      </header>
+      <PageIntro
+        eyebrow={
+          state.base === "/"
+            ? "THE NIGERIAN NEWS BRIEFING"
+            : "YOUR TOPIC BRIEFING"
+        }
+        title={state.title}
+        description="Top stories and the latest headlines from approved publishers."
+      />
       <FeedSections
         stories={state.feed.stories}
         articles={state.feed.articles}
@@ -163,8 +170,11 @@ export function PublisherPage({
   return (
     <>
       <PageNavigation result={state.navigation} activePath={state.base} />
-      <header className="page-intro">
-        <h1 className="page-title">{state.publisher.name} news</h1>
+      <PageIntro
+        eyebrow="FROM THE PUBLISHER"
+        title={`${state.publisher.name} news`}
+        description={`Explore the latest reporting from ${state.publisher.name}.`}
+      >
         <a
           className="coverage-link"
           href={state.publisher.website_url}
@@ -174,13 +184,15 @@ export function PublisherPage({
           Visit {state.publisher.name}
           <span className="sr-only"> (opens publisher in a new tab)</span>
         </a>
-      </header>
-      <ArticlesSection
-        result={state.articles}
-        base={state.base}
-        now={now}
-        cursor={cursor}
-      />
+      </PageIntro>
+      <div className="publisher-feed">
+        <ArticlesSection
+          result={state.articles}
+          base={state.base}
+          now={now}
+          cursor={cursor}
+        />
+      </div>
     </>
   );
 }
@@ -242,11 +254,14 @@ export function StoryPage({
   return (
     <>
       <PageNavigation result={state.navigation} activePath={state.base} />
-      <header className="page-intro">
-        <CategoryIcon category={storyCategory(story)} />
+      <header className="story-intro">
+        <div className="story-intro-label">
+          <CategoryIcon category={storyCategory(story)} />
+          <span className="eyebrow">ONE STORY. EVERY ANGLE.</span>
+        </div>
         <h1 className="page-title">
           <a
-            href={story.lead_article.url}
+            href={articleHref(story.lead_article) ?? undefined}
             target="_blank"
             rel="noopener noreferrer"
           >
@@ -254,7 +269,7 @@ export function StoryPage({
             <span className="sr-only"> (opens publisher in a new tab)</span>
           </a>
         </h1>
-        <p>
+        <p className="story-outlet-count">
           {story.publisher_count}{" "}
           {story.publisher_count === 1
             ? "outlet reporting"

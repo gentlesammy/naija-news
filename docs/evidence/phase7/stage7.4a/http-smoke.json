@@ -1,0 +1,184 @@
+{
+  "stage": "7.4a",
+  "recorded_at_utc": "2026-11-15T06:46:52.665113+00:00",
+  "base_commit": "96af00db302fec5d98781889f7ac9fe8d094b20f",
+  "source_sha256_utf8_lf": {
+    "frontend/next.config.ts": "c956de671d6f5c5dbd829494751ddc05e904d67327ae001d5377a2f439d670dd",
+    "frontend/scripts/preview-public-ui.mjs": "5847b3f937b2e6afc0550a29eb08c3e27f6ccce41e44eba7713194e6089d8aee",
+    "frontend/src/app/categories/[slug]/page.tsx": "f65964297cb36f41a10379f68b2d43e383c113041631c1529a6bff67548b3e25",
+    "frontend/src/app/error.tsx": "dccba3e4521a36c601ee229a755b93bf1de73602dcf9cb235744db69b82e3b67",
+    "frontend/src/app/globals.css": "48baac900233e7e2abbd0657a7a793f55ae91b65d9723dddff895ced22fb9af7",
+    "frontend/src/app/layout.tsx": "e8a897c70d5fb5b26dee10a5fc9821eacccf517977cc82792349c63c06ee1e17",
+    "frontend/src/app/not-found.tsx": "78559ca569127d01c3a4d7216a6d6dd897de5defcd17f713ca6d8089ecccc092",
+    "frontend/src/app/page.tsx": "57955ed0f7f47a16eb39d78b9193b5aa20d6dd130b931f966a635f0145eaf67d",
+    "frontend/src/app/publishers/[slug]/page.tsx": "a171fade13fe1c76cc413a7e8eb2140a6a1cde79099f787907b2518fd3784084",
+    "frontend/src/app/stories/[id]/page.tsx": "3c0c5314c556908e558f4f25163d86faf1086035eb8eb1306ed41bca3b1832fd",
+    "frontend/src/app/tags/[slug]/page.tsx": "9cf7a6bf177d5eae1747cc751fe39e03f931312f69b9f54b810697ca29a5302b",
+    "frontend/src/components/brand.tsx": "4c7746c9c03067cd96ea9f80060c2017ebbc112691dadd8dbc74bed2f9712826",
+    "frontend/src/components/headline-list.tsx": "ecf2bb6a3d28b64b0c10916865b5f741a601edc33c99e582ae344dd8f0757e7e",
+    "frontend/src/components/news-pages.tsx": "64a217841d1fa343a134ae19bf46627a90ad87016147494dc0cfbc2158b0a70a",
+    "frontend/src/components/news-states.tsx": "b663b074dcbe1efb8dc46d923366c4a869868e579e1163dc629884d3a0b737f0",
+    "frontend/src/components/page-intro.tsx": "06715436c4d5e0cc0162687ec48c4664748ba8d5a4c7c997560446d393648ed7",
+    "frontend/src/components/public-shell.tsx": "56a0d26882033f52e18c31a3b6b08f1ebc075bec54f9b43dddf70e86bc6ccf95",
+    "frontend/src/lib/api/fixtures.test-support.ts": "9afecf31e1baa4592e519b051ad932a50980b0811bc93abccb5c697a31b9996c",
+    "frontend/src/lib/news/design-fixtures.test-support.ts": "7103898ea4fe7803c4ae6056658b0fdc40fb608a052243c8e2ab5932cb8fad7a",
+    "frontend/src/lib/news/fixtures.test-support.ts": "5fb82d055afd755198a8aadc78dfd4c8a4e35e23045bdcc353079f1ae65bee65",
+    "frontend/src/lib/news/pages.test.tsx": "ade7fda0c13e6263eb9a48da6e6b3b4685ca6d134163af153b074730e40580a7",
+    "frontend/src/lib/news/pages.tsx": "54be31a55bbb130c27cbc7e5047f8c53bb5ae9a9f6c0e7e3007486c32cf7b883",
+    "frontend/src/lib/news/reads.test.ts": "15fcdab68008a3bf74c4b9960b4b18b6b61161fc636ae314656e5ed95afdb020",
+    "frontend/src/lib/news/reads.ts": "81bccb7622891d3b0887c7d25e13291f182b233a931d57c80e17fbb72defa1a3",
+    "frontend/src/lib/news/route-state.test.ts": "63e5c56c42f464730d463c5bff11410246a339ebfa8dea64d40555f6dff77aa0",
+    "frontend/src/lib/news/route-state.ts": "81329b2288fe45949012aea9797beeeea02bcf9c0de68a09e8672523a0d57788",
+    "infra/scripts/smoke-frontend-pages.py": "4010a619a7e17b6f1f9d08128646629231e2b228a5a3bbe929325ee41ceec6a9"
+  },
+  "scope": "production SSR/protocol against owned local fixture API; no browser or database acceptance",
+  "coverage_ids_seen": 45,
+  "known_failure": "Next.js dynamic notFound emits RSC-only error view without JavaScript",
+  "known_failure_paths": [
+    "/categories/absent",
+    "/tags/inactive",
+    "/publishers/inactive",
+    "/stories/6"
+  ],
+  "exit_code": 1,
+  "cases": [
+    {
+      "path": "/",
+      "status": 200,
+      "cache_control": "private, no-cache, no-store, max-age=0, must-revalidate",
+      "api_requests": [
+        "/api/v1/articles?limit=20",
+        "/api/v1/categories?limit=100",
+        "/api/v1/stories?limit=10"
+      ],
+      "visible_shell": true
+    },
+    {
+      "path": "/categories/politics",
+      "status": 200,
+      "cache_control": "private, no-cache, no-store, max-age=0, must-revalidate",
+      "api_requests": [
+        "/api/v1/articles?category=politics&limit=20",
+        "/api/v1/categories?limit=100",
+        "/api/v1/stories?category=politics&limit=10"
+      ],
+      "visible_shell": true
+    },
+    {
+      "path": "/tags/oyo",
+      "status": 200,
+      "cache_control": "private, no-cache, no-store, max-age=0, must-revalidate",
+      "api_requests": [
+        "/api/v1/articles?limit=20&tag=oyo",
+        "/api/v1/categories?limit=100",
+        "/api/v1/stories?limit=10&tag=oyo",
+        "/api/v1/tags/oyo"
+      ],
+      "visible_shell": true
+    },
+    {
+      "path": "/publishers/punch",
+      "status": 200,
+      "cache_control": "private, no-cache, no-store, max-age=0, must-revalidate",
+      "api_requests": [
+        "/api/v1/articles?limit=20&publisher=punch",
+        "/api/v1/categories?limit=100",
+        "/api/v1/publishers/punch"
+      ],
+      "visible_shell": true
+    },
+    {
+      "path": "/stories/5",
+      "status": 200,
+      "cache_control": "private, no-cache, no-store, max-age=0, must-revalidate",
+      "api_requests": [
+        "/api/v1/categories?limit=100",
+        "/api/v1/stories/5?limit=20"
+      ],
+      "visible_shell": true
+    },
+    {
+      "path": "/stories/5?cursor=story5-page2",
+      "status": 200,
+      "cache_control": "private, no-cache, no-store, max-age=0, must-revalidate",
+      "api_requests": [
+        "/api/v1/categories?limit=100",
+        "/api/v1/stories/5?cursor=story5-page2&limit=20"
+      ],
+      "visible_shell": true
+    },
+    {
+      "path": "/stories/5?cursor=story5-page3",
+      "status": 200,
+      "cache_control": "private, no-cache, no-store, max-age=0, must-revalidate",
+      "api_requests": [
+        "/api/v1/categories?limit=100",
+        "/api/v1/stories/5?cursor=story5-page3&limit=20"
+      ],
+      "visible_shell": true
+    },
+    {
+      "path": "/categories/absent",
+      "status": 404,
+      "cache_control": "private, no-cache, no-store, max-age=0, must-revalidate",
+      "api_requests": [
+        "/api/v1/categories?limit=100"
+      ],
+      "visible_shell": false
+    },
+    {
+      "path": "/tags/inactive",
+      "status": 404,
+      "cache_control": "private, no-cache, no-store, max-age=0, must-revalidate",
+      "api_requests": [
+        "/api/v1/tags/inactive"
+      ],
+      "visible_shell": false
+    },
+    {
+      "path": "/publishers/inactive",
+      "status": 404,
+      "cache_control": "private, no-cache, no-store, max-age=0, must-revalidate",
+      "api_requests": [
+        "/api/v1/publishers/inactive"
+      ],
+      "visible_shell": false
+    },
+    {
+      "path": "/stories/6",
+      "status": 404,
+      "cache_control": "private, no-cache, no-store, max-age=0, must-revalidate",
+      "api_requests": [
+        "/api/v1/stories/6?limit=20"
+      ],
+      "visible_shell": false
+    },
+    {
+      "path": "/?cursor=a&cursor=b",
+      "status": 200,
+      "cache_control": "private, no-cache, no-store, max-age=0, must-revalidate",
+      "api_requests": [],
+      "visible_shell": true
+    },
+    {
+      "path": "/stories/5?cursor=story6-page2",
+      "status": 200,
+      "cache_control": "private, no-cache, no-store, max-age=0, must-revalidate",
+      "api_requests": [
+        "/api/v1/stories/5?cursor=story6-page2&limit=20"
+      ],
+      "visible_shell": true
+    },
+    {
+      "path": "/",
+      "status": 200,
+      "cache_control": "private, no-cache, no-store, max-age=0, must-revalidate",
+      "api_requests": [
+        "/api/v1/articles?limit=20",
+        "/api/v1/categories?limit=100",
+        "/api/v1/stories?limit=10"
+      ],
+      "visible_shell": true
+    }
+  ]
+}

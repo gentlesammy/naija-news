@@ -31,10 +31,9 @@ describe("public shell and shared news components", () => {
       "aria-current",
       "page",
     );
-    expect(screen.getByRole("link", { name: "Search" })).toHaveAttribute(
-      "href",
-      "/search",
-    );
+    expect(
+      screen.getByRole("link", { name: "Latest headlines" }),
+    ).toHaveAttribute("href", "/#latest");
     expect(screen.getByRole("contentinfo")).toHaveTextContent(
       "Read each report at its source",
     );
@@ -49,7 +48,7 @@ describe("public shell and shared news components", () => {
       />,
     );
     const link = screen.getByRole("link", { name: /New report from Oyo/ });
-    expect(link).toHaveAttribute("href", article.url);
+    expect(link).toHaveAttribute("href", `/out/${article.id}`);
     expect(link).toHaveAttribute("target", "_blank");
     expect(link).toHaveAttribute("rel", "noopener noreferrer");
     expect(screen.getByText("Punch")).toBeInTheDocument();

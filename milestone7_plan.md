@@ -1,6 +1,8 @@
 # Milestone 7 — Public frontend MVP
 
-> **Status (2026-11-14):** Stage 7.0 baseline and integration decisions are delivered locally; see [report](docs/phase-7-stage-7.0.md) and [ADR 0012](docs/adr/0012-public-frontend-integration.md). Stages 7.1-7.2 foundations and 7.3-7.4 public pages are implemented locally; see [foundation verification](docs/phase-7-stages-7.1-7.2.md) and [page verification](docs/phase-7-stages-7.3-7.4.md). Stages 7.5-7.11, browser review and phase acceptance remain pending; production HTTP checks retain a known failing no-JavaScript dynamic 404 view in Next.js.
+> **Status (2026-11-15):** Stage 7.0 baseline and integration decisions are delivered locally; see [report](docs/phase-7-stage-7.0.md) and [ADR 0012](docs/adr/0012-public-frontend-integration.md). Stages 7.1-7.2 foundations and 7.3-7.4 public pages are implemented locally; see [foundation verification](docs/phase-7-stages-7.1-7.2.md) and [page verification](docs/phase-7-stages-7.3-7.4.md). Stages 7.5-7.11, browser review and phase acceptance remain pending; production HTTP checks retain a known failing no-JavaScript dynamic 404 view in Next.js.
+> **UI checkpoint:** Stage **7.4a** is implemented locally; see [verification and previews](docs/phase-7-stage-7.4a.md). Browser visual/zoom acceptance remains pending. **Stage 7.4b is implemented locally**; see [handoff verification](docs/phase-7-stage-7.4b.md). Next implementation is **7.4c news-wire UI revision**, followed by 7.5 search; see [ADR 0013](docs/adr/0013-modern-ui-and-branded-publisher-handoff.md).
+> **Design revision:** 7.4c implements the owner-approved news-wire rules in AGENTS.md and architecture.md section 11. It is planned, not delivered. Completed stage descriptions and evidence remain historical records.
 > **Guidance:** [architecture.md](architecture.md) §§10a, 11, 13 and 15; [AGENTS.md](AGENTS.md); [README.md](README.md); structure follows [milestone6_plan.md](milestone6_plan.md).
 > **Dependencies:** [Phase 4 handoff](docs/phase-4-handoff.md), [Phase 5 handoff](docs/phase-5-handoff.md), [Phase 6 handoff](docs/phase-6-handoff.md). Existing failed performance, visual-review and owner sign-off gates remain open.
 > **GitHub/CI:** No Git remote or hosted execution is configured. Workflow files and local runners already exist. Local work can proceed; configuring a remote, pushing, enabling hosted checks and accepting the phase are separate owner actions.
@@ -16,7 +18,7 @@ Flask remains the sole business API. Next.js consumes generated OpenAPI types th
 | Foundation | Current state | Phase 7 work |
 |---|---|---|
 | Public Flask API | Articles, stories/coverage, discovery, updates, search and publisher autocomplete exist | Consume actual contracts; do not invent unsupported filters or endpoints |
-| Frontend | Next.js health shell, strict TypeScript, Vitest, server-only health client | Extend shared client and add public routes/components |
+| Frontend | Typed API client, modern public pages and branded handoff implemented locally | 7.4c news-wire visual revision before search; preserve existing behavior/tests |
 | Category icons | Unicode helper, component, fixtures and documented fallback exist | Reuse directly; finish outstanding visual review on actual pages |
 | Refresh sender | Exact-byte HMAC, scoped tags, commit-only publication, debounce/recovery exist | Compatible receiver, tagged fetches and safe activation |
 | Frontend caching | Public page caching not implemented | Explicit per-resource freshness and invalidation mapping |
@@ -32,12 +34,15 @@ Flask remains the sole business API. Next.js consumes generated OpenAPI types th
 | 7.2 | Accessible layout, headline/story components and time formatting | 7.0; Phase 6 icons |
 | 7.3 | Home, category and tag pages | 7.1–7.2 |
 | 7.4 | Story coverage and publisher pages | 7.1–7.2 |
-| 7.5 | Search page and publisher autocomplete | 7.1–7.2 |
+| 7.4a | Modern NaijaNews branding and public UI polish | 7.1-7.4 |
+| 7.4b | Branded article handoff and inactive future ad-slot boundary | 7.4a; existing article detail client |
+| 7.4c | News-wire UI revision, topic bar, density controls and compact cluster rows | 7.4a-7.4b; owner design revision |
+| 7.5 | Search page and publisher autocomplete | 7.4c; 7.1-7.2 |
 | 7.6 | Cursor pagination and interactive search | 7.3–7.5 |
 | 7.7 | Tagged fetches and authenticated refresh receiver | 7.0–7.1; final page dependencies from 7.3–7.5 |
 | 7.8 | Hidden-tab-aware new-headlines polling | 7.3, 7.6; API updates contract |
 | 7.9 | Internal-route isolation and end-to-end refresh activation proof | 7.7–7.8 |
-| 7.10 | Complete local correctness, accessibility and performance acceptance | 7.3–7.9 |
+| 7.10 | Complete local correctness, accessibility and performance acceptance | 7.4a-7.4c; 7.3-7.9 |
 | 7.11 | Consumer/operator handoff and acceptance ledger | 7.10 evidence, including failures |
 
 Tests accompany each stage. The final acceptance stage combines evidence; it is not the first testing stage.
@@ -94,6 +99,149 @@ Show story lead and outlet versions with story-bound coverage cursors; expose al
 
 **Done when:** Tests cover multiple coverage pages, incorrect story cursor, publisher filtering, missing/inactive data and outbound attribution. No per-card metadata requests are introduced.
 
+## Stage 7.4a - Modernize the public UI before search
+
+**Goal:** Deliver the visual polish missing from the functional page foundation.
+
+**Primary files:** App layout/styles, shared shell/navigation, headline/story/page
+components, original NaijaNews brand mark/wordmark and populated visual fixtures.
+Follow [ADR 0013](docs/adr/0013-modern-ui-and-branded-publisher-handoff.md).
+
+**Steps:**
+
+1. Define original branding and reusable colour, typography, spacing, border, focus
+   and elevation tokens. Start with a professional deep-green/neutral news-site
+   direction. Do not copy NewsNow assets or use publisher photographs.
+2. Improve header/category navigation, lead-story prominence, compact headline
+   rows, publisher/time labels and coverage counts. Provide coherent desktop and
+   readable mobile layouts with working controls.
+3. Apply the design to home/category/tag/publisher/story pages, including empty,
+   unavailable, validation and not-found states. Preserve category letters, safe
+   content, cursor URLs, attribution and server rendering.
+4. Review populated fixtures, long/Unicode titles and empty/outage states at
+   360/768/1440px and 200% zoom. Preserve AA contrast, focus, keyboard navigation,
+   stable dimensions and no-image behavior. Do not judge design only on the empty
+   development database or seed that database implicitly for screenshots.
+5. Deliver the logo/wordmark and component styling that 7.4b reuses; search adopts
+   it in 7.5. Do not add inert search controls before search works.
+
+**Done when:** Existing routes share the modern visual system; populated previews
+and accessibility checks are recorded; frontend lint/types/tests/build pass.
+Browser/sandbox and inherited dynamic404 failures remain named acceptance gaps
+until verified. Visual implementation precedes search rather than waiting for 7.10.
+
+## Stage 7.4b - Add the branded publisher handoff
+
+**Goal:** Show NaijaNews branding before each publisher article, with an extension
+point for future advertising.
+
+**Primary files:** Proposed `/out/[id]` page, typed article-detail read, shared
+article-link helper, small countdown component, response headers and tests.
+
+**Steps:**
+
+1. Resolve a safe article ID with the existing no-store public API operation. Never
+   accept an arbitrary destination query URL. Keep v1 article.url as the actual
+   publisher URL for other clients. Do not create a publisher-fetch proxy.
+2. Render the original NaijaNews logo/wordmark, headline, publisher and destination
+   hostname. Propose a two-second visible branding transition, then use
+   location.replace to navigate to the validated publisher in the already-opened tab.
+3. Offer Continue now immediately and a control to stop automatic navigation.
+   Start/pause timing with page visibility, clean up on unmount, avoid focus changes
+   and countdown announcement spam. Without JavaScript use the normal Continue
+   link; restored/Back pages must not create redirect or advertising loops.
+4. Use one helper for latest, top-story leads, story lead/coverage and later search
+   headlines. Outer links retain target=_blank and noopener/noreferrer; Continue
+   navigates within that tab. Publisher website links remain ordinary direct links.
+5. Apply no-store/noindex/no-referrer and omit the route from sitemaps. Hidden,
+   missing, unsafe-ID and failed article reads never auto-redirect. Handle
+   Retry-After and extra API quota use without bypasses or arbitrary URL fetching.
+6. Add an inactive optional ad-slot boundary. No ad provider, tracking, paid delivery
+   or forced advertisement ships here. Future operator settings belong in the
+   database/dashboard with Phase 8b permission/audit controls. A proposed five-second
+   visible-delay quality cap and immediate Continue prevent an unbounded wait.
+
+**Done when:** Fake-clock tests prove continue/cancel/hidden/unmount/Back behavior;
+all headline surfaces share safe ID resolution; malicious redirect parameters fail.
+Production fixture checks prove no-store/noindex/no-referrer and visible branding/
+manual continuation without scripts. Browser checks verify the visible transition
+and final destination using local fixture publishers. The existing dynamic404
+no-JS failure remains a required failing gate until fixed, including missing
+handoff views. Advertising stays inactive and branding uses the 7.4a visual system.
+
+## Stage 7.4c - Apply the news-wire UI revision
+
+**Status:** Planned; next implementation before 7.5 search. This is new work, not
+an amendment to executed/cleared stages 7.4a or 7.4b. Their plans, checkpoints,
+verification reports and evidence stay unchanged.
+
+**Goal:** Apply the owner's high-density editorial direction from
+[AGENTS.md](AGENTS.md#design-system--ui-rules-nigerian-news-aggregator) and
+[architecture.md section 11](architecture.md#11-frontend) across the existing public
+site, preserving its API contracts and branded publisher journey.
+
+**Primary files:** Shared public shell/navigation, headline/story/page/state and
+handoff components, global tokens/styles, a small density client component,
+locally bundled font/license assets, populated previews and regression tests.
+Record new results separately in proposed `docs/phase-7-stage-7.4c.md` and
+`docs/evidence/phase7/stage7.4c/`; retain earlier evidence as historical snapshots.
+
+**Steps:**
+
+1. Replace the public card/grid/hero presentation with compact editorial rows,
+   crisp 1px horizontal separators and tight vertical rhythm. Remove drop shadows,
+   glassmorphism and decorative featured panels. Retain original NN/NaijaNews
+   branding and API story order. Apply the design to home/category/tag/publisher/
+   story pages, publisher handoff and all empty/loading/error/not-found components.
+2. Apply newsprint `#FAF9F6` / white `#FFFFFF` surfaces, unread ink `#111827`, visited
+   headlines/metadata `#6B7280` and editorial green `#006B3F`. Use CSS :visited
+   without collecting browsing history. Reserve inline red `#B91C1C` for genuine
+   editorial breaking data; do not add a breaking/live badge when no supporting
+   data/function exists. Preserve the Phase 6 category-letter colour contract,
+   reserved icon dimensions, safe text, NN fallback and no-publisher-image policy.
+3. Bundle IBM Plex Sans or Plus Jakarta Sans locally, with its redistribution
+   licence and a system sans-serif fallback. Use headline line-height 1.35;
+   timestamps/counters use tabular-nums or locally bundled JetBrains Mono. Avoid
+   external font requests and layout shifts; retain semantic times and WAT display.
+4. Build a horizontally scrollable, keyboard-accessible topic bar using actual
+   public API categories/tags. Suggested labels are editorial targets, not new
+   taxonomy or invented slugs. Top Stories may link to the ranked-feed section;
+   other topics need real destinations before display. Do not seed/change the
+   database or add per-link API requests to manufacture the suggested topic list.
+5. Add working Compact | Cosy | Comfortable spacing controls. Use a readable Cosy
+   server-rendered default; expose an accessible selected state and preserve focus.
+   Density affects spacing only, never data order, content, counts, cursor bindings
+   or eligibility. Without JavaScript the default feed remains usable and inactive
+   controls must not masquerade as functional. If preferences are persisted, handle
+   unavailable storage and hydration safely without tracking.
+6. Render story clusters as lead rows with indented sub-source identities and inline
+   topic tags. Use actual publisher/count/time fields. Story-list other_outlets
+   supplies publisher identities only; individual report headlines belong to the
+   existing paginated coverage read. Keep ordinary Compare navigation functional
+   without JavaScript and avoid fetching coverage for every cluster on initial render.
+7. Preserve 7.4b's ID-only handoff, new-tab safety attributes, two visible seconds,
+   immediate same-tab Continue, Stop/focus, hidden/stale/Back safeguards and
+   no-store/noindex/no-referrer protections. API article.url remains unchanged;
+   advertising stays inactive/collapsed. No API/schema/migration, quota, refresh
+   activation, campaign or tracking change is included.
+8. Verify populated home/topic/publisher/story/handoff and long Unicode/state
+   fixtures at 360/768/1440px and 200% zoom. Check real colour/state contrast,
+   keyboard navigation, focus, horizontal topic scrolling, all density choices,
+   no-JavaScript content/default/manual continuation and no-image behavior. Run
+   frontend lint, types, formatting, contracts, tests and production build, then
+   production HTTP regression checks using owned fixtures. Record current source
+   hashes and results separately; never seed development data for visual evidence.
+
+**Done when:** All existing public route families share the news-wire visual
+language; density controls work accessibly; navigation and cluster rows use real
+API data without per-cluster request growth; handoff behavior remains covered by
+its regression suite. New populated previews and verification identify actual
+pass/fail/pending results. Browser sandbox failures, the five current dynamic404
+no-JavaScript failures and earlier acceptance/security/performance gaps remain
+explicit until verified fixed; a component preview cannot clear a runtime 404 case.
+Search in 7.5 reuses the revised components. No earlier milestone is reopened or
+retroactively marked as implementing this revision.
+
 ## Stage 7.5 — Search and publisher autocomplete
 
 **Primary files:** Search route/form, publisher selector, client operations and tests.
@@ -146,7 +294,7 @@ In a disposable fixture stack, configure matching secrets and enable delivery on
 
 Pin browser/testing dependencies and provide Windows and Bash commands using an isolated stack with disposable PostgreSQL/Redis and no development volumes. Serialize expensive builds, browsers and backend suites on this memory-constrained machine; clean up only owned test resources. Retain earlier Phase 3–6 mandatory acceptance gates.
 
-Run frontend lint, types, formatting, unit tests, production build and dependency audit; relevant backend/contract checks and full mandatory integration acceptance; then E2E against the production-mode frontend. Cover all routes, JavaScript-disabled core content, outbound links, pagination/search recovery, API failure states, internal denial, real refresh and polling. Run axe, keyboard/manual assistive-technology checks and responsive/zoom review.
+Run frontend lint, types, formatting, unit tests, production build and dependency audit; relevant backend/contract checks and full mandatory integration acceptance; then E2E against the production-mode frontend. Cover all routes including the branded handoff, JavaScript-disabled core content/manual continuation, outbound links, pagination/search recovery, API failure states, internal denial, real refresh and polling. Run axe, keyboard/manual assistive-technology checks and responsive/zoom review.
 
 Measure representative seeded pages with recorded mobile Lighthouse settings: Performance >=90, Accessibility >=95, CLS <0.1. Record hardware, dataset, cache state, repetitions and raw reports. API performance failures remain visible even when frontend scores pass. Store required case IDs and pass/fail/skip evidence; no skipped required case can count as acceptance. Add E2E to existing local/workflow tooling, recording hosted execution as pending.
 
@@ -169,9 +317,43 @@ List remaining human actions explicitly: review visuals/accessibility; resolve i
 | A | 7.0 | Resolve API, cache and exposure contracts first |
 | B | 7.1 + 7.2 | Shared transport and display foundations; independent after agreed contracts |
 | C | 7.3 + 7.4 | Reuse list sections, resource resolution and card components |
-| D | 7.5 + 7.6 | Search/filter changes and cursor state must agree; 7.5 can start alongside C after B |
+| C1 | 7.4a + 7.4b | Define the brand/design system first, then reuse it for handoff; deliver this batch before search |
+| C2 | 7.4c | Apply the owner news-wire revision after C1; share tokens, topic bar, density and cluster-row work in this stage |
+| D | 7.5 + 7.6 | Search/filter and cursor state reuse the news-wire UI and handoff helper after C2 |
 | E | 7.7 + 7.8 | Cache refresh and banner logic can develop independently after their prerequisites; delivery stays disabled |
 | F | 7.9 | Integrate and verify network/authentication before enabling test delivery |
 | G | 7.10 + 7.11 | Collect final evidence and prepare handoff together; do not close acceptance before results exist |
 
 Receiver protocol tests in 7.7 may start alongside page work after B; final tag coverage waits for C/D. Do not combine security activation with an unverified receiver, or postpone pagination/error tests until the final batch. Batching is an implementation grouping, not authorization to spawn agents or run resource-heavy suites concurrently.
+
+## Added acceptance cases for the owner scope update
+
+- **P7-16:** Modern visual system across all existing routes, populated viewport/zoom
+  previews and original NaijaNews branding; preserve accessible/no-image behavior.
+- **P7-17:** ID-resolved branded handoff on every headline surface, safe manual and
+  automatic continuation, no arbitrary redirect destination, quota/error handling,
+  no-store/noindex/no-referrer and timer cleanup/visibility/Back behavior.
+- **P7-18:** Ad-slot boundary stays inactive now; future ad failure never blocks
+  Continue or exceeds the selected quality cap. No ad SDK/tracking is enabled.
+
+P7-16 visual implementation and automated component/contrast checks are delivered
+locally in 7.4a; manual visual/zoom acceptance remains pending. P7-17/P7-18 are
+implemented locally in 7.4b, with browser transition review and the missing-handoff
+no-JavaScript 404 case pending. These augment P7-01 through P7-15 without rewriting historical evidence
+or waiving the current dynamic404/browser gates.
+
+## Added acceptance cases for Stage 7.4c
+
+- **P7-19:** News-wire layout, exact interface palette and local typography across
+  all public pages/handoff/states, with populated responsive/zoom/contrast review;
+  Phase 6 icon rules, no-image behavior and source attribution are preserved.
+- **P7-20:** Compact/Cosy/Comfortable choices work with accessible selection and
+  stable focus; the no-JavaScript Cosy default and API ordering/cursors/content
+  remain intact. Preference persistence, if present, tolerates unavailable storage.
+- **P7-21:** Topic links resolve real API data; cluster rows show actual source
+  identities/counts and retain paginated Compare navigation without an initial
+  coverage request per cluster. Existing safe handoff/manual/automatic behavior
+  and headers pass their regression checks with advertising inactive.
+
+These cases are planned for 7.4c. They supplement P7-01 through P7-18 without
+rewriting completed-stage evidence or claiming the visual revision is delivered.

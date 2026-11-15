@@ -124,3 +124,11 @@ export const readStory = cache((id: number, cursor?: string) =>
     return body;
   }),
 );
+
+export const readArticle = cache((id: number) =>
+  attempt(async (): Promise<ApiBody<"article">> => {
+    const body = (await serverApi().request("article", { path: { id } })).body;
+    if (body.data.id !== id) throw new ApiError("contract");
+    return body;
+  }),
+);

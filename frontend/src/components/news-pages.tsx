@@ -4,6 +4,7 @@ import type { ReadResult } from "@/lib/news/reads";
 import { HeadlineList, StoryList } from "./headline-list";
 import { CategoryNavigation } from "./public-shell";
 import { EmptyState, UnavailableState } from "./news-states";
+import { PageIntro } from "./page-intro";
 
 export function PageNavigation({
   result,
@@ -18,20 +19,27 @@ export function PageNavigation({
       activePath={activePath}
     />
   ) : (
-    <aside aria-label="Category navigation unavailable">
+    <aside
+      className="navigation-notice"
+      aria-label="Category navigation unavailable"
+    >
       <p>Category navigation is temporarily unavailable.</p>
     </aside>
   );
 }
 export function QueryFeedback({ restart }: { restart: string }) {
   return (
-    <section aria-label="Invalid page request" className="news-state">
+    <section
+      aria-label="Invalid page request"
+      className="news-state query-feedback"
+    >
+      <p className="eyebrow">Page request</p>
       <h1>Check this page request</h1>
       <p>
         Use a single cursor to navigate these headlines. Other page filters are
         not supported here.
       </p>
-      <Link prefetch={false} href={restart}>
+      <Link prefetch={false} className="text-action" href={restart}>
         Open the first page
       </Link>
     </section>
@@ -47,7 +55,7 @@ export function ReadFailure({
   return error.status === 400 && error.problem?.code === "invalid_cursor" ? (
     <div className="news-state" role="status">
       <p>This page link is invalid or has expired.</p>
-      <Link prefetch={false} href={restart}>
+      <Link prefetch={false} className="text-action" href={restart}>
         Restart from the first page
       </Link>
     </div>
@@ -66,7 +74,11 @@ export function PageUnavailable({
 }) {
   return (
     <>
-      <h1 className="page-title">{title}</h1>
+      <PageIntro
+        eyebrow="Please try again"
+        title={title}
+        description="We could not load this view of the news."
+      />
       <ReadFailure error={error} restart={restart} />
     </>
   );
@@ -153,29 +165,36 @@ export function FeedSections({
   cursor?: string;
 }) {
   return (
-    <>
-      {stories.ok ? (
-        <StoryList
-          id="top-stories"
-          title="Top stories"
-          stories={stories.value.data}
+    <div className="feed-layout">
+      <div className="feed-stories">
+        {stories.ok ? (
+          <StoryList
+            id="top-stories"
+            title="Top stories"
+            stories={stories.value.data}
+            now={now}
+          />
+        ) : (
+          <section className="news-section" aria-labelledby="top-stories">
+            <div className="section-heading">
+              <h2 id="top-stories">Top stories</h2>
+            </div>
+            <ReadFailure error={stories.error} restart={base} />
+          </section>
+        )}
+      </div>
+      <div className="feed-latest">
+        <ArticlesSection
+          result={articles}
+          base={base}
           now={now}
+          cursor={cursor}
         />
-      ) : (
-        <section className="news-section" aria-labelledby="top-stories">
-          <h2 id="top-stories">Top stories</h2>
-          <ReadFailure error={stories.error} restart={base} />
-        </section>
-      )}
-      <ArticlesSection
-        result={articles}
-        base={base}
-        now={now}
-        cursor={cursor}
-      />
-    </>
+      </div>
+    </div>
   );
 }
+
 export function EmptyCoverage() {
   return (
     <EmptyState title="No reports on this coverage page">

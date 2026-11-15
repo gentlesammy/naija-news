@@ -831,6 +831,80 @@ Revision snapshots, owner leases, per-tag cooldowns, and bounded retry preserve 
 
 ## 11. Frontend
 
+### Public UI design direction - owner revision (2026-11-15)
+
+The target public UI is a utility-first, high-density editorial news wire with
+original NaijaNews branding, inspired by NewsNow.co.uk and Bloomberg Terminal
+light mode. This owner revision replaces the earlier 7.4a card/featured-panel
+styling and system/serif typography as the direction for subsequent visual work.
+It also supersedes those visual choices in ADR 0013, while preserving that ADR's
+publisher-handoff behavior. The detailed contributor rules are in
+[AGENTS.md](AGENTS.md#design-system--ui-rules-nigerian-news-aggregator).
+
+This is a documentation decision, not an implemented redesign or new acceptance
+result. Executed/cleared milestone plans, checkpoints, verification reports and
+evidence remain historical records; do not rewrite or reopen them. Subsequent
+visual implementation and verification must be recorded separately.
+[Stage 7.4c](milestone7_plan.md#stage-74c---apply-the-news-wire-ui-revision) plans
+this revision before 7.5 search; implementation remains pending. The existing
+implementation checkpoints below describe what was delivered before this revision.
+
+- **Layout:** Compact headline and story-cluster rows separated by crisp 1px
+  horizontal rules (`border-neutral-200`) and tight vertical rhythm. No generic
+  SaaS cards, drop shadows, glassmorphism, hero banners or stock thumbnail grids.
+  Apply the same language across all public pages, handoff and page states, with
+  readable mobile layouts, visible focus, keyboard access, AA contrast and 200% zoom.
+- **Palette:** Newsprint `#FAF9F6` / white `#FFFFFF` surfaces; unread ink `#111827`;
+  visited headlines/metadata `#6B7280`; editorial green `#006B3F` for active filters
+  and section rules. Live indicators require working functionality. Breaking red
+  `#B91C1C` is an inline badge backed by actual editorial data, never a loud banner
+  or an inferred breaking label. Use CSS :visited without collecting browsing
+  history, and verify actual colour/state contrast when implementing the design.
+- **Category icons:** The palette applies to interface styling; preserve Phase 6's
+  deterministic category colours, two-letter rules, reserved dimensions and NN
+  fallback. Altering that shared web/mobile contract needs separate review. No
+  publisher images, image storage or media proxy is introduced.
+- **Typography:** Locally bundle IBM Plex Sans or Plus Jakarta Sans for UI/headlines,
+  with a system sans-serif fallback and headline line-height 1.35. Timestamps and
+  counters use locally bundled JetBrains Mono or tabular-nums; semantic time values
+  and WAT display remain. Do not introduce remote font requests or copy site assets.
+- **Topic bar:** Horizontal scrolling with keyboard access. Suggested editorial
+  labels are Top Stories, Politics, Economy & Naira, Super Eagles, NPFL,
+  Tech & Startups, Entertainment and States. Destinations must resolve to existing
+  public API categories/tags; Top Stories may use the ranked-feed anchor. Examples
+  are not taxonomy definitions or permission to invent slugs, expose unavailable
+  links or seed/change the database implicitly. Configure additional topics through
+  real editorial data before showing them.
+- **Density:** Add functional Compact | Cosy | Comfortable row-spacing controls,
+  with an accessible selected state and stable focus. Keep a readable server-rendered
+  default without JavaScript; preserve API order, counts, cursor bindings and content.
+- **Clusters:** Present lead headlines with actual attribution/time/coverage counts,
+  indented sub-sources and inline topic tags. Story-list other_outlets contains
+  publisher identities only. Individual report headlines come from the existing
+  story-coverage operation, with current eligibility and pagination retained. Avoid
+  a coverage request per cluster on initial feed render; retain normal Compare
+  navigation without JavaScript and never fabricate report headlines.
+
+The redesign preserves the Flask/API-first and server-only origin boundaries,
+server-rendered core content, safe text and existing quotas/caching contracts.
+7.4b still resolves public article IDs, opens the handoff in a safe new tab, allows
+immediate same-tab Continue and Stop, and automatically continues after two visible
+seconds with hidden/stale/Back safeguards and no-store/noindex/no-referrer. API
+article.url remains the publisher URL. Advertising stays inactive/collapsed; this
+revision does not enable tracking, campaigns, refresh delivery or database changes.
+
+### Existing implementation checkpoints and frontend boundaries
+
+**Owner scope update (2026-11-15):** [ADR 0013](docs/adr/0013-modern-ui-and-branded-publisher-handoff.md)
+adds 7.4a modern UI and 7.4b branded publisher handoff before search 7.5.
+[Stage 7.4a](docs/phase-7-stage-7.4a.md) implements the visual system and reusable
+original Brand/BrandMark with local system fonts and text/CSS artwork. Its offline
+fixture previews use actual components/production CSS. Visual acceptance is pending;
+7.4b is implemented locally; see [verification](docs/phase-7-stage-7.4b.md). The web
+handoff resolves public article IDs through the API, provides immediate Continue
+and a short branding transition, and reserves an inactive future ad-slot interface.
+It does not change v1 publisher URLs or add a publisher-fetch proxy.
+
 **Stage 7.0 decisions:** [ADR 0012](docs/adr/0012-public-frontend-integration.md)
 and [baseline](docs/phase-7-stage-7.0.md) specify the subsequent implementation.
 They refine ?10a's generic cache/polling descriptions: guard original representation
@@ -846,7 +920,7 @@ The frontend now has the Stage 7.1 typed public API client and Stage 7.2 shared 
 - Home page: "Top stories" (clusters by score, each showing the lead headline plus "+N outlets") above the latest chronological headlines. Category and tag pages use the same two sections, filtered.
 - `/stories/[id]` lists every outlet's version of one story, so readers can compare coverage.
 - Server Component fetches are tagged (`articles`, `category:<slug>`, `story:<id>`, …) so `/internal/revalidate` can refresh exactly the affected pages (§10a).
-- Headlines link directly to the publisher with `rel="noopener noreferrer"` and `target="_blank"`. Publisher name and relative time are always shown.
+- Headline links use the shared articleHref helper to open `/out/[id]` with `rel="noopener noreferrer"` and `target="_blank"`, show NaijaNews branding, then continue after two visible seconds to the validated publisher in that tab; manual Continue and Stop remain available. Publisher name and relative time remain visible. ADR 0013 governs this web journey. API article.url remains the publisher URL.
 - Category icons use the Phase 6 text/CSS component with reserved dimensions and a neutral NN fallback. Provide the full category label when the icon conveys information; hide decorative duplicates from assistive technology.
 - `/admin/*` pages are client-rendered against the same-origin API. They get `noindex`, `Cache-Control: no-store`, and a stricter CSP, and are never statically generated.
 - Accessibility: semantic lists and headings, visible focus states, AA colour contrast, keyboard-navigable category nav, and an axe check in Playwright. Full WCAG conformance still needs manual testing with assistive technology.
@@ -1080,12 +1154,17 @@ verification/visual, hosted and owner acceptance statuses are recorded separatel
 - No media storage, MinIO, processing workers or AWS media provisioning is introduced. Local acceptance, hosted CI and owner sign-off remain distinct.
 
 ### Phase 7: Public frontend MVP
+
+Stages 7.0-7.4 are implemented locally with acceptance pending. The owner added
+7.4a modern UI and 7.4b branded publisher handoff before 7.5 search; see ADR 0013
+and the updated plan. Modern visual delivery is explicit work, not deferred to
+7.10 verification. Future advertising integration remains outside these stages.
 Home (top stories + latest), category, tag, story, publisher, and search pages. Generated API client. Tagged fetches, the `/internal/revalidate` route, and the "N new headlines" poller. Responsive headline lists with category letter icons. Error and empty states.
 - Pages are server-rendered and work with JavaScript disabled, except "load more", live search, and the new-headlines banner.
 - A new article appears on its category page within 15 s of commit with no manual refresh of the server cache (revalidation webhook). The open page shows the "N new headlines" banner within 60 s.
 - An unsigned, wrongly signed, or expired revalidation request is rejected. `/internal/*` returns 403 through nginx.
 - Polling stops while the tab is hidden. The banner is announced by screen readers and does not move focus.
-- Every headline shows publisher and relative time, and opens the publisher URL in a new tab.
+- Every headline shows publisher and relative time, and opens a branded ID-based handoff in a new tab before the publisher (Stage 7.4b); manual continuation and safe destination resolution remain available.
 - Headlines use the Phase 6 category letter component, with no image fetch and no layout shift (CLS < 0.1).
 - Lighthouse scores on mobile: Performance ≥ 90, Accessibility ≥ 95. The Playwright axe scan reports no violations.
 - Playwright E2E passes in CI against the compose stack.

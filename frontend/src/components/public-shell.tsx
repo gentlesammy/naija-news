@@ -1,6 +1,7 @@
-import Link from "next/link";
+﻿import Link from "next/link";
 import type { components } from "@/lib/api/schema";
 import type { ReactNode } from "react";
+import { Brand } from "./brand";
 
 type Category = components["schemas"]["Category"];
 export function PublicShell({
@@ -17,7 +18,18 @@ export function PublicShell({
       <a className="skip-link" href="#main-content">
         Skip to news content
       </a>
-      <header className="site-header">
+      <div className="site-kicker">
+        <div className="site-width kicker-content">
+          <span>
+            <span className="kicker-dot" aria-hidden="true" />
+            Your window on Nigerian news
+          </span>
+          <span className="kicker-detail">
+            Different sources. Shared perspectives.
+          </span>
+        </div>
+      </div>
+      <header className="site-header" id="site-top">
         <div className="site-width header-content">
           <Link
             prefetch={false}
@@ -25,7 +37,7 @@ export function PublicShell({
             href="/"
             aria-label="NaijaNews home"
           >
-            NaijaNews<span>News from Nigeria</span>
+            <Brand />
           </Link>
           <nav aria-label="Primary navigation" className="primary-nav">
             <Link
@@ -35,12 +47,11 @@ export function PublicShell({
             >
               Home
             </Link>
-            <Link
-              prefetch={false}
-              href="/search"
-              aria-current={activePath === "/search" ? "page" : undefined}
-            >
-              Search
+            <Link prefetch={false} href="/#top-stories">
+              Top stories
+            </Link>
+            <Link prefetch={false} className="nav-action" href="/#latest">
+              Latest headlines<span aria-hidden="true">&nbsp;&rarr;</span>
             </Link>
           </nav>
         </div>
@@ -49,13 +60,32 @@ export function PublicShell({
       <main id="main-content" tabIndex={-1} className="site-width site-main">
         {children}
       </main>
-      <footer className="site-width site-footer">
-        Headlines from approved publishers. Read each report at its source.
+      <footer className="site-footer">
+        <div className="site-width footer-content">
+          <div>
+            <Brand compact />
+            <p>
+              Headlines from approved publishers.
+              <br />
+              Read each report at its source.
+            </p>
+          </div>
+          <div className="footer-note">
+            <span className="eyebrow">A wider view</span>
+            <p>
+              Find the story.
+              <br />
+              Explore every angle.
+            </p>
+          </div>
+          <a className="back-to-top" href="#site-top">
+            Back to top<span aria-hidden="true">&nbsp;&uarr;</span>
+          </a>
+        </div>
       </footer>
     </>
   );
 }
-
 export function CategoryNavigation({
   categories,
   activePath,
@@ -64,7 +94,8 @@ export function CategoryNavigation({
   activePath?: string;
 }) {
   return categories.length > 0 ? (
-    <nav className="category-nav site-width" aria-label="News categories">
+    <nav className="category-nav" aria-label="News categories">
+      <span className="category-nav-label">Explore topics</span>
       <ul>
         {categories.map((category) => {
           const href = `/categories/${encodeURIComponent(category.slug)}`;

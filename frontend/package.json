@@ -12,7 +12,8 @@
     "types": "openapi-typescript ../docs/openapi/v1.json -o src/lib/api/schema.d.ts && node scripts/generate-response-contract.mjs",
     "format:check": "prettier --check .",
     "format": "prettier --write .",
-    "contracts:check": "node scripts/generate-response-contract.mjs --check"
+    "contracts:check": "node scripts/generate-response-contract.mjs --check",
+    "preview:ui": "node scripts/preview-public-ui.mjs"
   },
   "dependencies": {
     "@tailwindcss/turbopack": "^4",
