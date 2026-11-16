@@ -1,0 +1,24 @@
+{
+  "stage": "7.9",
+  "base_commit": "b52ec10c948b7f07c83076c76c557741af158b97",
+  "project": "naijanews-refresh-2fccc5efa98b",
+  "frontend_source_sha": "17139b93b714e51ece08126a8b86e876fe054c4ca4262075b35bd98d57c0034f",
+  "passed": false,
+  "failure": "TimeoutExpired: Command '['docker', 'compose', '--ansi', 'never', '--env-file', 'C:\\\\Users\\\\ADMIN\\\\Music\\\\naijanews\\\\backend\\\\test-results\\\\naijanews-refresh-2fccc5efa98b\\\\empty.env', '-f', 'C:\\\\Users\\\\ADMIN\\\\Music\\\\naijanews\\\\docker-compose.refresh.yml', '-p', 'naijanews-refresh-2fccc5efa98b', 'run', '--rm', '--no-deps', 'migrate']' timed out after 300 seconds",
+  "cleanup_verified": true,
+  "timings": {},
+  "cases": [],
+  "scope": "disposable HTTP-only local protected ingress; no development/production activation or TLS/AWS acceptance",
+  "source_sha256": {
+    "backend/tests/fixtures/feeds/phase7_refresh.xml": "8ad1392673256dda7ecbf9db3b8600e6cbea2475702915123d1a607f1027fc71",
+    "backend/tests/phase7_fixture.py": "118649259b54a944f4b4e9911457a33e5eecca0fd0506b636020a344280021ae",
+    "docker-compose.refresh.yml": "5a3893b5ca54ae8aad00a9adc27530ef49b20b7cf6a30ae619ab2e8fdab0697b",
+    "frontend/package.json": "d018e77483b7fed08c0141e487b3d799d22ecb24e11d21f888e28eb8983e2cb5",
+    "frontend/pnpm-lock.yaml": "afaa0eeb6f66f87e249f15a782ec473ae4282838856198c31d795266c466d2f3",
+    "frontend/scripts/verify-refresh-banner.mjs": "719dfaae80c5d481f4a886aae47e48e0eff3ad5167b3333d369ff0ffd1d9adc8",
+    "infra/nginx/refresh-acceptance.conf": "40b0f1b4f1b8756f27dad01373a9609f4230e875593841d18a18ec48fc081d47",
+    "infra/refresh/Dockerfile.frontend": "edfdeb4a9e4fa3029a04e7fb36d21a283a490c2f90b51fa519bdbf8da6284d02",
+    "infra/refresh/observe-next.cjs": "b0330be68edb6fceea81b32d46a4dd08530bb7df759f735ef0878be73b59c2d1",
+    "infra/scripts/verify-refresh-stack.py": "170d0f97b906cb74e4fdb66990963b1af140b2979cf48a48858d619cd9d489de"
+  }
+}

@@ -1,0 +1,5 @@
+{
+  "project": "naijanews-refresh-0bfbe6da78c3",
+  "cleanup_verified": true,
+  "method": "all-profile Compose down; exact container and network label checks"
+}

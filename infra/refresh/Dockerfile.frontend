@@ -1,0 +1,15 @@
+# Reuse the existing dependency image to avoid another Node/pnpm installation.
+# Rebuild naijanews-frontend first whenever production dependencies change.
+FROM naijanews-frontend:latest
+ARG REFRESH_SOURCE_SHA
+LABEL dev.naijanews.phase7.source-sha=$REFRESH_SOURCE_SHA
+WORKDIR /app
+COPY . .
+ENV NEXT_TELEMETRY_DISABLED=1 NEXT_PUBLIC_API_URL="" NODE_ENV=production
+# This dependency image intentionally contains no unit-test tools. Full source/test
+# typechecks run on the host; the production build still strictly checks runtime TS.
+RUN node -e "const fs=require('fs'); const p=JSON.parse(fs.readFileSync('tsconfig.json')); p.exclude.push('**/*.test.ts','**/*.test.tsx','**/*.test-support.ts','**/*.test-support.tsx','vitest.config.ts','vitest.setup.ts'); fs.writeFileSync('tsconfig.json',JSON.stringify(p));" \
+    && node node_modules/next/dist/bin/next build \
+    && chown -R node:node /app/.next
+USER node
+CMD ["node", "--require", "/proof/observe-next.cjs", "node_modules/next/dist/bin/next", "start", "--hostname", "0.0.0.0"]

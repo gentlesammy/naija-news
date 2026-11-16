@@ -798,6 +798,17 @@ The public API never exposes inactive publishers, inactive feeds' internals, `he
 
 ## 10a. Caching and invalidation (stage 7)
 
+**Stage 7.9 local network proof:** [Verification](docs/phase-7-stage-7.9.md) and
+[ADR 0018](docs/adr/0018-isolated-ingress-and-live-refresh-proof.md) add standalone
+docker-compose.refresh.yml: only nginx publishes loopback ingress, application/data
+services use a private internal network, and nginx alone also joins an edge network.
+Normalized/encoded internal paths return 403 before proxying. Public denial/private
+authentication gate fixture delivery; all seven ingestion stages and real Celery/
+signed HTTP/cache/browser behavior are measured. The final 11-case proof passes,
+including conservative 11.217s server and 34.091s banner bounds. This proves only
+the disposable local profile; development delivery remains off and production
+activation, TLS/AWS and existing-data migrations require separate rollout records.
+
 **Stages 7.7–7.8 current implementation:** [ADR 0017](docs/adr/0017-guarded-news-cache-and-global-update-banner.md)
 and [verification](docs/phase-7-stages-7.7-7.8.md) implement the Stage 7.0 refinement
 of the target descriptions below: original-deadline guarded tagged news envelopes,
@@ -839,6 +850,16 @@ Revision snapshots, owner leases, per-tag cooldowns, and bounded retry preserve 
 **Freshness contract for Phase 4/7:** successful version publication should make committed changes visible on the next API read; healthy debounced delivery targets about 10 s for server-rendered pages. Failure falls back to a hard 60 s data age across cache layers, preserving age rather than restarting it at each layer (ADR 0002). These consumer guarantees are not implemented by the backend sender alone.
 
 ## 11. Frontend
+
+**Stage 7.9 checkpoint (2026-11-16):** [Verification](docs/phase-7-stage-7.9.md)
+records a source-labelled production Next image, same-origin browser API reads,
+real commit-to-page/banner evidence and verified all-profile cleanup. The pinned
+Playwright 1.64.1 development library uses a fresh owned headless browser after
+the in-app connector's Windows startup failure. Public denial covers 64 requests;
+the browser preserves focus/rows and uses native refresh. No frontend UI/backend
+runtime/API/schema/migration change is made. 347 frontend tests pass; Stage 7.10
+retains full browser/axe/Lighthouse/assistive and inherited integration acceptance.
+Development and production activation are not inferred from the local fixture proof.
 
 **Stages 7.7–7.8 checkpoint (2026-11-15):** [Verification](docs/phase-7-stages-7.7-7.8.md)
 and [ADR 0017](docs/adr/0017-guarded-news-cache-and-global-update-banner.md) record

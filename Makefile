@@ -64,6 +64,11 @@ audit-frontend:
 e2e:
 	pnpm --dir frontend exec playwright test
 
+# Standalone disposable Stage 7.9 ingress/commit/browser proof (not dev Compose).
+.PHONY: test-refresh
+test-refresh:
+	bash ./infra/scripts/verify-refresh-stack.sh
+
 # ── Contract ─────────────────────────────────────────────────────────────────
 .PHONY: openapi types check-contracts
 

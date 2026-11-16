@@ -1,0 +1,495 @@
+{
+  "stage": "7.9",
+  "base_commit": "b52ec10c948b7f07c83076c76c557741af158b97",
+  "project": "naijanews-refresh-0bfbe6da78c3",
+  "frontend_source_sha": "17139b93b714e51ece08126a8b86e876fe054c4ca4262075b35bd98d57c0034f",
+  "passed": false,
+  "failure": "Cleanup failed: AssertionError: ",
+  "cleanup_verified": false,
+  "timings": {
+    "browser_ready": {
+      "event": "ready",
+      "at_ms": 1794809531579,
+      "browser_version": "157.0.4341.60"
+    },
+    "clock": {
+      "host_request_started_at_ms": 1794809532445,
+      "host_response_at_ms": 1794809532467,
+      "server_date_at_ms": 1794809532000,
+      "elapsed_upper_adjustment_ms": 554
+    },
+    "live": {
+      "commit_at_ms": 1794809550389,
+      "receiver": {
+        "received_at_ms": 1794809560491,
+        "completed_at_ms": 1794809560540,
+        "status": 204
+      },
+      "first_category_response_at_ms": 1794809560889,
+      "commit_to_server_ms": 10500,
+      "commit_to_server_upper_ms": 11054,
+      "banner": {
+        "event": "banner",
+        "at_ms": 1794809576745,
+        "focus_preserved": true,
+        "rows_unchanged": true
+      },
+      "commit_to_banner_ms": 26356,
+      "commit_to_banner_upper_ms": 26910
+    }
+  },
+  "cases": [
+    {
+      "name": "empty isolated database migrated and seven-stage seed ingested with delivery disabled",
+      "passed": true
+    },
+    {
+      "name": "public internal-path denial and no published-port bypass",
+      "passed": true,
+      "paths": [
+        {
+          "method": "GET",
+          "path": "/internal",
+          "status": 403
+        },
+        {
+          "method": "GET",
+          "path": "/internal/",
+          "status": 403
+        },
+        {
+          "method": "GET",
+          "path": "/internal/revalidate",
+          "status": 403
+        },
+        {
+          "method": "GET",
+          "path": "/INTERNAL/revalidate",
+          "status": 403
+        },
+        {
+          "method": "GET",
+          "path": "//internal//revalidate",
+          "status": 403
+        },
+        {
+          "method": "GET",
+          "path": "/%69nternal/revalidate",
+          "status": 403
+        },
+        {
+          "method": "GET",
+          "path": "/internal%2frevalidate",
+          "status": 403
+        },
+        {
+          "method": "GET",
+          "path": "/%2finternal/revalidate",
+          "status": 403
+        },
+        {
+          "method": "GET",
+          "path": "/a/../internal/revalidate",
+          "status": 403
+        },
+        {
+          "method": "GET",
+          "path": "/%2e/internal/revalidate",
+          "status": 403
+        },
+        {
+          "method": "GET",
+          "path": "/%2569nternal/revalidate",
+          "status": 403
+        },
+        {
+          "method": "GET",
+          "path": "/internal%252frevalidate",
+          "status": 403
+        },
+        {
+          "method": "GET",
+          "path": "/internal%5crevalidate",
+          "status": 403
+        },
+        {
+          "method": "GET",
+          "path": "/internal\\revalidate",
+          "status": 403
+        },
+        {
+          "method": "GET",
+          "path": "/internal%3frevalidate",
+          "status": 403
+        },
+        {
+          "method": "GET",
+          "path": "/internal/revalidate?test=1",
+          "status": 403
+        },
+        {
+          "method": "POST",
+          "path": "/internal",
+          "status": 403
+        },
+        {
+          "method": "POST",
+          "path": "/internal/",
+          "status": 403
+        },
+        {
+          "method": "POST",
+          "path": "/internal/revalidate",
+          "status": 403
+        },
+        {
+          "method": "POST",
+          "path": "/INTERNAL/revalidate",
+          "status": 403
+        },
+        {
+          "method": "POST",
+          "path": "//internal//revalidate",
+          "status": 403
+        },
+        {
+          "method": "POST",
+          "path": "/%69nternal/revalidate",
+          "status": 403
+        },
+        {
+          "method": "POST",
+          "path": "/internal%2frevalidate",
+          "status": 403
+        },
+        {
+          "method": "POST",
+          "path": "/%2finternal/revalidate",
+          "status": 403
+        },
+        {
+          "method": "POST",
+          "path": "/a/../internal/revalidate",
+          "status": 403
+        },
+        {
+          "method": "POST",
+          "path": "/%2e/internal/revalidate",
+          "status": 403
+        },
+        {
+          "method": "POST",
+          "path": "/%2569nternal/revalidate",
+          "status": 403
+        },
+        {
+          "method": "POST",
+          "path": "/internal%252frevalidate",
+          "status": 403
+        },
+        {
+          "method": "POST",
+          "path": "/internal%5crevalidate",
+          "status": 403
+        },
+        {
+          "method": "POST",
+          "path": "/internal\\revalidate",
+          "status": 403
+        },
+        {
+          "method": "POST",
+          "path": "/internal%3frevalidate",
+          "status": 403
+        },
+        {
+          "method": "POST",
+          "path": "/internal/revalidate?test=1",
+          "status": 403
+        },
+        {
+          "method": "HEAD",
+          "path": "/internal",
+          "status": 403
+        },
+        {
+          "method": "HEAD",
+          "path": "/internal/",
+          "status": 403
+        },
+        {
+          "method": "HEAD",
+          "path": "/internal/revalidate",
+          "status": 403
+        },
+        {
+          "method": "HEAD",
+          "path": "/INTERNAL/revalidate",
+          "status": 403
+        },
+        {
+          "method": "HEAD",
+          "path": "//internal//revalidate",
+          "status": 403
+        },
+        {
+          "method": "HEAD",
+          "path": "/%69nternal/revalidate",
+          "status": 403
+        },
+        {
+          "method": "HEAD",
+          "path": "/internal%2frevalidate",
+          "status": 403
+        },
+        {
+          "method": "HEAD",
+          "path": "/%2finternal/revalidate",
+          "status": 403
+        },
+        {
+          "method": "HEAD",
+          "path": "/a/../internal/revalidate",
+          "status": 403
+        },
+        {
+          "method": "HEAD",
+          "path": "/%2e/internal/revalidate",
+          "status": 403
+        },
+        {
+          "method": "HEAD",
+          "path": "/%2569nternal/revalidate",
+          "status": 403
+        },
+        {
+          "method": "HEAD",
+          "path": "/internal%252frevalidate",
+          "status": 403
+        },
+        {
+          "method": "HEAD",
+          "path": "/internal%5crevalidate",
+          "status": 403
+        },
+        {
+          "method": "HEAD",
+          "path": "/internal\\revalidate",
+          "status": 403
+        },
+        {
+          "method": "HEAD",
+          "path": "/internal%3frevalidate",
+          "status": 403
+        },
+        {
+          "method": "HEAD",
+          "path": "/internal/revalidate?test=1",
+          "status": 403
+        },
+        {
+          "method": "OPTIONS",
+          "path": "/internal",
+          "status": 403
+        },
+        {
+          "method": "OPTIONS",
+          "path": "/internal/",
+          "status": 403
+        },
+        {
+          "method": "OPTIONS",
+          "path": "/internal/revalidate",
+          "status": 403
+        },
+        {
+          "method": "OPTIONS",
+          "path": "/INTERNAL/revalidate",
+          "status": 403
+        },
+        {
+          "method": "OPTIONS",
+          "path": "//internal//revalidate",
+          "status": 403
+        },
+        {
+          "method": "OPTIONS",
+          "path": "/%69nternal/revalidate",
+          "status": 403
+        },
+        {
+          "method": "OPTIONS",
+          "path": "/internal%2frevalidate",
+          "status": 403
+        },
+        {
+          "method": "OPTIONS",
+          "path": "/%2finternal/revalidate",
+          "status": 403
+        },
+        {
+          "method": "OPTIONS",
+          "path": "/a/../internal/revalidate",
+          "status": 403
+        },
+        {
+          "method": "OPTIONS",
+          "path": "/%2e/internal/revalidate",
+          "status": 403
+        },
+        {
+          "method": "OPTIONS",
+          "path": "/%2569nternal/revalidate",
+          "status": 403
+        },
+        {
+          "method": "OPTIONS",
+          "path": "/internal%252frevalidate",
+          "status": 403
+        },
+        {
+          "method": "OPTIONS",
+          "path": "/internal%5crevalidate",
+          "status": 403
+        },
+        {
+          "method": "OPTIONS",
+          "path": "/internal\\revalidate",
+          "status": 403
+        },
+        {
+          "method": "OPTIONS",
+          "path": "/internal%3frevalidate",
+          "status": 403
+        },
+        {
+          "method": "OPTIONS",
+          "path": "/internal/revalidate?test=1",
+          "status": 403
+        }
+      ],
+      "topology": {
+        "internal_network": true,
+        "published_service": "ingress",
+        "bind_address": "127.0.0.1",
+        "private_services_have_no_host_ports": true,
+        "named_data_volumes": false,
+        "edge_network_members": [
+          "ingress"
+        ],
+        "containers": [
+          {
+            "id": "5186e067087900412b985375b75f33ea6af283b3f1680990d69649c87457c09a",
+            "service": "api",
+            "image_id": "sha256:e39abf90d4ae5b88df8befa798c92cbbe895589ff7b6d39e12d5aca65dd2bfc4"
+          },
+          {
+            "id": "ee2faeb8513aa2ba5d7f860c2a67241807d159ef39cade674bfed61f67b6ac89",
+            "service": "frontend",
+            "image_id": "sha256:eff5fbd0190179f5d662affb38ee3d72a2a5edae16583027ae629fc74ada5901"
+          },
+          {
+            "id": "6cc04661181e8f805e16951e08223da26d4049399db3d78bcca9d2278f452b9a",
+            "service": "ingress",
+            "image_id": "sha256:901e593c95dc85f5a729f5765516321366ef4ac401821431d408897e95287d0a"
+          },
+          {
+            "id": "f8e019dc187f8e53d8f7291161fb73630ff559fc49b9488dc2714cc223a67ee0",
+            "service": "postgres",
+            "image_id": "sha256:0cefaabd882e42bcb2a2f3dc56d3ce4770560ba62fd7f197f1a2e008fd5731ab"
+          },
+          {
+            "id": "d4c1a48269cb5cb8896e7651832065f07513fb767199bcd73b9428c863495e1a",
+            "service": "redis",
+            "image_id": "sha256:6ba19c50b56777f5c11c58eff8ddb69d0d5f27ba131cffb63f180ccfd43c66af"
+          }
+        ]
+      }
+    },
+    {
+      "name": "private receiver authentication and unsafe configuration fail closed",
+      "passed": true
+    },
+    {
+      "name": "fresh article envelopes are reused before timed signed invalidation",
+      "passed": true,
+      "article_reads": 2,
+      "origin_cache_control": "public, max-age=60, must-revalidate",
+      "origin_expires_at_ms": 1794809589000
+    },
+    {
+      "name": "normal commit, Celery and signed receiver make category HTML fresh within 15 seconds",
+      "passed": true,
+      "commit_at_ms": 1794809550389,
+      "receiver": {
+        "received_at_ms": 1794809560491,
+        "completed_at_ms": 1794809560540,
+        "status": 204
+      },
+      "first_category_response_at_ms": 1794809560889,
+      "commit_to_server_ms": 10500,
+      "commit_to_server_upper_ms": 11054
+    },
+    {
+      "name": "real visible browser announces within 60 seconds and refresh replaces the snapshot",
+      "passed": true,
+      "banner": {
+        "event": "banner",
+        "at_ms": 1794809576745,
+        "focus_preserved": true,
+        "rows_unchanged": true
+      },
+      "refreshed": {
+        "event": "refreshed",
+        "at_ms": 1794809577343,
+        "url_path": "/categories/politics"
+      }
+    },
+    {
+      "name": "rolled-back ingestion publishes no versions, broker message or webhook",
+      "passed": true
+    },
+    {
+      "name": "30 real ingestion commits debounce into one signed HTTP delivery",
+      "passed": true,
+      "commits": 30,
+      "commit_span_ms": 3733,
+      "broker_publications": 1
+    },
+    {
+      "name": "mismatched signing secret preserves pending work and retry succeeds after repair",
+      "passed": true,
+      "failed_receipt": {
+        "received_at_ms": 1794809732885,
+        "completed_at_ms": 1794809732889,
+        "status": 401
+      },
+      "recovered_receipt": {
+        "received_at_ms": 1794809782372,
+        "completed_at_ms": 1794809782403,
+        "status": 204
+      }
+    },
+    {
+      "name": "normal five-second beat sweep recovers a lost broker publication",
+      "passed": true
+    },
+    {
+      "name": "public receiver remains denied after isolated delivery activation",
+      "passed": true
+    }
+  ],
+  "scope": "disposable HTTP-only local protected ingress; no development/production activation or TLS/AWS acceptance",
+  "source_sha256": {
+    "backend/tests/fixtures/feeds/phase7_refresh.xml": "8ad1392673256dda7ecbf9db3b8600e6cbea2475702915123d1a607f1027fc71",
+    "backend/tests/phase7_fixture.py": "de26fd71e2b3b807c07a0c4e04bcf1e352f244b967f4a542cb74fd3c8002e911",
+    "docker-compose.refresh.yml": "86c5833e44a2ba7d4b909b170a23e366da3acd619b52330fc8943bf4aed26d91",
+    "frontend/package.json": "d018e77483b7fed08c0141e487b3d799d22ecb24e11d21f888e28eb8983e2cb5",
+    "frontend/pnpm-lock.yaml": "afaa0eeb6f66f87e249f15a782ec473ae4282838856198c31d795266c466d2f3",
+    "frontend/scripts/verify-refresh-banner.mjs": "5df397f086f614f72608adf6f83a98d867712109786f939edf74841abcb3b785",
+    "infra/nginx/refresh-acceptance.conf": "40b0f1b4f1b8756f27dad01373a9609f4230e875593841d18a18ec48fc081d47",
+    "infra/refresh/Dockerfile.frontend": "edfdeb4a9e4fa3029a04e7fb36d21a283a490c2f90b51fa519bdbf8da6284d02",
+    "infra/refresh/observe-next.cjs": "b0330be68edb6fceea81b32d46a4dd08530bb7df759f735ef0878be73b59c2d1",
+    "infra/scripts/verify-refresh-stack.py": "d00eb2f2aaf3dc7c3f1f9f04ec4c769b07947d6bb8d55fa6d334e317b2441797"
+  }
+}

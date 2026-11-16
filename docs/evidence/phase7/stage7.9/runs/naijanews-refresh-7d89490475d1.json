@@ -1,0 +1,446 @@
+{
+  "stage": "7.9",
+  "base_commit": "b52ec10c948b7f07c83076c76c557741af158b97",
+  "project": "naijanews-refresh-7d89490475d1",
+  "frontend_source_sha": "17139b93b714e51ece08126a8b86e876fe054c4ca4262075b35bd98d57c0034f",
+  "passed": false,
+  "failure": "RuntimeError: Command failed (1): docker compose --ansi never --env-file C:\\Users\\ADMIN\\Music\\naijanews\\backend\\test-results\\naijanews-refresh-7d89490475d1\\empty.env -f C:\\Users\\ADMIN\\Music\\naijanews\\docker-compose.refresh.yml -p naijanews-refresh-7d89490475d1 run --rm --no-deps driver ingest --label rolled-back --rollback\n{\"ts\": \"2026-11-16T06:05:47.263+00:00\", \"level\": \"ERROR\", \"logger\": \"app.services.articles\", \"msg\": \"article_save_failed\", \"feed_id\": 1, \"request_id\": null, \"exc\": \"Traceback (most recent call last):\\n  File \\\"/app/app/services/articles.py\\\", line 265, in save_article\\n    db.session.commit()\\n  File \\\"/usr/local/lib/python3.12/site-packages/sqlalchemy/orm/scoping.py\\\", line 611, in commit\\n    return self._proxied.commit()\\n           ^^^^^^^^^^^^^^^^^^^^^^\\n  File \\\"/usr/local/lib/python3.12/site-packages/sqlalchemy/orm/session.py\\\", line 2095, in commit\\n    trans.commit(_to_root=True)\\n  File \\\"<sqlalchemy generated _go() wrapper for sqlalchemy.orm.session.SessionTransaction.commit>\\\", line 2, in commit\\n    return target(fn, self, _to_root=_to_root)\\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n  File \\\"/usr/local/lib/python3.12/site-packages/sqlalchemy/orm/state_changes.py\\\", line 137, in _go\\n    ret_value = fn(self, *arg, **kw)\\n                ^^^^^^^^^^^^^^^^^^^^\\n  File \\\"/usr/local/lib/python3.12/site-packages/sqlalchemy/orm/session.py\\\", line 1330, in commit\\n    self._prepare_impl()\\n  File \\\"<sqlalchemy generated _go() wrapper for sqlalchemy.orm.session.SessionTransaction._prepare_impl>\\\", line 2, in _prepare_impl\\n    return target(fn, self)\\n           ^^^^^^^^^^^^^^^^\\n  File \\\"/usr/local/lib/python3.12/site-packages/sqlalchemy/orm/state_changes.py\\\", line 137, in _go\\n    ret_value = fn(self, *arg, **kw)\\n                ^^^^^^^^^^^^^^^^^^^^\\n  File \\\"/usr/local/lib/python3.12/site-packages/sqlalchemy/orm/session.py\\\", line 1292, in _prepare_impl\\n    self.session.dispatch.before_commit(self.session)\\n  File \\\"/usr/local/lib/python3.12/site-packages/sqlalchemy/event/attr.py\\\", line 388, in __call__\\n    fn(*args, **kw)\\n  File \\\"/app/tests/phase7_fixture.py\\\", line 136, in force_rollback\\n    raise RuntimeError(\\\"Owned fixture forces an article transaction rollback\\\")\\nRuntimeError: Owned fixture forces an article transaction rollback\"}\n{\"ts\": \"2026-11-16T06:05:47.319+00:00\", \"level\": \"WARNING\", \"logger\": \"app.ingestion.pipeline\", \"msg\": \"pipeline_entry_failed\", \"feed_id\": 1, \"fetch_run_id\": 3, \"entry_index\": 1, \"stage\": \"save\", \"error_type\": \"RuntimeError\", \"request_id\": null}\nTraceback (most recent call last):\n  File \"<frozen runpy>\", line 198, in _run_module_as_main\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"/app/tests/phase7_fixture.py\", line 275, in <module>\n    main()\n  File \"/app/tests/phase7_fixture.py\", line 262, in main\n    result = ingest(\n             ^^^^^^^\n  File \"/app/tests/phase7_fixture.py\", line 166, in ingest\n    result = run_pipeline(feed_id)\n             ^^^^^^^^^^^^^^^^^^^^^\n  File \"/app/app/ingestion/pipeline.py\", line 144, in run_pipeline\n    finish_fetch_run(\n  File \"/app/app/services/publishers.py\", line 137, in finish_fetch_run\n    db.session.commit()\n  File \"/usr/local/lib/python3.12/site-packages/sqlalchemy/orm/scoping.py\", line 611, in commit\n    return self._proxied.commit()\n           ^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/site-packages/sqlalchemy/orm/session.py\", line 2095, in commit\n    trans.commit(_to_root=True)\n  File \"<sqlalchemy generated _go() wrapper for sqlalchemy.orm.session.SessionTransaction.commit>\", line 2, in commit\n  File \"/usr/local/lib/python3.12/site-packages/sqlalchemy/orm/state_changes.py\", line 137, in _go\n    ret_value = fn(self, *arg, **kw)\n                ^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/site-packages/sqlalchemy/orm/session.py\", line 1330, in commit\n    self._prepare_impl()\n  File \"<sqlalchemy generated _go() wrapper for sqlalchemy.orm.session.SessionTransaction._prepare_impl>\", line 2, in _prepare_impl\n  File \"/usr/local/lib/python3.12/site-packages/sqlalchemy/orm/state_changes.py\", line 137, in _go\n    ret_value = fn(self, *arg, **kw)\n                ^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/site-packages/sqlalchemy/orm/session.py\", line 1292, in _prepare_impl\n    self.session.dispatch.before_commit(self.session)\n  File \"/usr/local/lib/python3.12/site-packages/sqlalchemy/event/attr.py\", line 388, in __call__\n    fn(*args, **kw)\n  File \"/app/tests/phase7_fixture.py\", line 136, in force_rollback\n    raise RuntimeError(\"Owned fixture forces an article transaction rollback\")\nRuntimeError: Owned fixture forces an article transaction rollback\n\n",
+  "cleanup_verified": false,
+  "timings": {
+    "browser_ready": {
+      "event": "ready",
+      "at_ms": 1794809030779,
+      "browser_version": "157.0.4341.60"
+    },
+    "live": {
+      "commit_at_ms": 1794809065250,
+      "receiver": {
+        "received_at_ms": 1794809075405,
+        "completed_at_ms": 1794809075480,
+        "status": 204
+      },
+      "first_category_response_at_ms": 1794809077027,
+      "commit_to_server_ms": 11777,
+      "banner": {
+        "event": "banner",
+        "at_ms": 1794809075772,
+        "focus_preserved": true,
+        "rows_unchanged": true
+      },
+      "commit_to_banner_ms": 10522
+    }
+  },
+  "cases": [
+    {
+      "name": "empty isolated database migrated and seven-stage seed ingested with delivery disabled",
+      "passed": true
+    },
+    {
+      "name": "public internal-path denial and no published-port bypass",
+      "passed": true,
+      "paths": [
+        {
+          "method": "GET",
+          "path": "/internal",
+          "status": 403
+        },
+        {
+          "method": "GET",
+          "path": "/internal/",
+          "status": 403
+        },
+        {
+          "method": "GET",
+          "path": "/internal/revalidate",
+          "status": 403
+        },
+        {
+          "method": "GET",
+          "path": "/INTERNAL/revalidate",
+          "status": 403
+        },
+        {
+          "method": "GET",
+          "path": "//internal//revalidate",
+          "status": 403
+        },
+        {
+          "method": "GET",
+          "path": "/%69nternal/revalidate",
+          "status": 403
+        },
+        {
+          "method": "GET",
+          "path": "/internal%2frevalidate",
+          "status": 403
+        },
+        {
+          "method": "GET",
+          "path": "/%2finternal/revalidate",
+          "status": 403
+        },
+        {
+          "method": "GET",
+          "path": "/a/../internal/revalidate",
+          "status": 403
+        },
+        {
+          "method": "GET",
+          "path": "/%2e/internal/revalidate",
+          "status": 403
+        },
+        {
+          "method": "GET",
+          "path": "/%2569nternal/revalidate",
+          "status": 403
+        },
+        {
+          "method": "GET",
+          "path": "/internal%252frevalidate",
+          "status": 403
+        },
+        {
+          "method": "GET",
+          "path": "/internal%5crevalidate",
+          "status": 403
+        },
+        {
+          "method": "GET",
+          "path": "/internal\\revalidate",
+          "status": 403
+        },
+        {
+          "method": "GET",
+          "path": "/internal%3frevalidate",
+          "status": 403
+        },
+        {
+          "method": "GET",
+          "path": "/internal/revalidate?test=1",
+          "status": 403
+        },
+        {
+          "method": "POST",
+          "path": "/internal",
+          "status": 403
+        },
+        {
+          "method": "POST",
+          "path": "/internal/",
+          "status": 403
+        },
+        {
+          "method": "POST",
+          "path": "/internal/revalidate",
+          "status": 403
+        },
+        {
+          "method": "POST",
+          "path": "/INTERNAL/revalidate",
+          "status": 403
+        },
+        {
+          "method": "POST",
+          "path": "//internal//revalidate",
+          "status": 403
+        },
+        {
+          "method": "POST",
+          "path": "/%69nternal/revalidate",
+          "status": 403
+        },
+        {
+          "method": "POST",
+          "path": "/internal%2frevalidate",
+          "status": 403
+        },
+        {
+          "method": "POST",
+          "path": "/%2finternal/revalidate",
+          "status": 403
+        },
+        {
+          "method": "POST",
+          "path": "/a/../internal/revalidate",
+          "status": 403
+        },
+        {
+          "method": "POST",
+          "path": "/%2e/internal/revalidate",
+          "status": 403
+        },
+        {
+          "method": "POST",
+          "path": "/%2569nternal/revalidate",
+          "status": 403
+        },
+        {
+          "method": "POST",
+          "path": "/internal%252frevalidate",
+          "status": 403
+        },
+        {
+          "method": "POST",
+          "path": "/internal%5crevalidate",
+          "status": 403
+        },
+        {
+          "method": "POST",
+          "path": "/internal\\revalidate",
+          "status": 403
+        },
+        {
+          "method": "POST",
+          "path": "/internal%3frevalidate",
+          "status": 403
+        },
+        {
+          "method": "POST",
+          "path": "/internal/revalidate?test=1",
+          "status": 403
+        },
+        {
+          "method": "HEAD",
+          "path": "/internal",
+          "status": 403
+        },
+        {
+          "method": "HEAD",
+          "path": "/internal/",
+          "status": 403
+        },
+        {
+          "method": "HEAD",
+          "path": "/internal/revalidate",
+          "status": 403
+        },
+        {
+          "method": "HEAD",
+          "path": "/INTERNAL/revalidate",
+          "status": 403
+        },
+        {
+          "method": "HEAD",
+          "path": "//internal//revalidate",
+          "status": 403
+        },
+        {
+          "method": "HEAD",
+          "path": "/%69nternal/revalidate",
+          "status": 403
+        },
+        {
+          "method": "HEAD",
+          "path": "/internal%2frevalidate",
+          "status": 403
+        },
+        {
+          "method": "HEAD",
+          "path": "/%2finternal/revalidate",
+          "status": 403
+        },
+        {
+          "method": "HEAD",
+          "path": "/a/../internal/revalidate",
+          "status": 403
+        },
+        {
+          "method": "HEAD",
+          "path": "/%2e/internal/revalidate",
+          "status": 403
+        },
+        {
+          "method": "HEAD",
+          "path": "/%2569nternal/revalidate",
+          "status": 403
+        },
+        {
+          "method": "HEAD",
+          "path": "/internal%252frevalidate",
+          "status": 403
+        },
+        {
+          "method": "HEAD",
+          "path": "/internal%5crevalidate",
+          "status": 403
+        },
+        {
+          "method": "HEAD",
+          "path": "/internal\\revalidate",
+          "status": 403
+        },
+        {
+          "method": "HEAD",
+          "path": "/internal%3frevalidate",
+          "status": 403
+        },
+        {
+          "method": "HEAD",
+          "path": "/internal/revalidate?test=1",
+          "status": 403
+        },
+        {
+          "method": "OPTIONS",
+          "path": "/internal",
+          "status": 403
+        },
+        {
+          "method": "OPTIONS",
+          "path": "/internal/",
+          "status": 403
+        },
+        {
+          "method": "OPTIONS",
+          "path": "/internal/revalidate",
+          "status": 403
+        },
+        {
+          "method": "OPTIONS",
+          "path": "/INTERNAL/revalidate",
+          "status": 403
+        },
+        {
+          "method": "OPTIONS",
+          "path": "//internal//revalidate",
+          "status": 403
+        },
+        {
+          "method": "OPTIONS",
+          "path": "/%69nternal/revalidate",
+          "status": 403
+        },
+        {
+          "method": "OPTIONS",
+          "path": "/internal%2frevalidate",
+          "status": 403
+        },
+        {
+          "method": "OPTIONS",
+          "path": "/%2finternal/revalidate",
+          "status": 403
+        },
+        {
+          "method": "OPTIONS",
+          "path": "/a/../internal/revalidate",
+          "status": 403
+        },
+        {
+          "method": "OPTIONS",
+          "path": "/%2e/internal/revalidate",
+          "status": 403
+        },
+        {
+          "method": "OPTIONS",
+          "path": "/%2569nternal/revalidate",
+          "status": 403
+        },
+        {
+          "method": "OPTIONS",
+          "path": "/internal%252frevalidate",
+          "status": 403
+        },
+        {
+          "method": "OPTIONS",
+          "path": "/internal%5crevalidate",
+          "status": 403
+        },
+        {
+          "method": "OPTIONS",
+          "path": "/internal\\revalidate",
+          "status": 403
+        },
+        {
+          "method": "OPTIONS",
+          "path": "/internal%3frevalidate",
+          "status": 403
+        },
+        {
+          "method": "OPTIONS",
+          "path": "/internal/revalidate?test=1",
+          "status": 403
+        }
+      ],
+      "topology": {
+        "internal_network": true,
+        "published_service": "ingress",
+        "bind_address": "127.0.0.1",
+        "private_services_have_no_host_ports": true,
+        "named_data_volumes": false,
+        "edge_network_members": [
+          "ingress"
+        ],
+        "containers": [
+          {
+            "id": "53bf9b9c0fca72c63a023dda4e957b87d1b906eabaa5150e2ef8f4eb9de55186",
+            "service": "api",
+            "image_id": "sha256:e39abf90d4ae5b88df8befa798c92cbbe895589ff7b6d39e12d5aca65dd2bfc4"
+          },
+          {
+            "id": "b82681ee3884fff109f6c1138de36a9194cc900dbbe2d3bd0f841f153dcd5ddf",
+            "service": "frontend",
+            "image_id": "sha256:eff5fbd0190179f5d662affb38ee3d72a2a5edae16583027ae629fc74ada5901"
+          },
+          {
+            "id": "58faabdd4f6eb150b667f15b31a8c91b8ff9ce5c1bd9187f1b2faf332e11960d",
+            "service": "ingress",
+            "image_id": "sha256:901e593c95dc85f5a729f5765516321366ef4ac401821431d408897e95287d0a"
+          },
+          {
+            "id": "739f5e75dfad49f71d3b473900c2fe9627a554b940dd2f58b3098c3d3e9cb7f7",
+            "service": "postgres",
+            "image_id": "sha256:0cefaabd882e42bcb2a2f3dc56d3ce4770560ba62fd7f197f1a2e008fd5731ab"
+          },
+          {
+            "id": "6cdcb97d15c34bc8ad35a2dcb297fa97ffac42f929ac17a290205486d867a8b2",
+            "service": "redis",
+            "image_id": "sha256:6ba19c50b56777f5c11c58eff8ddb69d0d5f27ba131cffb63f180ccfd43c66af"
+          }
+        ]
+      }
+    },
+    {
+      "name": "private receiver authentication and unsafe configuration fail closed",
+      "passed": true
+    },
+    {
+      "name": "normal commit, Celery and signed receiver make category HTML fresh within 15 seconds",
+      "passed": true,
+      "commit_at_ms": 1794809065250,
+      "receiver": {
+        "received_at_ms": 1794809075405,
+        "completed_at_ms": 1794809075480,
+        "status": 204
+      },
+      "first_category_response_at_ms": 1794809077027,
+      "commit_to_server_ms": 11777
+    },
+    {
+      "name": "real visible browser announces within 60 seconds and refresh replaces the snapshot",
+      "passed": true,
+      "banner": {
+        "event": "banner",
+        "at_ms": 1794809075772,
+        "focus_preserved": true,
+        "rows_unchanged": true
+      },
+      "refreshed": {
+        "event": "refreshed",
+        "at_ms": 1794809076631,
+        "url_path": "/categories/politics"
+      }
+    }
+  ],
+  "scope": "disposable HTTP-only local protected ingress; no development/production activation or TLS/AWS acceptance",
+  "source_sha256": {
+    "backend/tests/fixtures/feeds/phase7_refresh.xml": "8ad1392673256dda7ecbf9db3b8600e6cbea2475702915123d1a607f1027fc71",
+    "backend/tests/phase7_fixture.py": "118649259b54a944f4b4e9911457a33e5eecca0fd0506b636020a344280021ae",
+    "docker-compose.refresh.yml": "5a3893b5ca54ae8aad00a9adc27530ef49b20b7cf6a30ae619ab2e8fdab0697b",
+    "frontend/package.json": "d018e77483b7fed08c0141e487b3d799d22ecb24e11d21f888e28eb8983e2cb5",
+    "frontend/pnpm-lock.yaml": "afaa0eeb6f66f87e249f15a782ec473ae4282838856198c31d795266c466d2f3",
+    "frontend/scripts/verify-refresh-banner.mjs": "719dfaae80c5d481f4a886aae47e48e0eff3ad5167b3333d369ff0ffd1d9adc8",
+    "infra/nginx/refresh-acceptance.conf": "40b0f1b4f1b8756f27dad01373a9609f4230e875593841d18a18ec48fc081d47",
+    "infra/refresh/Dockerfile.frontend": "edfdeb4a9e4fa3029a04e7fb36d21a283a490c2f90b51fa519bdbf8da6284d02",
+    "infra/refresh/observe-next.cjs": "b0330be68edb6fceea81b32d46a4dd08530bb7df759f735ef0878be73b59c2d1",
+    "infra/scripts/verify-refresh-stack.py": "170d0f97b906cb74e4fdb66990963b1af140b2979cf48a48858d619cd9d489de"
+  }
+}

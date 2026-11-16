@@ -1,0 +1,126 @@
+# Standalone disposable Stage 7.9 stack. NEVER merge with docker-compose.yml.
+# Only ingress publishes a loopback port. All data/cache storage is disposable.
+x-backend: &backend
+  image: naijanews-backend:dev
+  environment: &backend-environment
+    APP_ENV: development
+    SECRET_KEY: ${PHASE7_APP_SECRET:?Use verify-refresh-stack.py}
+    DATABASE_URL: postgresql+psycopg://phase7:${PHASE7_DATABASE_PASSWORD:?Use verify-refresh-stack.py}@postgres:5432/phase7_refresh
+    REDIS_URL: redis://:${PHASE7_REDIS_PASSWORD:?Use verify-refresh-stack.py}@redis:6379/0
+    CELERY_BROKER_URL: redis://:${PHASE7_REDIS_PASSWORD:?Use verify-refresh-stack.py}@redis:6379/0
+    CELERY_RESULT_BACKEND: redis://:${PHASE7_REDIS_PASSWORD:?Use verify-refresh-stack.py}@redis:6379/1
+    REVALIDATION_ENABLED: ${PHASE7_DELIVERY_ENABLED:-false}
+    REVALIDATION_SECRET: ${PHASE7_SIGNING_SECRET:?Use verify-refresh-stack.py}
+    REVALIDATION_FRONTEND_ORIGIN: http://frontend:3000
+    API_DOCS_ENABLED: "false"
+    CORS_ORIGINS: http://localhost
+    LOG_JSON: "true"
+    LOG_LEVEL: INFO
+  volumes:
+    - ./backend:/app:ro
+    - ./docs:/docs:ro
+  tmpfs:
+    - /tmp:size=32m
+  mem_limit: 256m
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: phase7
+      POSTGRES_DB: phase7_refresh
+      POSTGRES_PASSWORD: ${PHASE7_DATABASE_PASSWORD:?Use verify-refresh-stack.py}
+    tmpfs:
+      - /var/lib/postgresql/data:size=256m
+    volumes:
+      - ./infra/postgres/init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U phase7 -d phase7_refresh"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+    mem_limit: 384m
+
+  redis:
+    image: redis:7-alpine
+    environment:
+      PHASE7_REDIS_PASSWORD: ${PHASE7_REDIS_PASSWORD:?Use verify-refresh-stack.py}
+    command: ["sh", "-c", "exec redis-server --requirepass \"$$PHASE7_REDIS_PASSWORD\" --save '' --appendonly no"]
+    tmpfs:
+      - /data:size=16m
+    healthcheck:
+      test: ["CMD-SHELL", "REDISCLI_AUTH=\"$$PHASE7_REDIS_PASSWORD\" redis-cli --no-auth-warning ping | grep -q PONG"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+    mem_limit: 96m
+
+  migrate:
+    <<: *backend
+    command: ["flask", "--app", "wsgi", "db", "upgrade"]
+    depends_on:
+      postgres: { condition: service_healthy }
+      redis: { condition: service_healthy }
+
+  api:
+    <<: *backend
+    # Development schema/config with production WSGI and the unchanged real limiter.
+    command: ["gunicorn", "--chdir", "/tmp", "--pythonpath", "/app", "--bind", "0.0.0.0:5000", "--workers", "1", "--threads", "2", "tests.phase7_fixture:app"]
+    depends_on:
+      migrate: { condition: service_completed_successfully }
+
+  frontend:
+    image: naijanews-frontend:refresh-acceptance
+    build:
+      context: ./frontend
+      dockerfile: ../infra/refresh/Dockerfile.frontend
+      args:
+        REFRESH_SOURCE_SHA: ${PHASE7_FRONTEND_SHA:?Use verify-refresh-stack.py}
+    environment:
+      NODE_ENV: production
+      API_INTERNAL_URL: http://api:5000
+      SITE_URL: http://localhost
+      REVALIDATION_SECRET: ${PHASE7_RECEIVER_SECRET:?Use verify-refresh-stack.py}
+    volumes:
+      - ./infra/refresh/observe-next.cjs:/proof/observe-next.cjs:ro
+    tmpfs:
+      - /tmp:size=32m
+      - /app/.next/cache:uid=1000,gid=1000,size=64m
+    mem_limit: 512m
+
+  ingress:
+    image: nginx@sha256:901e593c95dc85f5a729f5765516321366ef4ac401821431d408897e95287d0a
+    entrypoint: ["nginx", "-g", "daemon off;"]
+    volumes:
+      - ./infra/nginx/refresh-acceptance.conf:/etc/nginx/nginx.conf:ro
+    ports:
+      - "127.0.0.1::8080"
+    depends_on: [api, frontend]
+    tmpfs:
+      - /tmp:size=16m
+    mem_limit: 64m
+    networks: [default, edge]
+
+  driver:
+    <<: *backend
+    profiles: ["tools"]
+    entrypoint: ["python", "-m", "tests.phase7_fixture"]
+
+  worker:
+    <<: *backend
+    profiles: ["delivery"]
+    command: ["celery", "-A", "tests.phase7_fixture:celery", "worker", "--pool=solo", "--concurrency=1", "-Q", "celery", "--without-gossip", "--without-mingle", "--without-heartbeat", "--loglevel=INFO"]
+
+  beat:
+    <<: *backend
+    profiles: ["delivery"]
+    # Fixture app retains only the normal five-second refresh recovery schedule.
+    command: ["celery", "-A", "tests.phase7_fixture:celery", "beat", "--schedule=/tmp/phase7-beat", "--loglevel=WARNING"]
+    mem_limit: 192m
+
+networks:
+  default:
+    internal: true
+  # Docker Desktop publishes ports through this ingress-only network. No backend,
+  # frontend, data service, producer or worker is attached to it.
+  edge: {}

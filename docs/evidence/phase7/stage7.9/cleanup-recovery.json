@@ -1,0 +1,13 @@
+{
+  "project": "naijanews-refresh-7d89490475d1",
+  "recorded_at_utc": "2026-11-16T06:15:00.856213+00:00",
+  "cause": "Inactive Compose delivery profile was omitted by default down; runner now cleans with all profiles.",
+  "containers_removed": [
+    "a1f6b2298dc4",
+    "31747ced172b"
+  ],
+  "networks_removed": [
+    "3aa52ea4a988"
+  ],
+  "cleanup_verified": true
+}

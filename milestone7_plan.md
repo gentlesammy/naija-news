@@ -1,7 +1,7 @@
 # Milestone 7 — Public frontend MVP
 
-> **Status (2026-11-15):** Stage 7.0 baseline and integration decisions are delivered locally; see [report](docs/phase-7-stage-7.0.md) and [ADR 0012](docs/adr/0012-public-frontend-integration.md). Stages 7.1-7.2 foundations and 7.3-7.4 public pages are implemented locally; see [foundation verification](docs/phase-7-stages-7.1-7.2.md) and [page verification](docs/phase-7-stages-7.3-7.4.md). Stages 7.5-7.8 are implemented locally; see the [current verification](docs/phase-7-stages-7.7-7.8.md). Stages 7.9-7.11, browser review and phase acceptance remain pending; production HTTP checks retain a known failing no-JavaScript dynamic 404 view in Next.js.
-> **UI checkpoint:** Stage **7.4a** is implemented locally; see [verification and previews](docs/phase-7-stage-7.4a.md). Browser visual/zoom acceptance remains pending. **Stage 7.4b is implemented locally**; see [handoff verification](docs/phase-7-stage-7.4b.md). Next implementation is **7.9 network boundary and live refresh proof**; see [ADR 0013](docs/adr/0013-modern-ui-and-branded-publisher-handoff.md).
+> **Status (2026-11-15):** Stage 7.0 baseline and integration decisions are delivered locally; see [report](docs/phase-7-stage-7.0.md) and [ADR 0012](docs/adr/0012-public-frontend-integration.md). Stages 7.1-7.2 foundations and 7.3-7.4 public pages are implemented locally; see [foundation verification](docs/phase-7-stages-7.1-7.2.md) and [page verification](docs/phase-7-stages-7.3-7.4.md). Stages 7.5-7.9 are implemented locally; see the [current verification](docs/phase-7-stage-7.9.md). Stages 7.10-7.11, browser review and phase acceptance remain pending; production HTTP checks retain a known failing no-JavaScript dynamic 404 view in Next.js.
+> **UI checkpoint:** Stage **7.4a** is implemented locally; see [verification and previews](docs/phase-7-stage-7.4a.md). Browser visual/zoom acceptance remains pending. **Stage 7.4b is implemented locally**; see [handoff verification](docs/phase-7-stage-7.4b.md). Next implementation is **7.10 local acceptance, accessibility and performance**; see [ADR 0013](docs/adr/0013-modern-ui-and-branded-publisher-handoff.md).
 > **Design revision:** 7.4c implements the owner-approved news-wire rules in AGENTS.md and architecture.md section 11; see [verification](docs/phase-7-stage-7.4c.md). Implementation is local; browser visual acceptance remains pending. Completed stage descriptions and evidence remain historical records.
 > **Guidance:** [architecture.md](architecture.md) §§10a, 11, 13 and 15; [AGENTS.md](AGENTS.md); [README.md](README.md); structure follows [milestone6_plan.md](milestone6_plan.md).
 > **Dependencies:** [Phase 4 handoff](docs/phase-4-handoff.md), [Phase 5 handoff](docs/phase-5-handoff.md), [Phase 6 handoff](docs/phase-6-handoff.md). Existing failed performance, visual-review and owner sign-off gates remain open.
@@ -303,6 +303,13 @@ Announce “N new headlines” through a polite live region without moving focus
 **Done when:** Clock-controlled tests prove counts, hidden-tab suspension, cleanup, no overlapping polls, recovery and focus preservation. Under healthy conditions the visible tab can announce new content within 60 seconds.
 
 ## Stage 7.9 — Network boundary and live refresh proof
+
+**Status:** Implemented and verified locally; [report](docs/phase-7-stage-7.9.md)
+and [ADR 0018](docs/adr/0018-isolated-ingress-and-live-refresh-proof.md) record the
+standalone protected ingress, authentication-gated fixture activation and 11 passing
+real cross-process cases with verified cleanup. P7-10/P7-11 meet local timing bounds
+(server <=11.217s, visible banner <=34.091s). Current environment delivery remains
+disabled; hosted/full phase acceptance is not claimed. Next is 7.10.
 
 **Primary files:** Minimal nginx configuration, isolated Compose acceptance stack, receiver/sender integration tests and operator instructions.
 
