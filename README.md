@@ -1,6 +1,27 @@
 # NaijaNews
 
-**Current frontend checkpoint:** [Stage 7.9](docs/phase-7-stage-7.9.md) adds a
+The [Milestone 8a plan](milestone8a_plan.md) breaks the admin security foundation
+into Stages 8a.0–8a.13, with dependencies, acceptance cases and eight implementation
+batches. It covers identity, sessions, permissions, audit, notifications and the
+account-management UI; operational admin workflows remain Phase 8b. This is planning
+only. GitHub remote setup and hosted CI remain pending; existing workflow files
+do not establish hosted verification.
+
+**Stages 7.10–7.11:** [Verification](docs/phase-7-verification.md) and the
+[consumer/operator handoff](docs/phase-7-handoff.md) add pinned production browser,
+axe and mobile Lighthouse acceptance on the isolated ingress stack. Windows:
+`./infra/scripts/accept-public-frontend.ps1`; Bash: `make e2e`. Required failures
+return nonzero; exact case inventories reject skips and expected failures.
+See the verification ledger for actual outcomes and remaining manual, inherited
+performance/security, hosted-CI and owner gates. Development delivery remains off;
+no live migration, deployment or push is performed.
+
+Latest local results: 1,121 backend tests, 347 frontend tests and seven axe scans
+pass. Browser acceptance passes 34 cases and retains five failing dynamic 404
+views without JavaScript. Mobile Performance scores 68–80 miss the >=90 target;
+Accessibility 96 and CLS 0 pass. Phase acceptance remains pending.
+
+**Earlier frontend checkpoint:** [Stage 7.9](docs/phase-7-stage-7.9.md) adds a
 standalone protected ingress and real ingestion/Celery/signed-refresh/browser proof.
 All 11 cases pass, including 64 public internal-path denials, conservative server
 freshness of 11.217 seconds and visible banner timing of 34.091 seconds. The current
@@ -57,7 +78,8 @@ focus, with scoped cursor recovery and five-page retention bounds. Home/topic
 feeds use separate article/story cursors. [Pagination previews](docs/evidence/phase7/stage7.6/preview/pagination.html)
 are fixture-only; browser and inherited acceptance gates remain open. The default
 frontend test runner uses one worker; 267 tests and production build pass locally.
-Next implementation is **7.7 tagged caching and signed refresh receiver**.
+The current acceptance and operational state is linked above; these earlier
+checkpoints retain their historical results.
 
 The [Milestone 6 plan](milestone6_plan.md) replaces publisher images with two-letter
 category icons, following [ADR 0011](docs/adr/0011-category-icons-replace-publisher-images.md).

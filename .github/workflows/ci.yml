@@ -149,6 +149,49 @@ jobs:
           pnpm --dir frontend types
           git diff --exit-code -- frontend/src/lib/api/schema.d.ts frontend/src/lib/api/response-contract.json
 
+  public_acceptance:
+    needs: [backend, integration, frontend, secrets]
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@v6.1.0
+        with:
+          version: 9.12.2
+          run_install: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+          cache: pnpm
+          cache-dependency-path: frontend/pnpm-lock.yaml
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - name: Install frozen browser tools and managed Chromium
+        run: |
+          pnpm --dir frontend install --frozen-lockfile
+          pnpm --dir frontend exec playwright install --with-deps chromium
+      - name: Build shared dependency images sequentially
+        run: |
+          docker build --target dev -t naijanews-backend:dev backend
+          docker build -t naijanews-frontend:latest frontend
+      - name: Acceptance ledger rejects missing, skipped and expected failures
+        run: python -m unittest discover -s infra/scripts -p test_phase7_requirements.py
+      - name: Production ingress, refresh, browser, axe and mobile Lighthouse acceptance
+        run: bash ./infra/scripts/accept-public-frontend.sh
+      - name: Publish all outcomes and raw reports
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: phase-7-public-acceptance
+          path: |
+            docs/evidence/phase7/stage7.10/
+            backend/test-results/naijanews-refresh-*/
+          if-no-files-found: error
+          retention-days: 14
+
   secrets:
     runs-on: ubuntu-latest
     steps:

@@ -32,8 +32,10 @@ from app.core.revalidate import sign_revalidation
 from app.extensions import db, redis_client
 from app.ingestion.pipeline import run_pipeline
 from app.models.articles import Article
+from app.models.categories import Category
 from app.models.publishers import Feed, Publisher
-from tests.factories import create_category, create_feed, create_publisher
+from app.models.tags import TagAlias
+from tests.factories import create_category, create_feed, create_publisher, create_tag
 
 
 def fixture_app() -> Flask:
@@ -90,15 +92,23 @@ def state() -> dict[str, Any]:
 
 
 def ingest(
-    label: str, count: int, *, rollback: bool = False, lost_enqueue: bool = False
+    label: str,
+    count: int,
+    *,
+    rollback: bool = False,
+    lost_enqueue: bool = False,
+    selected_feed_id: int | None = None,
+    headline: str | None = None,
 ) -> dict[str, Any]:
     if not 1 <= count <= 30 or not label.replace("-", "").isalnum():
         raise ValueError("Invalid fixture batch")
-    feed_id = db.session.scalar(select(Feed.id).where(Feed.url == FEED_URL))
+    feed_id = selected_feed_id or db.session.scalar(select(Feed.id).where(Feed.url == FEED_URL))
     if feed_id is None:
         raise RuntimeError("Seed the disposable fixture before ingestion")
+    feed_url = db.session.scalar(select(Feed.url).where(Feed.id == feed_id))
+    assert feed_url is not None
     db.session.rollback()
-    title = f"Phase7 {label} independent public investment investigation"
+    title = headline or f"Phase7 {label} independent public investment investigation"
     stamp = format_datetime(datetime.now(UTC), usegmt=True)
     items = "".join(
         f"<item><title>{escape(title)} {index}</title>"
@@ -168,7 +178,7 @@ def ingest(
                 app.extensions, {"revalidation_schedule": broker_down} if lost_enqueue else {}
             ),
         ):
-            router.get(FEED_URL).respond(
+            router.get(feed_url).respond(
                 200, content=body, headers={"Content-Type": "application/rss+xml"}
             )
             result = run_pipeline(feed_id)
@@ -255,9 +265,87 @@ def config_failures() -> dict[str, Any]:
     return {"rejected": rejected}
 
 
+def seed_public_acceptance() -> dict[str, Any]:
+    """Bounded additional UI dataset, always through normal classified ingestion."""
+    assert not app.config["REVALIDATION_ENABLED"]
+    if db.session.scalar(select(Publisher.id).where(Publisher.slug == "coverage-0")):
+        raise RuntimeError("Refusing an already populated public acceptance fixture")
+    category = db.session.scalar(select(Category).where(Category.slug == "politics"))
+    assert category is not None
+    empty_category = create_category(slug="health", name="Health", keywords=["health"])
+    tag = create_tag(slug="rail-audit", name="Rail audit", kind="topic")
+    db.session.add(TagAlias(tag=tag, alias="consortium"))
+    feeds = []
+    for index in range(45):
+        publisher = create_publisher(
+            slug=f"coverage-{index}",
+            name=f"Coverage outlet {index}",
+            website_url=f"https://{HOST}/outlet-{index}",
+            allowed_domains=[HOST],
+        )
+        feed = create_feed(
+            publisher=publisher,
+            url=f"https://{HOST}/coverage-feed-{index}.xml",
+            default_category=category,
+            source_type="rss",
+            approval_status="approved",
+            is_active=True,
+        )
+        feeds.append(feed.id)
+    empty_slug = empty_category.slug
+    db.session.commit()
+    members = []
+    for index, feed_id in enumerate(feeds):
+        result = ingest(
+            f"coverage-{index}",
+            1,
+            selected_feed_id=feed_id,
+            headline=(
+                "Abuja rail consortium publishes forensic financing ledger "
+                "after parliamentary audit"
+            ),
+        )
+        members.extend(result["commits"][0]["ids"])
+    story_ids = set(
+        db.session.scalars(select(Article.story_cluster_id).where(Article.id.in_(members)))
+    )
+    assert len(story_ids) == 1, "Coverage fixture failed to form one normal story"
+    story_id = story_ids.pop()
+    db.session.rollback()
+    ingest("acceptance-latest-one", 30)
+    ingest("acceptance-latest-two", 30)
+    unicode_report = ingest(
+        "unicode-report",
+        1,
+        headline="Ọ̀yọ́ independent reviews ₦aira funding — long Nigerian headline "
+        + "accountability " * 12,
+    )
+    # Later fixtures must not accidentally change the coverage traversal under
+    # test. Assert the final stored membership rather than reporting seed intent.
+    coverage_members = db.session.scalar(
+        select(func.count()).select_from(Article).where(Article.story_cluster_id == story_id)
+    )
+    assert coverage_members == len(members) == 45
+    db.session.rollback()
+    assert probe("valid")["status"] == 204
+    return {
+        "story_id": story_id,
+        "article_id": members[0],
+        "unicode_article_id": unicode_report["commits"][0]["ids"][0],
+        "publisher_slug": "fixture-publisher",
+        "coverage_publisher_slug": "coverage-0",
+        "tag_slug": "rail-audit",
+        "empty_category_slug": empty_slug,
+        "coverage_members": coverage_members,
+        "state": state(),
+    }
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("command", choices=["seed", "ingest", "state", "probe", "config", "gates"])
+    parser.add_argument(
+        "command", choices=["seed", "ingest", "state", "probe", "config", "gates", "seed-public"]
+    )
     parser.add_argument("--label", default="live-arrival")
     parser.add_argument("--count", type=int, default=1)
     parser.add_argument("--mode", choices=["valid", "wrong", "unsigned"], default="valid")
@@ -282,6 +370,8 @@ def main() -> None:
                 "valid": probe("valid")["status"],
                 "configuration": config_failures(),
             }
+        elif args.command == "seed-public":
+            result = seed_public_acceptance()
         else:
             result = config_failures()
         print("PHASE7_RESULT " + json.dumps(result))

@@ -14,7 +14,7 @@ Stages 4.10–4.11 add mandatory Phase 4 acceptance cases, live OpenAPI validati
 
 Status: **Revision 27 (2026-11-12): Phases 0–2 are complete. Phase 3 implementation through Stages 3.0–3.10 is ready for review, including mandatory integration CI, persisted quality evidence, and real cross-process refresh verification. Local results and operational contracts are in the [Phase 3 handoff](docs/phase-3-handoff.md). Phase acceptance still requires a green hosted CI run and owner sign-off; this checkout has no Git remote, so no hosted result is claimed. Stage 4.1 public schema/cursor foundations are implemented at the owner's request; Stages 4.0-4.11 are implemented locally, with final acceptance pending, including ranked coverage, accurate polling, response caching, and HTTP validators. Earlier Stage 4.2 verification passed 560 backend tests (194 integration); the current batch evidence is linked above. Hosted CI is deferred by the owner. See [Stage 4.0 evidence](docs/phase-4-stage-4.0.md). See [Stage 4.1 evidence](docs/phase-4-stage-4.1.md) and [ADR 0003](docs/adr/0003-public-contract-foundations.md). The unchanged 300-pair fixture and 0.30/0.25 thresholds remain. D18 seed activation is deferred by the owner, and refresh delivery stays disabled until the Phase 7 receiver exists. Earlier baseline/live-publisher evidence is historical.**
 
-This document describes the target architecture and implemented foundations, core models/seeds, seven-stage ingestion, maintenance, and cache/refresh producers. The stack contains PostgreSQL, Redis, a migration service, Flask API, Celery worker, beat, and Next.js public news pages. Backend tooling, Makefile, pre-commit hooks, and CI exist. Article, discovery, story, and update read endpoints are implemented. Response caching, HTTP validators, distributed rate limits, and public CORS are implemented. The frontend refresh receiver, admin API and production infrastructure remain planned; publisher-image storage is retired. Milestones 1 and 2 are both part of **Phase 0**, not the later ingestion Phase 2.
+This document describes the target architecture and implemented foundations, core models/seeds, seven-stage ingestion, maintenance, and cache/refresh producers. The stack contains PostgreSQL, Redis, a migration service, Flask API, Celery worker, beat, and Next.js public news pages. Backend tooling, Makefile, pre-commit hooks, and CI exist. Article, discovery, story, and update read endpoints are implemented. Response caching, HTTP validators, distributed rate limits, and public CORS are implemented. The public frontend, refresh receiver and isolated acceptance tooling are implemented locally; [Phase 7 verification](docs/phase-7-verification.md) records failed and pending acceptance gates. Admin API and production infrastructure remain planned; publisher-image storage is retired. Milestones 1 and 2 are both part of **Phase 0**, not the later ingestion Phase 2.
 
 ## 1. Overview
 
@@ -851,6 +851,17 @@ Revision snapshots, owner leases, per-tag cooldowns, and bounded retry preserve 
 
 ## 11. Frontend
 
+**Stages 7.10–7.11 checkpoint (2026-11-16):** [Verification](docs/phase-7-verification.md),
+[handoff](docs/phase-7-handoff.md) and [ADR 0019](docs/adr/0019-public-frontend-acceptance-and-handoff.md)
+provide the production browser/axe/mobile Lighthouse lab, exact required-case
+ledgers and consumer/operator recovery. It extends the standalone protected
+ingress with normally ingested fixtures and unchanged quotas. Heavy checks run
+sequentially; only owned disposable resources are cleaned up. Full Phase 3–6
+integration gates remain mandatory. Local implementation, measured outcomes,
+environment activation, hosted execution and owner approval are separate states.
+The verification ledger preserves failed and pending gates; no live migration,
+production activation or hosted success is inferred from tooling delivery.
+
 **Stage 7.9 checkpoint (2026-11-16):** [Verification](docs/phase-7-stage-7.9.md)
 records a source-labelled production Next image, same-origin browser API reads,
 real commit-to-page/banner evidence and verified all-profile cleanup. The pinned
@@ -1239,7 +1250,9 @@ verification/visual, hosted and owner acceptance statuses are recorded separatel
 
 ### Phase 7: Public frontend MVP
 
-Stages 7.0-7.4 are implemented locally with acceptance pending. The owner added
+Stages 7.0–7.11 are implemented locally with acceptance pending; see the
+[current verification](docs/phase-7-verification.md) and
+[consumer/operator handoff](docs/phase-7-handoff.md). The owner added
 7.4a modern UI and 7.4b branded publisher handoff before 7.5 search; see ADR 0013
 and the updated plan. Modern visual delivery is explicit work, not deferred to
 7.10 verification. Future advertising integration remains outside these stages.

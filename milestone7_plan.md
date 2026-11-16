@@ -1,7 +1,7 @@
 # Milestone 7 — Public frontend MVP
 
-> **Status (2026-11-15):** Stage 7.0 baseline and integration decisions are delivered locally; see [report](docs/phase-7-stage-7.0.md) and [ADR 0012](docs/adr/0012-public-frontend-integration.md). Stages 7.1-7.2 foundations and 7.3-7.4 public pages are implemented locally; see [foundation verification](docs/phase-7-stages-7.1-7.2.md) and [page verification](docs/phase-7-stages-7.3-7.4.md). Stages 7.5-7.9 are implemented locally; see the [current verification](docs/phase-7-stage-7.9.md). Stages 7.10-7.11, browser review and phase acceptance remain pending; production HTTP checks retain a known failing no-JavaScript dynamic 404 view in Next.js.
-> **UI checkpoint:** Stage **7.4a** is implemented locally; see [verification and previews](docs/phase-7-stage-7.4a.md). Browser visual/zoom acceptance remains pending. **Stage 7.4b is implemented locally**; see [handoff verification](docs/phase-7-stage-7.4b.md). Next implementation is **7.10 local acceptance, accessibility and performance**; see [ADR 0013](docs/adr/0013-modern-ui-and-branded-publisher-handoff.md).
+> **Status (2026-11-16):** Stages 7.0–7.9 are implemented locally; their linked stage reports preserve historical evidence. Stages 7.10–7.11 acceptance tooling and handoff are implemented locally; see [current verification](docs/phase-7-verification.md) and [handoff](docs/phase-7-handoff.md). Actual automated outcomes, required failures, pending manual review and inherited/hosted/owner gates remain separate from implementation. Phase acceptance is pending.
+> **UI checkpoint:** Stages **7.4a–7.4c** are implemented locally; their stage reports retain the design/handoff evidence. Current browser and performance results belong to Stages 7.10–7.11 above. Manual visual/zoom/assistive approval remains pending; [ADR 0013](docs/adr/0013-modern-ui-and-branded-publisher-handoff.md) still governs the handoff behavior.
 > **Design revision:** 7.4c implements the owner-approved news-wire rules in AGENTS.md and architecture.md section 11; see [verification](docs/phase-7-stage-7.4c.md). Implementation is local; browser visual acceptance remains pending. Completed stage descriptions and evidence remain historical records.
 > **Guidance:** [architecture.md](architecture.md) §§10a, 11, 13 and 15; [AGENTS.md](AGENTS.md); [README.md](README.md); structure follows [milestone6_plan.md](milestone6_plan.md).
 > **Dependencies:** [Phase 4 handoff](docs/phase-4-handoff.md), [Phase 5 handoff](docs/phase-5-handoff.md), [Phase 6 handoff](docs/phase-6-handoff.md). Existing failed performance, visual-review and owner sign-off gates remain open.
@@ -321,6 +321,12 @@ In a disposable fixture stack, configure matching secrets and enable delivery on
 
 ## Stage 7.10 — Local acceptance, accessibility and performance
 
+**Status (2026-11-16):** Acceptance tooling implemented locally. See
+[verification](docs/phase-7-verification.md) and [ADR 0019](docs/adr/0019-public-frontend-acceptance-and-handoff.md)
+for reproducible commands, exact required-case gates, raw measurements and the
+disposition of failures/manual checks. Full acceptance is not inferred from
+implementation; inherited and hosted/owner gates remain recorded separately.
+
 **Primary files:** Playwright/axe configuration, seeded E2E runner, local commands, workflow definitions and proposed `docs/phase-7-verification.md`.
 
 Pin browser/testing dependencies and provide Windows and Bash commands using an isolated stack with disposable PostgreSQL/Redis and no development volumes. Serialize expensive builds, browsers and backend suites on this memory-constrained machine; clean up only owned test resources. Retain earlier Phase 3–6 mandatory acceptance gates.
@@ -332,6 +338,11 @@ Measure representative seeded pages with recorded mobile Lighthouse settings: Pe
 **Done when:** All required local outcomes are recorded with revision and reproducible commands; failures have explicit disposition, not fabricated passes. Browser/tool availability failures remain pending manual/automated checks.
 
 ## Stage 7.11 — Handoff and phase acceptance
+
+**Status (2026-11-16):** [Consumer/operator handoff](docs/phase-7-handoff.md)
+delivered locally with migration prerequisites, configuration, startup, acceptance,
+owned cleanup, refresh activation/disable, rollback and diagnosis. Formal sign-off
+remains pending until the verification ledger's outstanding gates are resolved.
 
 **Primary files:** Proposed `docs/phase-7-handoff.md`, verification ledger, README and architecture status updates.
 

@@ -36,6 +36,11 @@ describe("modern public UI", () => {
       name: "Primary navigation",
     });
     expect(
+      screen.getByRole("link", {
+        name: /Naija.*News.*Every angle\. One place\./,
+      }),
+    ).toHaveAttribute("href", "/");
+    expect(
       [...navigation.querySelectorAll("a")].map((link) =>
         link.getAttribute("href"),
       ),

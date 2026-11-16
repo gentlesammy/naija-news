@@ -1,0 +1,14 @@
+{
+  "passed": true,
+  "checks": [
+    "network-disabled pinned backend image export matched committed OpenAPI",
+    "pinned frontend types regenerated identically",
+    "git diff of all three artifacts is empty"
+  ],
+  "initial_attempt": "Host lacks Flask-Smorest; Docker fallback succeeded. Initial raw-byte comparison detected CRLF to LF normalization only; git diff was empty and repeat generation is byte-identical.",
+  "sha256": {
+    "docs/openapi/v1.json": "6c8a071d0d86be4de92778034bab43853c793bb9f15b557a8474993e52760a28",
+    "frontend/src/lib/api/schema.d.ts": "72e20dac4690641c00aececc5efa94596a098796b2b469ae09f820fa143cf90a",
+    "frontend/src/lib/api/response-contract.json": "d299ef73d6943bb1ad3a0f45948b2b31445bfb0d7204cac7af70beecbab9ff6b"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "passed": true,
+  "comparison": "Identical TypeScript TSX AST node kinds, identifiers, literals, JSX text and children; positions/trivia excluded",
+  "before_sha256": "21564d0fbd3a7d68b28ef1a4b719a722bc8d50b7c618cc00d4b5ca1457901f41",
+  "after_sha256": "cb0525bcf5f92231bdd7e86538ac2a67cf1af1f04373d3abae2ff41a1fc21cb0",
+  "measured_source": "quality/public-shell-measured.tsx.gz",
+  "note": "Prettier wrapped only the Link opening element after the labelled production image was built; parsed structure is unchanged."
+}

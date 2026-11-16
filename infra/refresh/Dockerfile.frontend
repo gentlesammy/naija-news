@@ -8,7 +8,7 @@ COPY . .
 ENV NEXT_TELEMETRY_DISABLED=1 NEXT_PUBLIC_API_URL="" NODE_ENV=production
 # This dependency image intentionally contains no unit-test tools. Full source/test
 # typechecks run on the host; the production build still strictly checks runtime TS.
-RUN node -e "const fs=require('fs'); const p=JSON.parse(fs.readFileSync('tsconfig.json')); p.exclude.push('**/*.test.ts','**/*.test.tsx','**/*.test-support.ts','**/*.test-support.tsx','vitest.config.ts','vitest.setup.ts'); fs.writeFileSync('tsconfig.json',JSON.stringify(p));" \
+RUN node -e "const fs=require('fs'); const p=JSON.parse(fs.readFileSync('tsconfig.json')); p.exclude.push('**/*.test.ts','**/*.test.tsx','**/*.test-support.ts','**/*.test-support.tsx','vitest.config.ts','vitest.setup.ts','e2e/**','playwright.config.ts'); fs.writeFileSync('tsconfig.json',JSON.stringify(p));" \
     && node node_modules/next/dist/bin/next build \
     && chown -R node:node /app/.next
 USER node

@@ -28,12 +28,7 @@ export function PublicShell({
       </div>
       <header className="site-header" id="site-top">
         <div className="site-width header-content">
-          <Link
-            prefetch={false}
-            className="site-brand"
-            href="/"
-            aria-label="NaijaNews home"
-          >
+          <Link prefetch={false} className="site-brand" href="/">
             <Brand />
           </Link>
           <nav aria-label="Primary navigation" className="primary-nav">

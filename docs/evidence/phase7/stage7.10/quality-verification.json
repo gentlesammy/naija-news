@@ -1,0 +1,139 @@
+{
+  "recorded_at_utc": "2026-11-16T13:05:06.503479+00:00",
+  "base_commit": "3bad992513cf7c4703b0fcb4562432d872c8ff6e",
+  "host_python": "3.14.7",
+  "host_node": "v24.19.0",
+  "backend_test_runtime": "Python 3.12 in naijanews-backend:dev; disposable PostgreSQL 16 / Redis 7",
+  "frontend_package_manager": "pnpm 9.12.2 via Corepack from frontend (final rerun)",
+  "checks": [
+    {
+      "command": "frontend lint, typecheck, format:check",
+      "status": "passed"
+    },
+    {
+      "command": "frontend test",
+      "status": "passed",
+      "tests": 347,
+      "files": 24,
+      "final_rerun_seconds": 122.63,
+      "note": "Final accessible-name source: 347 pass; later Prettier-only Link wrapping has identical parsed TSX structure."
+    },
+    {
+      "command": "frontend build",
+      "status": "passed",
+      "note": "Host build before accessible-name fix; final source also built by the production acceptance image."
+    },
+    {
+      "command": "./infra/scripts/test-backend.ps1 (default --require-integration)",
+      "status": "passed",
+      "tests": 1121,
+      "skips": 0,
+      "warnings": 62,
+      "seconds": 887.26,
+      "exit_code": 0,
+      "note": "Full inherited Phase 3\u20136 mandatory gate enforced. Default invocation writes console evidence, not optional per-case JSON/JUnit. Later changes affect only Phase 7 fixture seeding and frontend branding/tests."
+    },
+    {
+      "command": "backend ruff check / format --check",
+      "status": "passed",
+      "files": 213
+    },
+    {
+      "command": "python -m mypy app",
+      "status": "passed",
+      "files": 103
+    },
+    {
+      "command": "lint-imports",
+      "status": "passed",
+      "kept_contracts": 6
+    },
+    {
+      "command": "python -m bandit -r app -q",
+      "status": "passed"
+    },
+    {
+      "command": "python -m pip_audit -r requirements.txt -r requirements-dev.txt --format json",
+      "status": "passed",
+      "known_vulnerabilities": 0,
+      "note": "Windows trusted CA export; TLS verification enabled."
+    },
+    {
+      "command": "corepack pnpm audit --audit-level high (frontend)",
+      "status": "passed",
+      "exit_code": 0,
+      "moderate": 1,
+      "high": 0,
+      "critical": 0,
+      "advisory": "GHSA-g3hv-75wg-m249",
+      "note": "Moderate minimatch finding remains open. Initial host pnpm 12 audit failed TLS; pinned pnpm 9.12.2 with trusted Windows CAs succeeds at configured severity threshold."
+    },
+    {
+      "command": "python -m unittest discover -s infra/scripts -p test_phase7_requirements.py",
+      "status": "passed",
+      "tests": 5
+    },
+    {
+      "command": "git diff --check",
+      "status": "passed"
+    },
+    {
+      "command": "pinned Gitleaks git --redact --no-banner (read-only network-disabled container)",
+      "status": "passed",
+      "commits": 39,
+      "scanned_bytes": 24287928,
+      "leaks": 0
+    }
+  ],
+  "raw_artifacts": {
+    "phase710-backend-rerun.log": {
+      "source_sha256": "8706fb4ca3cbb40df5c6655e5c466bec1b48f0b976d021f8effc057007c32fea",
+      "artifact": "docs/evidence/phase7/stage7.10/quality/phase710-backend-rerun.log.gz",
+      "artifact_sha256": "f210a57eb39822a6775ad392f54a8f155861a2ba08094f415b1a174e790fc157"
+    },
+    "phase710-frontend-tests.log": {
+      "source_sha256": "269e9b75aeabadcfa3cfd5b1c6f0dc8d159b18874fd599493e086578a07e3d65",
+      "artifact": "docs/evidence/phase7/stage7.10/quality/phase710-frontend-tests.log.gz",
+      "artifact_sha256": "72318a79ced70c17b9c69ca5bc94025035acad0ed03895f594055c697b03b806"
+    },
+    "phase710-frontend-build.log": {
+      "source_sha256": "e4fdfe5ccd6ed9a19baa7f823eca272c16884119cae885a593534d39fd569238",
+      "artifact": "docs/evidence/phase7/stage7.10/quality/phase710-frontend-build.log.gz",
+      "artifact_sha256": "861d478b2c032a8151db9a8d6c18f0d00e17f078255ea89c4a1a7b78a0ed2e35"
+    },
+    "phase710-frontend-audit.json": {
+      "source_sha256": "681343c03686609e7b48a3b9668766a1cddf25f4d4690f17fb28ec537dcc270d",
+      "artifact": "docs/evidence/phase7/stage7.10/quality/phase710-frontend-audit.json.gz",
+      "artifact_sha256": "33fdc7b03a191a857d932cd7a114bc87ef74c1aacebd257013b57499964bd993"
+    },
+    "phase710-audit-pinned-ca.log": {
+      "source_sha256": "eae9107e1be88b6b61f349bc1277244a9ae40aed271372a442b104625d889305",
+      "artifact": "docs/evidence/phase7/stage7.10/quality/phase710-audit-pinned-ca.log.gz",
+      "artifact_sha256": "81f6a8eb2d269f80c73318e740c6802252f224923563b9f250323703e3a09abd"
+    },
+    "phase710-backend-audit.json": {
+      "source_sha256": "02aa7c00adc4c62c79d92a5202f04ffedaba2bcfa0754302fe7107afb25f01c2",
+      "artifact": "docs/evidence/phase7/stage7.10/quality/phase710-backend-audit.json.gz",
+      "artifact_sha256": "534b656c6a691c54696e3c28b834da5d3b1922271553ce9078299d5e801035bf"
+    },
+    "phase710-final-frontend.log": {
+      "source_sha256": "0eab55c78e7ec7005c5b83ab9700d16f27e00e7b4c07caa9d5d990c29022baf7",
+      "artifact": "docs/evidence/phase7/stage7.10/quality/phase710-final-frontend.log.gz",
+      "artifact_sha256": "d1cb434d677456ba598f9759381a79a6d0afd6e50e32370a1911f34623614eb8"
+    },
+    "phase710-gitleaks.log": {
+      "source_sha256": "f05388077dc37815850fb6ce110daa11f4047c1038b0bfd8685d03f8fc93322b",
+      "artifact": "docs/evidence/phase7/stage7.10/quality/phase710-gitleaks.log.gz",
+      "artifact_sha256": "d0a57397c98e797d17875bdb79c9cf17f5a8755c0863116931ede5939412ade3"
+    }
+  },
+  "manual_visual_screen_reader": "pending",
+  "hosted_ci": "pending; no Git remote or push",
+  "owner_acceptance": "pending",
+  "development_database_migrated": false,
+  "development_refresh_enabled": false,
+  "formatting": {
+    "status": "passed after correction",
+    "note": "The final frontend transcript records a Prettier failure before the formatting-only correction. A separate final pinned format:check passed. See format-only-verification.json; no runtime change followed the production image build."
+  }
+}

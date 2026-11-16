@@ -62,7 +62,8 @@ audit-frontend:
 	pnpm --dir frontend audit --audit-level high
 
 e2e:
-	pnpm --dir frontend exec playwright test
+	python3 -m unittest discover -s infra/scripts -p test_phase7_requirements.py
+	bash ./infra/scripts/accept-public-frontend.sh
 
 # Standalone disposable Stage 7.9 ingress/commit/browser proof (not dev Compose).
 .PHONY: test-refresh
@@ -87,4 +88,5 @@ check-contracts:
 # ── Local CI aggregate; Git history scan runs in GitHub Actions ─────────────
 .PHONY: ci
 
-ci: lint-backend test-backend test-integration audit-backend lint-frontend typecheck-frontend format-frontend test-frontend build-frontend audit-frontend check-contracts
+.NOTPARALLEL: ci e2e test-refresh
+ci: lint-backend test-backend test-integration audit-backend lint-frontend typecheck-frontend format-frontend test-frontend build-frontend audit-frontend check-contracts e2e

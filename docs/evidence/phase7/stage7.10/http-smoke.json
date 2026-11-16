@@ -1,0 +1,690 @@
+{
+  "stage": "7.10",
+  "recorded_at_utc": "2026-11-16T08:40:57.026745+00:00",
+  "base_commit": "3bad992513cf7c4703b0fcb4562432d872c8ff6e",
+  "source_sha256_utf8_lf": {
+    "frontend/next.config.ts": "cce242501e33605e8097ad4697e8115dec2738b22afe94f3aba90f746dac777a",
+    "frontend/scripts/preview-public-ui.mjs": "7d373b18485ddd95222fb5fc7961136704f6815a95f0f9c09f2cca26857041b7",
+    "frontend/src/app/categories/[slug]/page.tsx": "92284254c58821b41575a56dd1d05ad4777e66bc08b7c3f6edaac20e0fa4d4c6",
+    "frontend/src/app/error.tsx": "dccba3e4521a36c601ee229a755b93bf1de73602dcf9cb235744db69b82e3b67",
+    "frontend/src/app/global-not-found.tsx": "9e98783745292bb41d6031c4298902850df0b6854380f7b0f73c290cfae6800e",
+    "frontend/src/app/globals.css": "8f9d42134e9ac0955e2dc370ee4891ec1cd7f439fac465cfb510cd24e371ffbf",
+    "frontend/src/app/internal/revalidate/route.ts": "3ff2b5696ed0c259d09f36bd22ddc5ec9442185090557a282d2bec4594806519",
+    "frontend/src/app/layout.tsx": "422a194a313133b98136b11167ab7acd5c2e0ebb762fd889f753dafac5cd4e67",
+    "frontend/src/app/not-found.tsx": "78559ca569127d01c3a4d7216a6d6dd897de5defcd17f713ca6d8089ecccc092",
+    "frontend/src/app/out/[id]/page.tsx": "b7741e7eed539d6ab9508517d1d53d58dcb904aa50d65a9f6423efd8176757c5",
+    "frontend/src/app/page.tsx": "c19e95196dd52cce654066ba7a8bb314cca6031c9090d8cdb2dbfdafde779dde",
+    "frontend/src/app/publishers/[slug]/page.tsx": "a171fade13fe1c76cc413a7e8eb2140a6a1cde79099f787907b2518fd3784084",
+    "frontend/src/app/search/page.tsx": "dc76ec47a3c56ddb33d81fac2db1b9869d539fc2db4f081e0c03ac40e9edb4f1",
+    "frontend/src/app/stories/[id]/page.tsx": "3c0c5314c556908e558f4f25163d86faf1086035eb8eb1306ed41bca3b1832fd",
+    "frontend/src/app/tags/[slug]/page.tsx": "e63b3f2f0df5bc8aea198ce45c700a8fd7413f76a5a54cdcc862cfd01ad58b6e",
+    "frontend/src/components/brand.tsx": "4c7746c9c03067cd96ea9f80060c2017ebbc112691dadd8dbc74bed2f9712826",
+    "frontend/src/components/feed-density.tsx": "b12f5473aa7b1d447a40ce9d4e945fe03a1992f1d1ddc747ee029e9fa01ffaac",
+    "frontend/src/components/handoff-controls.tsx": "ff948b3e5bb1ebd2cd4686ce1dfddaf6d3396c13a26cd80da2b6f7e38cdb8a25",
+    "frontend/src/components/headline-list.tsx": "066f93ca939466f408d595390f512b9acf450f4b70014e5a68a8c94de50115c0",
+    "frontend/src/components/new-headlines.tsx": "2d486d47d01aa67b82a18f72c05da614778509e7c0bdc873ed68bf72225e27f0",
+    "frontend/src/components/news-pages.tsx": "9bcb6c026a125a9ee01b91c5771c00d6d000c3eceeff83bc5616c1e7a3183a26",
+    "frontend/src/components/news-states.tsx": "b663b074dcbe1efb8dc46d923366c4a869868e579e1163dc629884d3a0b737f0",
+    "frontend/src/components/page-intro.tsx": "a9cd2f2c6c1aaa6393abfe5689776deb050b1f79c6de9967b7fab905a2d433a4",
+    "frontend/src/components/progressive-list.tsx": "0ba732192dd6ae85cf144ba31f42797516ca4550d357d1f8ed19a747a00477a3",
+    "frontend/src/components/public-shell.tsx": "bce575a9a452d969b2aeb9333ec684a917c2a2f6edea8d8bfe15347ae5a0058c",
+    "frontend/src/components/publisher-handoff.tsx": "a4486a1d5c119c6b1e823241e26e04250ecaa14efc3931718d21e86313569714",
+    "frontend/src/components/publisher-picker.tsx": "99f6e4053151945b6aa1a398653ec6ca4c808809b5955a3faf4b84492ba73251",
+    "frontend/src/components/search-form.tsx": "c441df042b0f6f2fd58f3af97c444a3cc39b3de4b94316d5b86d01ecc7c2a963",
+    "frontend/src/lib/api/fixtures.test-support.ts": "9afecf31e1baa4592e519b051ad932a50980b0811bc93abccb5c697a31b9996c",
+    "frontend/src/lib/api/news-cache.ts": "a63277979899bc387740c83e1846097f762a739238b813b821c45b97dc2c9cc9",
+    "frontend/src/lib/api/query-gate.ts": "2aec4f362d196262fa0763536b160e97b63ec00ae28b9cfd8dcebe387f849d6e",
+    "frontend/src/lib/article-link.ts": "155dccb3539d3a6cc53caa8fcc3deb6dccd5425e141814cf97a7fba9ca6f9a26",
+    "frontend/src/lib/news/design-fixtures.test-support.ts": "7103898ea4fe7803c4ae6056658b0fdc40fb608a052243c8e2ab5932cb8fad7a",
+    "frontend/src/lib/news/fixtures.test-support.ts": "5fb82d055afd755198a8aadc78dfd4c8a4e35e23045bdcc353079f1ae65bee65",
+    "frontend/src/lib/news/handoff-navigation.ts": "17eed334907fb7e6401560a4ede6e7fd48b5d157f9c7b79b82574b2509e68504",
+    "frontend/src/lib/news/handoff.test.tsx": "a0c3a9a8bf2c9d7cc5abf31a961e10ef8f0ed10b77ce2591820cc67aa5f13d86",
+    "frontend/src/lib/news/handoff.tsx": "48e204351ef0abdeecb1db20d924005888539412448100864b3209660281b246",
+    "frontend/src/lib/news/pages.test.tsx": "ade7fda0c13e6263eb9a48da6e6b3b4685ca6d134163af153b074730e40580a7",
+    "frontend/src/lib/news/pages.tsx": "381f5e7d54ced92a40fdb9a66f0f011cb074af467e1f459c7feff4741546055d",
+    "frontend/src/lib/news/pagination-routes.test.tsx": "48732708041cc9a66e57c30a37422bc32e64889605c5def270326413bc357c7c",
+    "frontend/src/lib/news/pagination.test.ts": "a06d65f53aa7a8d1f3ee253c14314019a9c6676cb7b74d2d73a92cd26a86cd76",
+    "frontend/src/lib/news/pagination.ts": "19c07726316a318f123b11d8563652877f4bf4e910ddbcdc47521ff69eec96de",
+    "frontend/src/lib/news/reads.test.ts": "15fcdab68008a3bf74c4b9960b4b18b6b61161fc636ae314656e5ed95afdb020",
+    "frontend/src/lib/news/reads.ts": "0372a5b123361ce6b83f65b04147ee18d76479d8a20be970c93d64fa46226ee6",
+    "frontend/src/lib/news/route-state.test.ts": "63e5c56c42f464730d463c5bff11410246a339ebfa8dea64d40555f6dff77aa0",
+    "frontend/src/lib/news/route-state.ts": "d33f08934ef667ac7fa0379d44c224a60fa54ecb1b6babba22edb748e3e59e76",
+    "frontend/src/lib/news/search-state.test.ts": "8d2379ea62f1841ce9c7a8c09fac5648a1fa33340aa8e8305c0226f44bd71d71",
+    "frontend/src/lib/news/search-state.ts": "ddc691b73070b94d521a63d4a0d647c2977beb0c33a5548d888afb4025d7168b",
+    "frontend/src/lib/news/search.test.tsx": "a4f0f42a7547558c46659c1f3462eb12b35199c9257c3fea3ae761e681f55656",
+    "frontend/src/lib/news/search.tsx": "ceaca0417647ab92c22d71800e12a8b424b2d49b5dd9f07b1faf69ab25bf6ed9",
+    "frontend/src/lib/revalidation.ts": "b014bc224113a350fc2a87b847ac73c780d6060a6be31b91b83621a5e690c841",
+    "infra/scripts/smoke-frontend-pages.py": "76071d702c822d9b66e02005edfc62bdb4fc2f1b083750c60cf6c3985d83f1fc"
+  },
+  "asset_sha256": {
+    "frontend/public/fonts/plus-jakarta-sans/OFL.txt": "995c7199cab65954f545996326755daee7b63cc6b42b06c13da1f9502ab08a99",
+    "frontend/public/fonts/plus-jakarta-sans/PlusJakartaSans-Variable.ttf": "89b3fb38aa0d275d7a731d0d817a4f1622b316b4d7fbdedcf02ee9099ff68bc8",
+    "frontend/public/fonts/plus-jakarta-sans/source.json": "876c7cdc86a025e3d582780f2478b32ee07a87487e46846c422aad02b2effdb7"
+  },
+  "scope": "production SSR/protocol against owned local fixture API; no browser or database acceptance",
+  "coverage_ids_seen": 45,
+  "static_assets": [
+    {
+      "path": "/fonts/plus-jakarta-sans/PlusJakartaSans-Variable.ttf",
+      "status": 200,
+      "bytes": 176288,
+      "sha256": "89b3fb38aa0d275d7a731d0d817a4f1622b316b4d7fbdedcf02ee9099ff68bc8"
+    }
+  ],
+  "known_failure": "Next.js dynamic notFound emits RSC-only error view without JavaScript",
+  "known_failure_paths": [
+    "/categories/absent",
+    "/tags/inactive",
+    "/publishers/inactive",
+    "/stories/6",
+    "/out/6"
+  ],
+  "exit_code": 1,
+  "cases": [
+    {
+      "path": "/",
+      "status": 200,
+      "cache_control": "private, no-cache, no-store, max-age=0, must-revalidate",
+      "api_requests": [
+        "/api/v1/articles?limit=20",
+        "/api/v1/categories?limit=100",
+        "/api/v1/stories?limit=10"
+      ],
+      "visible_shell": true,
+      "referrer_policy": null,
+      "x_robots_tag": null
+    },
+    {
+      "path": "/categories/politics",
+      "status": 200,
+      "cache_control": "private, no-cache, no-store, max-age=0, must-revalidate",
+      "api_requests": [
+        "/api/v1/articles?category=politics&limit=20",
+        "/api/v1/categories?limit=100",
+        "/api/v1/stories?category=politics&limit=10"
+      ],
+      "visible_shell": true,
+      "referrer_policy": null,
+      "x_robots_tag": null
+    },
+    {
+      "path": "/tags/oyo",
+      "status": 200,
+      "cache_control": "private, no-cache, no-store, max-age=0, must-revalidate",
+      "api_requests": [
+        "/api/v1/articles?limit=20&tag=oyo",
+        "/api/v1/categories?limit=100",
+        "/api/v1/stories?limit=10&tag=oyo",
+        "/api/v1/tags/oyo"
+      ],
+      "visible_shell": true,
+      "referrer_policy": null,
+      "x_robots_tag": null
+    },
+    {
+      "path": "/publishers/punch",
+      "status": 200,
+      "cache_control": "private, no-cache, no-store, max-age=0, must-revalidate",
+      "api_requests": [
+        "/api/v1/articles?limit=20&publisher=punch",
+        "/api/v1/categories?limit=100",
+        "/api/v1/publishers/punch"
+      ],
+      "visible_shell": true,
+      "referrer_policy": null,
+      "x_robots_tag": null
+    },
+    {
+      "path": "/stories/5",
+      "status": 200,
+      "cache_control": "private, no-cache, no-store, max-age=0, must-revalidate",
+      "api_requests": [
+        "/api/v1/categories?limit=100",
+        "/api/v1/stories/5?limit=20"
+      ],
+      "visible_shell": true,
+      "referrer_policy": null,
+      "x_robots_tag": null
+    },
+    {
+      "path": "/stories/5?cursor=story5-page2",
+      "status": 200,
+      "cache_control": "private, no-cache, no-store, max-age=0, must-revalidate",
+      "api_requests": [
+        "/api/v1/categories?limit=100",
+        "/api/v1/stories/5?cursor=story5-page2&limit=20"
+      ],
+      "visible_shell": true,
+      "referrer_policy": null,
+      "x_robots_tag": null
+    },
+    {
+      "path": "/stories/5?cursor=story5-page3",
+      "status": 200,
+      "cache_control": "private, no-cache, no-store, max-age=0, must-revalidate",
+      "api_requests": [
+        "/api/v1/categories?limit=100",
+        "/api/v1/stories/5?cursor=story5-page3&limit=20"
+      ],
+      "visible_shell": true,
+      "referrer_policy": null,
+      "x_robots_tag": null
+    },
+    {
+      "path": "/categories/absent",
+      "status": 404,
+      "cache_control": "private, no-cache, no-store, max-age=0, must-revalidate",
+      "api_requests": [
+        "/api/v1/categories?limit=100"
+      ],
+      "visible_shell": false,
+      "referrer_policy": null,
+      "x_robots_tag": null
+    },
+    {
+      "path": "/tags/inactive",
+      "status": 404,
+      "cache_control": "private, no-cache, no-store, max-age=0, must-revalidate",
+      "api_requests": [
+        "/api/v1/tags/inactive"
+      ],
+      "visible_shell": false,
+      "referrer_policy": null,
+      "x_robots_tag": null
+    },
+    {
+      "path": "/publishers/inactive",
+      "status": 404,
+      "cache_control": "private, no-cache, no-store, max-age=0, must-revalidate",
+      "api_requests": [
+        "/api/v1/publishers/inactive"
+      ],
+      "visible_shell": false,
+      "referrer_policy": null,
+      "x_robots_tag": null
+    },
+    {
+      "path": "/stories/6",
+      "status": 404,
+      "cache_control": "private, no-cache, no-store, max-age=0, must-revalidate",
+      "api_requests": [
+        "/api/v1/stories/6?limit=20"
+      ],
+      "visible_shell": false,
+      "referrer_policy": null,
+      "x_robots_tag": null
+    },
+    {
+      "path": "/?cursor=a&cursor=b",
+      "status": 200,
+      "cache_control": "private, no-cache, no-store, max-age=0, must-revalidate",
+      "api_requests": [],
+      "visible_shell": true,
+      "referrer_policy": null,
+      "x_robots_tag": null
+    },
+    {
+      "path": "/stories/5?cursor=story6-page2",
+      "status": 200,
+      "cache_control": "private, no-cache, no-store, max-age=0, must-revalidate",
+      "api_requests": [
+        "/api/v1/stories/5?cursor=story6-page2&limit=20"
+      ],
+      "visible_shell": true,
+      "referrer_policy": null,
+      "x_robots_tag": null
+    },
+    {
+      "path": "/",
+      "status": 200,
+      "cache_control": "private, no-cache, no-store, max-age=0, must-revalidate",
+      "api_requests": [
+        "/api/v1/articles?limit=20",
+        "/api/v1/categories?limit=100",
+        "/api/v1/stories?limit=10"
+      ],
+      "visible_shell": true,
+      "referrer_policy": null,
+      "x_robots_tag": null
+    },
+    {
+      "path": "/out/4",
+      "status": 200,
+      "cache_control": "no-store, max-age=0",
+      "api_requests": [
+        "/api/v1/articles/4"
+      ],
+      "visible_shell": true,
+      "referrer_policy": "no-referrer",
+      "x_robots_tag": "noindex, nofollow"
+    },
+    {
+      "path": "/out/0",
+      "status": 200,
+      "cache_control": "no-store, max-age=0",
+      "api_requests": [],
+      "visible_shell": true,
+      "referrer_policy": "no-referrer",
+      "x_robots_tag": "noindex, nofollow"
+    },
+    {
+      "path": "/out/9007199254740992",
+      "status": 200,
+      "cache_control": "no-store, max-age=0",
+      "api_requests": [],
+      "visible_shell": true,
+      "referrer_policy": "no-referrer",
+      "x_robots_tag": "noindex, nofollow"
+    },
+    {
+      "path": "/out/4?url=https%3A%2F%2Fevil.example",
+      "status": 200,
+      "cache_control": "no-store, max-age=0",
+      "api_requests": [],
+      "visible_shell": true,
+      "referrer_policy": "no-referrer",
+      "x_robots_tag": "noindex, nofollow"
+    },
+    {
+      "path": "/out/4?next=https%3A%2F%2Fevil.example",
+      "status": 200,
+      "cache_control": "no-store, max-age=0",
+      "api_requests": [],
+      "visible_shell": true,
+      "referrer_policy": "no-referrer",
+      "x_robots_tag": "noindex, nofollow"
+    },
+    {
+      "path": "/out/4?returnTo=x&returnTo=y",
+      "status": 200,
+      "cache_control": "no-store, max-age=0",
+      "api_requests": [],
+      "visible_shell": true,
+      "referrer_policy": "no-referrer",
+      "x_robots_tag": "noindex, nofollow"
+    },
+    {
+      "path": "/out/429",
+      "status": 200,
+      "cache_control": "no-store, max-age=0",
+      "api_requests": [
+        "/api/v1/articles/429"
+      ],
+      "visible_shell": true,
+      "referrer_policy": "no-referrer",
+      "x_robots_tag": "noindex, nofollow"
+    },
+    {
+      "path": "/out/503",
+      "status": 200,
+      "cache_control": "no-store, max-age=0",
+      "api_requests": [
+        "/api/v1/articles/503"
+      ],
+      "visible_shell": true,
+      "referrer_policy": "no-referrer",
+      "x_robots_tag": "noindex, nofollow"
+    },
+    {
+      "path": "/out/7",
+      "status": 200,
+      "cache_control": "no-store, max-age=0",
+      "api_requests": [
+        "/api/v1/articles/7"
+      ],
+      "visible_shell": true,
+      "referrer_policy": "no-referrer",
+      "x_robots_tag": "noindex, nofollow"
+    },
+    {
+      "path": "/out/8",
+      "status": 200,
+      "cache_control": "no-store, max-age=0",
+      "api_requests": [
+        "/api/v1/articles/8"
+      ],
+      "visible_shell": true,
+      "referrer_policy": "no-referrer",
+      "x_robots_tag": "noindex, nofollow"
+    },
+    {
+      "path": "/out/6",
+      "status": 404,
+      "cache_control": "no-store, max-age=0",
+      "api_requests": [
+        "/api/v1/articles/6"
+      ],
+      "visible_shell": false,
+      "referrer_policy": "no-referrer",
+      "x_robots_tag": "noindex, nofollow"
+    },
+    {
+      "path": "/stories/5",
+      "status": 200,
+      "cache_control": "private, no-cache, no-store, max-age=0, must-revalidate",
+      "api_requests": [
+        "/api/v1/categories?limit=100",
+        "/api/v1/stories/5?limit=20"
+      ],
+      "visible_shell": true,
+      "referrer_policy": null,
+      "x_robots_tag": null
+    },
+    {
+      "path": "/search",
+      "status": 200,
+      "cache_control": "no-store, max-age=0",
+      "api_requests": [
+        "/api/v1/categories?limit=100"
+      ],
+      "visible_shell": true,
+      "referrer_policy": "no-referrer",
+      "x_robots_tag": "noindex, nofollow"
+    },
+    {
+      "path": "/search?q=Oyo",
+      "status": 200,
+      "cache_control": "no-store, max-age=0",
+      "api_requests": [
+        "/api/v1/categories?limit=100",
+        "/api/v1/search?limit=20&q=Oyo"
+      ],
+      "visible_shell": true,
+      "referrer_policy": "no-referrer",
+      "x_robots_tag": "noindex, nofollow"
+    },
+    {
+      "path": "/search?q=%E1%BB%8C%CC%80y%E1%BB%8D%CC%81",
+      "status": 200,
+      "cache_control": "no-store, max-age=0",
+      "api_requests": [
+        "/api/v1/categories?limit=100",
+        "/api/v1/search?limit=20&q=%E1%BB%8C%CC%80y%E1%BB%8D%CC%81"
+      ],
+      "visible_shell": true,
+      "referrer_policy": "no-referrer",
+      "x_robots_tag": "noindex, nofollow"
+    },
+    {
+      "path": "/search?q=%22fuel+subsidy%22+-petrol&category=politics&publisher=punch",
+      "status": 200,
+      "cache_control": "no-store, max-age=0",
+      "api_requests": [
+        "/api/v1/categories?limit=100",
+        "/api/v1/search?category=politics&limit=20&publisher=punch&q=%22fuel+subsidy%22+-petrol"
+      ],
+      "visible_shell": true,
+      "referrer_policy": "no-referrer",
+      "x_robots_tag": "noindex, nofollow"
+    },
+    {
+      "path": "/search?q=Oyo&category=politics&publisher=punch&cursor=search-page2",
+      "status": 200,
+      "cache_control": "no-store, max-age=0",
+      "api_requests": [
+        "/api/v1/categories?limit=100",
+        "/api/v1/search?category=politics&cursor=search-page2&limit=20&publisher=punch&q=Oyo"
+      ],
+      "visible_shell": true,
+      "referrer_policy": "no-referrer",
+      "x_robots_tag": "noindex, nofollow"
+    },
+    {
+      "path": "/search?q=empty",
+      "status": 200,
+      "cache_control": "no-store, max-age=0",
+      "api_requests": [
+        "/api/v1/categories?limit=100",
+        "/api/v1/search?limit=20&q=empty"
+      ],
+      "visible_shell": true,
+      "referrer_policy": "no-referrer",
+      "x_robots_tag": "noindex, nofollow"
+    },
+    {
+      "path": "/search?q=!!",
+      "status": 200,
+      "cache_control": "no-store, max-age=0",
+      "api_requests": [
+        "/api/v1/categories?limit=100",
+        "/api/v1/search?limit=20&q=%21%21"
+      ],
+      "visible_shell": true,
+      "referrer_policy": "no-referrer",
+      "x_robots_tag": "noindex, nofollow"
+    },
+    {
+      "path": "/search?q=-negative-only",
+      "status": 200,
+      "cache_control": "no-store, max-age=0",
+      "api_requests": [
+        "/api/v1/categories?limit=100",
+        "/api/v1/search?limit=20&q=-negative-only"
+      ],
+      "visible_shell": true,
+      "referrer_policy": "no-referrer",
+      "x_robots_tag": "noindex, nofollow"
+    },
+    {
+      "path": "/search?q=news&publisher=inactive",
+      "status": 200,
+      "cache_control": "no-store, max-age=0",
+      "api_requests": [
+        "/api/v1/categories?limit=100",
+        "/api/v1/search?limit=20&publisher=inactive&q=news"
+      ],
+      "visible_shell": true,
+      "referrer_policy": "no-referrer",
+      "x_robots_tag": "noindex, nofollow"
+    },
+    {
+      "path": "/search?q=quota",
+      "status": 200,
+      "cache_control": "no-store, max-age=0",
+      "api_requests": [
+        "/api/v1/categories?limit=100",
+        "/api/v1/search?limit=20&q=quota"
+      ],
+      "visible_shell": true,
+      "referrer_policy": "no-referrer",
+      "x_robots_tag": "noindex, nofollow"
+    },
+    {
+      "path": "/search?q=busy",
+      "status": 200,
+      "cache_control": "no-store, max-age=0",
+      "api_requests": [
+        "/api/v1/categories?limit=100",
+        "/api/v1/search?limit=20&q=busy"
+      ],
+      "visible_shell": true,
+      "referrer_policy": "no-referrer",
+      "x_robots_tag": "noindex, nofollow"
+    },
+    {
+      "path": "/search?q=news&category=politics&publisher=punch&cursor=expired",
+      "status": 200,
+      "cache_control": "no-store, max-age=0",
+      "api_requests": [
+        "/api/v1/categories?limit=100",
+        "/api/v1/search?category=politics&cursor=expired&limit=20&publisher=punch&q=news"
+      ],
+      "visible_shell": true,
+      "referrer_policy": "no-referrer",
+      "x_robots_tag": "noindex, nofollow"
+    },
+    {
+      "path": "/search?q=",
+      "status": 200,
+      "cache_control": "no-store, max-age=0",
+      "api_requests": [
+        "/api/v1/categories?limit=100"
+      ],
+      "visible_shell": true,
+      "referrer_policy": "no-referrer",
+      "x_robots_tag": "noindex, nofollow"
+    },
+    {
+      "path": "/search?q=a",
+      "status": 200,
+      "cache_control": "no-store, max-age=0",
+      "api_requests": [
+        "/api/v1/categories?limit=100"
+      ],
+      "visible_shell": true,
+      "referrer_policy": "no-referrer",
+      "x_robots_tag": "noindex, nofollow"
+    },
+    {
+      "path": "/search?q=one&q=two",
+      "status": 200,
+      "cache_control": "no-store, max-age=0",
+      "api_requests": [
+        "/api/v1/categories?limit=100"
+      ],
+      "visible_shell": true,
+      "referrer_policy": "no-referrer",
+      "x_robots_tag": "noindex, nofollow"
+    },
+    {
+      "path": "/search?q=news&tag=oyo",
+      "status": 200,
+      "cache_control": "no-store, max-age=0",
+      "api_requests": [
+        "/api/v1/categories?limit=100"
+      ],
+      "visible_shell": true,
+      "referrer_policy": "no-referrer",
+      "x_robots_tag": "noindex, nofollow"
+    },
+    {
+      "path": "/search?q=news&publisher=bad+slug",
+      "status": 200,
+      "cache_control": "no-store, max-age=0",
+      "api_requests": [
+        "/api/v1/categories?limit=100"
+      ],
+      "visible_shell": true,
+      "referrer_policy": "no-referrer",
+      "x_robots_tag": "noindex, nofollow"
+    },
+    {
+      "path": "/search?q=%3Cscript%3Etext%3C%2Fscript%3E",
+      "status": 200,
+      "cache_control": "no-store, max-age=0",
+      "api_requests": [
+        "/api/v1/categories?limit=100",
+        "/api/v1/search?limit=20&q=%3Cscript%3Etext%3C%2Fscript%3E"
+      ],
+      "visible_shell": true,
+      "referrer_policy": "no-referrer",
+      "x_robots_tag": "noindex, nofollow"
+    },
+    {
+      "path": "/?stories_cursor=stories-page2",
+      "status": 200,
+      "cache_control": "private, no-cache, no-store, max-age=0, must-revalidate",
+      "api_requests": [
+        "/api/v1/articles?limit=20",
+        "/api/v1/categories?limit=100",
+        "/api/v1/stories?cursor=stories-page2&limit=10"
+      ],
+      "visible_shell": true,
+      "referrer_policy": null,
+      "x_robots_tag": null
+    },
+    {
+      "path": "/?cursor=articles-page2&stories_cursor=stories-page2",
+      "status": 200,
+      "cache_control": "private, no-cache, no-store, max-age=0, must-revalidate",
+      "api_requests": [
+        "/api/v1/articles?cursor=articles-page2&limit=20",
+        "/api/v1/categories?limit=100",
+        "/api/v1/stories?cursor=stories-page2&limit=10"
+      ],
+      "visible_shell": true,
+      "referrer_policy": null,
+      "x_robots_tag": null
+    },
+    {
+      "path": "/categories/politics?cursor=articles-page2&stories_cursor=stories-page2",
+      "status": 200,
+      "cache_control": "private, no-cache, no-store, max-age=0, must-revalidate",
+      "api_requests": [
+        "/api/v1/articles?category=politics&cursor=articles-page2&limit=20",
+        "/api/v1/categories?limit=100",
+        "/api/v1/stories?category=politics&cursor=stories-page2&limit=10"
+      ],
+      "visible_shell": true,
+      "referrer_policy": null,
+      "x_robots_tag": null
+    },
+    {
+      "path": "/tags/oyo?stories_cursor=stories-page2",
+      "status": 200,
+      "cache_control": "private, no-cache, no-store, max-age=0, must-revalidate",
+      "api_requests": [
+        "/api/v1/articles?limit=20&tag=oyo",
+        "/api/v1/categories?limit=100",
+        "/api/v1/stories?cursor=stories-page2&limit=10&tag=oyo",
+        "/api/v1/tags/oyo"
+      ],
+      "visible_shell": true,
+      "referrer_policy": null,
+      "x_robots_tag": null
+    },
+    {
+      "path": "/?stories_cursor=expired",
+      "status": 200,
+      "cache_control": "private, no-cache, no-store, max-age=0, must-revalidate",
+      "api_requests": [
+        "/api/v1/articles?limit=20",
+        "/api/v1/categories?limit=100",
+        "/api/v1/stories?cursor=expired&limit=10"
+      ],
+      "visible_shell": true,
+      "referrer_policy": null,
+      "x_robots_tag": null
+    },
+    {
+      "path": "/?stories_cursor=a&stories_cursor=b",
+      "status": 200,
+      "cache_control": "private, no-cache, no-store, max-age=0, must-revalidate",
+      "api_requests": [],
+      "visible_shell": true,
+      "referrer_policy": null,
+      "x_robots_tag": null
+    },
+    {
+      "path": "/publishers/punch?stories_cursor=stories-page2",
+      "status": 200,
+      "cache_control": "private, no-cache, no-store, max-age=0, must-revalidate",
+      "api_requests": [],
+      "visible_shell": true,
+      "referrer_policy": null,
+      "x_robots_tag": null
+    },
+    {
+      "path": "/stories/5?stories_cursor=stories-page2",
+      "status": 200,
+      "cache_control": "private, no-cache, no-store, max-age=0, must-revalidate",
+      "api_requests": [],
+      "visible_shell": true,
+      "referrer_policy": null,
+      "x_robots_tag": null
+    },
+    {
+      "path": "/",
+      "status": 200,
+      "cache_control": "private, no-cache, no-store, max-age=0, must-revalidate",
+      "api_requests": [
+        "/api/v1/articles?limit=20",
+        "/api/v1/categories?limit=100",
+        "/api/v1/stories?limit=10"
+      ],
+      "visible_shell": true,
+      "referrer_policy": null,
+      "x_robots_tag": null
+    }
+  ]
+}

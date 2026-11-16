@@ -79,8 +79,8 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
         "--stage",
-        choices=["7.3-7.4", "7.4a", "7.4b", "7.4c", "7.5", "7.6", "7.7-7.8"],
-        default="7.3-7.4",
+        choices=["7.3-7.4", "7.4a", "7.4b", "7.4c", "7.5", "7.6", "7.7-7.8", "7.10"],
+        default="7.10",
     )
     stage = parser.parse_args().stage
     source_loader = """
@@ -101,7 +101,7 @@ process.stdout.write(JSON.stringify(moduleValue.exports));
     # Local fixture destination only; the runner never follows publisher links.
     article = {**article, "url": "http://127.0.0.1:9/fixture-publisher-report"}
     story = {**story, "lead_article": article}
-    if stage in {"7.4c", "7.5", "7.6", "7.7-7.8"}:
+    if stage in {"7.4c", "7.5", "7.6", "7.7-7.8", "7.10"}:
         story["other_outlets"] = [
             {
                 **fixtures["publisher"],
@@ -170,7 +170,7 @@ process.stdout.write(JSON.stringify(moduleValue.exports));
             elif parsed.path == "/api/v1/publishers/punch":
                 body = {"data": fixtures["publisher"], "meta": {}}
             elif parsed.path == "/api/v1/stories" and not mode["fail_stories"]:
-                if stage in {"7.6", "7.7-7.8"} and cursor not in {
+                if stage in {"7.6", "7.7-7.8", "7.10"} and cursor not in {
                     None,
                     "stories-page2",
                 }:
@@ -190,10 +190,10 @@ process.stdout.write(JSON.stringify(moduleValue.exports));
                                 },
                             }
                         ]
-                        if stage in {"7.6", "7.7-7.8"} and cursor
+                        if stage in {"7.6", "7.7-7.8", "7.10"} and cursor
                         else [story],
                         "meta": {"has_more": True, "next_cursor": "stories-page2"}
-                        if stage in {"7.6", "7.7-7.8"} and not cursor
+                        if stage in {"7.6", "7.7-7.8", "7.10"} and not cursor
                         else meta,
                     }
             elif parsed.path.startswith("/api/v1/articles/"):
@@ -219,7 +219,7 @@ process.stdout.write(JSON.stringify(moduleValue.exports));
                     status = 404
                     body = {"status": 404, "code": "not_found"}
             elif parsed.path == "/api/v1/articles":
-                if stage in {"7.6", "7.7-7.8"} and cursor not in {
+                if stage in {"7.6", "7.7-7.8", "7.10"} and cursor not in {
                     None,
                     "articles-page2",
                 }:
@@ -230,12 +230,12 @@ process.stdout.write(JSON.stringify(moduleValue.exports));
                         "data": [
                             {**article, "id": 12, "title": "Older article page two"}
                         ]
-                        if stage in {"7.6", "7.7-7.8"} and cursor
+                        if stage in {"7.6", "7.7-7.8", "7.10"} and cursor
                         else [article],
                         "meta": {
                             **(
                                 {"has_more": True, "next_cursor": "articles-page2"}
-                                if stage in {"7.6", "7.7-7.8"} and not cursor
+                                if stage in {"7.6", "7.7-7.8", "7.10"} and not cursor
                                 else meta
                             ),
                             "updates_version": "baseline",
@@ -389,7 +389,7 @@ process.stdout.write(JSON.stringify(moduleValue.exports));
             ]:
                 html = check(path, calls=calls)
                 assert "New report from Oyo" in visible_text(html)
-                if stage in {"7.4c", "7.5", "7.6", "7.7-7.8"}:
+                if stage in {"7.4c", "7.5", "7.6", "7.7-7.8", "7.10"}:
                     assert "Reading density: Cosy" in " ".join(
                         visible_text(html).split()
                     ), path
@@ -431,7 +431,7 @@ process.stdout.write(JSON.stringify(moduleValue.exports));
                 and "try again in" in html
                 and "noindex" in html
             )
-            if stage in {"7.4b", "7.4c", "7.5", "7.6", "7.7-7.8"}:
+            if stage in {"7.4b", "7.4c", "7.5", "7.6", "7.7-7.8", "7.10"}:
                 for path, calls, status in [
                     ("/out/4", 1, 200),
                     ("/out/0", 0, 200),
@@ -471,7 +471,7 @@ process.stdout.write(JSON.stringify(moduleValue.exports));
                 # Surface checks above must continue to send headlines to the shared handoff.
                 html = check("/stories/5", calls=2)
                 assert 'href="/out/4"' in html and 'href="/out/100"' in html
-            if stage in {"7.5", "7.6", "7.7-7.8"}:
+            if stage in {"7.5", "7.6", "7.7-7.8", "7.10"}:
                 for path, calls, text in [
                     ("/search", 1, "Enter a query"),
                     ("/search?q=Oyo", 2, "New report from Oyo"),
@@ -530,7 +530,7 @@ process.stdout.write(JSON.stringify(moduleValue.exports));
                     if path == "/search?q=Oyo":
                         assert 'href="/search?q=Oyo&amp;cursor=search-page2"' in html
                         assert 'href="/out/4"' in html
-            if stage in {"7.6", "7.7-7.8"}:
+            if stage in {"7.6", "7.7-7.8", "7.10"}:
                 mode["fail_stories"] = False
                 for path, calls, text in [
                     ("/?stories_cursor=stories-page2", 3, "Ranked story page two"),
@@ -579,7 +579,7 @@ process.stdout.write(JSON.stringify(moduleValue.exports));
                 assert 'href="/?cursor=articles-page2"' in html
                 assert "Load more" not in visible_text(html)
             static_assets: list[dict[str, object]] = []
-            if stage in {"7.4c", "7.5", "7.6", "7.7-7.8"}:
+            if stage in {"7.4c", "7.5", "7.6", "7.7-7.8", "7.10"}:
                 font_path = "/fonts/plus-jakarta-sans/PlusJakartaSans-Variable.ttf"
                 with urlopen(
                     f"http://127.0.0.1:{port}{font_path}", timeout=20
@@ -603,7 +603,8 @@ process.stdout.write(JSON.stringify(moduleValue.exports));
                 / "docs/evidence/phase7"
                 / (
                     f"stage{stage}"
-                    if stage in {"7.4a", "7.4b", "7.4c", "7.5", "7.6", "7.7-7.8"}
+                    if stage
+                    in {"7.4a", "7.4b", "7.4c", "7.5", "7.6", "7.7-7.8", "7.10"}
                     else "stages7.3-7.4"
                 )
                 / "http-smoke.json"
@@ -664,12 +665,14 @@ process.stdout.write(JSON.stringify(moduleValue.exports));
                                 (FRONTEND / "public/fonts/plus-jakarta-sans").glob("*")
                             )
                         }
-                        if stage in {"7.4c", "7.5", "7.6", "7.7-7.8"}
+                        if stage in {"7.4c", "7.5", "7.6", "7.7-7.8", "7.10"}
                         else {},
                         "scope": "production SSR/protocol against owned local fixture API; no browser or database acceptance",
                         "coverage_ids_seen": len(reports),
                         "static_assets": static_assets,
-                        "known_failure": "Next.js dynamic notFound emits RSC-only error view without JavaScript",
+                        "known_failure": "Next.js dynamic notFound emits RSC-only error view without JavaScript"
+                        if known_failures
+                        else None,
                         "known_failure_paths": known_failures,
                         "exit_code": 1 if known_failures else 0,
                         "cases": results,

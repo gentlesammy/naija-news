@@ -8,6 +8,18 @@ Conventions for anyone (human or AI agent) working in this repository. Read [arc
 
 ## Current milestone checkpoint
 
+- **Stages 7.10–7.11 (2026-11-16):** [Verification](docs/phase-7-verification.md),
+  [handoff](docs/phase-7-handoff.md) and [ADR 0019](docs/adr/0019-public-frontend-acceptance-and-handoff.md)
+  deliver pinned Playwright/axe/mobile Lighthouse acceptance on the disposable
+  protected ingress, exact required-case evidence validation, sequential local/CI
+  commands and operator recovery. 1,121 backend / 347 frontend tests and seven axe
+  scans pass; browser results are 34 pass / five inherited no-JS 404 failures.
+  All twelve mobile Performance samples fail (68–80); Accessibility 96 / CLS 0 pass.
+  The ledger records actual outcomes and remaining
+  manual/404/performance/security/hosted/owner gates; implementation is separate
+  from formal acceptance. Earlier evidence stays historical. Development delivery
+  remains disabled and its database is unchanged. No remote/push/deployment occurs.
+
 - **Stage 7.9 (2026-11-16):** [Verification](docs/phase-7-stage-7.9.md) and [ADR 0018](docs/adr/0018-isolated-ingress-and-live-refresh-proof.md) deliver standalone docker-compose.refresh.yml, nginx-only loopback ingress and a real pipeline/Celery/HTTP/browser proof. API/frontend/data/worker/beat have no published ports; ingress alone joins the edge network. Generated credentials, tmpfs data, fixture target guards and all-profile cleanup protect development resources. Public denial/authentication pass before isolated delivery starts. The final 11-case run passes: 64 public 403 checks, server freshness upper bound 11.217s, visible banner 34.091s, rollback suppression, bounded per-tag burst delivery, secret retry and lost-enqueue recovery. Playwright 1.64.1 uses a fresh owned browser profile. Current frontend 347 tests pass. Failed trials and cleanup corrections are retained. Next is 7.10 full acceptance; development delivery stays disabled and its database is not migrated. Hosted CI, owner sign-off and inherited findings remain open.
 
 - **Stages 7.7–7.8 (2026-11-15):** [Verification](docs/phase-7-stages-7.7-7.8.md) and [ADR 0017](docs/adr/0017-guarded-news-cache-and-global-update-banner.md) record guarded tagged first-page news envelopes, the Python-compatible signed receiver and global-only new-headlines checks. Validate original response deadlines outside Next cache; immediate tag expiration uses {expire: 0}. Discovery/search/handoff/continuations/updates/errors stay uncached. Authenticate and validate the entire bounded batch before invalidation; duplicates may safely repeat expiration. Home/category/tag polling retains the displayed article baseline, pauses hidden work and honors shared backoff. Explicit recovery cannot replace old-row history; native Refresh replaces both sections/cursors/baseline. 347 tests/build and 10 production cache/receiver cases pass. The 53-case page smoke retains five inherited visible-404 failures; audit high gate passes with one moderate finding. Next is 7.9 protected ingress and normal commit timing. Delivery remains disabled; no API/schema/migration/dependency change or hosted/owner acceptance is claimed.
@@ -231,7 +243,7 @@ celery -A celery_app beat --loglevel=INFO
 | `make openapi` | `docker compose build api` then `docker compose run --rm --no-deps openapi-export`; the exporter alone mounts `/docs` writable |
 | `make types` | `pnpm --dir frontend types` |
 | `make test-frontend` | `pnpm --dir frontend test` |
-| `make e2e` | Full Playwright suite remains Stage 7.10; the Stage 7.9 browser library is installed |
+| `make e2e` | `bash ./infra/scripts/accept-public-frontend.sh`; Windows: `./infra/scripts/accept-public-frontend.ps1`; isolated production browser/axe/Lighthouse plus real refresh proof, nonzero on required failure |
 | `make test-refresh` | `bash ./infra/scripts/verify-refresh-stack.sh`; Windows: `./infra/scripts/verify-refresh-stack.ps1`; standalone disposable ingress/commit/browser proof |
 | `make ci` | Aggregates backend lint/unit/integration tests/audits and frontend lint/typecheck/format/tests/build/audit. Contract drift and Git-history scanning also run in GitHub Actions. |
 

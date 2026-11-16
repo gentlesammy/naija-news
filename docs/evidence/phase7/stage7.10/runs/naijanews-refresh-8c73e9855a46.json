@@ -1,0 +1,1616 @@
+{
+  "stage": "7.10",
+  "base_commit": "3bad992513cf7c4703b0fcb4562432d872c8ff6e",
+  "project": "naijanews-refresh-8c73e9855a46",
+  "passed": false,
+  "failure": "AssertionError: Browser/accessibility/performance acceptance failed; retained raw reports identify each result",
+  "cleanup_verified": true,
+  "frontend_source_sha": "ecdec705c377bdf84b01cd20da5d9d3dca7c4c1d50f403a29ece5a3469a6c3e6",
+  "cases": [
+    {
+      "name": "empty isolated database migrated and seven-stage seed ingested with delivery disabled",
+      "passed": true
+    },
+    {
+      "name": "public internal-path denial and no published-port bypass",
+      "passed": true,
+      "paths": [
+        {
+          "method": "GET",
+          "path": "/internal",
+          "status": 403
+        },
+        {
+          "method": "GET",
+          "path": "/internal/",
+          "status": 403
+        },
+        {
+          "method": "GET",
+          "path": "/internal/revalidate",
+          "status": 403
+        },
+        {
+          "method": "GET",
+          "path": "/INTERNAL/revalidate",
+          "status": 403
+        },
+        {
+          "method": "GET",
+          "path": "//internal//revalidate",
+          "status": 403
+        },
+        {
+          "method": "GET",
+          "path": "/%69nternal/revalidate",
+          "status": 403
+        },
+        {
+          "method": "GET",
+          "path": "/internal%2frevalidate",
+          "status": 403
+        },
+        {
+          "method": "GET",
+          "path": "/%2finternal/revalidate",
+          "status": 403
+        },
+        {
+          "method": "GET",
+          "path": "/a/../internal/revalidate",
+          "status": 403
+        },
+        {
+          "method": "GET",
+          "path": "/%2e/internal/revalidate",
+          "status": 403
+        },
+        {
+          "method": "GET",
+          "path": "/%2569nternal/revalidate",
+          "status": 403
+        },
+        {
+          "method": "GET",
+          "path": "/internal%252frevalidate",
+          "status": 403
+        },
+        {
+          "method": "GET",
+          "path": "/internal%5crevalidate",
+          "status": 403
+        },
+        {
+          "method": "GET",
+          "path": "/internal\\revalidate",
+          "status": 403
+        },
+        {
+          "method": "GET",
+          "path": "/internal%3frevalidate",
+          "status": 403
+        },
+        {
+          "method": "GET",
+          "path": "/internal/revalidate?test=1",
+          "status": 403
+        },
+        {
+          "method": "POST",
+          "path": "/internal",
+          "status": 403
+        },
+        {
+          "method": "POST",
+          "path": "/internal/",
+          "status": 403
+        },
+        {
+          "method": "POST",
+          "path": "/internal/revalidate",
+          "status": 403
+        },
+        {
+          "method": "POST",
+          "path": "/INTERNAL/revalidate",
+          "status": 403
+        },
+        {
+          "method": "POST",
+          "path": "//internal//revalidate",
+          "status": 403
+        },
+        {
+          "method": "POST",
+          "path": "/%69nternal/revalidate",
+          "status": 403
+        },
+        {
+          "method": "POST",
+          "path": "/internal%2frevalidate",
+          "status": 403
+        },
+        {
+          "method": "POST",
+          "path": "/%2finternal/revalidate",
+          "status": 403
+        },
+        {
+          "method": "POST",
+          "path": "/a/../internal/revalidate",
+          "status": 403
+        },
+        {
+          "method": "POST",
+          "path": "/%2e/internal/revalidate",
+          "status": 403
+        },
+        {
+          "method": "POST",
+          "path": "/%2569nternal/revalidate",
+          "status": 403
+        },
+        {
+          "method": "POST",
+          "path": "/internal%252frevalidate",
+          "status": 403
+        },
+        {
+          "method": "POST",
+          "path": "/internal%5crevalidate",
+          "status": 403
+        },
+        {
+          "method": "POST",
+          "path": "/internal\\revalidate",
+          "status": 403
+        },
+        {
+          "method": "POST",
+          "path": "/internal%3frevalidate",
+          "status": 403
+        },
+        {
+          "method": "POST",
+          "path": "/internal/revalidate?test=1",
+          "status": 403
+        },
+        {
+          "method": "HEAD",
+          "path": "/internal",
+          "status": 403
+        },
+        {
+          "method": "HEAD",
+          "path": "/internal/",
+          "status": 403
+        },
+        {
+          "method": "HEAD",
+          "path": "/internal/revalidate",
+          "status": 403
+        },
+        {
+          "method": "HEAD",
+          "path": "/INTERNAL/revalidate",
+          "status": 403
+        },
+        {
+          "method": "HEAD",
+          "path": "//internal//revalidate",
+          "status": 403
+        },
+        {
+          "method": "HEAD",
+          "path": "/%69nternal/revalidate",
+          "status": 403
+        },
+        {
+          "method": "HEAD",
+          "path": "/internal%2frevalidate",
+          "status": 403
+        },
+        {
+          "method": "HEAD",
+          "path": "/%2finternal/revalidate",
+          "status": 403
+        },
+        {
+          "method": "HEAD",
+          "path": "/a/../internal/revalidate",
+          "status": 403
+        },
+        {
+          "method": "HEAD",
+          "path": "/%2e/internal/revalidate",
+          "status": 403
+        },
+        {
+          "method": "HEAD",
+          "path": "/%2569nternal/revalidate",
+          "status": 403
+        },
+        {
+          "method": "HEAD",
+          "path": "/internal%252frevalidate",
+          "status": 403
+        },
+        {
+          "method": "HEAD",
+          "path": "/internal%5crevalidate",
+          "status": 403
+        },
+        {
+          "method": "HEAD",
+          "path": "/internal\\revalidate",
+          "status": 403
+        },
+        {
+          "method": "HEAD",
+          "path": "/internal%3frevalidate",
+          "status": 403
+        },
+        {
+          "method": "HEAD",
+          "path": "/internal/revalidate?test=1",
+          "status": 403
+        },
+        {
+          "method": "OPTIONS",
+          "path": "/internal",
+          "status": 403
+        },
+        {
+          "method": "OPTIONS",
+          "path": "/internal/",
+          "status": 403
+        },
+        {
+          "method": "OPTIONS",
+          "path": "/internal/revalidate",
+          "status": 403
+        },
+        {
+          "method": "OPTIONS",
+          "path": "/INTERNAL/revalidate",
+          "status": 403
+        },
+        {
+          "method": "OPTIONS",
+          "path": "//internal//revalidate",
+          "status": 403
+        },
+        {
+          "method": "OPTIONS",
+          "path": "/%69nternal/revalidate",
+          "status": 403
+        },
+        {
+          "method": "OPTIONS",
+          "path": "/internal%2frevalidate",
+          "status": 403
+        },
+        {
+          "method": "OPTIONS",
+          "path": "/%2finternal/revalidate",
+          "status": 403
+        },
+        {
+          "method": "OPTIONS",
+          "path": "/a/../internal/revalidate",
+          "status": 403
+        },
+        {
+          "method": "OPTIONS",
+          "path": "/%2e/internal/revalidate",
+          "status": 403
+        },
+        {
+          "method": "OPTIONS",
+          "path": "/%2569nternal/revalidate",
+          "status": 403
+        },
+        {
+          "method": "OPTIONS",
+          "path": "/internal%252frevalidate",
+          "status": 403
+        },
+        {
+          "method": "OPTIONS",
+          "path": "/internal%5crevalidate",
+          "status": 403
+        },
+        {
+          "method": "OPTIONS",
+          "path": "/internal\\revalidate",
+          "status": 403
+        },
+        {
+          "method": "OPTIONS",
+          "path": "/internal%3frevalidate",
+          "status": 403
+        },
+        {
+          "method": "OPTIONS",
+          "path": "/internal/revalidate?test=1",
+          "status": 403
+        }
+      ],
+      "topology": {
+        "internal_network": true,
+        "published_service": "ingress",
+        "bind_address": "127.0.0.1",
+        "private_services_have_no_host_ports": true,
+        "named_data_volumes": false,
+        "edge_network_members": [
+          "ingress"
+        ],
+        "containers": [
+          {
+            "id": "5f7b6124433c977768b8bd6ca26c46f08998186d0f08ac87718335385e53564d",
+            "service": "api",
+            "image_id": "sha256:e39abf90d4ae5b88df8befa798c92cbbe895589ff7b6d39e12d5aca65dd2bfc4"
+          },
+          {
+            "id": "5b4d933c1d453f9cf77d15efa42b194de0490aa29d8928e21ca8b5479cb18f96",
+            "service": "frontend",
+            "image_id": "sha256:b94b85b6722fcde7ed32bf2738a33feb14994b1f7ff38144ab709f09fcef643b"
+          },
+          {
+            "id": "79e34ed312e6cecd316cb3e3a8cfd21164443856f182b474e38a897a47ba6c07",
+            "service": "ingress",
+            "image_id": "sha256:901e593c95dc85f5a729f5765516321366ef4ac401821431d408897e95287d0a"
+          },
+          {
+            "id": "6edfd7261d64618c01eae109ca31e964771682ead17e7db758fea61c4d6953fd",
+            "service": "postgres",
+            "image_id": "sha256:0cefaabd882e42bcb2a2f3dc56d3ce4770560ba62fd7f197f1a2e008fd5731ab"
+          },
+          {
+            "id": "cf4193040bca34f9830afbdb486cae3423be53a0cc0561b2d87d22103b19957b",
+            "service": "redis",
+            "image_id": "sha256:6ba19c50b56777f5c11c58eff8ddb69d0d5f27ba131cffb63f180ccfd43c66af"
+          }
+        ]
+      }
+    },
+    {
+      "name": "private receiver authentication and unsafe configuration fail closed",
+      "passed": true
+    },
+    {
+      "name": "fresh article envelopes are reused before timed signed invalidation",
+      "passed": true,
+      "article_reads": 2,
+      "origin_cache_control": "public, max-age=60, must-revalidate",
+      "origin_expires_at_ms": 1794828848000
+    },
+    {
+      "name": "normal commit, Celery and signed receiver make category HTML fresh within 15 seconds",
+      "passed": true,
+      "commit_at_ms": 1794828810171,
+      "receiver": {
+        "received_at_ms": 1794828820225,
+        "completed_at_ms": 1794828820232,
+        "status": 204
+      },
+      "first_category_response_at_ms": 1794828820969,
+      "commit_to_server_ms": 10798,
+      "commit_to_server_upper_ms": 11558
+    },
+    {
+      "name": "real visible browser announces within 60 seconds and refresh replaces the snapshot",
+      "passed": true,
+      "banner": {
+        "event": "banner",
+        "at_ms": 1794828835887,
+        "focus_preserved": true,
+        "rows_unchanged": true
+      },
+      "refreshed": {
+        "event": "refreshed",
+        "at_ms": 1794828837386,
+        "url_path": "/categories/politics"
+      }
+    },
+    {
+      "name": "rolled-back ingestion publishes no versions, broker message or webhook",
+      "passed": true
+    },
+    {
+      "name": "30 real ingestion commits coalesce producer work and drain bounded per-tag delivery",
+      "passed": true,
+      "commits": 30,
+      "commit_span_ms": 2056,
+      "broker_publications": 1,
+      "unique_pending_tags": 33,
+      "http_batches": 1
+    },
+    {
+      "name": "mismatched signing secret preserves pending work and retry succeeds after repair",
+      "passed": true,
+      "failed_receipt": {
+        "received_at_ms": 1794828949246,
+        "completed_at_ms": 1794828949251,
+        "status": 401
+      },
+      "recovered_receipt": {
+        "received_at_ms": 1794828993952,
+        "completed_at_ms": 1794828993968,
+        "status": 204
+      }
+    },
+    {
+      "name": "normal five-second beat sweep recovers a lost broker publication",
+      "passed": true
+    },
+    {
+      "name": "public receiver remains denied after isolated delivery activation",
+      "passed": true
+    }
+  ],
+  "timings": {
+    "browser_ready": {
+      "event": "ready",
+      "at_ms": 1794828790140,
+      "browser_version": "156.0.8078.4"
+    },
+    "clock": {
+      "host_request_started_at_ms": 1794828791239,
+      "host_response_at_ms": 1794828791290,
+      "server_date_at_ms": 1794828791000,
+      "elapsed_upper_adjustment_ms": 760
+    },
+    "live": {
+      "commit_at_ms": 1794828810171,
+      "receiver": {
+        "received_at_ms": 1794828820225,
+        "completed_at_ms": 1794828820232,
+        "status": 204
+      },
+      "first_category_response_at_ms": 1794828820969,
+      "commit_to_server_ms": 10798,
+      "commit_to_server_upper_ms": 11558,
+      "banner": {
+        "event": "banner",
+        "at_ms": 1794828835887,
+        "focus_preserved": true,
+        "rows_unchanged": true
+      },
+      "commit_to_banner_ms": 25716,
+      "commit_to_banner_upper_ms": 26476
+    }
+  },
+  "checks": {
+    "public": false,
+    "outage": true,
+    "lighthouse": false
+  },
+  "results": {
+    "public": {
+      "stats": {
+        "startTime": "2026-11-16T11:38:18.056Z",
+        "duration": 398887.81,
+        "expected": 23,
+        "skipped": 0,
+        "unexpected": 15,
+        "flaky": 0
+      },
+      "inventory_failures": [
+        "Required case did not pass once: P7-12 P7-19 home axe scan",
+        "Required case did not pass once: P7-12 P7-19 category axe scan",
+        "Required case did not pass once: P7-12 P7-19 tag axe scan",
+        "Required case did not pass once: P7-12 P7-19 publisher axe scan",
+        "Required case did not pass once: P7-02 P7-03 P7-04 P7-12 story server content and safe attribution",
+        "Required case did not pass once: P7-12 P7-19 story axe scan",
+        "Required case did not pass once: P7-12 P7-19 search axe scan",
+        "Required case did not pass once: P7-12 P7-19 handoff axe scan",
+        "Required case did not pass once: P7-06 load more preserves rows/order/focus and coverage count",
+        "Required case did not pass once: P7-05 escaped search and keyboard publisher selection",
+        "Required case did not pass once: P7-12 visible true 404 /categories/absent",
+        "Required case did not pass once: P7-12 visible true 404 /tags/absent",
+        "Required case did not pass once: P7-12 visible true 404 /publishers/absent",
+        "Required case did not pass once: P7-12 visible true 404 /stories/9999999",
+        "Required case did not pass once: P7-12 visible true 404 /out/9999999"
+      ],
+      "exit_code": 1
+    },
+    "outage": {
+      "stats": {
+        "startTime": "2026-11-16T11:45:01.436Z",
+        "duration": 12362.246000000001,
+        "expected": 1,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      },
+      "inventory_failures": [],
+      "exit_code": 0
+    },
+    "lighthouse": {
+      "lighthouse_version": "13.6.0",
+      "node_version": "v24.19.0",
+      "hardware": {
+        "platform": "win32",
+        "release": "10.0.19045",
+        "cpus": [
+          "Intel(R) Core(TM) i7-7600U CPU @ 2.80GHz",
+          "Intel(R) Core(TM) i7-7600U CPU @ 2.80GHz",
+          "Intel(R) Core(TM) i7-7600U CPU @ 2.80GHz",
+          "Intel(R) Core(TM) i7-7600U CPU @ 2.80GHz"
+        ],
+        "memory_bytes": 17055051776
+      },
+      "dataset": {
+        "story_id": 36,
+        "article_id": 36,
+        "unicode_article_id": 141,
+        "publisher_slug": "fixture-publisher",
+        "coverage_publisher_slug": "coverage-0",
+        "tag_slug": "rail-audit",
+        "empty_category_slug": "health",
+        "coverage_members": 45,
+        "state": {
+          "articles": 140,
+          "revision": "c650001",
+          "global_version": "140",
+          "pending": 0,
+          "due": 0,
+          "inflight": 0,
+          "scheduled": false,
+          "broker_messages": 0,
+          "delivery_enabled": false
+        }
+      },
+      "cache_policy": "new browser profile and cold browser storage per sample; shared server cache, original deadlines retained",
+      "required": {
+        "performance": 90,
+        "accessibility": 95,
+        "cls_exclusive": 0.1
+      },
+      "aggregation": "every sample must pass; no retry/cherry-pick",
+      "passed": false,
+      "samples": [
+        {
+          "page": "home",
+          "route": "/",
+          "repetition": 1,
+          "performance": 89,
+          "accessibility": 96,
+          "cls": 0,
+          "lcp_ms": 725.74715,
+          "runtime_error": null,
+          "browser_user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36",
+          "config": {
+            "output": [
+              "json",
+              "html"
+            ],
+            "maxWaitForFcp": 30000,
+            "maxWaitForLoad": 45000,
+            "pauseAfterFcpMs": 1000,
+            "pauseAfterLoadMs": 1000,
+            "networkQuietThresholdMs": 1000,
+            "cpuQuietThresholdMs": 1000,
+            "formFactor": "mobile",
+            "throttling": {
+              "rttMs": 150,
+              "throughputKbps": 1638.4,
+              "requestLatencyMs": 562.5,
+              "downloadThroughputKbps": 1474.5600000000002,
+              "uploadThroughputKbps": 675,
+              "cpuSlowdownMultiplier": 4
+            },
+            "throttlingMethod": "simulate",
+            "screenEmulation": {
+              "mobile": true,
+              "width": 412,
+              "height": 823,
+              "deviceScaleFactor": 1.75,
+              "disabled": false
+            },
+            "emulatedUserAgent": "Mozilla/5.0 (Linux; Android 11; moto g power (2022)) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/136.0.0.0 Mobile Safari/537.36",
+            "auditMode": false,
+            "gatherMode": false,
+            "clearStorageTypes": [
+              "file_systems",
+              "shader_cache",
+              "service_workers",
+              "cache_storage"
+            ],
+            "disableStorageReset": false,
+            "debugNavigation": false,
+            "channel": "node",
+            "usePassiveGathering": false,
+            "disableFullPageScreenshot": false,
+            "skipAboutBlank": false,
+            "blankPage": "about:blank",
+            "ignoreStatusCode": false,
+            "locale": "en-US",
+            "blockedUrlPatterns": null,
+            "additionalTraceCategories": null,
+            "extraHeaders": null,
+            "precomputedLanternData": null,
+            "onlyAudits": null,
+            "onlyCategories": [
+              "performance",
+              "accessibility"
+            ],
+            "skipAudits": null
+          },
+          "benchmark_index": 783.5,
+          "fetch_time": "2026-11-16T11:46:34.918Z",
+          "passed": false
+        },
+        {
+          "page": "home",
+          "route": "/",
+          "repetition": 2,
+          "performance": 84,
+          "accessibility": 96,
+          "cls": 0,
+          "lcp_ms": 1456.65555,
+          "runtime_error": null,
+          "browser_user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36",
+          "config": {
+            "output": [
+              "json",
+              "html"
+            ],
+            "maxWaitForFcp": 30000,
+            "maxWaitForLoad": 45000,
+            "pauseAfterFcpMs": 1000,
+            "pauseAfterLoadMs": 1000,
+            "networkQuietThresholdMs": 1000,
+            "cpuQuietThresholdMs": 1000,
+            "formFactor": "mobile",
+            "throttling": {
+              "rttMs": 150,
+              "throughputKbps": 1638.4,
+              "requestLatencyMs": 562.5,
+              "downloadThroughputKbps": 1474.5600000000002,
+              "uploadThroughputKbps": 675,
+              "cpuSlowdownMultiplier": 4
+            },
+            "throttlingMethod": "simulate",
+            "screenEmulation": {
+              "mobile": true,
+              "width": 412,
+              "height": 823,
+              "deviceScaleFactor": 1.75,
+              "disabled": false
+            },
+            "emulatedUserAgent": "Mozilla/5.0 (Linux; Android 11; moto g power (2022)) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/136.0.0.0 Mobile Safari/537.36",
+            "auditMode": false,
+            "gatherMode": false,
+            "clearStorageTypes": [
+              "file_systems",
+              "shader_cache",
+              "service_workers",
+              "cache_storage"
+            ],
+            "disableStorageReset": false,
+            "debugNavigation": false,
+            "channel": "node",
+            "usePassiveGathering": false,
+            "disableFullPageScreenshot": false,
+            "skipAboutBlank": false,
+            "blankPage": "about:blank",
+            "ignoreStatusCode": false,
+            "locale": "en-US",
+            "blockedUrlPatterns": null,
+            "additionalTraceCategories": null,
+            "extraHeaders": null,
+            "precomputedLanternData": null,
+            "onlyAudits": null,
+            "onlyCategories": [
+              "performance",
+              "accessibility"
+            ],
+            "skipAudits": null
+          },
+          "benchmark_index": 823,
+          "fetch_time": "2026-11-16T11:46:53.726Z",
+          "passed": false
+        },
+        {
+          "page": "home",
+          "route": "/",
+          "repetition": 3,
+          "performance": 70,
+          "accessibility": 96,
+          "cls": 0,
+          "lcp_ms": 769.04375,
+          "runtime_error": null,
+          "browser_user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36",
+          "config": {
+            "output": [
+              "json",
+              "html"
+            ],
+            "maxWaitForFcp": 30000,
+            "maxWaitForLoad": 45000,
+            "pauseAfterFcpMs": 1000,
+            "pauseAfterLoadMs": 1000,
+            "networkQuietThresholdMs": 1000,
+            "cpuQuietThresholdMs": 1000,
+            "formFactor": "mobile",
+            "throttling": {
+              "rttMs": 150,
+              "throughputKbps": 1638.4,
+              "requestLatencyMs": 562.5,
+              "downloadThroughputKbps": 1474.5600000000002,
+              "uploadThroughputKbps": 675,
+              "cpuSlowdownMultiplier": 4
+            },
+            "throttlingMethod": "simulate",
+            "screenEmulation": {
+              "mobile": true,
+              "width": 412,
+              "height": 823,
+              "deviceScaleFactor": 1.75,
+              "disabled": false
+            },
+            "emulatedUserAgent": "Mozilla/5.0 (Linux; Android 11; moto g power (2022)) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/136.0.0.0 Mobile Safari/537.36",
+            "auditMode": false,
+            "gatherMode": false,
+            "clearStorageTypes": [
+              "file_systems",
+              "shader_cache",
+              "service_workers",
+              "cache_storage"
+            ],
+            "disableStorageReset": false,
+            "debugNavigation": false,
+            "channel": "node",
+            "usePassiveGathering": false,
+            "disableFullPageScreenshot": false,
+            "skipAboutBlank": false,
+            "blankPage": "about:blank",
+            "ignoreStatusCode": false,
+            "locale": "en-US",
+            "blockedUrlPatterns": null,
+            "additionalTraceCategories": null,
+            "extraHeaders": null,
+            "precomputedLanternData": null,
+            "onlyAudits": null,
+            "onlyCategories": [
+              "performance",
+              "accessibility"
+            ],
+            "skipAudits": null
+          },
+          "benchmark_index": 854.5,
+          "fetch_time": "2026-11-16T11:47:12.417Z",
+          "passed": false
+        },
+        {
+          "page": "category",
+          "route": "/categories/politics",
+          "repetition": 1,
+          "performance": 81,
+          "accessibility": 96,
+          "cls": 0,
+          "lcp_ms": 1521.2344,
+          "runtime_error": null,
+          "browser_user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36",
+          "config": {
+            "output": [
+              "json",
+              "html"
+            ],
+            "maxWaitForFcp": 30000,
+            "maxWaitForLoad": 45000,
+            "pauseAfterFcpMs": 1000,
+            "pauseAfterLoadMs": 1000,
+            "networkQuietThresholdMs": 1000,
+            "cpuQuietThresholdMs": 1000,
+            "formFactor": "mobile",
+            "throttling": {
+              "rttMs": 150,
+              "throughputKbps": 1638.4,
+              "requestLatencyMs": 562.5,
+              "downloadThroughputKbps": 1474.5600000000002,
+              "uploadThroughputKbps": 675,
+              "cpuSlowdownMultiplier": 4
+            },
+            "throttlingMethod": "simulate",
+            "screenEmulation": {
+              "mobile": true,
+              "width": 412,
+              "height": 823,
+              "deviceScaleFactor": 1.75,
+              "disabled": false
+            },
+            "emulatedUserAgent": "Mozilla/5.0 (Linux; Android 11; moto g power (2022)) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/136.0.0.0 Mobile Safari/537.36",
+            "auditMode": false,
+            "gatherMode": false,
+            "clearStorageTypes": [
+              "file_systems",
+              "shader_cache",
+              "service_workers",
+              "cache_storage"
+            ],
+            "disableStorageReset": false,
+            "debugNavigation": false,
+            "channel": "node",
+            "usePassiveGathering": false,
+            "disableFullPageScreenshot": false,
+            "skipAboutBlank": false,
+            "blankPage": "about:blank",
+            "ignoreStatusCode": false,
+            "locale": "en-US",
+            "blockedUrlPatterns": null,
+            "additionalTraceCategories": null,
+            "extraHeaders": null,
+            "precomputedLanternData": null,
+            "onlyAudits": null,
+            "onlyCategories": [
+              "performance",
+              "accessibility"
+            ],
+            "skipAudits": null
+          },
+          "benchmark_index": 333,
+          "fetch_time": "2026-11-16T11:47:32.106Z",
+          "passed": false
+        },
+        {
+          "page": "category",
+          "route": "/categories/politics",
+          "repetition": 2,
+          "performance": 85,
+          "accessibility": 96,
+          "cls": 0,
+          "lcp_ms": 796.2235000000001,
+          "runtime_error": null,
+          "browser_user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36",
+          "config": {
+            "output": [
+              "json",
+              "html"
+            ],
+            "maxWaitForFcp": 30000,
+            "maxWaitForLoad": 45000,
+            "pauseAfterFcpMs": 1000,
+            "pauseAfterLoadMs": 1000,
+            "networkQuietThresholdMs": 1000,
+            "cpuQuietThresholdMs": 1000,
+            "formFactor": "mobile",
+            "throttling": {
+              "rttMs": 150,
+              "throughputKbps": 1638.4,
+              "requestLatencyMs": 562.5,
+              "downloadThroughputKbps": 1474.5600000000002,
+              "uploadThroughputKbps": 675,
+              "cpuSlowdownMultiplier": 4
+            },
+            "throttlingMethod": "simulate",
+            "screenEmulation": {
+              "mobile": true,
+              "width": 412,
+              "height": 823,
+              "deviceScaleFactor": 1.75,
+              "disabled": false
+            },
+            "emulatedUserAgent": "Mozilla/5.0 (Linux; Android 11; moto g power (2022)) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/136.0.0.0 Mobile Safari/537.36",
+            "auditMode": false,
+            "gatherMode": false,
+            "clearStorageTypes": [
+              "file_systems",
+              "shader_cache",
+              "service_workers",
+              "cache_storage"
+            ],
+            "disableStorageReset": false,
+            "debugNavigation": false,
+            "channel": "node",
+            "usePassiveGathering": false,
+            "disableFullPageScreenshot": false,
+            "skipAboutBlank": false,
+            "blankPage": "about:blank",
+            "ignoreStatusCode": false,
+            "locale": "en-US",
+            "blockedUrlPatterns": null,
+            "additionalTraceCategories": null,
+            "extraHeaders": null,
+            "precomputedLanternData": null,
+            "onlyAudits": null,
+            "onlyCategories": [
+              "performance",
+              "accessibility"
+            ],
+            "skipAudits": null
+          },
+          "benchmark_index": 695,
+          "fetch_time": "2026-11-16T11:47:56.230Z",
+          "passed": false
+        },
+        {
+          "page": "category",
+          "route": "/categories/politics",
+          "repetition": 3,
+          "performance": 82,
+          "accessibility": 96,
+          "cls": 0,
+          "lcp_ms": 1565.33305,
+          "runtime_error": null,
+          "browser_user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36",
+          "config": {
+            "output": [
+              "json",
+              "html"
+            ],
+            "maxWaitForFcp": 30000,
+            "maxWaitForLoad": 45000,
+            "pauseAfterFcpMs": 1000,
+            "pauseAfterLoadMs": 1000,
+            "networkQuietThresholdMs": 1000,
+            "cpuQuietThresholdMs": 1000,
+            "formFactor": "mobile",
+            "throttling": {
+              "rttMs": 150,
+              "throughputKbps": 1638.4,
+              "requestLatencyMs": 562.5,
+              "downloadThroughputKbps": 1474.5600000000002,
+              "uploadThroughputKbps": 675,
+              "cpuSlowdownMultiplier": 4
+            },
+            "throttlingMethod": "simulate",
+            "screenEmulation": {
+              "mobile": true,
+              "width": 412,
+              "height": 823,
+              "deviceScaleFactor": 1.75,
+              "disabled": false
+            },
+            "emulatedUserAgent": "Mozilla/5.0 (Linux; Android 11; moto g power (2022)) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/136.0.0.0 Mobile Safari/537.36",
+            "auditMode": false,
+            "gatherMode": false,
+            "clearStorageTypes": [
+              "file_systems",
+              "shader_cache",
+              "service_workers",
+              "cache_storage"
+            ],
+            "disableStorageReset": false,
+            "debugNavigation": false,
+            "channel": "node",
+            "usePassiveGathering": false,
+            "disableFullPageScreenshot": false,
+            "skipAboutBlank": false,
+            "blankPage": "about:blank",
+            "ignoreStatusCode": false,
+            "locale": "en-US",
+            "blockedUrlPatterns": null,
+            "additionalTraceCategories": null,
+            "extraHeaders": null,
+            "precomputedLanternData": null,
+            "onlyAudits": null,
+            "onlyCategories": [
+              "performance",
+              "accessibility"
+            ],
+            "skipAudits": null
+          },
+          "benchmark_index": 631,
+          "fetch_time": "2026-11-16T11:48:15.706Z",
+          "passed": false
+        },
+        {
+          "page": "story",
+          "route": "/stories/36",
+          "repetition": 1,
+          "performance": 74,
+          "accessibility": 96,
+          "cls": 0,
+          "lcp_ms": 1466.16415,
+          "runtime_error": null,
+          "browser_user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36",
+          "config": {
+            "output": [
+              "json",
+              "html"
+            ],
+            "maxWaitForFcp": 30000,
+            "maxWaitForLoad": 45000,
+            "pauseAfterFcpMs": 1000,
+            "pauseAfterLoadMs": 1000,
+            "networkQuietThresholdMs": 1000,
+            "cpuQuietThresholdMs": 1000,
+            "formFactor": "mobile",
+            "throttling": {
+              "rttMs": 150,
+              "throughputKbps": 1638.4,
+              "requestLatencyMs": 562.5,
+              "downloadThroughputKbps": 1474.5600000000002,
+              "uploadThroughputKbps": 675,
+              "cpuSlowdownMultiplier": 4
+            },
+            "throttlingMethod": "simulate",
+            "screenEmulation": {
+              "mobile": true,
+              "width": 412,
+              "height": 823,
+              "deviceScaleFactor": 1.75,
+              "disabled": false
+            },
+            "emulatedUserAgent": "Mozilla/5.0 (Linux; Android 11; moto g power (2022)) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/136.0.0.0 Mobile Safari/537.36",
+            "auditMode": false,
+            "gatherMode": false,
+            "clearStorageTypes": [
+              "file_systems",
+              "shader_cache",
+              "service_workers",
+              "cache_storage"
+            ],
+            "disableStorageReset": false,
+            "debugNavigation": false,
+            "channel": "node",
+            "usePassiveGathering": false,
+            "disableFullPageScreenshot": false,
+            "skipAboutBlank": false,
+            "blankPage": "about:blank",
+            "ignoreStatusCode": false,
+            "locale": "en-US",
+            "blockedUrlPatterns": null,
+            "additionalTraceCategories": null,
+            "extraHeaders": null,
+            "precomputedLanternData": null,
+            "onlyAudits": null,
+            "onlyCategories": [
+              "performance",
+              "accessibility"
+            ],
+            "skipAudits": null
+          },
+          "benchmark_index": 307.5,
+          "fetch_time": "2026-11-16T11:48:36.485Z",
+          "passed": false
+        },
+        {
+          "page": "story",
+          "route": "/stories/36",
+          "repetition": 2,
+          "performance": 82,
+          "accessibility": 96,
+          "cls": 0,
+          "lcp_ms": 889.47295,
+          "runtime_error": null,
+          "browser_user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36",
+          "config": {
+            "output": [
+              "json",
+              "html"
+            ],
+            "maxWaitForFcp": 30000,
+            "maxWaitForLoad": 45000,
+            "pauseAfterFcpMs": 1000,
+            "pauseAfterLoadMs": 1000,
+            "networkQuietThresholdMs": 1000,
+            "cpuQuietThresholdMs": 1000,
+            "formFactor": "mobile",
+            "throttling": {
+              "rttMs": 150,
+              "throughputKbps": 1638.4,
+              "requestLatencyMs": 562.5,
+              "downloadThroughputKbps": 1474.5600000000002,
+              "uploadThroughputKbps": 675,
+              "cpuSlowdownMultiplier": 4
+            },
+            "throttlingMethod": "simulate",
+            "screenEmulation": {
+              "mobile": true,
+              "width": 412,
+              "height": 823,
+              "deviceScaleFactor": 1.75,
+              "disabled": false
+            },
+            "emulatedUserAgent": "Mozilla/5.0 (Linux; Android 11; moto g power (2022)) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/136.0.0.0 Mobile Safari/537.36",
+            "auditMode": false,
+            "gatherMode": false,
+            "clearStorageTypes": [
+              "file_systems",
+              "shader_cache",
+              "service_workers",
+              "cache_storage"
+            ],
+            "disableStorageReset": false,
+            "debugNavigation": false,
+            "channel": "node",
+            "usePassiveGathering": false,
+            "disableFullPageScreenshot": false,
+            "skipAboutBlank": false,
+            "blankPage": "about:blank",
+            "ignoreStatusCode": false,
+            "locale": "en-US",
+            "blockedUrlPatterns": null,
+            "additionalTraceCategories": null,
+            "extraHeaders": null,
+            "precomputedLanternData": null,
+            "onlyAudits": null,
+            "onlyCategories": [
+              "performance",
+              "accessibility"
+            ],
+            "skipAudits": null
+          },
+          "benchmark_index": 678,
+          "fetch_time": "2026-11-16T11:48:59.887Z",
+          "passed": false
+        },
+        {
+          "page": "story",
+          "route": "/stories/36",
+          "repetition": 3,
+          "performance": 84,
+          "accessibility": 96,
+          "cls": 0,
+          "lcp_ms": 918.82985,
+          "runtime_error": null,
+          "browser_user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36",
+          "config": {
+            "output": [
+              "json",
+              "html"
+            ],
+            "maxWaitForFcp": 30000,
+            "maxWaitForLoad": 45000,
+            "pauseAfterFcpMs": 1000,
+            "pauseAfterLoadMs": 1000,
+            "networkQuietThresholdMs": 1000,
+            "cpuQuietThresholdMs": 1000,
+            "formFactor": "mobile",
+            "throttling": {
+              "rttMs": 150,
+              "throughputKbps": 1638.4,
+              "requestLatencyMs": 562.5,
+              "downloadThroughputKbps": 1474.5600000000002,
+              "uploadThroughputKbps": 675,
+              "cpuSlowdownMultiplier": 4
+            },
+            "throttlingMethod": "simulate",
+            "screenEmulation": {
+              "mobile": true,
+              "width": 412,
+              "height": 823,
+              "deviceScaleFactor": 1.75,
+              "disabled": false
+            },
+            "emulatedUserAgent": "Mozilla/5.0 (Linux; Android 11; moto g power (2022)) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/136.0.0.0 Mobile Safari/537.36",
+            "auditMode": false,
+            "gatherMode": false,
+            "clearStorageTypes": [
+              "file_systems",
+              "shader_cache",
+              "service_workers",
+              "cache_storage"
+            ],
+            "disableStorageReset": false,
+            "debugNavigation": false,
+            "channel": "node",
+            "usePassiveGathering": false,
+            "disableFullPageScreenshot": false,
+            "skipAboutBlank": false,
+            "blankPage": "about:blank",
+            "ignoreStatusCode": false,
+            "locale": "en-US",
+            "blockedUrlPatterns": null,
+            "additionalTraceCategories": null,
+            "extraHeaders": null,
+            "precomputedLanternData": null,
+            "onlyAudits": null,
+            "onlyCategories": [
+              "performance",
+              "accessibility"
+            ],
+            "skipAudits": null
+          },
+          "benchmark_index": 584,
+          "fetch_time": "2026-11-16T11:49:23.606Z",
+          "passed": false
+        },
+        {
+          "page": "search",
+          "route": "/search?q=consortium",
+          "repetition": 1,
+          "performance": 76,
+          "accessibility": 96,
+          "cls": 0,
+          "lcp_ms": 703.4094,
+          "runtime_error": null,
+          "browser_user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36",
+          "config": {
+            "output": [
+              "json",
+              "html"
+            ],
+            "maxWaitForFcp": 30000,
+            "maxWaitForLoad": 45000,
+            "pauseAfterFcpMs": 1000,
+            "pauseAfterLoadMs": 1000,
+            "networkQuietThresholdMs": 1000,
+            "cpuQuietThresholdMs": 1000,
+            "formFactor": "mobile",
+            "throttling": {
+              "rttMs": 150,
+              "throughputKbps": 1638.4,
+              "requestLatencyMs": 562.5,
+              "downloadThroughputKbps": 1474.5600000000002,
+              "uploadThroughputKbps": 675,
+              "cpuSlowdownMultiplier": 4
+            },
+            "throttlingMethod": "simulate",
+            "screenEmulation": {
+              "mobile": true,
+              "width": 412,
+              "height": 823,
+              "deviceScaleFactor": 1.75,
+              "disabled": false
+            },
+            "emulatedUserAgent": "Mozilla/5.0 (Linux; Android 11; moto g power (2022)) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/136.0.0.0 Mobile Safari/537.36",
+            "auditMode": false,
+            "gatherMode": false,
+            "clearStorageTypes": [
+              "file_systems",
+              "shader_cache",
+              "service_workers",
+              "cache_storage"
+            ],
+            "disableStorageReset": false,
+            "debugNavigation": false,
+            "channel": "node",
+            "usePassiveGathering": false,
+            "disableFullPageScreenshot": false,
+            "skipAboutBlank": false,
+            "blankPage": "about:blank",
+            "ignoreStatusCode": false,
+            "locale": "en-US",
+            "blockedUrlPatterns": null,
+            "additionalTraceCategories": null,
+            "extraHeaders": null,
+            "precomputedLanternData": null,
+            "onlyAudits": null,
+            "onlyCategories": [
+              "performance",
+              "accessibility"
+            ],
+            "skipAudits": null
+          },
+          "benchmark_index": 697,
+          "fetch_time": "2026-11-16T11:49:49.443Z",
+          "passed": false
+        },
+        {
+          "page": "search",
+          "route": "/search?q=consortium",
+          "repetition": 2,
+          "performance": 87,
+          "accessibility": 96,
+          "cls": 0,
+          "lcp_ms": 700.97405,
+          "runtime_error": null,
+          "browser_user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36",
+          "config": {
+            "output": [
+              "json",
+              "html"
+            ],
+            "maxWaitForFcp": 30000,
+            "maxWaitForLoad": 45000,
+            "pauseAfterFcpMs": 1000,
+            "pauseAfterLoadMs": 1000,
+            "networkQuietThresholdMs": 1000,
+            "cpuQuietThresholdMs": 1000,
+            "formFactor": "mobile",
+            "throttling": {
+              "rttMs": 150,
+              "throughputKbps": 1638.4,
+              "requestLatencyMs": 562.5,
+              "downloadThroughputKbps": 1474.5600000000002,
+              "uploadThroughputKbps": 675,
+              "cpuSlowdownMultiplier": 4
+            },
+            "throttlingMethod": "simulate",
+            "screenEmulation": {
+              "mobile": true,
+              "width": 412,
+              "height": 823,
+              "deviceScaleFactor": 1.75,
+              "disabled": false
+            },
+            "emulatedUserAgent": "Mozilla/5.0 (Linux; Android 11; moto g power (2022)) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/136.0.0.0 Mobile Safari/537.36",
+            "auditMode": false,
+            "gatherMode": false,
+            "clearStorageTypes": [
+              "file_systems",
+              "shader_cache",
+              "service_workers",
+              "cache_storage"
+            ],
+            "disableStorageReset": false,
+            "debugNavigation": false,
+            "channel": "node",
+            "usePassiveGathering": false,
+            "disableFullPageScreenshot": false,
+            "skipAboutBlank": false,
+            "blankPage": "about:blank",
+            "ignoreStatusCode": false,
+            "locale": "en-US",
+            "blockedUrlPatterns": null,
+            "additionalTraceCategories": null,
+            "extraHeaders": null,
+            "precomputedLanternData": null,
+            "onlyAudits": null,
+            "onlyCategories": [
+              "performance",
+              "accessibility"
+            ],
+            "skipAudits": null
+          },
+          "benchmark_index": 713.5,
+          "fetch_time": "2026-11-16T11:50:09.692Z",
+          "passed": false
+        },
+        {
+          "page": "search",
+          "route": "/search?q=consortium",
+          "repetition": 3,
+          "performance": 79,
+          "accessibility": 96,
+          "cls": 0,
+          "lcp_ms": 747.3764,
+          "runtime_error": null,
+          "browser_user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36",
+          "config": {
+            "output": [
+              "json",
+              "html"
+            ],
+            "maxWaitForFcp": 30000,
+            "maxWaitForLoad": 45000,
+            "pauseAfterFcpMs": 1000,
+            "pauseAfterLoadMs": 1000,
+            "networkQuietThresholdMs": 1000,
+            "cpuQuietThresholdMs": 1000,
+            "formFactor": "mobile",
+            "throttling": {
+              "rttMs": 150,
+              "throughputKbps": 1638.4,
+              "requestLatencyMs": 562.5,
+              "downloadThroughputKbps": 1474.5600000000002,
+              "uploadThroughputKbps": 675,
+              "cpuSlowdownMultiplier": 4
+            },
+            "throttlingMethod": "simulate",
+            "screenEmulation": {
+              "mobile": true,
+              "width": 412,
+              "height": 823,
+              "deviceScaleFactor": 1.75,
+              "disabled": false
+            },
+            "emulatedUserAgent": "Mozilla/5.0 (Linux; Android 11; moto g power (2022)) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/136.0.0.0 Mobile Safari/537.36",
+            "auditMode": false,
+            "gatherMode": false,
+            "clearStorageTypes": [
+              "file_systems",
+              "shader_cache",
+              "service_workers",
+              "cache_storage"
+            ],
+            "disableStorageReset": false,
+            "debugNavigation": false,
+            "channel": "node",
+            "usePassiveGathering": false,
+            "disableFullPageScreenshot": false,
+            "skipAboutBlank": false,
+            "blankPage": "about:blank",
+            "ignoreStatusCode": false,
+            "locale": "en-US",
+            "blockedUrlPatterns": null,
+            "additionalTraceCategories": null,
+            "extraHeaders": null,
+            "precomputedLanternData": null,
+            "onlyAudits": null,
+            "onlyCategories": [
+              "performance",
+              "accessibility"
+            ],
+            "skipAudits": null
+          },
+          "benchmark_index": 862.5,
+          "fetch_time": "2026-11-16T11:50:28.097Z",
+          "passed": false
+        }
+      ]
+    }
+  },
+  "raw_artifacts": {
+    "banner.json": {
+      "source_sha256": "3f3099e37abc42ed492841cdc2b9ebb09b70a7b8288eac1fbc99728a4e2a09b2",
+      "artifact": "docs/evidence/phase7/stage7.10/raw/naijanews-refresh-8c73e9855a46/banner.json.gz",
+      "artifact_sha256": "ec2069b022aff5b40ed28799ccef94ec58fb9e5ca9a3a8ca73eb465553d7af00"
+    },
+    "dataset.json": {
+      "source_sha256": "44bf90ddb688cd22120587cfdc966dd0386c24796ee55f6042b0a2c0269124c7",
+      "artifact": "docs/evidence/phase7/stage7.10/raw/naijanews-refresh-8c73e9855a46/dataset.json.gz",
+      "artifact_sha256": "6f29b4e01d3734b54e008d08f9e61731639bcff30aabd5e0502a304013ef9e31"
+    },
+    "lighthouse/category-1.json": {
+      "source_sha256": "f94b7453617504a509a16115f6af814912615d7e86644a929d75551f0750e428",
+      "artifact": "docs/evidence/phase7/stage7.10/raw/naijanews-refresh-8c73e9855a46/lighthouse/category-1.json.gz",
+      "artifact_sha256": "d425a9e42d4d1dae9c065336880138310921bbd03e95dbd6f38f7a7b5480746a"
+    },
+    "lighthouse/category-2.json": {
+      "source_sha256": "897abfb9b76d7bdea4eeec32d2def4e2f752399d8541e5d49270c7aad28f6ded",
+      "artifact": "docs/evidence/phase7/stage7.10/raw/naijanews-refresh-8c73e9855a46/lighthouse/category-2.json.gz",
+      "artifact_sha256": "f6d4783c866c999ba9ebdcf6a2bc80532f4b94e3c3ba60f4f094a18161f8f37d"
+    },
+    "lighthouse/category-3.json": {
+      "source_sha256": "c454bcc76877199f8cf1137266a6f6612529c612b5b6428bbe93b7c7e5a31a27",
+      "artifact": "docs/evidence/phase7/stage7.10/raw/naijanews-refresh-8c73e9855a46/lighthouse/category-3.json.gz",
+      "artifact_sha256": "a8064a3c9868c0fcd270ce3c0fb0598102a4c32a30841739f6d86d79b503d628"
+    },
+    "lighthouse/home-1.json": {
+      "source_sha256": "fb413ccf40a5123ff5f15162a15d3f196a4f9344de9df3558271dd8d6644faae",
+      "artifact": "docs/evidence/phase7/stage7.10/raw/naijanews-refresh-8c73e9855a46/lighthouse/home-1.json.gz",
+      "artifact_sha256": "6f4b777f9094ce2227ac6b0e29e8d22d606c1662d0bb3196c801741b73f1330c"
+    },
+    "lighthouse/home-2.json": {
+      "source_sha256": "e9a0d9bfc979b1d4d7d4f7e495b718c99e463fdf03e46143b120b4e2f27da1f7",
+      "artifact": "docs/evidence/phase7/stage7.10/raw/naijanews-refresh-8c73e9855a46/lighthouse/home-2.json.gz",
+      "artifact_sha256": "2e62e4b3d8578a733e8ea5b7f3739d9149176baa14e970497fe3796e73f856ee"
+    },
+    "lighthouse/home-3.json": {
+      "source_sha256": "f0f8652e577b81e6a7cf050f2383cba2b9bfab60e609a6e32a4ff2579fd1ecae",
+      "artifact": "docs/evidence/phase7/stage7.10/raw/naijanews-refresh-8c73e9855a46/lighthouse/home-3.json.gz",
+      "artifact_sha256": "e642f5546fac453da9429299fe7240964873ed41eec1b7ac8d376ef4d9ef0db3"
+    },
+    "lighthouse/search-1.json": {
+      "source_sha256": "85785e47d2d61656c0ef3ffa439f33bfb5e444d6a0494420b3474b1346645394",
+      "artifact": "docs/evidence/phase7/stage7.10/raw/naijanews-refresh-8c73e9855a46/lighthouse/search-1.json.gz",
+      "artifact_sha256": "d36b7029be14fe578f268c44e0268bc502d9d388daccaa15c4c7a75a4bf14558"
+    },
+    "lighthouse/search-2.json": {
+      "source_sha256": "ccb02daa786c24f2e710bd510b04915ade10395b82c43daed0495774c2809004",
+      "artifact": "docs/evidence/phase7/stage7.10/raw/naijanews-refresh-8c73e9855a46/lighthouse/search-2.json.gz",
+      "artifact_sha256": "158bda23422a005bb625b7a4efa2c162aeba47ea725e4b102877746d2a95c3c0"
+    },
+    "lighthouse/search-3.json": {
+      "source_sha256": "a0d511aa0c00fcf0cd743d726826b1f1d7e5ada843996e570a964d6d79abb843",
+      "artifact": "docs/evidence/phase7/stage7.10/raw/naijanews-refresh-8c73e9855a46/lighthouse/search-3.json.gz",
+      "artifact_sha256": "680da09494fd0f3dbcdc8380fd7babd0f0945d80120500aac9b4f559072e898c"
+    },
+    "lighthouse/story-1.json": {
+      "source_sha256": "b59ead91383cfff14c94bed147775674b95fcb476cbfba9bfc4f307046e23493",
+      "artifact": "docs/evidence/phase7/stage7.10/raw/naijanews-refresh-8c73e9855a46/lighthouse/story-1.json.gz",
+      "artifact_sha256": "1742ed4d333c49d08944b3a896dc866e9fe3119d776f2bc893add68d531854ad"
+    },
+    "lighthouse/story-2.json": {
+      "source_sha256": "a529ba7683362f41d1663893604cd3aa38be8a715e28cacd9e141fdfc4f65189",
+      "artifact": "docs/evidence/phase7/stage7.10/raw/naijanews-refresh-8c73e9855a46/lighthouse/story-2.json.gz",
+      "artifact_sha256": "e1cd1c418a611c2fac86a59fb417417466dd8fbdd2b0338e131b813344c5274f"
+    },
+    "lighthouse/story-3.json": {
+      "source_sha256": "d20a54704b2a74ecc767d7bb637e25251b01428f21cc42a40e5f67e90291bf81",
+      "artifact": "docs/evidence/phase7/stage7.10/raw/naijanews-refresh-8c73e9855a46/lighthouse/story-3.json.gz",
+      "artifact_sha256": "204eb6c42ef93d9dcc87ac40e2be3e194655e93f9a65d8c0a1457bf7c6903655"
+    },
+    "lighthouse/summary.json": {
+      "source_sha256": "0257f8bc5cc2f1ae5f6d4fbd468ad09a974e8dd5823ca96a03b8059574a1945c",
+      "artifact": "docs/evidence/phase7/stage7.10/raw/naijanews-refresh-8c73e9855a46/lighthouse/summary.json.gz",
+      "artifact_sha256": "ab9f805d5af9af8f5f9be7870ed17f7c4b38b97cbd1dc4e3c10c13b6337b7b7d"
+    },
+    "outage/.last-run.json": {
+      "source_sha256": "91d1c43004802cd49950d78eb11c8fa7d05da8ffffe219a8b13b2f561bc00903",
+      "artifact": "docs/evidence/phase7/stage7.10/raw/naijanews-refresh-8c73e9855a46/outage/.last-run.json.gz",
+      "artifact_sha256": "ab2773fce076cedf886e7b45072ea49d0dfc6bdbbca2d9e3779ab76473918f40"
+    },
+    "outage/results.json": {
+      "source_sha256": "d3537d3aa80f6fbd5d0785ce022aa03fc255f744fbe8c7543e2671e1d105214c",
+      "artifact": "docs/evidence/phase7/stage7.10/raw/naijanews-refresh-8c73e9855a46/outage/results.json.gz",
+      "artifact_sha256": "068522c3c096ff99aeb6bce5def0f0f8106aa1523b6466f019299641af209299"
+    },
+    "public/.last-run.json": {
+      "source_sha256": "dec22fdf6c8bf85d1e50559ded89e3138cd0361283f41f1b6aa45c18d66a4f1c",
+      "artifact": "docs/evidence/phase7/stage7.10/raw/naijanews-refresh-8c73e9855a46/public/.last-run.json.gz",
+      "artifact_sha256": "6d0648a04f0b3ad66de6a364d4df7ecfefdb94956eeda5aba0c1d4d727c49903"
+    },
+    "public/public-No-JavaScript-core--6ace3--true-404-categories-absent-public/test-failed-1.png": {
+      "source_sha256": "3878570f4a62a0d65f57cf1754e0269e56ec797f4e36e26b44c172eb6e800401",
+      "artifact": "docs/evidence/phase7/stage7.10/raw/naijanews-refresh-8c73e9855a46/public/public-No-JavaScript-core--6ace3--true-404-categories-absent-public/test-failed-1.png",
+      "artifact_sha256": "3878570f4a62a0d65f57cf1754e0269e56ec797f4e36e26b44c172eb6e800401"
+    },
+    "public/public-No-JavaScript-core--6f2c9-le-true-404-stories-9999999-public/test-failed-1.png": {
+      "source_sha256": "3878570f4a62a0d65f57cf1754e0269e56ec797f4e36e26b44c172eb6e800401",
+      "artifact": "docs/evidence/phase7/stage7.10/raw/naijanews-refresh-8c73e9855a46/public/public-No-JavaScript-core--6f2c9-le-true-404-stories-9999999-public/test-failed-1.png",
+      "artifact_sha256": "3878570f4a62a0d65f57cf1754e0269e56ec797f4e36e26b44c172eb6e800401"
+    },
+    "public/public-No-JavaScript-core--859c6-isible-true-404-out-9999999-public/test-failed-1.png": {
+      "source_sha256": "3878570f4a62a0d65f57cf1754e0269e56ec797f4e36e26b44c172eb6e800401",
+      "artifact": "docs/evidence/phase7/stage7.10/raw/naijanews-refresh-8c73e9855a46/public/public-No-JavaScript-core--859c6-isible-true-404-out-9999999-public/test-failed-1.png",
+      "artifact_sha256": "3878570f4a62a0d65f57cf1754e0269e56ec797f4e36e26b44c172eb6e800401"
+    },
+    "public/public-No-JavaScript-core--b86f0--true-404-publishers-absent-public/test-failed-1.png": {
+      "source_sha256": "3878570f4a62a0d65f57cf1754e0269e56ec797f4e36e26b44c172eb6e800401",
+      "artifact": "docs/evidence/phase7/stage7.10/raw/naijanews-refresh-8c73e9855a46/public/public-No-JavaScript-core--b86f0--true-404-publishers-absent-public/test-failed-1.png",
+      "artifact_sha256": "3878570f4a62a0d65f57cf1754e0269e56ec797f4e36e26b44c172eb6e800401"
+    },
+    "public/public-No-JavaScript-core--da622-isible-true-404-tags-absent-public/test-failed-1.png": {
+      "source_sha256": "3878570f4a62a0d65f57cf1754e0269e56ec797f4e36e26b44c172eb6e800401",
+      "artifact": "docs/evidence/phase7/stage7.10/raw/naijanews-refresh-8c73e9855a46/public/public-No-JavaScript-core--da622-isible-true-404-tags-absent-public/test-failed-1.png",
+      "artifact_sha256": "3878570f4a62a0d65f57cf1754e0269e56ec797f4e36e26b44c172eb6e800401"
+    },
+    "public/public-P7-02-P7-03-P7-04-P-ffc49-ontent-and-safe-attribution-public/test-failed-1.png": {
+      "source_sha256": "8442ec3535d3a3ba1176f67e8579678b588a42a4e96adf65b803039abc8c8d26",
+      "artifact": "docs/evidence/phase7/stage7.10/raw/naijanews-refresh-8c73e9855a46/public/public-P7-02-P7-03-P7-04-P-ffc49-ontent-and-safe-attribution-public/test-failed-1.png",
+      "artifact_sha256": "8442ec3535d3a3ba1176f67e8579678b588a42a4e96adf65b803039abc8c8d26"
+    },
+    "public/public-P7-05-escaped-search-and-keyboard-publisher-selection-public/test-failed-1.png": {
+      "source_sha256": "925661e2590197652b6a63bf2d02f0b01ce9c823275728b097993a9fe48f9553",
+      "artifact": "docs/evidence/phase7/stage7.10/raw/naijanews-refresh-8c73e9855a46/public/public-P7-05-escaped-search-and-keyboard-publisher-selection-public/test-failed-1.png",
+      "artifact_sha256": "925661e2590197652b6a63bf2d02f0b01ce9c823275728b097993a9fe48f9553"
+    },
+    "public/public-P7-06-load-more-pre-46a81-er-focus-and-coverage-count-public/test-failed-1.png": {
+      "source_sha256": "52748bb20ea5db41b46871431f23180fe5ae5a012c299e3f1e2d255362f7df29",
+      "artifact": "docs/evidence/phase7/stage7.10/raw/naijanews-refresh-8c73e9855a46/public/public-P7-06-load-more-pre-46a81-er-focus-and-coverage-count-public/test-failed-1.png",
+      "artifact_sha256": "52748bb20ea5db41b46871431f23180fe5ae5a012c299e3f1e2d255362f7df29"
+    },
+    "public/public-P7-12-P7-19-category-axe-scan-public/test-failed-1.png": {
+      "source_sha256": "baf023aabc780eb0c18f25300366d03b3ebbee1915f3d7c842f76f2235b3604d",
+      "artifact": "docs/evidence/phase7/stage7.10/raw/naijanews-refresh-8c73e9855a46/public/public-P7-12-P7-19-category-axe-scan-public/test-failed-1.png",
+      "artifact_sha256": "baf023aabc780eb0c18f25300366d03b3ebbee1915f3d7c842f76f2235b3604d"
+    },
+    "public/public-P7-12-P7-19-handoff-axe-scan-public/test-failed-1.png": {
+      "source_sha256": "1579107dddb8bf9b315541c813230b7e0b65872335d1bdd035e487f65736275e",
+      "artifact": "docs/evidence/phase7/stage7.10/raw/naijanews-refresh-8c73e9855a46/public/public-P7-12-P7-19-handoff-axe-scan-public/test-failed-1.png",
+      "artifact_sha256": "1579107dddb8bf9b315541c813230b7e0b65872335d1bdd035e487f65736275e"
+    },
+    "public/public-P7-12-P7-19-home-axe-scan-public/test-failed-1.png": {
+      "source_sha256": "71fef923f862a4f9abf0f6e151ca779fd9ac8ab2b7b238c1cbee8ddbe03b6c17",
+      "artifact": "docs/evidence/phase7/stage7.10/raw/naijanews-refresh-8c73e9855a46/public/public-P7-12-P7-19-home-axe-scan-public/test-failed-1.png",
+      "artifact_sha256": "71fef923f862a4f9abf0f6e151ca779fd9ac8ab2b7b238c1cbee8ddbe03b6c17"
+    },
+    "public/public-P7-12-P7-19-publisher-axe-scan-public/test-failed-1.png": {
+      "source_sha256": "bb698ac4724874b5b919caf53d4a500180ce801d64da011b024f1d3ddaa19dbd",
+      "artifact": "docs/evidence/phase7/stage7.10/raw/naijanews-refresh-8c73e9855a46/public/public-P7-12-P7-19-publisher-axe-scan-public/test-failed-1.png",
+      "artifact_sha256": "bb698ac4724874b5b919caf53d4a500180ce801d64da011b024f1d3ddaa19dbd"
+    },
+    "public/public-P7-12-P7-19-search-axe-scan-public/test-failed-1.png": {
+      "source_sha256": "ab34bbc14d1bcb7665fc8c2ac027dc64e6added1d3535b10a4dcbe19b0f4c38d",
+      "artifact": "docs/evidence/phase7/stage7.10/raw/naijanews-refresh-8c73e9855a46/public/public-P7-12-P7-19-search-axe-scan-public/test-failed-1.png",
+      "artifact_sha256": "ab34bbc14d1bcb7665fc8c2ac027dc64e6added1d3535b10a4dcbe19b0f4c38d"
+    },
+    "public/public-P7-12-P7-19-story-axe-scan-public/test-failed-1.png": {
+      "source_sha256": "bbbb5fcef9ea53eae3ddceab5a3f17dce01b9d5a702b0aa9e7eace700c4462fa",
+      "artifact": "docs/evidence/phase7/stage7.10/raw/naijanews-refresh-8c73e9855a46/public/public-P7-12-P7-19-story-axe-scan-public/test-failed-1.png",
+      "artifact_sha256": "bbbb5fcef9ea53eae3ddceab5a3f17dce01b9d5a702b0aa9e7eace700c4462fa"
+    },
+    "public/public-P7-12-P7-19-tag-axe-scan-public/test-failed-1.png": {
+      "source_sha256": "6f327c1f7409f5655dd60282b57f2f86d848b6dee9c03b1cf60242259eb8f3e0",
+      "artifact": "docs/evidence/phase7/stage7.10/raw/naijanews-refresh-8c73e9855a46/public/public-P7-12-P7-19-tag-axe-scan-public/test-failed-1.png",
+      "artifact_sha256": "6f327c1f7409f5655dd60282b57f2f86d848b6dee9c03b1cf60242259eb8f3e0"
+    },
+    "public/results.json": {
+      "source_sha256": "5d3ecacbca9c001fcb671f27f3999e25991f19c4261b8073904785968f02ed78",
+      "artifact": "docs/evidence/phase7/stage7.10/raw/naijanews-refresh-8c73e9855a46/public/results.json.gz",
+      "artifact_sha256": "57734d690ec7e4569fa5b302eb4cebd37d01874510044deb1b0dfdad1e86be55"
+    }
+  },
+  "source_sha256": {
+    "docker-compose.refresh.yml": "86c5833e44a2ba7d4b909b170a23e366da3acd619b52330fc8943bf4aed26d91",
+    "backend/tests/phase7_fixture.py": "20b8a88010af09d57dc1e7e57e8023207e77420aec5bad84f87b288207c8f43e",
+    "frontend/e2e/fixtures.ts": "a5b8073221a42f552e123034f58ee9751b0de0e5e5d1a4905da199934b20614e",
+    "frontend/e2e/outage.spec.ts": "68988b08af3755959ceea1e5407000b4c6ebacb0abe0e9e18838588838ca7d6e",
+    "frontend/e2e/public.spec.ts": "70a38020beeb11eb9cef51c400b858d40264943888ef56617a850895a7a831c1",
+    "frontend/playwright.config.ts": "b3777b130e096d330997275a8f2a2a5ceaf5ae3bbaf2fc21753847ed8c547e60",
+    "frontend/scripts/measure-public-pages.mjs": "ac3428e7b3498d64c3287b5aa4e6c38529b3286f302f41fc112ade474f831989",
+    "frontend/package.json": "2425abd0859d72617bdcd92cb3106ad41aa9386ac3adabdb9b280254005e0843",
+    "frontend/pnpm-lock.yaml": "446f523abb43879c12331a131ce9bb499e211a0150f995a9926caca00235fac6",
+    "frontend/next.config.ts": "ccc3b30e0b3734f9f98d054247622ffe1bfacb3567e569ea72352da5980ec214",
+    "infra/scripts/verify-refresh-stack.py": "0e1f9960a3968850a5032dfb198803249303eb2174ed1a9692e612f43cfb41c2",
+    "infra/scripts/accept-public-frontend.py": "c0501d9aed99321e2d55df9d7fcff2adf5c192515262f89e266ac85277b02042",
+    "infra/scripts/phase7_requirements.py": "f4f804c484571298c923203446e179f92b97a6ad62870c7244e3c33946a7cc9f"
+  }
+}

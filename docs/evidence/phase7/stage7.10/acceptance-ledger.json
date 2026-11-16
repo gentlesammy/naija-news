@@ -1,0 +1,616 @@
+{
+  "schema_version": 1,
+  "recorded_at_utc": "2026-11-16T14:13:54.145190+00:00",
+  "base_commit": "3bad992513cf7c4703b0fcb4562432d872c8ff6e",
+  "frontend_measured_source_sha": "485ec83f5d24a088795889aab330e7516077c5ee8054c7531cb2df3d89456509",
+  "format_only_comparison": "format-only-verification.json",
+  "implementation_delivered": true,
+  "phase_accepted": false,
+  "full_automated_acceptance_passed": false,
+  "cleanup_verified": true,
+  "required_cases": [
+    {
+      "id": "P7-01",
+      "automated": "passed",
+      "manual": "not a separate manual case"
+    },
+    {
+      "id": "P7-02",
+      "automated": "passed",
+      "manual": "pending visual/assistive review"
+    },
+    {
+      "id": "P7-03",
+      "automated": "failed: required visible dynamic 404",
+      "manual": "not a separate manual case"
+    },
+    {
+      "id": "P7-04",
+      "automated": "partial: coverage/publisher reads pass; missing-resource recovery view fails",
+      "manual": "not a separate manual case"
+    },
+    {
+      "id": "P7-05",
+      "automated": "passed",
+      "manual": "not a separate manual case"
+    },
+    {
+      "id": "P7-06",
+      "automated": "passed",
+      "manual": "not a separate manual case"
+    },
+    {
+      "id": "P7-07",
+      "automated": "passed",
+      "manual": "not a separate manual case"
+    },
+    {
+      "id": "P7-08",
+      "automated": "passed",
+      "manual": "not a separate manual case"
+    },
+    {
+      "id": "P7-09",
+      "automated": "passed",
+      "manual": "not a separate manual case"
+    },
+    {
+      "id": "P7-10",
+      "automated": "passed",
+      "manual": "not a separate manual case"
+    },
+    {
+      "id": "P7-11",
+      "automated": "passed",
+      "manual": "not a separate manual case"
+    },
+    {
+      "id": "P7-12",
+      "automated": "failed: required visible dynamic 404",
+      "manual": "pending visual/assistive review"
+    },
+    {
+      "id": "P7-13",
+      "automated": "failed: mobile Performance threshold",
+      "manual": "not a separate manual case"
+    },
+    {
+      "id": "P7-14",
+      "automated": "partial: quality and handoff delivered; full acceptance gate fails",
+      "manual": "not a separate manual case"
+    },
+    {
+      "id": "P7-15",
+      "automated": "pending: hosted CI and owner actions",
+      "manual": "not a separate manual case"
+    },
+    {
+      "id": "P7-16",
+      "automated": "passed",
+      "manual": "pending visual/assistive review"
+    },
+    {
+      "id": "P7-17",
+      "automated": "failed: required visible dynamic 404",
+      "manual": "not a separate manual case"
+    },
+    {
+      "id": "P7-18",
+      "automated": "passed",
+      "manual": "not a separate manual case"
+    },
+    {
+      "id": "P7-19",
+      "automated": "passed",
+      "manual": "pending visual/assistive review"
+    },
+    {
+      "id": "P7-20",
+      "automated": "passed",
+      "manual": "pending visual/assistive review"
+    },
+    {
+      "id": "P7-21",
+      "automated": "passed",
+      "manual": "pending visual/assistive review"
+    }
+  ],
+  "browser_cases": {
+    "public": [
+      {
+        "title": "P7-02 P7-03 P7-04 P7-12 home server content and safe attribution",
+        "status": "expected",
+        "expected_status": "passed",
+        "results": [
+          "passed"
+        ]
+      },
+      {
+        "title": "P7-12 P7-19 home axe scan",
+        "status": "expected",
+        "expected_status": "passed",
+        "results": [
+          "passed"
+        ]
+      },
+      {
+        "title": "P7-02 P7-03 P7-04 P7-12 category server content and safe attribution",
+        "status": "expected",
+        "expected_status": "passed",
+        "results": [
+          "passed"
+        ]
+      },
+      {
+        "title": "P7-12 P7-19 category axe scan",
+        "status": "expected",
+        "expected_status": "passed",
+        "results": [
+          "passed"
+        ]
+      },
+      {
+        "title": "P7-02 P7-03 P7-04 P7-12 tag server content and safe attribution",
+        "status": "expected",
+        "expected_status": "passed",
+        "results": [
+          "passed"
+        ]
+      },
+      {
+        "title": "P7-12 P7-19 tag axe scan",
+        "status": "expected",
+        "expected_status": "passed",
+        "results": [
+          "passed"
+        ]
+      },
+      {
+        "title": "P7-02 P7-03 P7-04 P7-12 publisher server content and safe attribution",
+        "status": "expected",
+        "expected_status": "passed",
+        "results": [
+          "passed"
+        ]
+      },
+      {
+        "title": "P7-12 P7-19 publisher axe scan",
+        "status": "expected",
+        "expected_status": "passed",
+        "results": [
+          "passed"
+        ]
+      },
+      {
+        "title": "P7-02 P7-03 P7-04 P7-12 story server content and safe attribution",
+        "status": "expected",
+        "expected_status": "passed",
+        "results": [
+          "passed"
+        ]
+      },
+      {
+        "title": "P7-12 P7-19 story axe scan",
+        "status": "expected",
+        "expected_status": "passed",
+        "results": [
+          "passed"
+        ]
+      },
+      {
+        "title": "P7-02 P7-03 P7-04 P7-12 search server content and safe attribution",
+        "status": "expected",
+        "expected_status": "passed",
+        "results": [
+          "passed"
+        ]
+      },
+      {
+        "title": "P7-12 P7-19 search axe scan",
+        "status": "expected",
+        "expected_status": "passed",
+        "results": [
+          "passed"
+        ]
+      },
+      {
+        "title": "P7-02 P7-03 P7-04 P7-12 handoff server content and safe attribution",
+        "status": "expected",
+        "expected_status": "passed",
+        "results": [
+          "passed"
+        ]
+      },
+      {
+        "title": "P7-12 P7-19 handoff axe scan",
+        "status": "expected",
+        "expected_status": "passed",
+        "results": [
+          "passed"
+        ]
+      },
+      {
+        "title": "P7-06 load more preserves rows/order/focus and coverage count",
+        "status": "expected",
+        "expected_status": "passed",
+        "results": [
+          "passed"
+        ]
+      },
+      {
+        "title": "P7-06 retry and expired cursor recovery retain displayed rows",
+        "status": "expected",
+        "expected_status": "passed",
+        "results": [
+          "passed"
+        ]
+      },
+      {
+        "title": "P7-05 escaped search and keyboard publisher selection",
+        "status": "expected",
+        "expected_status": "passed",
+        "results": [
+          "passed"
+        ]
+      },
+      {
+        "title": "P7-12 P7-20 skip link and keyboard density preserve feed",
+        "status": "expected",
+        "expected_status": "passed",
+        "results": [
+          "passed"
+        ]
+      },
+      {
+        "title": "P7-16 P7-19 P7-21 responsive Unicode feed 360px and 200% zoom",
+        "status": "expected",
+        "expected_status": "passed",
+        "results": [
+          "passed"
+        ]
+      },
+      {
+        "title": "P7-16 P7-19 P7-21 responsive Unicode feed 768px and 200% zoom",
+        "status": "expected",
+        "expected_status": "passed",
+        "results": [
+          "passed"
+        ]
+      },
+      {
+        "title": "P7-16 P7-19 P7-21 responsive Unicode feed 1440px and 200% zoom",
+        "status": "expected",
+        "expected_status": "passed",
+        "results": [
+          "passed"
+        ]
+      },
+      {
+        "title": "P7-17 P7-18 branded automatic and stopped/manual publisher journey",
+        "status": "expected",
+        "expected_status": "passed",
+        "results": [
+          "passed"
+        ]
+      },
+      {
+        "title": "P7-03 empty and unsupported/expired navigation states stay distinct",
+        "status": "expected",
+        "expected_status": "passed",
+        "results": [
+          "passed"
+        ]
+      },
+      {
+        "title": "P7-13 unchanged real socket-IP quota rejects forwarded-IP bypass",
+        "status": "expected",
+        "expected_status": "passed",
+        "results": [
+          "passed"
+        ]
+      },
+      {
+        "title": "P7-12 P7-17 home remains usable without scripts",
+        "status": "expected",
+        "expected_status": "passed",
+        "results": [
+          "passed"
+        ]
+      },
+      {
+        "title": "P7-12 P7-17 category remains usable without scripts",
+        "status": "expected",
+        "expected_status": "passed",
+        "results": [
+          "passed"
+        ]
+      },
+      {
+        "title": "P7-12 P7-17 tag remains usable without scripts",
+        "status": "expected",
+        "expected_status": "passed",
+        "results": [
+          "passed"
+        ]
+      },
+      {
+        "title": "P7-12 P7-17 publisher remains usable without scripts",
+        "status": "expected",
+        "expected_status": "passed",
+        "results": [
+          "passed"
+        ]
+      },
+      {
+        "title": "P7-12 P7-17 story remains usable without scripts",
+        "status": "expected",
+        "expected_status": "passed",
+        "results": [
+          "passed"
+        ]
+      },
+      {
+        "title": "P7-12 P7-17 search remains usable without scripts",
+        "status": "expected",
+        "expected_status": "passed",
+        "results": [
+          "passed"
+        ]
+      },
+      {
+        "title": "P7-12 P7-17 handoff remains usable without scripts",
+        "status": "expected",
+        "expected_status": "passed",
+        "results": [
+          "passed"
+        ]
+      },
+      {
+        "title": "P7-12 visible true 404 /categories/absent",
+        "status": "unexpected",
+        "expected_status": "passed",
+        "results": [
+          "failed"
+        ]
+      },
+      {
+        "title": "P7-12 visible true 404 /tags/absent",
+        "status": "unexpected",
+        "expected_status": "passed",
+        "results": [
+          "failed"
+        ]
+      },
+      {
+        "title": "P7-12 visible true 404 /publishers/absent",
+        "status": "unexpected",
+        "expected_status": "passed",
+        "results": [
+          "failed"
+        ]
+      },
+      {
+        "title": "P7-12 visible true 404 /stories/9999999",
+        "status": "unexpected",
+        "expected_status": "passed",
+        "results": [
+          "failed"
+        ]
+      },
+      {
+        "title": "P7-12 visible true 404 /out/9999999",
+        "status": "unexpected",
+        "expected_status": "passed",
+        "results": [
+          "failed"
+        ]
+      },
+      {
+        "title": "P7-12 visible true 404 /unknown-route",
+        "status": "expected",
+        "expected_status": "passed",
+        "results": [
+          "passed"
+        ]
+      },
+      {
+        "title": "P7-05 native Unicode and phrase/exclusion search",
+        "status": "expected",
+        "expected_status": "passed",
+        "results": [
+          "passed"
+        ]
+      }
+    ],
+    "outage": [
+      {
+        "title": "P7-03 dependency failure is visible and is not a 404",
+        "status": "expected",
+        "expected_status": "passed",
+        "results": [
+          "passed"
+        ]
+      }
+    ]
+  },
+  "browser_stats": {
+    "public": {
+      "startTime": "2026-11-16T13:55:40.399Z",
+      "duration": 341412.088,
+      "expected": 33,
+      "skipped": 0,
+      "unexpected": 5,
+      "flaky": 0
+    },
+    "outage": {
+      "startTime": "2026-11-16T14:01:28.528Z",
+      "duration": 17629.686999999998,
+      "expected": 1,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    }
+  },
+  "failed_browser_cases": [
+    "P7-12 visible true 404 /categories/absent",
+    "P7-12 visible true 404 /tags/absent",
+    "P7-12 visible true 404 /publishers/absent",
+    "P7-12 visible true 404 /stories/9999999",
+    "P7-12 visible true 404 /out/9999999"
+  ],
+  "axe": {
+    "required": 7,
+    "passed": 7
+  },
+  "lighthouse": {
+    "passed": false,
+    "samples": [
+      {
+        "page": "home",
+        "repetition": 1,
+        "performance": 73,
+        "accessibility": 96,
+        "cls": 0,
+        "passed": false
+      },
+      {
+        "page": "home",
+        "repetition": 2,
+        "performance": 70,
+        "accessibility": 96,
+        "cls": 0,
+        "passed": false
+      },
+      {
+        "page": "home",
+        "repetition": 3,
+        "performance": 73,
+        "accessibility": 96,
+        "cls": 0,
+        "passed": false
+      },
+      {
+        "page": "category",
+        "repetition": 1,
+        "performance": 80,
+        "accessibility": 96,
+        "cls": 0,
+        "passed": false
+      },
+      {
+        "page": "category",
+        "repetition": 2,
+        "performance": 79,
+        "accessibility": 96,
+        "cls": 0,
+        "passed": false
+      },
+      {
+        "page": "category",
+        "repetition": 3,
+        "performance": 77,
+        "accessibility": 96,
+        "cls": 0,
+        "passed": false
+      },
+      {
+        "page": "story",
+        "repetition": 1,
+        "performance": 76,
+        "accessibility": 96,
+        "cls": 0,
+        "passed": false
+      },
+      {
+        "page": "story",
+        "repetition": 2,
+        "performance": 80,
+        "accessibility": 96,
+        "cls": 0,
+        "passed": false
+      },
+      {
+        "page": "story",
+        "repetition": 3,
+        "performance": 68,
+        "accessibility": 96,
+        "cls": 0,
+        "passed": false
+      },
+      {
+        "page": "search",
+        "repetition": 1,
+        "performance": 69,
+        "accessibility": 96,
+        "cls": 0,
+        "passed": false
+      },
+      {
+        "page": "search",
+        "repetition": 2,
+        "performance": 69,
+        "accessibility": 96,
+        "cls": 0,
+        "passed": false
+      },
+      {
+        "page": "search",
+        "repetition": 3,
+        "performance": 74,
+        "accessibility": 96,
+        "cls": 0,
+        "passed": false
+      }
+    ]
+  },
+  "normal_path_timings": {
+    "browser_ready": {
+      "event": "ready",
+      "at_ms": 1794837013118,
+      "browser_version": "156.0.8078.4"
+    },
+    "clock": {
+      "host_request_started_at_ms": 1794837014380,
+      "host_response_at_ms": 1794837014452,
+      "server_date_at_ms": 1794837014000,
+      "elapsed_upper_adjustment_ms": 619
+    },
+    "live": {
+      "commit_at_ms": 1794837044766,
+      "receiver": {
+        "received_at_ms": 1794837054878,
+        "completed_at_ms": 1794837054892,
+        "status": 204
+      },
+      "first_category_response_at_ms": 1794837055930,
+      "commit_to_server_ms": 11164,
+      "commit_to_server_upper_ms": 11783,
+      "banner": {
+        "event": "banner",
+        "at_ms": 1794837058674,
+        "focus_preserved": true,
+        "rows_unchanged": true
+      },
+      "commit_to_banner_ms": 13908,
+      "commit_to_banner_upper_ms": 14527
+    }
+  },
+  "evidence": [
+    "browser-acceptance.json",
+    "quality-verification.json",
+    "contract-verification.json"
+  ],
+  "inherited_findings": [
+    "Five dynamic-resource 404 responses lack visible recovery HTML without JavaScript; release blocker, not waived.",
+    "Phase 4/5 API p95/resource failures remain open in their original verification reports.",
+    "Moderate minimatch advisory GHSA-g3hv-75wg-m249 remains; configured high-severity gate passes."
+  ],
+  "remaining_actions": [
+    "Resolve recorded 404/performance/security findings and rerun affected required gates.",
+    "Human visual, actual browser 200% zoom and assistive-technology review.",
+    "Review populated migration/backup rollout and intended ingress before enabling delivery.",
+    "Configure Git remote, authorize feature-branch push/PR, enable hosted checks and obtain first green run.",
+    "Owner phase acceptance."
+  ],
+  "measurement_host_load": "Shared developer host; development services not paused; read-only Git-history scan also ran during final measurement window"
+}
