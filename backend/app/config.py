@@ -10,14 +10,21 @@ Select a config with ``APP_ENV`` (``development`` | ``testing`` | ``production``
 
 from __future__ import annotations
 
+import base64
+import binascii
+import json
 import math
 import os
+from collections.abc import Mapping
 from pathlib import Path
-from typing import Any
+from typing import TYPE_CHECKING, Any
 from urllib.parse import urlsplit
 
 from celery.schedules import crontab
 from dotenv import load_dotenv
+
+if TYPE_CHECKING:
+    from app.core.credentials import Keyring
 
 _BACKEND_DIR = Path(__file__).resolve().parent.parent
 
@@ -57,6 +64,9 @@ class BaseConfig:
     """
 
     APP_ENV = "base"
+    ADMIN_CREDENTIALS_ENABLED = _env_bool("ADMIN_CREDENTIALS_ENABLED", False)
+    ADMIN_CREDENTIAL_KEY_ID = _env("ADMIN_CREDENTIAL_KEY_ID", "")
+    ADMIN_CREDENTIAL_KEYS = _env("ADMIN_CREDENTIAL_KEYS", "")
     DEBUG = False
     TESTING = False
 
@@ -215,6 +225,10 @@ def validate_config(config: dict[str, Any]) -> None:
     """Fail fast on unsafe or incomplete settings. Called by create_app()."""
     if not config.get("SQLALCHEMY_DATABASE_URI"):
         raise ConfigError("DATABASE_URL is not set.")
+    if type(config.get("ADMIN_CREDENTIALS_ENABLED")) is not bool:
+        raise ConfigError("ADMIN_CREDENTIALS_ENABLED must be boolean.")
+    if config["ADMIN_CREDENTIALS_ENABLED"]:
+        credential_keyring(config)
     validate_revalidation_origin(config.get("REVALIDATION_FRONTEND_ORIGIN"))
     if not isinstance(config.get("REVALIDATION_ENABLED"), bool):
         raise ConfigError("REVALIDATION_ENABLED must be a boolean.")
@@ -313,6 +327,26 @@ def validate_config(config: dict[str, Any]) -> None:
         insecure = [o for o in origins if o.startswith("http://")]
         if insecure:
             raise ConfigError(f"Production CORS origins must use https: {insecure}")
+
+
+def credential_keyring(config: Mapping[str, Any]) -> Keyring:
+    """Deployment injects a versioned base64 keyring; errors never echo keys."""
+    # core/__init__ imports the security helpers, which depend on this module.
+    # Defer the runtime import until configuration has finished loading.
+    from app.core.credentials import Keyring
+
+    try:
+        encoded = json.loads(config["ADMIN_CREDENTIAL_KEYS"])
+        if not isinstance(encoded, dict) or not all(
+            isinstance(k, str) and isinstance(v, str) for k, v in encoded.items()
+        ):
+            raise ValueError("Invalid keyring")
+        keys = {key: base64.b64decode(value, validate=True) for key, value in encoded.items()}
+        return Keyring(config["ADMIN_CREDENTIAL_KEY_ID"], keys)
+    except (ValueError, TypeError, KeyError, binascii.Error):
+        raise ConfigError(
+            "Enabled admin credentials require a valid 32-byte keyring and active key ID."
+        ) from None
 
 
 def validate_revalidation_origin(value: object) -> str:

@@ -15,6 +15,13 @@ from app import create_app
 from app.extensions import db
 
 _TABLES_TO_TRUNCATE = (
+    "notification_intents",
+    "audit_log",
+    "admin_challenges",
+    "admin_sessions",
+    "admin_recovery_codes",
+    "admin_invites",
+    "admin_users",
     "review_items",
     "unmapped_label_observations",
     "article_flags",

@@ -19,6 +19,8 @@ RUN pip install -r requirements.txt
 FROM base AS dev
 COPY requirements-dev.txt ./
 RUN pip install -r requirements-dev.txt
+RUN apt-get update && apt-get install -y --no-install-recommends postgresql-client \
+    && rm -rf /var/lib/apt/lists/*
 COPY --chown=app:app . .
 RUN pip install --no-deps -e .
 USER app

@@ -6,8 +6,14 @@ batches. It covers identity, sessions, permissions, audit, notifications and the
 account-management UI; operational admin workflows remain Phase 8b.
 [Stage 8a.0](docs/phase-8a-stage-8a.0.md) now delivers the baseline,
 [security contracts](docs/adr/0020-admin-security-contracts.md) and threat model;
-runtime implementation starts in 8a.1. GitHub remote setup and hosted CI remain pending; existing workflow files
-do not establish hosted verification.
+[Stages 8a.1–8a.3](docs/phase-8a-stages-8a.1-8a.3.md) add account storage,
+credential primitives and transactional audit/notification intents. Migration
+**c810001 follows c650001**; development rollout and restricted database-role
+provisioning are separate operator steps. Admin HTTP authentication and session
+flows start in later stages. The mandatory local backend run passes 1,143 tests;
+the current report retains image-tool audit findings and rollout limits. GitHub
+remote setup and hosted CI remain pending; existing workflow files do not establish
+hosted verification.
 
 **Stages 7.10–7.11:** [Verification](docs/phase-7-verification.md) and the
 [consumer/operator handoff](docs/phase-7-handoff.md) add pinned production browser,
@@ -18,7 +24,7 @@ See the verification ledger for actual outcomes and remaining manual, inherited
 performance/security, hosted-CI and owner gates. Development delivery remains off;
 no live migration, deployment or push is performed.
 
-Latest local results: 1,121 backend tests, 347 frontend tests and seven axe scans
+Phase 7 local results: 1,121 backend tests, 347 frontend tests and seven axe scans
 pass. Browser acceptance passes 34 cases and retains five failing dynamic 404
 views without JavaScript. Mobile Performance scores 68–80 miss the >=90 target;
 Accessibility 96 and CLS 0 pass. Phase acceptance remains pending.

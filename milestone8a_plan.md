@@ -1,6 +1,6 @@
 # Milestone 8a — Admin security foundation
 
-> **Status (2026-11-16):** Stage 8a.0 baseline and security contracts are delivered locally; see [report](docs/phase-8a-stage-8a.0.md), [ADR 0020](docs/adr/0020-admin-security-contracts.md) and [threat model](docs/security/phase-8a-threat-model.md). Stages 8a.1–8a.13 remain proposed. The subsequent owner request authorized 8a.0 while prior gates remain open; it authorizes no live rollout or phase sign-off.
+> **Status (2026-11-17):** Stage 8a.0 contracts and Stages 8a.1–8a.3 foundations are implemented locally; see the [current report](docs/phase-8a-stages-8a.1-8a.3.md), [baseline](docs/phase-8a-stage-8a.0.md), [ADR 0020](docs/adr/0020-admin-security-contracts.md) and [threat model](docs/security/phase-8a-threat-model.md). Stages 8a.4–8a.13 remain proposed. The owner's explicit implementation requests permit this work while prior gates remain open; no live rollout or phase sign-off is inferred.
 > **Guidance:** [architecture.md](architecture.md) §§5, 7c, 10, 12, 13 and Phase 8a in §15; [AGENTS.md](AGENTS.md); [README.md](README.md). Structure follows [milestone6_plan.md](milestone6_plan.md).
 > **GitHub/CI:** The GitHub remote and hosted CI are **not set up**. Existing workflow definitions and local runners are useful foundations, not evidence of a hosted run. Every implementation stage must be verifiable locally. Remote setup, authorized branch push/PR, required checks and the first green hosted run remain separate actions.
 > **Prior gates:** [Phase 7 verification](docs/phase-7-verification.md) and [handoff](docs/phase-7-handoff.md) retain five no-JavaScript dynamic 404 failures, failed mobile Performance targets, manual accessibility review and hosted/owner gates. Earlier API performance and the moderate dependency advisory also remain open. Planning Phase 8a does not waive them or constitute Phase 7 sign-off.
@@ -125,6 +125,9 @@ dependent stages. No runtime/security acceptance is claimed by the ADR alone.
 
 ## Stage 8a.1 — Add account storage and enforce database privileges
 
+**Status:** Implemented locally; migration c810001 follows c650001. See the current
+report for real PostgreSQL round-trip/role tests, rollout limits and actual results.
+
 **Goal:** Persist identity safely and make audit immutability a database guarantee.
 
 **Primary files:** Proposed `models/accounts.py`, `models/audit.py`, model exports,
@@ -155,6 +158,10 @@ commit. Populated migration round trips and existing public regressions pass.
 
 ## Stage 8a.2 — Build credential and second-factor primitives
 
+**Status:** Implemented locally; pinned primitives, offline corpus/provenance,
+keyring validation and durable consumption are covered in the current report.
+No full authenticated session or HTTP guard is claimed.
+
 **Goal:** Provide tested primitives without issuing privileged sessions yet.
 
 **Primary files:** Proposed model-free core crypto/password helpers,
@@ -182,6 +189,10 @@ password and recovery-consumption tests pass with real persistence where needed.
 Pure core helpers do not import models/services or own transactions.
 
 ## Stage 8a.3 — Add transactional audit and security-event intents
+
+**Status:** Implemented locally; audit and redacted intent persistence share the
+owning transaction, with fenced/limited pending-work recovery. Actual provider/task
+dispatch remains Stage 8a.8. Current evidence and failure limits are linked above.
 
 **Goal:** Every security state change has an atomic, redacted record before routes exist.
 

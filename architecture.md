@@ -579,6 +579,15 @@ Below the cards: the top 5 failing feeds, ingestion lag (time since the last new
 
 ## 7c. Admin security
 
+**Stages 8a.1–8a.3 (2026-11-17):** [Implementation report](docs/phase-8a-stages-8a.1-8a.3.md)
+records account/challenge/session-registry storage, immutable audit and mutable
+notification intents in migration c810001 after c650001. Model-free credential
+primitives and transaction-composable services supply replay-safe proof consumption
+and atomic audit; bounded lease claims recover committed notification work without
+requiring broker publication. No admin HTTP routes, full session flow or provider
+delivery is implemented in this batch. Explicit runtime-role provisioning and
+populated rollout remain separate; existing-data migrations are not run implicitly.
+
 **Stage 8a.0 (2026-11-16):** [Baseline](docs/phase-8a-stage-8a.0.md),
 [ADR 0020](docs/adr/0020-admin-security-contracts.md) and the
 [threat model](docs/security/phase-8a-threat-model.md) refine the target below into

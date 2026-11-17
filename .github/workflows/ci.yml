@@ -99,7 +99,11 @@ jobs:
           python -m pip install -r requirements.txt -r requirements-dev.txt
           python -m pip install --no-deps -e .
       - name: Prepare disposable PostgreSQL and apply migrations
+        # The independent runtime-role test executes the reviewed psql provisioning script.
+        # Hosted execution remains pending until a remote is configured.
         run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends postgresql-client
           python -m tests.prepare_database
           flask --app wsgi db upgrade
       - name: Required Phase 3/4/5/6 correctness, live contracts, quality, and dispatch gates

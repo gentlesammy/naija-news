@@ -39,6 +39,7 @@ services:
     volumes:
       - ./backend:/app
       - ./docs:/docs:ro
+      - ./infra/postgres:/infra/postgres:ro
     depends_on:
       postgres-test:
         condition: service_healthy

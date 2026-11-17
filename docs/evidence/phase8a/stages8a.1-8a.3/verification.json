@@ -1,0 +1,392 @@
+{
+  "schema_version": 1,
+  "date": "2026-11-17",
+  "stages": [
+    "8a.1",
+    "8a.2",
+    "8a.3"
+  ],
+  "base_commit": "bada7b9a0ae5cfa3d928ee262cb3ef4bc8944b2a",
+  "working_tree": "uncommitted implementation; file SHA-256 values identify reviewed source",
+  "verification": {
+    "full_mandatory": {
+      "exit_status": 0,
+      "name": "pytest",
+      "errors": "0",
+      "failures": "0",
+      "skipped": "0",
+      "tests": "1143",
+      "time": "640.041",
+      "timestamp": "2026-11-17T13:22:35.407558+00:00",
+      "hostname": "578f373c71cc",
+      "warnings": 68,
+      "command": "./infra/scripts/test-backend.ps1 -PytestArgs @(--require-integration, ...) (see report for quoted argv)",
+      "limits": "Before final role ownership/replication hardening; final focused run covers that SQL/test-only change."
+    },
+    "focused_final": {
+      "exit_status": 0,
+      "name": "pytest",
+      "errors": "0",
+      "failures": "0",
+      "skipped": "0",
+      "tests": "22",
+      "time": "14.724",
+      "timestamp": "2026-11-17T13:40:43.237498+00:00",
+      "hostname": "21a297d02b4e",
+      "warnings": 6
+    },
+    "static": {
+      "exit_status": 0,
+      "ruff_formatted_files": 217,
+      "mypy_app_files": 110,
+      "import_contracts_kept": 6,
+      "import_dependencies": 416,
+      "bandit": "pass"
+    },
+    "public_contract": {
+      "public_contract_equal": true,
+      "committed_contract_sha256": "6c8a071d0d86be4de92778034bab43853c793bb9f15b557a8474993e52760a28",
+      "default_credentials_disabled": true,
+      "admin_routes_exposed": false
+    },
+    "credential_budget": {
+      "passed": true,
+      "hardware": {
+        "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.41",
+        "cpu_count": 4
+      },
+      "limits": {
+        "p95_ms": 1000,
+        "rss_delta_mib": 128
+      },
+      "rss_delta_mib": 38.125,
+      "rss_peak_mib": 116.5078125
+    },
+    "secrets": {
+      "exit_status": 0,
+      "scope": "current changed/new source files, including tests; pinned Gitleaks, no network"
+    },
+    "declared_dependency_audit": {
+      "exit_status": 0,
+      "dependencies": 110
+    },
+    "installed_image_audit": {
+      "exit_status": 1,
+      "vulnerable_packages": [
+        {
+          "name": "pip",
+          "version": "25.0.1",
+          "advisory_records": 12,
+          "unique_ids": [
+            "PYSEC-2026-1795",
+            "PYSEC-2026-1796",
+            "PYSEC-2026-196",
+            "PYSEC-2026-2875",
+            "PYSEC-2026-2876",
+            "PYSEC-2026-3721"
+          ]
+        }
+      ]
+    }
+  },
+  "migration": {
+    "head": "c810001",
+    "predecessor": "c650001",
+    "development_applied": false,
+    "runtime_roles_changed": false,
+    "downgrade": "drops identity/audit/intent history; restore backup if required"
+  },
+  "isolation": {
+    "test_projects_removed": true,
+    "development_services_preserved": true,
+    "live_auth_enabled": false,
+    "email_sent": false,
+    "admin_routes_added": false
+  },
+  "retained_trial": "Initial config/core circular import failed before tests; fixed by deferred runtime import.",
+  "remaining": [
+    "8a.4 onward",
+    "inherited image pip advisories",
+    "independent security/manual review",
+    "real SSM/SES/HTTPS deployment",
+    "hosted CI (no remote configured)",
+    "owner sign-off",
+    "inherited public 404/performance/moderate frontend advisory gates"
+  ],
+  "source_sha256": [
+    {
+      "path": ".env.example",
+      "sha256": "cc9af3d2dc9ae5c4b79453a4749353196c1bb0898cf979c432907b47d3f8f5b7"
+    },
+    {
+      "path": ".gitattributes",
+      "sha256": "432bcf846bfa9bbff1e728f6bdb93592224b35d6b5b35e7aaf249852ceaa4606"
+    },
+    {
+      "path": ".github/workflows/ci.yml",
+      "sha256": "df4d936aac3f46917028d723c80bfc2f6d3e414c5408a2ec100d49ef1c38dba6"
+    },
+    {
+      "path": "AGENTS.md",
+      "sha256": "d7b464faeea46ff8e69c305506b77ba66e8b331e0bd5b282aadcc6cb5903cdc4"
+    },
+    {
+      "path": "README.md",
+      "sha256": "8054f8938b0c939d06af1707be17e2e518e57e3ebe69bc3f2f2e014256d70f54"
+    },
+    {
+      "path": "architecture.md",
+      "sha256": "aa6ae2bfbbbb6ec783b69077e0342356845b32a754a0535936a94d11fb3c4ce5"
+    },
+    {
+      "path": "backend/.dockerignore",
+      "sha256": "00fda5bc5f23bb949894884d74234f26b597998605e2090abfd2a5bdd8fc7902"
+    },
+    {
+      "path": "backend/Dockerfile",
+      "sha256": "25fd92ff4c8805d8b524f6e0e6d0fd676f20563edf80acc82751e9813df90aaf"
+    },
+    {
+      "path": "backend/app/__init__.py",
+      "sha256": "f5af6816405e09b22da60ba132f3a44b6f0c25f1efa7cf60a2cf28fb5bd360c2"
+    },
+    {
+      "path": "backend/app/config.py",
+      "sha256": "09bc124e347cfa4f912f14a629a2db9da6fc0b5f2637a30fe8d5d4094810e033"
+    },
+    {
+      "path": "backend/app/core/credentials.py",
+      "sha256": "ef945987343c0d4d6ffa8cef0013863578cdeaafac7194c2f9d7ceba73fcf129"
+    },
+    {
+      "path": "backend/app/models/__init__.py",
+      "sha256": "a9cdedade85eb3c9a88a183779d2f9ef78b99061664cab88417e216769e4354a"
+    },
+    {
+      "path": "backend/app/models/accounts.py",
+      "sha256": "0cdb1ac1ed1bcac6908c3869b586f249c17d0eba80fd966b57ee0b277b0e90f1"
+    },
+    {
+      "path": "backend/app/models/audit.py",
+      "sha256": "d888cc9155542a56012110541e8d32cc595f93cbdcab045d7b67d3457e295543"
+    },
+    {
+      "path": "backend/app/models/notifications.py",
+      "sha256": "8f96926f79e20dafa586d2a3ec467859b353b1519cfa3f1253f403ebe5dd1ae2"
+    },
+    {
+      "path": "backend/app/security_data/LICENSE",
+      "sha256": "3dbdc93d5f8829de0941744841730a09c106d0732e5ae0e98ca1d77be7ded66c"
+    },
+    {
+      "path": "backend/app/security_data/README.md",
+      "sha256": "1a0feb241fd6897ad679f618d90e09356fc41c93e923c9a536cadac5312f063b"
+    },
+    {
+      "path": "backend/app/security_data/common-passwords.txt",
+      "sha256": "68782d6a4a19a4768d5f15dd66bd534e7a33055cc755411e33f16d18c50fdcce"
+    },
+    {
+      "path": "backend/app/services/accounts.py",
+      "sha256": "e83ddcb3e5679aa422f85613d369f23a55815eed6b0bdacda17b68905d983f86"
+    },
+    {
+      "path": "backend/app/services/audit.py",
+      "sha256": "cc4dda3fbafe4fda8c6bba03c9f8d8a63fa468f5a0f892df04307d7ad3c567da"
+    },
+    {
+      "path": "backend/app/services/notifications.py",
+      "sha256": "8228938fdbd6fe0516f40ae11868dcc5a46d9d5d28e3d76b5393b6e154be6f65"
+    },
+    {
+      "path": "backend/migrations/versions/c810001_admin_security_foundation.py",
+      "sha256": "947ce0f97e28a7e727634b86a6e67f9a47b4226d2d5c54569369c39c36fc250f"
+    },
+    {
+      "path": "backend/pyproject.toml",
+      "sha256": "ed7990240c6aa1d31a18c70cfd64dd389b3cd8cd4558d113dd7475452b68a89f"
+    },
+    {
+      "path": "backend/requirements.txt",
+      "sha256": "f2ac0b3af8f8ae894466b4b7a9c6702863f7d327ad4d165b737cff956efb2649"
+    },
+    {
+      "path": "backend/tests/integration/conftest.py",
+      "sha256": "5676ce1934a2adc17c59088fa175286f60d932ed417d8301d25b49f1f4c9f9d1"
+    },
+    {
+      "path": "backend/tests/integration/test_admin_foundation.py",
+      "sha256": "e44a26f8412732b6d9925de1ff0c03d76ecdd3f5240106913c84d9bded9bde6e"
+    },
+    {
+      "path": "backend/tests/unit/core/test_credentials.py",
+      "sha256": "942d4c9b11006ad2774b82e4124921e45796e5129d80279dd6998eb6d9734813"
+    },
+    {
+      "path": "docker-compose.test.yml",
+      "sha256": "b86cd959068010b37fdb21547695bbe67c83db143cbfb026d6b32ef5c9454c47"
+    },
+    {
+      "path": "docs/phase-8a-stages-8a.1-8a.3.md",
+      "sha256": "c8f599861d72b11c47de13a61f2c36dd95cb2e9d8b05ecbadef3b230ddd965af"
+    },
+    {
+      "path": "infra/postgres/provision-admin-runtime.sql",
+      "sha256": "82502e5d2054a6fdd514350cca2b1ffbcc9eea1604a547b02d7f360a30981c4d"
+    },
+    {
+      "path": "infra/scripts/benchmark-admin-credentials.py",
+      "sha256": "3db05ca021fc10f369334afa735e2301a693b1d2193bcaed49eaef170e117cd5"
+    },
+    {
+      "path": "infra/scripts/verify-refresh-stack.py",
+      "sha256": "acf1c83b4a5425199dca3959f4869191cd7d44587dc5916ecd76f0471707230d"
+    },
+    {
+      "path": "milestone8a_plan.md",
+      "sha256": "d30e2dd84f37659b55787f4b8a2c19d87c0128702fa43386099e49510fb644d1"
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "raw/phase8a-full.log.gz",
+      "sha256": "53d9f2099ed5c319e08ae4ddd6c5b4c945713ac8c006d43c5fd944b021055ca5",
+      "bytes": 2268,
+      "decoded_sha256": "39cd59d36f5dcaf6321b42d3910ec2dabe2f47245c4c15e3cfa98e3d7d7181d5",
+      "decoded_bytes": 11481
+    },
+    {
+      "path": "raw/phase8a-target.log.gz",
+      "sha256": "360fd9f9fa98ad90e3b213f13be8b0d73bbadb73b97c695cbf0cb5720e0e4c7c",
+      "bytes": 1168,
+      "decoded_sha256": "d246f74869bb0cbf2b37bf320fb03d047674a52cd482732fd911fb51be3751aa",
+      "decoded_bytes": 4228
+    },
+    {
+      "path": "raw/phase8a-target.xml.gz",
+      "sha256": "44643db7f7e7259fd86437b8092979bd5209f3eef6b5758200571dc30ecfc46a",
+      "bytes": 842,
+      "decoded_sha256": "2caf30d25fb9a43f544a14cfd0df72335fbf13101cfa7a062321eec47c60bf9b",
+      "decoded_bytes": 3247
+    },
+    {
+      "path": "raw/phase8a-target-attempt1.log.gz",
+      "sha256": "de93b21d8555cc112485141e6da7cea6b0f70906f6a6778132584226b3077f35",
+      "bytes": 503,
+      "decoded_sha256": "79284b08459dd62a8ae2694d4e1f4d4bc05837faee1866cc2067ee22f23788f6",
+      "decoded_bytes": 2286
+    },
+    {
+      "path": "raw/phase8a-target-attempt2.log.gz",
+      "sha256": "0a8d0b2d29205a804e74966caabd928cf49d703e367a4c387648548662b7d0f3",
+      "bytes": 1169,
+      "decoded_sha256": "f38a837f6e22c71bc06fa2bded35e28c136890ba7bf745b1c38c4c9130887905",
+      "decoded_bytes": 4228
+    },
+    {
+      "path": "raw/phase8a-quality.log.gz",
+      "sha256": "f62362517e41eff7f22d34e8d5c1ddfd9247c8703615465958b41a7d760e75ae",
+      "bytes": 462,
+      "decoded_sha256": "2a1b14dc3a0f557ec8a406676935fb201745d9afe7d82704dddd86c174d51065",
+      "decoded_bytes": 1187
+    },
+    {
+      "path": "raw/phase8a-audit.json.gz",
+      "sha256": "b1ecbcaed396ed4c1d8f72504eef5cdbd4f51b587cf6af021cbc53681ab79eda",
+      "bytes": 2865,
+      "decoded_sha256": "0097fcfab0a4391742202f27cb897aaed8dfada2197d4c96f9509f8a6cd5729e",
+      "decoded_bytes": 13881
+    },
+    {
+      "path": "raw/phase8a-audit-requirements.json.gz",
+      "sha256": "691d1a78f8de835f815daa59b4d2c50e65a9df9c365d11d1faba71ed93c7cd88",
+      "bytes": 1233,
+      "decoded_sha256": "784eb60405e4a263e7c07857841cb8a950b5d6412c1a6b47fb019698e234ad89",
+      "decoded_bytes": 6317
+    },
+    {
+      "path": "raw/phase8a-budget.json.gz",
+      "sha256": "9fa79f5f4042f5cab23a11824da58f5d389f94c4411396f692f9aa5c81ae5f75",
+      "bytes": 1292,
+      "decoded_sha256": "8f5991e71fddf61d3ab89a3983816c374fe7e551f825bbc2dacff4d0378225e5",
+      "decoded_bytes": 3256
+    },
+    {
+      "path": "raw/phase8a-budget-final.json.gz",
+      "sha256": "3df5885db1c8c56f4c74213065e704685f82a17fbe3d4789978e50e8cb4b0aac",
+      "bytes": 1273,
+      "decoded_sha256": "9d792b51ae0c31221f48d5c018247c3a16d5cd1936792583b529df370e6c19c7",
+      "decoded_bytes": 3354
+    },
+    {
+      "path": "raw/phase8a-contract.json.gz",
+      "sha256": "d008a9ac1d774241eccc3dd7c4b877cf5f8c22bf0e9265a7a816ac258d786251",
+      "bytes": 185,
+      "decoded_sha256": "f439c64180f210fa830818db0b98d2d17e92f121c316914cbc95c9a615ae0a5b",
+      "decoded_bytes": 217
+    },
+    {
+      "path": "raw/phase8a-secrets.log.gz",
+      "sha256": "e494ba6cea9d124d199eb413800861c2d23cf2b2b51fb971b2632fd8f8510dd5",
+      "bytes": 111,
+      "decoded_sha256": "253d7a7a392f58cad3ec40822772dde0c8dc73c2c8f8ea538df32ba67333945c",
+      "decoded_bytes": 132
+    },
+    {
+      "path": "raw/phase8a-full/clustering-development.json.gz",
+      "sha256": "c27aec3291934ad2b0cc5728d9f3b82257e359a6c0f7f34fa8ba1d61510dbe2f",
+      "bytes": 2657,
+      "decoded_sha256": "35c595846a13daf96a6d820786816de122059dc18fae295462373da74da6957e",
+      "decoded_bytes": 33084
+    },
+    {
+      "path": "raw/phase8a-full/clustering-holdout.json.gz",
+      "sha256": "5a3b9742e7f862abd069609cf761e4af4231dadd79d87c784d1ebe4ea3e490f3",
+      "bytes": 1195,
+      "decoded_sha256": "44342d7151fa6c1f9f084571dbf3c299c585fedc48af2b72fb8a1ba3c1726261",
+      "decoded_bytes": 14415
+    },
+    {
+      "path": "raw/phase8a-full/cross-process-refresh.json.gz",
+      "sha256": "547b3ecadc9d17cda3f3fe28bc54f32f2b392a1a30b77cfab039224f02326518",
+      "bytes": 181,
+      "decoded_sha256": "71be0f97b296baca9dd24d70583e391fe66b58827f5f3bac767be911889dc1de",
+      "decoded_bytes": 268
+    },
+    {
+      "path": "raw/phase8a-full/full.xml.gz",
+      "sha256": "bb36ffdc419251f1d7e6462737c98a841338eccb3f74020ec8d86f258e3cea63",
+      "bytes": 29342,
+      "decoded_sha256": "81d9b9dff1daa71b79ef424bb9decb48173175366e68e7dee30a3b8ffba1b3c7",
+      "decoded_bytes": 294328
+    },
+    {
+      "path": "raw/phase8a-full/phase4-acceptance.json.gz",
+      "sha256": "a207079ba76d308c50b8cb08549a1b09247bc68e3f6ec53614b5a20a7a5c81f4",
+      "bytes": 10751,
+      "decoded_sha256": "c10fcc8d3aa1d7250c8998d40d3a7bdea414a15ed76c9905cb5368a91fe3b6a5",
+      "decoded_bytes": 118916
+    },
+    {
+      "path": "raw/phase8a-full/phase5-acceptance.json.gz",
+      "sha256": "801ec5ea913955a95b64c023fe25b06d4453d3d2dbe0b04629b7bf7b47647f3d",
+      "bytes": 11150,
+      "decoded_sha256": "9ea05338670fa89cf789c0921e3da32910dc47ef3e699f3be9a6331d80c4e077",
+      "decoded_bytes": 128303
+    },
+    {
+      "path": "raw/phase8a-full/phase6-acceptance.json.gz",
+      "sha256": "e8c82a5daf80ff30c3805355e5091ed2dafb63a637afb007eb35d540cdaaa01e",
+      "bytes": 9745,
+      "decoded_sha256": "b6e197015499cafe56057c53c8cdcf55eacc36a698439b26c8c4d6e276ad2d07",
+      "decoded_bytes": 110454
+    }
+  ],
+  "commit_preparation": {
+    "migration_whitespace_cleanup": "backend/migrations/versions/c810001_admin_security_foundation.py",
+    "tested_source_sha256": "8c13f629b426df6d011394e45e8a385d32a26bd5c0066ae6282e73393d796e46",
+    "formatted_source_sha256": "947ce0f97e28a7e727634b86a6e67f9a47b4226d2d5c54569369c39c36fc250f",
+    "validation": "AST identical after string whitespace normalization; only tabs/trailing whitespace changed, preserving SQL tokens",
+    "manifest_format": "Separate path and SHA-256 fields avoid generic-key false positives without suppressing secret scanning."
+  }
+}

@@ -10,7 +10,7 @@ include = ["app", "app.*"]
 py-modules = ["wsgi", "celery_app"]
 
 [tool.setuptools.package-data]
-app = ["py.typed"]
+app = ["py.typed", "security_data/*"]
 
 [project]
 name = "naijanews-backend"
@@ -19,6 +19,11 @@ description = "NaijaNews Flask REST API and background workers"
 requires-python = ">=3.12"
 # Exact pins: reproducible builds. Dependabot (Milestone 2) proposes upgrades.
 dependencies = [
+    "argon2-cffi==25.1.0",
+    "argon2-cffi-bindings==26.2.0",
+    "cryptography==50.0.2",
+    "cffi==2.1.1",
+    "pycparser==3.12",
     "flask==3.1.3",
     "flask-smorest==0.47.0",
     "marshmallow==4.3.1",

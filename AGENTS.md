@@ -8,6 +8,18 @@ Conventions for anyone (human or AI agent) working in this repository. Read [arc
 
 ## Current milestone checkpoint
 
+- **Stages 8a.1–8a.3 (2026-11-17):** [Report](docs/phase-8a-stages-8a.1-8a.3.md)
+  adds identity/audit/intent storage in c810001 after c650001, bounded Argon2id,
+  account-bound AES-GCM, durable TOTP/recovery consumption and transactional audit
+  with leased intent recovery. Credential helpers support owning and nested caller
+  transactions. Runtime audit privileges require the explicit reviewed role script;
+  use a non-superuser, non-owning runtime role, not migration credentials. Default
+  credential configuration stays disabled; no admin routes/session login or actual
+  sender exists yet. Development is not migrated. The mandatory local run passes
+  1,143 tests; final focused 22-case acceptance covers provisioning hardening.
+  Image pip audit findings, hosted, security-review and owner gates remain open;
+  see the report for exact results and rollout limits.
+
 - **Stage 8a.0 (2026-11-16):** [Baseline](docs/phase-8a-stage-8a.0.md),
   [ADR 0020](docs/adr/0020-admin-security-contracts.md) and
   [threat model](docs/security/phase-8a-threat-model.md) settle admin identity states,

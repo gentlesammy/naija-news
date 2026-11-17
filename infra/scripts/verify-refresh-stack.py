@@ -344,7 +344,7 @@ class Proof:
         self.dc("run", "--rm", "--no-deps", "migrate")
         seed = self.driver("seed")
         assert (
-            seed["state"]["revision"] == "c650001"
+            seed["state"]["revision"] == "c810001"
             and not seed["state"]["delivery_enabled"]
         )
         self.record(

@@ -27,6 +27,10 @@ def create_app(config_name: str | None = None, overrides: Mapping[str, Any] | No
         app.config["OPENAPI_URL_PREFIX"] = None
 
     validate_config(app.config)
+    if app.config["ADMIN_CREDENTIALS_ENABLED"]:
+        from app.config import credential_keyring
+
+        app.extensions["admin_credential_keyring"] = credential_keyring(app.config)
     # Copy the schedule per app; disabled delivery must not publish no-op jobs.
     celery_config = app.config["CELERY"]
     beat_schedule = dict(celery_config.get("beat_schedule", {}))

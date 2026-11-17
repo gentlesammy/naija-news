@@ -17,3 +17,7 @@ frontend/src/lib/api/response-contract.json text eol=lf
 frontend/public/fonts/plus-jakarta-sans/* -text whitespace=cr-at-eol
 # The upstream OFL licence has trailing spaces; retain its original licensed text.
 frontend/public/fonts/plus-jakarta-sans/OFL.txt whitespace=cr-at-eol,-blank-at-eol
+# Vendored credential screening data is checked by a raw SHA-256 digest.
+backend/app/security_data/* -text whitespace=cr-at-eol
+# Preserve raw security acceptance artifacts and their SHA-256 identities.
+docs/evidence/phase8a/stages8a.1-8a.3/** -text whitespace=cr-at-eol
