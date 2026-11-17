@@ -8,6 +8,15 @@ Conventions for anyone (human or AI agent) working in this repository. Read [arc
 
 ## Current milestone checkpoint
 
+- **Stage 8a.0 (2026-11-16):** [Baseline](docs/phase-8a-stage-8a.0.md),
+  [ADR 0020](docs/adr/0020-admin-security-contracts.md) and
+  [threat model](docs/security/phase-8a-threat-model.md) settle admin identity states,
+  scoped auth/self-service permissions, CSRF bootstrap, durable revocation/audit,
+  keys, quotas and local HTTPS acceptance. Documentation only; admin runtime starts
+  in 8a.1. Development remains c410001 with a superuser role; checkout head is
+  c650001. Restricted runtime-role tests and populated rollout are separate gates.
+  Prior failures, hosted CI and owner acceptance remain open.
+
 - **Stages 7.10–7.11 (2026-11-16):** [Verification](docs/phase-7-verification.md),
   [handoff](docs/phase-7-handoff.md) and [ADR 0019](docs/adr/0019-public-frontend-acceptance-and-handoff.md)
   deliver pinned Playwright/axe/mobile Lighthouse acceptance on the disposable

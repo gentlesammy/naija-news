@@ -579,6 +579,18 @@ Below the cards: the top 5 failing feeds, ingestion lag (time since the last new
 
 ## 7c. Admin security
 
+**Stage 8a.0 (2026-11-16):** [Baseline](docs/phase-8a-stage-8a.0.md),
+[ADR 0020](docs/adr/0020-admin-security-contracts.md) and the
+[threat model](docs/security/phase-8a-threat-model.md) refine the target below into
+implementation contracts: every admin method declares a capability, explicit
+auth/self-service routes use narrow states, CSRF includes pre-login mutations,
+and SQL registry/generation checks keep revocation authoritative through Redis
+failures. Owner operations retain fresh step-up; viewer editorial/management
+mutations remain denied. Nonce-authorized framework scripts are the sole inline
+form permitted by the strict CSP. These are design decisions, not implemented
+runtime or security acceptance. Development schema/role rollout and prior phase
+gates remain separately recorded.
+
 The dashboard can make the server fetch URLs, hide anyone's content, and run deletions. It is treated as the most sensitive surface in the system.
 
 **Roles (least privilege):**

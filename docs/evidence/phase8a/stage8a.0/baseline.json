@@ -1,0 +1,47 @@
+{
+  "stage": "8a.0",
+  "date": "2026-11-16",
+  "base_commit": "a93f38f57be43f6664f8e940abb5fc61ab4656d0",
+  "initial_working_tree": "clean",
+  "branch": "feat/phase-4-prerequisites",
+  "authorization": "Explicit owner request for Stage 8a.0; prior gates remain open",
+  "runtime_implementation": false,
+  "phase_accepted": false,
+  "host": {
+    "python": "3.14.7",
+    "node": "24.19.0",
+    "docker": "29.1.2"
+  },
+  "checkout_migration_head": "c650001",
+  "development_migration": "c410001",
+  "development_role": {
+    "name": "naijanews",
+    "superuser": true,
+    "create_role": true,
+    "create_database": true
+  },
+  "database_observation": "Metadata-only SELECTs, no migration or writes",
+  "running_services": [
+    "frontend",
+    "postgres",
+    "redis"
+  ],
+  "remote": "none",
+  "hosted_ci": "pending",
+  "prior_verification": "Historical 1121 backend / 347 frontend tests and seven axe scans; not rerun",
+  "prior_gates": "Five dynamic no-JS 404 failures, frontend/API performance, moderate dependency finding, manual/hosted/owner acceptance remain open",
+  "validation": {
+    "links": "passed; evidence self-reference checked after generation",
+    "route_contract_rows": 20,
+    "runtime_tests": "not run; documentation-only"
+  },
+  "source_sha256": {
+    "README.md": "2435dedfa40de4422df18a6090c9b32a3bcf84ea4ffca04d9e6a14d6c258f45b",
+    "AGENTS.md": "653eb7ed8b7ad9bd33cedb2fcaec56212507f0ab8bf1002ae90ef13b1d63f132",
+    "architecture.md": "816f29a860c89fff365ec555e25b08901c75b1e45939bc4f9eef7f574f74f3db",
+    "milestone8a_plan.md": "c8b96e4b3f4b31f5704443f5343e832244c51d9f87f2243890f5880740603371",
+    "docs/phase-8a-stage-8a.0.md": "1558a93f33cd828ef8b9491eea8aa54ff451e66967858aaa0f5c8ac0dbcb82c9",
+    "docs/adr/0020-admin-security-contracts.md": "34f1cd7789a9d81e085cf3df9ca52eac0095d703e429a3d7b10dd9379a0a5300",
+    "docs/security/phase-8a-threat-model.md": "aeb5b9898b6592bfc3b1156c66eb57d7704620f68df0163608f375f00a03efd6"
+  }
+}

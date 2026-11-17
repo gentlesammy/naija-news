@@ -1,6 +1,6 @@
 # Milestone 8a — Admin security foundation
 
-> **Status (2026-11-16):** Planning only. Stages below are proposed, not implemented or accepted. This request authorizes the plan, not account creation, migrations, deployment or security-default changes.
+> **Status (2026-11-16):** Stage 8a.0 baseline and security contracts are delivered locally; see [report](docs/phase-8a-stage-8a.0.md), [ADR 0020](docs/adr/0020-admin-security-contracts.md) and [threat model](docs/security/phase-8a-threat-model.md). Stages 8a.1–8a.13 remain proposed. The subsequent owner request authorized 8a.0 while prior gates remain open; it authorizes no live rollout or phase sign-off.
 > **Guidance:** [architecture.md](architecture.md) §§5, 7c, 10, 12, 13 and Phase 8a in §15; [AGENTS.md](AGENTS.md); [README.md](README.md). Structure follows [milestone6_plan.md](milestone6_plan.md).
 > **GitHub/CI:** The GitHub remote and hosted CI are **not set up**. Existing workflow definitions and local runners are useful foundations, not evidence of a hosted run. Every implementation stage must be verifiable locally. Remote setup, authorized branch push/PR, required checks and the first green hosted run remain separate actions.
 > **Prior gates:** [Phase 7 verification](docs/phase-7-verification.md) and [handoff](docs/phase-7-handoff.md) retain five no-JavaScript dynamic 404 failures, failed mobile Performance targets, manual accessibility review and hosted/owner gates. Earlier API performance and the moderate dependency advisory also remain open. Planning Phase 8a does not waive them or constitute Phase 7 sign-off.
@@ -67,6 +67,11 @@ test. Dependencies describe implementation order, not authorization for live
 rollout or parallel agents. Use a feature branch; heavy tests/builds stay serial.
 
 ## Stage 8a.0 — Establish the baseline and settle security contracts
+
+**Status:** Delivered locally; the report and ADR linked above settle the route/state,
+CSRF, revocation and transaction contracts. Runtime enforcement and security review
+remain subsequent stages. The original planning authorization in the steps below is
+historical; the explicit 8a.0 implementation request supplies the later authority.
 
 **Goal:** Resolve the authentication state machine and security boundaries before
 creating accounts or exposing endpoints.

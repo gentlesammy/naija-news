@@ -3,8 +3,10 @@
 The [Milestone 8a plan](milestone8a_plan.md) breaks the admin security foundation
 into Stages 8a.0–8a.13, with dependencies, acceptance cases and eight implementation
 batches. It covers identity, sessions, permissions, audit, notifications and the
-account-management UI; operational admin workflows remain Phase 8b. This is planning
-only. GitHub remote setup and hosted CI remain pending; existing workflow files
+account-management UI; operational admin workflows remain Phase 8b.
+[Stage 8a.0](docs/phase-8a-stage-8a.0.md) now delivers the baseline,
+[security contracts](docs/adr/0020-admin-security-contracts.md) and threat model;
+runtime implementation starts in 8a.1. GitHub remote setup and hosted CI remain pending; existing workflow files
 do not establish hosted verification.
 
 **Stages 7.10–7.11:** [Verification](docs/phase-7-verification.md) and the
