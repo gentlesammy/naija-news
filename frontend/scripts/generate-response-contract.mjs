@@ -1,9 +1,13 @@
 import { readFile, writeFile } from "node:fs/promises";
 import { format } from "prettier";
 
+const admin = process.argv.includes("--admin");
 const source = JSON.parse(
   await readFile(
-    new URL("../../docs/openapi/v1.json", import.meta.url),
+    new URL(
+      admin ? "../../docs/openapi/v1-admin.json" : "../../docs/openapi/v1.json",
+      import.meta.url,
+    ),
     "utf8",
   ),
 );
@@ -45,7 +49,15 @@ function collect(value) {
   for (const child of Object.values(value)) collect(child);
 }
 for (const path of Object.values(source.paths)) {
-  collect(path.get?.responses?.["200"]?.content?.["application/json"]?.schema);
+  const operations = admin ? Object.values(path) : [path.get];
+  for (const operation of operations) {
+    for (const [status, response] of Object.entries(
+      operation?.responses ?? {},
+    )) {
+      if (/^2\d\d$/.test(status))
+        collect(response.content?.["application/json"]?.schema);
+    }
+  }
 }
 collect({ $ref: "#/components/schemas/Problem" });
 const output =
@@ -58,7 +70,9 @@ const output =
   ) + "\n";
 const formatted = await format(output, { parser: "json" });
 const target = new URL(
-  "../src/lib/api/response-contract.json",
+  admin
+    ? "../src/lib/api/admin-response-contract.json"
+    : "../src/lib/api/response-contract.json",
   import.meta.url,
 );
 if (process.argv.includes("--check")) {

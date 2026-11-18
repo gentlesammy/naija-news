@@ -10,9 +10,10 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "types": "openapi-typescript ../docs/openapi/v1.json -o src/lib/api/schema.d.ts && node scripts/generate-response-contract.mjs",
+    "types:admin": "openapi-typescript ../docs/openapi/v1-admin.json -o src/lib/api/admin-schema.d.ts && node scripts/generate-response-contract.mjs --admin",
     "format:check": "prettier --check .",
     "format": "prettier --write .",
-    "contracts:check": "node scripts/generate-response-contract.mjs --check",
+    "contracts:check": "node scripts/generate-response-contract.mjs --check && node scripts/generate-response-contract.mjs --admin --check",
     "preview:ui": "node scripts/preview-public-ui.mjs"
   },
   "dependencies": {

@@ -12,6 +12,7 @@ docs/evidence/phase5/stage590/**/profiles/*.txt whitespace=cr-at-eol,-blank-at-e
 
 # Keep the generated browser response contract reproducible across platforms.
 frontend/src/lib/api/response-contract.json text eol=lf
+frontend/src/lib/api/admin-response-contract.json text eol=lf
 
 # Preserve vendored font/licence/provenance bytes used by the SHA-256 checks.
 frontend/public/fonts/plus-jakarta-sans/* -text whitespace=cr-at-eol
@@ -21,3 +22,4 @@ frontend/public/fonts/plus-jakarta-sans/OFL.txt whitespace=cr-at-eol,-blank-at-e
 backend/app/security_data/* -text whitespace=cr-at-eol
 # Preserve raw security acceptance artifacts and their SHA-256 identities.
 docs/evidence/phase8a/stages8a.1-8a.3/** -text whitespace=cr-at-eol
+docs/evidence/phase8a/stages8a.4-8a.5/** -text whitespace=cr-at-eol

@@ -59,6 +59,13 @@ def create_app(config_name: str | None = None, overrides: Mapping[str, Any] | No
     )
     register_error_handlers(app)  # after api.init_app(): replaces Smorest's handler
     register_blueprints(api)
+    from app.api.v1.admin import BLUEPRINTS as ADMIN_BLUEPRINTS
+
+    docs_blueprint = None
+    if app.config["ADMIN_DOCS_ENABLED"]:
+        from app.api.v1.admin.spec import blp as docs_blueprint
+
+    api.register_admin_contracts(app, ADMIN_BLUEPRINTS, ProblemSchema, docs_blueprint)
 
     from app.cli import register_cli
 
@@ -88,5 +95,11 @@ def create_app(config_name: str | None = None, overrides: Mapping[str, Any] | No
     from app.core.http_cache import init_http_cache
 
     init_http_cache(app)
+
+    from app.services.admin_security import init_app as init_admin_security
+    from app.services.admin_security import validate_registration
+
+    init_admin_security(app)
+    validate_registration(app)
 
     return app

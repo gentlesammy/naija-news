@@ -177,82 +177,130 @@ export function createApiClient(
       options: RequestOptions<K>,
     ): Promise<ApiResult<K>> {
       const url = operationUrl(operation, options, base);
-      const controller = new AbortController();
-      let timedOut = false;
-      const abort = () => controller.abort();
-      if (options.signal?.aborted) throw new ApiError("aborted");
-      options.signal?.addEventListener("abort", abort, { once: true });
-      const timer = setTimeout(() => {
-        timedOut = true;
-        controller.abort();
-      }, 5000);
-      const startedAt = Date.now();
-      try {
-        const response = await transport(url, {
-          method: "GET",
-          headers: { Accept: "application/json, application/problem+json" },
-          credentials: "omit",
-          cache: "no-store",
-          redirect: "error",
-          signal: controller.signal,
-        });
-        if (response.status === 304) throw new ApiError("contract", 304);
-        const contentType = response.headers
-          .get("content-type")
-          ?.split(";")[0]
-          .trim()
-          .toLowerCase();
-        const retry = retryAfterSeconds(response.headers.get("retry-after"));
-        if (!response.ok) {
-          let problem: components["schemas"]["Problem"] | undefined;
-          if (contentType === "application/problem+json") {
-            const value: unknown = await response.json().catch(() => null);
-            if (matchesContract("Problem", value)) {
-              const candidate = value as components["schemas"]["Problem"];
-              if (
-                candidate.status === response.status &&
-                typeof candidate.code === "string"
-              )
-                problem = candidate;
-            }
-          }
-          throw new ApiError(
-            problem ? "problem" : "http",
-            response.status,
-            problem,
-            retry,
-          );
+      const result = await jsonRequest(
+        url,
+        options,
+        transport,
+        "omit",
+        responseSchemas[operation],
+        (name, value) =>
+          matchesContract(
+            name as keyof typeof import("./response-contract.json"),
+            value,
+          ),
+      );
+      return {
+        body: result.body as ApiBody<K>,
+        freshness: ["health", "readiness", "updates"].includes(operation)
+          ? { receivedAt: result.receivedAt, expiresAt: null }
+          : responseFreshness(
+              result.headers,
+              result.startedAt,
+              result.receivedAt,
+              ["story", "stories", "search"].includes(operation) ? 5 : 60,
+            ),
+      };
+    },
+  };
+}
+
+async function jsonRequest(
+  url: string,
+  options: { signal?: AbortSignal },
+  transport: typeof fetch,
+  credentials: RequestCredentials,
+  schemaName: string,
+  validate: (name: string, value: unknown) => boolean,
+) {
+  const controller = new AbortController();
+  let timedOut = false;
+  const abort = () => controller.abort();
+  if (options.signal?.aborted) throw new ApiError("aborted");
+  options.signal?.addEventListener("abort", abort, { once: true });
+  const timer = setTimeout(() => {
+    timedOut = true;
+    controller.abort();
+  }, 5000);
+  const startedAt = Date.now();
+  try {
+    const response = await transport(url, {
+      method: "GET",
+      headers: { Accept: "application/json, application/problem+json" },
+      credentials: credentials,
+      cache: "no-store",
+      redirect: "error",
+      signal: controller.signal,
+    });
+    if (response.status === 304) throw new ApiError("contract", 304);
+    const contentType = response.headers
+      .get("content-type")
+      ?.split(";")[0]
+      .trim()
+      .toLowerCase();
+    const retry = retryAfterSeconds(response.headers.get("retry-after"));
+    if (!response.ok) {
+      let problem: components["schemas"]["Problem"] | undefined;
+      if (contentType === "application/problem+json") {
+        const value: unknown = await response.json().catch(() => null);
+        if (validate("Problem", value)) {
+          const candidate = value as components["schemas"]["Problem"];
+          if (
+            candidate.status === response.status &&
+            typeof candidate.code === "string"
+          )
+            problem = candidate;
         }
-        if (response.status !== 200 || contentType !== "application/json")
-          throw new ApiError("contract", response.status);
-        let body: unknown;
-        try {
-          body = await response.json();
-        } catch {
-          throw new ApiError("contract", response.status);
-        }
-        if (!matchesContract(responseSchemas[operation], body))
-          throw new ApiError("contract", response.status);
-        return {
-          body: body as ApiBody<K>,
-          freshness: ["health", "readiness", "updates"].includes(operation)
-            ? { receivedAt: Date.now(), expiresAt: null }
-            : responseFreshness(
-                response.headers,
-                startedAt,
-                Date.now(),
-                ["story", "stories", "search"].includes(operation) ? 5 : 60,
-              ),
-        };
-      } catch (error) {
-        if (options.signal?.aborted) throw new ApiError("aborted");
-        if (timedOut) throw new ApiError("timeout");
-        if (error instanceof ApiError) throw error;
-        throw new ApiError("network");
-      } finally {
-        clearTimeout(timer);
-        options.signal?.removeEventListener("abort", abort);
       }
+      throw new ApiError(
+        problem ? "problem" : "http",
+        response.status,
+        problem,
+        retry,
+      );
+    }
+    if (response.status !== 200 || contentType !== "application/json")
+      throw new ApiError("contract", response.status);
+    let body: unknown;
+    try {
+      body = await response.json();
+    } catch {
+      throw new ApiError("contract", response.status);
+    }
+    if (!validate(schemaName, body))
+      throw new ApiError("contract", response.status);
+    return {
+      body,
+      headers: response.headers,
+      startedAt,
+      receivedAt: Date.now(),
+    };
+  } catch (error) {
+    if (options.signal?.aborted) throw new ApiError("aborted");
+    if (timedOut) throw new ApiError("timeout");
+    if (error instanceof ApiError) throw error;
+    throw new ApiError("network");
+  } finally {
+    clearTimeout(timer);
+    options.signal?.removeEventListener("abort", abort);
+  }
+}
+
+/** Fixed same-origin admin operations; never uses public/private origin adapters. */
+export function createAdminApiClient(config: { fetch?: typeof fetch } = {}) {
+  const transport = config.fetch ?? globalThis.fetch;
+  return {
+    async csrf(options: { signal?: AbortSignal } = {}) {
+      const { default: rules } = await import("./admin-response-contract.json");
+      const { matchesResponseContract } = await import("./response-validator");
+      const result = await jsonRequest(
+        "/api/v1/admin/auth/csrf",
+        options,
+        transport,
+        "same-origin",
+        "AdminCsrf",
+        (name, value) => matchesResponseContract(rules, name, value),
+      );
+      return result.body as import("./admin-schema").paths["/api/v1/admin/auth/csrf"]["get"]["responses"][200]["content"]["application/json"];
     },
   };
 }

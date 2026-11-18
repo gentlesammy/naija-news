@@ -1,0 +1,606 @@
+{
+  "schema_version": 1,
+  "date": "2026-11-18",
+  "implementation_started": "2026-11-17",
+  "stages": [
+    "8a.4",
+    "8a.5"
+  ],
+  "base_commit": "f28ab956fa858eabb0890c57f3a149181bea5ac7",
+  "working_tree": "Uncommitted implementation; exact source identities below.",
+  "verification": {
+    "full_mandatory": {
+      "exit_status": 0,
+      "name": "pytest",
+      "errors": "0",
+      "failures": "0",
+      "skipped": "0",
+      "tests": "1245",
+      "time": "725.491",
+      "timestamp": "2026-11-18T03:58:17.865174+00:00",
+      "hostname": "7f08c36e3088",
+      "warnings": 68,
+      "limits": "Precedes final non-ASCII CSRF syntax rejection; final focused run covers that narrow guard/test change."
+    },
+    "focused_final": {
+      "exit_status": 0,
+      "name": "pytest",
+      "errors": "0",
+      "failures": "0",
+      "skipped": "0",
+      "tests": "104",
+      "time": "71.772",
+      "timestamp": "2026-11-18T04:19:04.028641+00:00",
+      "hostname": "fdfd33d75bec"
+    },
+    "static": {
+      "exit_status": 0,
+      "mypy_app_files": 118,
+      "import_contracts_kept": 6,
+      "bandit": "pass",
+      "ruff": "pass"
+    },
+    "frontend": {
+      "lint": "pass",
+      "types": "pass",
+      "generated_runtime_contracts": "pass",
+      "format": "pass",
+      "build": "pass",
+      "tests": 351,
+      "files": 25,
+      "duration_seconds": 197.76,
+      "test_evidence": "Observed terminal result of pnpm test; build/format raw output is retained."
+    },
+    "contracts": {
+      "public_and_admin_specs_and_types_regenerate_identically": true,
+      "public_and_admin_runtime_contract_checks": "pass",
+      "comparison": "LF-normalized bytes",
+      "live_artifacts_modified": false,
+      "artifacts": [
+        {
+          "path": "docs/openapi/v1.json",
+          "equal": true,
+          "normalized_sha256": "6c8a071d0d86be4de92778034bab43853c793bb9f15b557a8474993e52760a28"
+        },
+        {
+          "path": "frontend/src/lib/api/schema.d.ts",
+          "equal": true,
+          "normalized_sha256": "72e20dac4690641c00aececc5efa94596a098796b2b469ae09f820fa143cf90a"
+        },
+        {
+          "path": "docs/openapi/v1-admin.json",
+          "equal": true,
+          "normalized_sha256": "b7d1c0117c7bdafc32be51679fa8f81d5400763ea46fd49afc1d9983feb32892"
+        },
+        {
+          "path": "frontend/src/lib/api/admin-schema.d.ts",
+          "equal": true,
+          "normalized_sha256": "15034eba3ac2a26986697fe4d08b9b624f6d49cda1726030ac9af806efc8e8cf"
+        }
+      ]
+    },
+    "secrets": {
+      "exit_status": 0,
+      "scope": "Pinned offline Gitleaks current changed/new source scan"
+    },
+    "dependencies": {
+      "versions_changed": false,
+      "audit_reused_from": "../stages8a.1-8a.3/verification.json",
+      "limits": "No dependency audit rerun; inherited base-image pip and moderate frontend advisories remain open."
+    }
+  },
+  "authority": {
+    "pending_lifetime_seconds": 300,
+    "idle_seconds": 1800,
+    "absolute_seconds": 28800,
+    "step_up_seconds": 300,
+    "max_unexpired_reservations_per_user": 20,
+    "namespaces_bounded": true,
+    "independent_process_sql_revocation_with_redis_present": true
+  },
+  "deployment": {
+    "migration_head": "c810001",
+    "new_migration": false,
+    "development_migrated": false,
+    "development_roles_changed": false,
+    "real_accounts_created": false,
+    "email_sent": false,
+    "login_routes_added": false,
+    "admin_origin_default": "",
+    "runtime_admin_docs_default": false,
+    "owned_test_projects_cleaned": true
+  },
+  "retained_trials": [
+    "First focused trial: incorrect test header iteration and multiprocessing startup timeout.",
+    "Second focused trial: 82 passed.",
+    "Static trial: transitive business imports in extensions fixed through factory injection.",
+    "First mandatory trial stopped during collection to tighten activation/expiry checks.",
+    "Second mandatory trial: 1237 passed, 1 failed; unregistered admin routing returned 503 instead of 404. Corrected before final acceptance.",
+    "Approval usage limit prevented stopping the second trial; it completed and cleaned its own services.",
+    "Historical registration-source snapshot predates final HEAD/OPTIONS/routing hardening; final mandatory results supersede that snapshot."
+  ],
+  "remaining": [
+    "8a.6 onward: credential/account HTTP journeys",
+    "real HTTPS cookie/ingress and complete cross-process journeys",
+    "inherited dependency/public 404/performance gates",
+    "independent/manual security review",
+    "real IAM/SSM/SES configuration",
+    "GitHub remote and first hosted CI run",
+    "owner phase sign-off"
+  ],
+  "source_sha256": [
+    {
+      "path": ".env.example",
+      "sha256": "198af40b1ac311a253e0fba05af819d309cfb62d3996ed4f5ad3d359b906b9e6"
+    },
+    {
+      "path": ".gitattributes",
+      "sha256": "8249a3a72bc1221b7814e34ed52eb7922e9d7066307871404246c5f23b1736b9"
+    },
+    {
+      "path": ".github/workflows/ci.yml",
+      "sha256": "e0f381ac61b88b753691a00830cfb2384f56a2f569a8f6a2ab2a39a69391804a"
+    },
+    {
+      "path": "AGENTS.md",
+      "sha256": "084db4a0010bd81d563ee1c21418a349e04c25d29b1a30d66803e2aea5333b0f"
+    },
+    {
+      "path": "Makefile",
+      "sha256": "00342dc57f90ed1ff3189c3ac409f8324fe63f2f92be9bbd0ba087d00a398944"
+    },
+    {
+      "path": "README.md",
+      "sha256": "6b7220cff90d0c2bf6e916ced189d8af75315873f98a1be55d726bda2d2e28b3"
+    },
+    {
+      "path": "architecture.md",
+      "sha256": "5c39942eaba72e9eee92b5c1eece718cbaca8b817928e52ece590432c73d7fd7"
+    },
+    {
+      "path": "backend/app/__init__.py",
+      "sha256": "f5bc98003b923cd4a8e27268c9d022df09e5aca9b63c1ab930cf34de06f3947c"
+    },
+    {
+      "path": "backend/app/api/v1/admin/__init__.py",
+      "sha256": "0a74ceb444b083a0a78d011539f297529b1fa03162bc44e1f8daf3de601623b9"
+    },
+    {
+      "path": "backend/app/api/v1/admin/auth.py",
+      "sha256": "7c5a6661cfde7e92c266e295567e6ee70d52f10e7685684d7284a891cad2be43"
+    },
+    {
+      "path": "backend/app/api/v1/admin/spec.py",
+      "sha256": "ac944b8814fe4c8bcf0626e01eab62fd98239c76c1a5050095ae90971c06f5b2"
+    },
+    {
+      "path": "backend/app/config.py",
+      "sha256": "7194239efa701027ad304c61de4ceafb3b21024e6e6ed4e360824324bd234859"
+    },
+    {
+      "path": "backend/app/core/admin_http.py",
+      "sha256": "4e50a63a9b3b0c0464388386f0f2b6794f5de93bc75f7a24618c6827a44f0222"
+    },
+    {
+      "path": "backend/app/core/admin_store.py",
+      "sha256": "9b9eff9f7619d009139f15e9b64843d7bbe02d78fd059816d76186fe70195152"
+    },
+    {
+      "path": "backend/app/core/http_cache.py",
+      "sha256": "028ead4cde69502ccf962a0f7881c4b8919bb3390bd93b91c40718362ddf5455"
+    },
+    {
+      "path": "backend/app/errors.py",
+      "sha256": "df16ee123619dd9fe3387475395730d66a98eec3a7be27e4943644772396e2b3"
+    },
+    {
+      "path": "backend/app/extensions.py",
+      "sha256": "5b47985bb63776d335755a5d9edabb4ed4137e617cc7cd707498495c394ee574"
+    },
+    {
+      "path": "backend/app/logging_config.py",
+      "sha256": "82bdd722201f2aa37337852fd40e02b97807a9947cc8419ea2d317fefeff895b"
+    },
+    {
+      "path": "backend/app/schemas/admin.py",
+      "sha256": "b371c74e30c266a387432bdcd727779feb22a70faf8b89589b97cb34cbfae553"
+    },
+    {
+      "path": "backend/app/services/admin_security.py",
+      "sha256": "9044baae62ed92334b337857fde9c1ce35ce569778b59f05a904fae145ad4015"
+    },
+    {
+      "path": "backend/app/services/audit.py",
+      "sha256": "85c73d13cbcddb70046943216112fedfd90b37ad9d29dfa6f9faa301a0faaa0b"
+    },
+    {
+      "path": "backend/app/services/sessions.py",
+      "sha256": "b61f39f19cc26b5635c31cec1be676fb91677be61528733f950ff31afe0cfcf7"
+    },
+    {
+      "path": "backend/export_admin_openapi.py",
+      "sha256": "40f665e18a2918e2609d1a4c1a1da9664695ef716170e8917d73db873f680df1"
+    },
+    {
+      "path": "backend/pyproject.toml",
+      "sha256": "320d5642b7f18b87e8e5400d80a15b268475ba7e881ff9b539a098557e8c8856"
+    },
+    {
+      "path": "backend/tests/integration/admin_fixtures.py",
+      "sha256": "3ecfa749fdfd5641a8e73e3afa635e3d6643266f1344fb3f8f2696b1bdbef605"
+    },
+    {
+      "path": "backend/tests/integration/admin_session_process.py",
+      "sha256": "f8cee78f0951ac5f1ee300492de2636b4272fc59d20e860203ee2023716251f9"
+    },
+    {
+      "path": "backend/tests/integration/conftest.py",
+      "sha256": "0d122939bf1f2cc0402090ebe07da5454cc3f0f3fac73b3e3b163260ccf10407"
+    },
+    {
+      "path": "backend/tests/integration/test_admin_guards.py",
+      "sha256": "6dc4068ef879a98dd2806a90dc520626ca6489e1f30806313c1f3ec3592b0bc2"
+    },
+    {
+      "path": "backend/tests/integration/test_admin_sessions.py",
+      "sha256": "f71b1741793d6190ffe2bc4b6189c734958103a6b66fb94ace13584eacb67473"
+    },
+    {
+      "path": "backend/tests/unit/test_admin_security.py",
+      "sha256": "c7dc71902bc6a0c784baf9e7f0784cc06ce05c25a9c312e7f08f6ef500994c13"
+    },
+    {
+      "path": "docker-compose.yml",
+      "sha256": "6fc667b5d7400a1e795e372246dac5287fff79b43a6231e2add63fabaf119740"
+    },
+    {
+      "path": "docs/adr/0021-bounded-admin-sessions-and-request-guards.md",
+      "sha256": "76d28c92c7183e483ea9f03a47b9e103738b1c05bc3be6836dda41424a055bca"
+    },
+    {
+      "path": "docs/openapi/v1-admin.json",
+      "sha256": "b7d1c0117c7bdafc32be51679fa8f81d5400763ea46fd49afc1d9983feb32892"
+    },
+    {
+      "path": "docs/phase-8a-stages-8a.4-8a.5.md",
+      "sha256": "382fcd7c1eb0974d8209629ef07401724a591fda7aa02bae96057673423f86ce"
+    },
+    {
+      "path": "frontend/.prettierignore",
+      "sha256": "10a25f6e4d4f5f678acf00726c5409c609cd0f164e1b47d4c1ea47b921f5332c"
+    },
+    {
+      "path": "frontend/package.json",
+      "sha256": "82e886f2f67e1017b281911682b5c5f4c93a69be8d83ff859d1ab5d712466279"
+    },
+    {
+      "path": "frontend/scripts/generate-response-contract.mjs",
+      "sha256": "b2926ae5006d7b752dc242a834080815d6e0649e8e5e021d190405d259886d3e"
+    },
+    {
+      "path": "frontend/src/lib/api/admin-client.test.ts",
+      "sha256": "32a3a4776412276a2e40c25b8b591e37520e7acc4d047089438ee4536f5bd209"
+    },
+    {
+      "path": "frontend/src/lib/api/admin-response-contract.json",
+      "sha256": "686f8f22e55732f99647faa2cbf6a0ca2fc7b3b8a677ab7322760b3fc38397ef"
+    },
+    {
+      "path": "frontend/src/lib/api/admin-schema.d.ts",
+      "sha256": "15034eba3ac2a26986697fe4d08b9b624f6d49cda1726030ac9af806efc8e8cf"
+    },
+    {
+      "path": "frontend/src/lib/api/client.ts",
+      "sha256": "bbd17892ee56d1cf7a74e2db23949ba9586abe060c4e576dd14532ed8065cd05"
+    },
+    {
+      "path": "frontend/src/lib/api/contract.ts",
+      "sha256": "9161e41d2bbe9a0d86d8529aa65c2ecec6f4883b53841bbab2d474b4c71812a6"
+    },
+    {
+      "path": "frontend/src/lib/api/response-validator.ts",
+      "sha256": "c16b9f1f95699f5334e53f2b626760cbc8573116bb72c92ee87d93a9a26263c0"
+    },
+    {
+      "path": "infra/scripts/check-contracts.ps1",
+      "sha256": "3dfd22a2ffb81edc19231c9225d54d5b2dc3531b5680d2f5f37fd251a7ec71cb"
+    },
+    {
+      "path": "infra/scripts/check-contracts.sh",
+      "sha256": "4b8818c13a52a9515a2cf99600a5b9ebb6ece17502e01c5a1a1a43121074e8ed"
+    },
+    {
+      "path": "milestone8a_plan.md",
+      "sha256": "550464c544ec90f393d82bccee182ebdd74f7645a64f212958be093d8931e79c"
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "raw/phase8a45-full-attempt1.log.gz",
+      "bytes": 921,
+      "sha256": "37d411315b656face85a5732f5be185fd977d31c6cce9224fa7877629951159f",
+      "decoded_bytes": 3214,
+      "decoded_sha256": "2f4c6cc4c9a0495b99450e33749aeb84414bab3b9af9d6cae444cbf7b5078c12"
+    },
+    {
+      "path": "raw/phase8a45-full-attempt2.log.gz",
+      "bytes": 2482,
+      "sha256": "979d952b259510569d7d6867da08be9c20259128920601cb8476221be16d8d92",
+      "decoded_bytes": 12391,
+      "decoded_sha256": "3f56185ed6a32c4cdcedd7fe473cf0b70bdd802ec1103ae6d69b3c4bf9399e6a"
+    },
+    {
+      "path": "raw/phase8a45-full-attempt3.log.gz",
+      "bytes": 2289,
+      "sha256": "b487029f3ea040d7e227e4cea0cf5b2ab7bcaa8054c56ee729a88067a76c63a8",
+      "decoded_bytes": 11801,
+      "decoded_sha256": "d2476d5cbe4f0f76857b73e8b85cf19b3245d75276e1eadd346cfd249f04041d"
+    },
+    {
+      "path": "raw/phase8a45-registration-attempt1.log.gz",
+      "bytes": 299,
+      "sha256": "e443e4bfd38e217028651f8b9218f9348e1fddaa8822b8235b814713e43156b7",
+      "decoded_bytes": 543,
+      "decoded_sha256": "d718e1cd09390b9ca20624144e470972a551f7b39b83851bbf59d76311590710"
+    },
+    {
+      "path": "raw/phase8a45-static-attempt1.log.gz",
+      "bytes": 328,
+      "sha256": "a6216bd444af2ce51f29ba30d38f9a0a5b70b0e2227fce61392b3e164fd4b329",
+      "decoded_bytes": 888,
+      "decoded_sha256": "0a351a36a55e546c3f5544e01bd39766c1550d5f356b0b5250f2caa3a3e91d7c"
+    },
+    {
+      "path": "raw/phase8a45-static-attempt10.log.gz",
+      "bytes": 508,
+      "sha256": "dafc25c01e5ab79dbd61d38a2f5aa53f7adc9ba20e6b2123fee7aecdc4c1cde7",
+      "decoded_bytes": 1257,
+      "decoded_sha256": "8623d70bf743a1c1cf101154df184fadf92d2d0d53af1913110ba271cdabac53"
+    },
+    {
+      "path": "raw/phase8a45-static-attempt11.log.gz",
+      "bytes": 508,
+      "sha256": "dafc25c01e5ab79dbd61d38a2f5aa53f7adc9ba20e6b2123fee7aecdc4c1cde7",
+      "decoded_bytes": 1257,
+      "decoded_sha256": "8623d70bf743a1c1cf101154df184fadf92d2d0d53af1913110ba271cdabac53"
+    },
+    {
+      "path": "raw/phase8a45-static-attempt12.log.gz",
+      "bytes": 508,
+      "sha256": "dafc25c01e5ab79dbd61d38a2f5aa53f7adc9ba20e6b2123fee7aecdc4c1cde7",
+      "decoded_bytes": 1257,
+      "decoded_sha256": "8623d70bf743a1c1cf101154df184fadf92d2d0d53af1913110ba271cdabac53"
+    },
+    {
+      "path": "raw/phase8a45-static-attempt13.log.gz",
+      "bytes": 508,
+      "sha256": "dafc25c01e5ab79dbd61d38a2f5aa53f7adc9ba20e6b2123fee7aecdc4c1cde7",
+      "decoded_bytes": 1257,
+      "decoded_sha256": "8623d70bf743a1c1cf101154df184fadf92d2d0d53af1913110ba271cdabac53"
+    },
+    {
+      "path": "raw/phase8a45-static-attempt2.log.gz",
+      "bytes": 2449,
+      "sha256": "25e6e9f5f7d0d30d2fe242e8930bdb18e90cd37d79021125e12d76e00ee05ba2",
+      "decoded_bytes": 21147,
+      "decoded_sha256": "851a262e4b078922e257dfe77d3af3b1b9108ffd55e37663cd8efc6d8a01f380"
+    },
+    {
+      "path": "raw/phase8a45-static-attempt3.log.gz",
+      "bytes": 250,
+      "sha256": "9516f8ac3005a97e4240a8f3befe34a1e4923332f996bfe2e0cc7a5f67d1fac3",
+      "decoded_bytes": 371,
+      "decoded_sha256": "7fc0c0c163b00d558dbce4c8b27636f373da9fe08da4bfb92dddf37ba1c05f58"
+    },
+    {
+      "path": "raw/phase8a45-static-attempt4.log.gz",
+      "bytes": 721,
+      "sha256": "011609809601fb9ac5d4eeb11b90ad5cf1bfdc2f793c2e9e3741d7855af5832c",
+      "decoded_bytes": 3696,
+      "decoded_sha256": "30b8efd881a728c2b7801c7e1963d0c38834ea89ad636ba08e2ee6307a8283ae"
+    },
+    {
+      "path": "raw/phase8a45-static-attempt5.log.gz",
+      "bytes": 941,
+      "sha256": "39a29cf7d66fb0544164f23300ecd6b8c6dfed7615379ef3973b41bdadbe805a",
+      "decoded_bytes": 5277,
+      "decoded_sha256": "d686a914de1a36b133e940cb361ca9867a8f685a24768fec2e15ed57ff81a6cc"
+    },
+    {
+      "path": "raw/phase8a45-static-attempt6.log.gz",
+      "bytes": 508,
+      "sha256": "0bc1c6f7673479b57545a157a42a783d12759dd25d67504a65ae3ca3f4d8a5bd",
+      "decoded_bytes": 1257,
+      "decoded_sha256": "f816b50478f03d8b14ecb786b5a7f7c0e0412399dcc5e6d68179bd304147924b"
+    },
+    {
+      "path": "raw/phase8a45-static-attempt7.log.gz",
+      "bytes": 508,
+      "sha256": "dafc25c01e5ab79dbd61d38a2f5aa53f7adc9ba20e6b2123fee7aecdc4c1cde7",
+      "decoded_bytes": 1257,
+      "decoded_sha256": "8623d70bf743a1c1cf101154df184fadf92d2d0d53af1913110ba271cdabac53"
+    },
+    {
+      "path": "raw/phase8a45-static-attempt8.log.gz",
+      "bytes": 508,
+      "sha256": "dafc25c01e5ab79dbd61d38a2f5aa53f7adc9ba20e6b2123fee7aecdc4c1cde7",
+      "decoded_bytes": 1257,
+      "decoded_sha256": "8623d70bf743a1c1cf101154df184fadf92d2d0d53af1913110ba271cdabac53"
+    },
+    {
+      "path": "raw/phase8a45-static-attempt9.log.gz",
+      "bytes": 508,
+      "sha256": "dafc25c01e5ab79dbd61d38a2f5aa53f7adc9ba20e6b2123fee7aecdc4c1cde7",
+      "decoded_bytes": 1257,
+      "decoded_sha256": "8623d70bf743a1c1cf101154df184fadf92d2d0d53af1913110ba271cdabac53"
+    },
+    {
+      "path": "raw/phase8a45-target-attempt1.log.gz",
+      "bytes": 1987,
+      "sha256": "e25f74591927807ad206c4decea94d6d3f69b594b97b7801b8573d9587025c77",
+      "decoded_bytes": 31418,
+      "decoded_sha256": "8cc54cc9734a5320e5f1fb7c272096e9b6a45aef87b05af9d421835330e11df1"
+    },
+    {
+      "path": "raw/phase8a45-target-attempt2.log.gz",
+      "bytes": 914,
+      "sha256": "50febe3d85ccb56f6e997b8d22a7314a5edc53bf88a2a2cb2007c85acff52b3c",
+      "decoded_bytes": 3310,
+      "decoded_sha256": "15fb2fc7a73d4ffafe33ac73b9c52247eea800109adbea167968ec9a5d79593a"
+    },
+    {
+      "path": "raw/phase8a45-target-attempt3.log.gz",
+      "bytes": 916,
+      "sha256": "b0e83452bb27a8101eb9bc3bc9ad7d48f801127297b21da6e7057559ee247fbd",
+      "decoded_bytes": 3310,
+      "decoded_sha256": "12793f909d19841534e93637e8b60cb9e5c2c54df82f9e28d408bc11ac5c50bb"
+    },
+    {
+      "path": "raw/phase8a45-target-attempt4.log.gz",
+      "bytes": 917,
+      "sha256": "6c30a6f95155c954581cd80fe30bd0a4be4ed16a55b3b2ae8b92976762863d90",
+      "decoded_bytes": 3310,
+      "decoded_sha256": "3f04c38d7df028b96111cbddb28705c8be91ceb9729ab9145349c6ad0edc5ccb"
+    },
+    {
+      "path": "raw/phase8a45-target-attempt5.log.gz",
+      "bytes": 933,
+      "sha256": "ada64388319c303a45200c04e283ddbfa30de0855ca7188a23ae9eb15e0b110d",
+      "decoded_bytes": 3391,
+      "decoded_sha256": "d15994b01fb7bd927f5f01e15607bf600615a984d82aeb78cf7e9c3328b43d45"
+    },
+    {
+      "path": "raw/phase8a45-target-attempt6.log.gz",
+      "bytes": 930,
+      "sha256": "f6e576eb5e66ed2640929fb56c5fc5082e034b36af6ba4087138258fd46fa11d",
+      "decoded_bytes": 3391,
+      "decoded_sha256": "d041f862ff7a38c60b2c57a0a93d13f10f9e356ff211d57728e2c67c6626838c"
+    },
+    {
+      "path": "raw/phase8a45-target.xml.gz",
+      "bytes": 2210,
+      "sha256": "3e3df3671779c791659ab133a979a34496c08714a770edf0a0985bfc29635066",
+      "decoded_bytes": 15064,
+      "decoded_sha256": "322c9038810894325046288234134c2b5bc4008ab4a5f597a355f7567d6bdf93"
+    },
+    {
+      "path": "raw/phase8a45-frontend-build.log.gz",
+      "bytes": 549,
+      "sha256": "8c2abd504ae067d04d31dd4b8721a30931d18295da3380234bc8bade9c1349d8",
+      "decoded_bytes": 1101,
+      "decoded_sha256": "84b6a328183deead248d3dbd43111d2763e7900c88fa9ac01ecab211be1acf8f"
+    },
+    {
+      "path": "raw/phase8a45-secrets.log.gz",
+      "bytes": 111,
+      "sha256": "3708877c1d177d88aae8722854262c22d933d8c87811d142f189e69feee69ce0",
+      "decoded_bytes": 132,
+      "decoded_sha256": "4218f5de42b2abc9f085a4b7a55e445ce8f332e07bb059c341a160cc1558abc1"
+    },
+    {
+      "path": "raw/phase8a45-contract-drift.json.gz",
+      "bytes": 450,
+      "sha256": "083679cbe2c738b81ca3fe1c688e92e883caadb8948fda9d153c589823a01c87",
+      "decoded_bytes": 948,
+      "decoded_sha256": "ac1216e6a04a46b8576659bfd99ca8f0fb7b195968198ce6d93a35b03f9014c2"
+    },
+    {
+      "path": "raw/phase8a45-contracts.log.gz",
+      "bytes": 281,
+      "sha256": "3947217986b7fd70e9054f8cacaac20575d25c002d5b3b591f95322cb8d007f3",
+      "decoded_bytes": 777,
+      "decoded_sha256": "aa51b538acee5b75e1ddb090702d815eac0a87f5e44d52a2fefba6c076abdcfa"
+    },
+    {
+      "path": "raw/phase8a45-failed-full2.xml.gz",
+      "bytes": 31495,
+      "sha256": "659895e697b15b0b6fd1c36dee95d704657c4fd930908f7d06be347b53b328b8",
+      "decoded_bytes": 312350,
+      "decoded_sha256": "4db5174650b80731b4b6ad47175c1a6f2a6269570b46173cd6ad5c541a2150ab"
+    },
+    {
+      "path": "raw/phase8a45-target-before-final.xml.gz",
+      "bytes": 2012,
+      "sha256": "e29d59f2fb9b776ec455efe94ec9275f669b2b7207f688cab98822592de74204",
+      "decoded_bytes": 13339,
+      "decoded_sha256": "f7bb6d70ce37e55cea03434cc1ce678582cefb0d69bfbeaae238540f75165119"
+    },
+    {
+      "path": "raw/phase8a45-registration.xml.gz",
+      "bytes": 329,
+      "sha256": "9cd3c9c8421336f47c075c03802eaf38cc0a01303f37d5c2c42d6cc14b289e6c",
+      "decoded_bytes": 829,
+      "decoded_sha256": "313c99cb9b5ee86d83ed7ce7fa1592b30e30c438cb1263ae16435be33acf0c3c"
+    },
+    {
+      "path": "raw/phase8a45-full-registration-source.json.gz",
+      "bytes": 338,
+      "sha256": "e588b23d0d3c094a597b8bd5803284e544fb9726fa613d681830c1611f2ab858",
+      "decoded_bytes": 504,
+      "decoded_sha256": "179cbf0994ab2a7bbc65987ef8881044476bf6b383b55a2dafaeafa80116b5d2"
+    },
+    {
+      "path": "raw/phase8a45-tooling.json.gz",
+      "bytes": 164,
+      "sha256": "75ebaef7078932dfe023e6e2a291aa82567e9bff70e7d3c31f1dfb869d6a4e75",
+      "decoded_bytes": 241,
+      "decoded_sha256": "38eef16b3462937730435d5163b37bf46b42166776cff7ef8d1d4834380819c0"
+    },
+    {
+      "path": "raw/phase8a45-postfull-csrf.json.gz",
+      "bytes": 381,
+      "sha256": "085bfe51e98db4a4da109d274f72f3d4ea0bad97450b770f8c06c7a3ad99f0bb",
+      "decoded_bytes": 555,
+      "decoded_sha256": "28d599d4779588d98979fb01d50251790b9cb2468fd80688de768911f6d46031"
+    },
+    {
+      "path": "raw/phase8a45-full/clustering-development.json.gz",
+      "bytes": 2657,
+      "sha256": "c27aec3291934ad2b0cc5728d9f3b82257e359a6c0f7f34fa8ba1d61510dbe2f",
+      "decoded_bytes": 33084,
+      "decoded_sha256": "35c595846a13daf96a6d820786816de122059dc18fae295462373da74da6957e"
+    },
+    {
+      "path": "raw/phase8a45-full/clustering-holdout.json.gz",
+      "bytes": 1195,
+      "sha256": "5a3b9742e7f862abd069609cf761e4af4231dadd79d87c784d1ebe4ea3e490f3",
+      "decoded_bytes": 14415,
+      "decoded_sha256": "44342d7151fa6c1f9f084571dbf3c299c585fedc48af2b72fb8a1ba3c1726261"
+    },
+    {
+      "path": "raw/phase8a45-full/cross-process-refresh.json.gz",
+      "bytes": 182,
+      "sha256": "0fe4f42dea0c926e4db7fe340865c330f9b83a3ec3d48dcefc905bfd125cae44",
+      "decoded_bytes": 268,
+      "decoded_sha256": "7481aa88396e9f89c31094cc4272dd0f2fa7b8cefc200723901fba9029d6707b"
+    },
+    {
+      "path": "raw/phase8a45-full/full.xml.gz",
+      "bytes": 31450,
+      "sha256": "3d994d46a8b88c349a7929f782cf986ec08a598390cb9c767a54a29e9e5f7c27",
+      "decoded_bytes": 314361,
+      "decoded_sha256": "aada3b004605ce949f18262a5d9b2fb4e44f642fe237aeaa0082061dfc59124f"
+    },
+    {
+      "path": "raw/phase8a45-full/phase4-acceptance.json.gz",
+      "bytes": 11760,
+      "sha256": "6defaab9173821e83355eef6804e9e8040eee0b85905bcabd2e2bdb598a859ad",
+      "decoded_bytes": 133156,
+      "decoded_sha256": "2d0ce648933bb8a8510c12403013096d51730ed721c16bef95cde86ac68ab8e3"
+    },
+    {
+      "path": "raw/phase8a45-full/phase5-acceptance.json.gz",
+      "bytes": 12162,
+      "sha256": "d8f3b02216033a615b2afdb3a47c24fa4a0e48afd4517151e6f0218720bfb2e1",
+      "decoded_bytes": 142544,
+      "decoded_sha256": "c143df12a45166dede72f09a8e9b715b205d70a0740e47328b35ccc8212387c6"
+    },
+    {
+      "path": "raw/phase8a45-full/phase6-acceptance.json.gz",
+      "bytes": 10753,
+      "sha256": "c2fad404f46df67cb6b86663fde50933f1b98d08695dc7fd58294dad5c0857d3",
+      "decoded_bytes": 124694,
+      "decoded_sha256": "6e933261476238b42babb2540c163392544458b92ae28366ca6d7a5150c66c32"
+    }
+  ]
+}

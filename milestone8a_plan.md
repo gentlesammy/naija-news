@@ -1,6 +1,6 @@
 # Milestone 8a — Admin security foundation
 
-> **Status (2026-11-17):** Stage 8a.0 contracts and Stages 8a.1–8a.3 foundations are implemented locally; see the [current report](docs/phase-8a-stages-8a.1-8a.3.md), [baseline](docs/phase-8a-stage-8a.0.md), [ADR 0020](docs/adr/0020-admin-security-contracts.md) and [threat model](docs/security/phase-8a-threat-model.md). Stages 8a.4–8a.13 remain proposed. The owner's explicit implementation requests permit this work while prior gates remain open; no live rollout or phase sign-off is inferred.
+> **Status (2026-11-17):** Stages 8a.0–8a.5 are implemented locally; see the [current session/guard report](docs/phase-8a-stages-8a.4-8a.5.md), [storage/credential report](docs/phase-8a-stages-8a.1-8a.3.md), [baseline](docs/phase-8a-stage-8a.0.md), [ADR 0020](docs/adr/0020-admin-security-contracts.md), [ADR 0021](docs/adr/0021-bounded-admin-sessions-and-request-guards.md) and [threat model](docs/security/phase-8a-threat-model.md). Stages 8a.6–8a.13 remain proposed. The owner's explicit implementation requests permit this work while prior gates remain open; no live rollout or phase sign-off is inferred.
 > **Guidance:** [architecture.md](architecture.md) §§5, 7c, 10, 12, 13 and Phase 8a in §15; [AGENTS.md](AGENTS.md); [README.md](README.md). Structure follows [milestone6_plan.md](milestone6_plan.md).
 > **GitHub/CI:** The GitHub remote and hosted CI are **not set up**. Existing workflow definitions and local runners are useful foundations, not evidence of a hosted run. Every implementation stage must be verifiable locally. Remote setup, authorized branch push/PR, required checks and the first green hosted run remain separate actions.
 > **Prior gates:** [Phase 7 verification](docs/phase-7-verification.md) and [handoff](docs/phase-7-handoff.md) retain five no-JavaScript dynamic 404 failures, failed mobile Performance targets, manual accessibility review and hosted/owner gates. Earlier API performance and the moderate dependency advisory also remain open. Planning Phase 8a does not waive them or constitute Phase 7 sign-off.
@@ -220,6 +220,10 @@ atomic recording, redaction and recoverability. No email is sent in tests.
 
 ## Stage 8a.4 — Implement server-side sessions and revocation
 
+**Status:** Implemented locally; see the [current report](docs/phase-8a-stages-8a.4-8a.5.md)
+and ADR 0021 for pending/install/activate authority, bounds, race/outage tests and
+remaining full-login/HTTPS/deployment gates. No live migration is performed.
+
 **Goal:** Bound authenticated authority across processes and failures.
 
 **Primary files:** Proposed account/session services, model-free Redis helpers,
@@ -248,6 +252,10 @@ rotation, fixation resistance, logout, targeted/all-session revocation and outag
 behavior. Old sessions cannot regain access after credential changes.
 
 ## Stage 8a.5 — Enforce permissions, CSRF, quotas and admin contracts
+
+**Status:** Implemented locally; the current report records default-deny capability
+checks, CSRF bootstrap, quotas/lockout, separate generated contracts and actual
+verification. Login/account mutation handlers remain subsequent stages.
 
 **Goal:** Establish the guard every auth/account route must use.
 

@@ -13,6 +13,8 @@ from werkzeug.test import TestResponse
 
 from app import create_app
 from app.extensions import db
+from tests.integration.admin_fixtures import admin_state as admin_state
+from tests.integration.admin_fixtures import guarded_routes as guarded_routes
 
 _TABLES_TO_TRUNCATE = (
     "notification_intents",

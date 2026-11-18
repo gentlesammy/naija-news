@@ -78,9 +78,10 @@ openapi:
 	$(COMPOSE) build api
 	$(COMPOSE) run --rm --no-deps openapi-export
 
-# Regenerate the checked-in TypeScript contract from the public OpenAPI spec.
+# Regenerate separate public and admin client artifacts.
 types:
 	pnpm --dir frontend types
+	pnpm --dir frontend types:admin
 
 check-contracts:
 	bash ./infra/scripts/check-contracts.sh

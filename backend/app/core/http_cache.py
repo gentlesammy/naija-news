@@ -18,6 +18,9 @@ def select_representation(value: Representation) -> None:
 
 
 def _apply(response: Response) -> Response:
+    if request.path == "/api/v1/admin" or request.path.startswith("/api/v1/admin/"):
+        response.headers["Cache-Control"] = "no-store"
+        return response
     representation = g.get("public_representation")
     if response.status_code != 200 or not isinstance(representation, Representation):
         if request.path.startswith("/api/v1/") and (

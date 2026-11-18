@@ -8,6 +8,25 @@ Conventions for anyone (human or AI agent) working in this repository. Read [arc
 
 ## Current milestone checkpoint
 
+- **Stages 8a.4–8a.5 (2026-11-17):** [Report](docs/phase-8a-stages-8a.4-8a.5.md)
+  and [ADR 0021](docs/adr/0021-bounded-admin-sessions-and-request-guards.md) add bounded
+  Redis/SQL session authority, audited revocation/rotation, explicit permissions,
+  pre-auth/session CSRF, quotas and durable lockout. Sensitive writers must recheck
+  permission and session under management lock 801001 before account locks/mutation.
+  Use factory-injected independent APISpec state through the single API extension;
+  never import business layers into extensions and thereby into core. Generate
+  admin artifacts with python export_admin_openapi.py and pnpm types:admin; public
+  artifacts remain separate. Only CSRF bootstrap ships by default; login/owner flows
+  remain 8a.6–7. Exact HTTPS ADMIN_ORIGIN is required for admin requests, empty fails
+  closed. Runtime docs default off; enabling requires owner+fresh step-up. Migration
+  head stays c810001 and development is untouched. See the report for actual local
+  results, retained failures and inherited/security/hosted/owner gates.
+  Final verification (2026-11-18): 1,245 mandatory backend tests, 104 final focused tests,
+  351 frontend tests and build pass; strict mypy covers 118 app files and all six
+  import contracts remain kept. Unregistered admin paths retain 404/405 without
+  origin/dependency access; explicit MethodView HEAD permissions match GET and
+  custom OPTIONS handlers are rejected. Hosted/independent/owner gates remain open.
+
 - **Stages 8a.1–8a.3 (2026-11-17):** [Report](docs/phase-8a-stages-8a.1-8a.3.md)
   adds identity/audit/intent storage in c810001 after c650001, bounded Argon2id,
   account-bound AES-GCM, durable TOTP/recovery consumption and transactional audit

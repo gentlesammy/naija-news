@@ -17,6 +17,8 @@ from flask import Flask, Response, g, json, request
 from limits.errors import StorageError
 from werkzeug.exceptions import HTTPException
 
+from app.core.admin_http import private_path
+
 logger = logging.getLogger(__name__)
 
 PROBLEM_MIMETYPE = "application/problem+json"
@@ -83,6 +85,26 @@ class LimiterUnavailable(ServiceUnavailable):
     retry_after = 5
 
 
+class AdminUnavailable(ServiceUnavailable):
+    retry_after = 5
+
+
+class Unauthorized(AppError):
+    status, code, title = 401, "unauthorized", "Authentication required"
+
+
+class Forbidden(AppError):
+    status, code, title = 403, "forbidden", "Forbidden"
+
+
+class AdminRateLimited(AppError):
+    status, code, title = 429, "rate_limited", "Too many requests"
+
+    def __init__(self, retry_after: int):
+        super().__init__("Authentication or request temporarily unavailable; retry later.")
+        self.retry_after = max(1, retry_after)
+
+
 # Stable codes for errors raised by Flask/Werkzeug/Flask-Smorest themselves.
 _HTTP_CODES = {
     400: "bad_request",
@@ -115,7 +137,7 @@ def problem_response(
         "title": title,
         "status": status,
         "code": code,
-        "instance": request.path,
+        "instance": private_path(request.path),
         "request_id": g.get("request_id"),
     }
     if detail:

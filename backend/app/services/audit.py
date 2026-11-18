@@ -24,6 +24,8 @@ ACTION_NAMES = frozenset(
         "account.locked",
         "session.revoked",
         "session.created",
+        "session.rotated",
+        "sessions.revoked",
         "password.changed",
         "factor.reset",
         "role.changed",

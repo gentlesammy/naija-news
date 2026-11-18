@@ -1,0 +1,70 @@
+{
+  "AdminCsrf": {
+    "additionalProperties": false,
+    "properties": {
+      "data": {
+        "$ref": "#/components/schemas/AdminCsrfData"
+      },
+      "meta": {
+        "$ref": "#/components/schemas/AdminEmptyMeta"
+      }
+    },
+    "required": ["data", "meta"],
+    "type": "object"
+  },
+  "AdminCsrfData": {
+    "additionalProperties": false,
+    "properties": {
+      "csrf_token": {
+        "pattern": "^[A-Za-z0-9_-]{43}$",
+        "type": "string"
+      }
+    },
+    "required": ["csrf_token"],
+    "type": "object"
+  },
+  "AdminEmptyMeta": {
+    "additionalProperties": false,
+    "properties": {},
+    "type": "object"
+  },
+  "Problem": {
+    "additionalProperties": false,
+    "properties": {
+      "code": {
+        "description": "Stable machine-readable error code",
+        "type": "string"
+      },
+      "detail": {
+        "description": "Explanation specific to this occurrence",
+        "type": "string"
+      },
+      "errors": {
+        "additionalProperties": {},
+        "description": "Field-level validation errors, if any",
+        "type": "object"
+      },
+      "instance": {
+        "description": "Request path that produced the error",
+        "type": "string"
+      },
+      "request_id": {
+        "description": "Correlates with server logs",
+        "type": "string"
+      },
+      "status": {
+        "description": "HTTP status code",
+        "type": "integer"
+      },
+      "title": {
+        "description": "Short, human-readable summary",
+        "type": "string"
+      },
+      "type": {
+        "description": "URI identifying the problem type",
+        "type": "string"
+      }
+    },
+    "type": "object"
+  }
+}

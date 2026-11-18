@@ -579,6 +579,16 @@ Below the cards: the top 5 failing feeds, ingestion lag (time since the last new
 
 ## 7c. Admin security
 
+**Stages 8a.4–8a.5 (2026-11-17):** [Report](docs/phase-8a-stages-8a.4-8a.5.md) and
+[ADR 0021](docs/adr/0021-bounded-admin-sessions-and-request-guards.md) record bounded
+Redis session/pre-auth state, pending/install/activate SQL authority, durable
+revocation, permission/CSRF/method guards and distributed limits/lockout. Sensitive
+writes recheck under the common management/account lock order. The single API
+extension produces independent public/admin specs and generated response rules.
+Only the CSRF bootstrap is exposed by default; an empty ADMIN_ORIGIN fails admin
+requests closed and runtime admin docs remain disabled. Full login/account journeys,
+real HTTPS ingress and final security/hosted/owner review remain later stages.
+
 **Stages 8a.1–8a.3 (2026-11-17):** [Implementation report](docs/phase-8a-stages-8a.1-8a.3.md)
 records account/challenge/session-registry storage, immutable audit and mutable
 notification intents in migration c810001 after c650001. Model-free credential

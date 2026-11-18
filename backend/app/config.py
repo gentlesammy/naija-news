@@ -67,6 +67,10 @@ class BaseConfig:
     ADMIN_CREDENTIALS_ENABLED = _env_bool("ADMIN_CREDENTIALS_ENABLED", False)
     ADMIN_CREDENTIAL_KEY_ID = _env("ADMIN_CREDENTIAL_KEY_ID", "")
     ADMIN_CREDENTIAL_KEYS = _env("ADMIN_CREDENTIAL_KEYS", "")
+    ADMIN_ORIGIN = _env("ADMIN_ORIGIN", "")
+    ADMIN_DOCS_ENABLED = _env_bool("ADMIN_DOCS_ENABLED", False)
+    # Code-reviewed exact ingress peers only; never trust X-Forwarded-For globally.
+    ADMIN_TRUSTED_INGRESS_PEERS: tuple[str, ...] = ()
     DEBUG = False
     TESTING = False
 
@@ -229,6 +233,41 @@ def validate_config(config: dict[str, Any]) -> None:
         raise ConfigError("ADMIN_CREDENTIALS_ENABLED must be boolean.")
     if config["ADMIN_CREDENTIALS_ENABLED"]:
         credential_keyring(config)
+    if type(config.get("ADMIN_DOCS_ENABLED")) is not bool:
+        raise ConfigError("ADMIN_DOCS_ENABLED must be boolean.")
+    admin_origin = config.get("ADMIN_ORIGIN")
+    if not isinstance(admin_origin, str):
+        raise ConfigError("ADMIN_ORIGIN must be an exact HTTPS origin or empty.")
+    if admin_origin:
+        try:
+            parts = urlsplit(admin_origin)
+            admin_valid = (
+                parts.scheme == "https"
+                and bool(parts.hostname)
+                and parts.username is None
+                and parts.password is None
+                and not parts.path
+                and not parts.query
+                and not parts.fragment
+                and (parts.port is None or 1 <= parts.port <= 65535)
+                and admin_origin == f"https://{parts.netloc}"
+                and "\\" not in admin_origin
+                and not any(ord(c) <= 32 for c in admin_origin)
+            )
+        except ValueError:
+            admin_valid = False
+        if not admin_valid:
+            raise ConfigError("ADMIN_ORIGIN must be an exact HTTPS origin or empty.")
+    if config["ADMIN_DOCS_ENABLED"] and not admin_origin:
+        raise ConfigError("Enabled admin docs require an exact HTTPS ADMIN_ORIGIN.")
+    from ipaddress import ip_address
+
+    peers = config.get("ADMIN_TRUSTED_INGRESS_PEERS")
+    try:
+        if not isinstance(peers, tuple) or any(str(ip_address(peer)) != peer for peer in peers):
+            raise ValueError("Invalid ingress peers")
+    except (ValueError, TypeError):
+        raise ConfigError("Admin ingress peers must be reviewed exact IP addresses.") from None
     validate_revalidation_origin(config.get("REVALIDATION_FRONTEND_ORIGIN"))
     if not isinstance(config.get("REVALIDATION_ENABLED"), bool):
         raise ConfigError("REVALIDATION_ENABLED must be a boolean.")

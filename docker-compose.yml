@@ -109,7 +109,7 @@ services:
       - ./backend:/app
       - ./docs:/docs
     depends_on: []
-    command: ["python", "export_openapi.py"]
+    command: ["sh", "-c", "python export_openapi.py && python export_admin_openapi.py"]
     restart: "no"
 
   worker:

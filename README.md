@@ -1,5 +1,15 @@
 # NaijaNews
 
+[Stages 8a.4–8a.5](docs/phase-8a-stages-8a.4-8a.5.md) add durable/Redis session
+authority, audited revocation, default-deny permissions, same-origin CSRF and
+distributed abuse controls. The new CSRF bootstrap uses a separate admin OpenAPI
+contract and generated client; login/account journeys remain Stages 8a.6–8a.7.
+ADMIN_ORIGIN defaults empty and fails admin requests closed; runtime admin docs
+remain disabled. No development migration or authentication activation is performed.
+Final local verification passes 1,245 backend tests, 104 final focused tests and 351
+frontend tests plus the production build; see the report for retained failures,
+inherited findings and pending security/hosted/owner gates.
+
 The [Milestone 8a plan](milestone8a_plan.md) breaks the admin security foundation
 into Stages 8a.0–8a.13, with dependencies, acceptance cases and eight implementation
 batches. It covers identity, sessions, permissions, audit, notifications and the

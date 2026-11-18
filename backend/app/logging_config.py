@@ -13,6 +13,8 @@ from typing import Any
 
 from flask import Flask, Response, g, has_request_context, request
 
+from app.core.admin_http import private_path
+
 REQUEST_ID_HEADER = "X-Request-ID"
 # Accept a caller-supplied ID only if it is short and safe to echo into logs/headers.
 _SAFE_REQUEST_ID = re.compile(r"^[A-Za-z0-9._-]{8,128}$")
@@ -76,7 +78,10 @@ def _register_request_hooks(app: Flask) -> None:
     @app.before_request
     def _start_request() -> None:
         incoming = request.headers.get(REQUEST_ID_HEADER, "")
-        g.request_id = incoming if _SAFE_REQUEST_ID.match(incoming) else uuid.uuid4().hex
+        admin = request.path == "/api/v1/admin" or request.path.startswith("/api/v1/admin/")
+        g.request_id = (
+            incoming if not admin and _SAFE_REQUEST_ID.match(incoming) else uuid.uuid4().hex
+        )
         g.request_started = time.perf_counter()
 
     @app.after_request
@@ -91,7 +96,7 @@ def _register_request_hooks(app: Flask) -> None:
             "request",
             extra={
                 "method": request.method,
-                "path": request.path,
+                "path": private_path(request.path),
                 "status": response.status_code,
                 "duration_ms": duration_ms,
             },

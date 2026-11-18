@@ -8,11 +8,13 @@ instantiate a second copy.
 from __future__ import annotations
 
 import re
+from collections.abc import Iterable
+from copy import deepcopy
 from typing import Any, cast
 from weakref import finalize
 
 from celery import Celery, Task
-from flask import Flask, Response, current_app, request
+from flask import Flask, Response, current_app, jsonify, request
 from flask_cors import CORS
 from flask_limiter import ApplicationLimit, Limiter
 from flask_migrate import Migrate
@@ -36,6 +38,71 @@ class NaijaNewsApi(Api):
     """Flask-Smorest Api whose documented error body matches our problem+json format."""
 
     DEFAULT_ERROR_RESPONSE_NAME = "DEFAULT_PROBLEM"
+    # Flask-Smorest creates these dynamically; the plugins have no typed stubs.
+    spec: Any
+    flask_plugin: Any
+    ma_plugin: Any
+
+    def _openapi_json(self) -> Response:
+        # The extension is shared; immutable exports belong to each factory app.
+        return jsonify(current_app.extensions["public_openapi"])
+
+    def register_admin_contracts(
+        self,
+        app: Flask,
+        blueprints: Iterable[Any],
+        problem_schema: Any,
+        docs_blueprint: Any | None = None,
+    ) -> None:
+        """Separate APISpec plugin state, NOT a competing Flask API extension."""
+        public = (self.spec, self.flask_plugin, self.ma_plugin)
+        app.extensions["public_openapi"] = deepcopy(self.spec.to_dict())
+        try:
+            self._init_spec()
+            self.spec.components.response(
+                "DEFAULT_PROBLEM",
+                {
+                    "description": "Redacted problem details",
+                    "content": {"application/problem+json": {"schema": problem_schema}},
+                },
+            )
+            self.spec.components.security_scheme(
+                "AdminSession",
+                {
+                    "type": "apiKey",
+                    "in": "cookie",
+                    "name": "__Host-session",
+                    "description": (
+                        "Opaque Secure/HttpOnly/Strict cookie; "
+                        "current SQL and Redis authority required."
+                    ),
+                },
+            )
+            self.spec.components.security_scheme(
+                "AdminCsrf",
+                {
+                    "type": "apiKey",
+                    "in": "header",
+                    "name": "X-CSRF-Token",
+                    "description": (
+                        "Session/pre-auth synchronizer token and exact Origin on mutations."
+                    ),
+                },
+            )
+            for blueprint in blueprints:
+                self.register_blueprint(blueprint)
+            if docs_blueprint is not None:
+                self.register_blueprint(docs_blueprint)
+            document = deepcopy(self.spec.to_dict())
+            document["info"]["title"] = "NaijaNews Admin API"
+            document["info"]["description"] = (
+                "Same-origin only; all responses/errors no-store, noindex and no-referrer. "
+                "Mutations require JSON, exact Origin and bound CSRF. Owner capabilities require "
+                "fresh session/generation-bound step-up (<5 minutes); see x-permission/x-step-up."
+            )
+            app.extensions["admin_openapi"] = document
+        finally:
+            self.spec, self.flask_plugin, self.ma_plugin = public
 
 
 db = SQLAlchemy(metadata=MetaData(naming_convention=NAMING_CONVENTION))

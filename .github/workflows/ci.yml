@@ -52,7 +52,8 @@ jobs:
         if: matrix.python-version == '3.12'
         run: |
           python export_openapi.py
-          git diff --exit-code -- ../docs/openapi/v1.json
+          python export_admin_openapi.py
+          git diff --exit-code -- ../docs/openapi/v1.json ../docs/openapi/v1-admin.json
 
   integration:
     runs-on: ubuntu-latest
@@ -151,7 +152,8 @@ jobs:
       - name: Check generated API types
         run: |
           pnpm --dir frontend types
-          git diff --exit-code -- frontend/src/lib/api/schema.d.ts frontend/src/lib/api/response-contract.json
+          pnpm --dir frontend types:admin
+          git diff --exit-code -- frontend/src/lib/api/schema.d.ts frontend/src/lib/api/response-contract.json frontend/src/lib/api/admin-schema.d.ts frontend/src/lib/api/admin-response-contract.json
 
   public_acceptance:
     needs: [backend, integration, frontend, secrets]
