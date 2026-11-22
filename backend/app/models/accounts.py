@@ -117,6 +117,10 @@ class AdminChallenge(db.Model):  # type: ignore[name-defined]
             "purpose IN ('password','invite','bootstrap','recovery')", name="challenge_purpose"
         ),
         CheckConstraint("generation >= 1 AND attempts BETWEEN 0 AND 5", name="challenge_bounds"),
+        CheckConstraint(
+            "(pending_totp_ciphertext IS NULL) = (pending_totp_key_id IS NULL)",
+            name="challenge_factor_pair",
+        ),
     )
     id: Mapped[int] = mapped_column(BigInteger, Identity(), primary_key=True)
     user_id: Mapped[int] = mapped_column(
@@ -128,3 +132,5 @@ class AdminChallenge(db.Model):  # type: ignore[name-defined]
     attempts: Mapped[int] = mapped_column(default=0, server_default="0")
     expires_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), index=True)
     consumed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    pending_totp_ciphertext: Mapped[bytes | None] = mapped_column(LargeBinary)
+    pending_totp_key_id: Mapped[str | None] = mapped_column(String(64))

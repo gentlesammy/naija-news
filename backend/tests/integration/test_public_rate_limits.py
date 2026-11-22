@@ -230,8 +230,15 @@ def test_exempt_paths_work_during_limiter_outage(
         preflight.status_code == 200 and preflight.headers["Access-Control-Allow-Origin"] == ORIGIN
     )
     for method in ("get", "options"):
-        response = getattr(client, method)("/api/v1/admin/auth/login", headers={"Origin": ORIGIN})
+        response = getattr(client, method)(
+            "/api/v1/admin/auth/not-registered", headers={"Origin": ORIGIN}
+        )
         assert response.status_code == 404
+        assert "Access-Control-Allow-Origin" not in response.headers
+    app.config["ADMIN_ORIGIN"] = ORIGIN
+    for method, expected in [("get", 405), ("options", 200)]:
+        response = getattr(client, method)("/api/v1/admin/auth/login", headers={"Origin": ORIGIN})
+        assert response.status_code == expected
         assert "Access-Control-Allow-Origin" not in response.headers
 
 

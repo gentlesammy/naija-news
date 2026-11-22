@@ -18,6 +18,7 @@ from sqlalchemy.exc import SQLAlchemyError
 from werkzeug.exceptions import BadRequest, RequestEntityTooLarge, UnsupportedMediaType
 
 from app.core import admin_store
+from app.core.admin_http import clear_session_cookie, session_cookie
 from app.core.credentials import token_hash
 from app.errors import AdminRateLimited, AdminUnavailable, Forbidden, Unauthorized
 from app.extensions import db
@@ -133,9 +134,13 @@ def validate_registration(app: Flask) -> None:
 
 def identity(value: str) -> str:
     normalized = value[:254].strip().lower()
+    try:
+        encoded = ("admin:v1:identity:" + normalized).encode()
+    except UnicodeError:
+        raise BadRequest("Invalid identity encoding.") from None
     return hmac.new(
         str(current_app.config["SECRET_KEY"]).encode(),
-        ("admin:v1:identity:" + normalized).encode(),
+        encoded,
         hashlib.sha256,
     ).hexdigest()
 
@@ -285,16 +290,21 @@ def _restricted(context: Preauth, permission: str, stamp: datetime) -> int | Non
 
 
 def credential_limits(
-    kind: str, identifier: str, *, ip: str, stamp: datetime | None = None
+    kind: str,
+    identifier: str,
+    *,
+    ip: str,
+    stamp: datetime | None = None,
+    include_ip: bool = True,
 ) -> None:
     stamp = stamp or sessions.now()
     normalized = identifier[:254].strip().lower()
     signature = identity(normalized)
     scope = "login" if kind == "password" else "factor"
-    admin_store.take_limits(
-        [(f"{scope}:ip:{identity(ip)}", 10), (f"{scope}:identity:{signature}", 5)],
-        sessions.milliseconds(stamp),
-    )
+    buckets = [(f"{scope}:identity:{signature}", 5)]
+    if include_ip:
+        buckets.insert(0, (f"{scope}:ip:{identity(ip)}", 10))
+    admin_store.take_limits(buckets, sessions.milliseconds(stamp))
     _, shadow_lock = admin_store.failure(signature, sessions.milliseconds(stamp))
     if db.session().in_transaction():
         raise AdminUnavailable("Uncertain authentication transaction.")
@@ -358,7 +368,22 @@ def record_failure_in_transaction(
             user.failed_attempts += 1
             if user.failed_attempts >= 5:
                 user.failed_attempts, user.locked_until = 5, stamp + timedelta(minutes=15)
-                record("account.locked", context, entity_id=user.id, after={"reason": "locked"})
+                from app.services.notifications import register_intent
+
+                event = record(
+                    "account.locked", context, entity_id=user.id, after={"reason": "locked"}
+                )
+                owners = db.session.scalars(
+                    select(AdminUser.id).where(
+                        AdminUser.role == "owner",
+                        AdminUser.status == "active",
+                        AdminUser.password_hash.is_not(None),
+                        AdminUser.totp_ciphertext.is_not(None),
+                        AdminUser.totp_key_id.is_not(None),
+                    )
+                )
+                for recipient in owners:
+                    register_intent(event, recipient)
     protected = AuditContext(
         context.request_id,
         context.actor_id,
@@ -462,6 +487,8 @@ def _guard() -> Response | None:
         return None
     mutation = request.method not in {"GET", "HEAD", "OPTIONS"}
     if mutation:
+        if request.args:
+            raise BadRequest("Admin mutations accept JSON fields only.")
         request.max_content_length = 16384
         if request.content_length is not None and request.content_length > 16384:
             raise RequestEntityTooLarge()
@@ -480,6 +507,17 @@ def _guard() -> Response | None:
     if permission in PREAUTH:
         if principal is not None or context is None:
             raise Unauthorized()
+        # Bound stale/consumed restricted proofs before SQL authority reads;
+        # valid proofs also share the account quota after identity lookup.
+        if permission in {"auth.complete", "auth.enrol"}:
+            scope = "factor" if permission == "auth.complete" else "enrolment"
+            admin_store.take_limits(
+                [
+                    (f"{scope}:ip:{identity(ip)}", 10),
+                    (f"{scope}:context:{token_hash(context.bearer)}", 5),
+                ],
+                sessions.milliseconds(stamp),
+            )
         user_id = _restricted(context, permission, stamp)
         body = request.get_json(silent=True)
         identifier = body.get("email", "") if isinstance(body, dict) else ""
@@ -500,8 +538,9 @@ def _guard() -> Response | None:
                 identifier,
                 ip=ip,
                 stamp=stamp,
+                include_ip=permission != "auth.complete",
             )
-        else:
+        elif permission != "auth.enrol":
             admin_store.take_limits(
                 [
                     (f"enrolment:ip:{identity(ip)}", 10),
@@ -553,8 +592,21 @@ def _headers(response: Response) -> Response:
                 response.headers.pop(header, None)
         for name in ("ETag", "Age", "Expires", "Last-Modified"):
             response.headers.pop(name, None)
+        if g.pop("admin_clear_cookies", False) and response.status_code == 200:
+            clear_session_cookie(response)
+            response.delete_cookie(
+                sessions.PREAUTH_COOKIE, secure=True, httponly=True, samesite="Strict", path="/"
+            )
+        installed = g.pop("admin_new_session", None)
+        if installed is not None and response.status_code == 200:
+            reservation, principal = installed
+            session_cookie(response, reservation.bearer, principal.expires)
         context = g.pop("admin_new_preauth", None)
-        if context is not None and response.status_code == 200 and request.method == "GET":
+        if (
+            context is not None
+            and response.status_code == 200
+            and request.method in {"GET", "POST"}
+        ):
             response.set_cookie(
                 sessions.PREAUTH_COOKIE,
                 context.bearer,

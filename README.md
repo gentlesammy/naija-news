@@ -1,5 +1,15 @@
 # NaijaNews
 
+[Stages 8a.6–8a.7](docs/phase-8a-stages-8a.6-8a.7.md) add audited CLI bootstrap,
+password/TOTP login, session-bound step-up, restricted enrolment/recovery and
+owner-protected account/invitation management. Migration **c860001 after c810001**
+keeps encrypted pending factors separate from confirmed credentials. See the
+report for operator procedures, local verification and remaining gates, and
+[ADR 0022](docs/adr/0022-admin-authentication-and-account-lifecycle.md) for failure
+and last-owner contracts. Development is not migrated or activated; notification
+dispatch, UI, HTTPS acceptance and formal security/hosted/owner approval remain
+subsequent work. Earlier checkpoints below retain their historical scope/results.
+
 [Stages 8a.4–8a.5](docs/phase-8a-stages-8a.4-8a.5.md) add durable/Redis session
 authority, audited revocation, default-deny permissions, same-origin CSRF and
 distributed abuse controls. The new CSRF bootstrap uses a separate admin OpenAPI

@@ -89,6 +89,15 @@ class NaijaNewsApi(Api):
                     ),
                 },
             )
+            self.spec.components.security_scheme(
+                "AdminPreauth",
+                {
+                    "type": "apiKey",
+                    "in": "cookie",
+                    "name": "__Host-admin-preauth",
+                    "description": "Bounded restricted context; never an authenticated session.",
+                },
+            )
             for blueprint in blueprints:
                 self.register_blueprint(blueprint)
             if docs_blueprint is not None:

@@ -30,6 +30,8 @@ ACTION_NAMES = frozenset(
         "factor.reset",
         "role.changed",
         "account.disabled",
+        "account.enabled",
+        "account.bootstrapped",
         "invite.created",
         "invite.revoked",
         "invite.accepted",

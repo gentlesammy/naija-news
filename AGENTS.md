@@ -8,6 +8,27 @@ Conventions for anyone (human or AI agent) working in this repository. Read [arc
 
 ## Current milestone checkpoint
 
+- **Stages 8a.6–8a.7 (2026-11-22):** [Report](docs/phase-8a-stages-8a.6-8a.7.md)
+  and [ADR 0022](docs/adr/0022-admin-authentication-and-account-lifecycle.md) add CLI
+  bootstrap/emergency recovery, password/TOTP login, step-up and guarded account,
+  session and invitation management. Apply **c860001 after c810001** before updated
+  readers/writers; it stores encrypted pending challenge factors. Development is
+  untouched. All sensitive writers retain management lock 801001 and current
+  session/permission checks. Enrolment/recovery never issues a full session;
+  challenge consumption and TOTP replay state commit with pending reservation
+  before Redis install/SQL activation. Routine reset/demotion/deactivation must
+  preserve a usable enrolled owner; sole-owner emergency replacement confirms the
+  new factor before atomic change. Reissue cancels old unused invites and pending
+  setup; proofs for the same account conservatively cancel other outstanding
+  challenges. Tokens/codes/setup secrets are once-only private outputs, not logs.
+  Generate separate admin artifacts; public contracts stay unchanged. Actual
+  notification dispatch/country detection remains 8a.8, UI 8a.9–10, real HTTPS
+  acceptance 8a.11 and final review/handoff 8a.12–13. Read the report for actual
+  checks and retained failures; hosted/security/owner gates remain open.
+  Mandatory local backend verification passes 1,324 tests (712 integration),
+  including 72 account lifecycle cases. Strict mypy covers 122 application files,
+  and all six import contracts pass.
+
 - **Stages 8a.4–8a.5 (2026-11-17):** [Report](docs/phase-8a-stages-8a.4-8a.5.md)
   and [ADR 0021](docs/adr/0021-bounded-admin-sessions-and-request-guards.md) add bounded
   Redis/SQL session authority, audited revocation/rotation, explicit permissions,

@@ -9,7 +9,7 @@ from flask import Response
 
 def private_path(path: str) -> str:
     # Malformed tokens with decoded slashes must not leak through 404 diagnostics.
-    return re.sub(r"(/api/v1/admin/invites/).*", r"\1[redacted]", path)
+    return re.sub(r"(/api/v1/admin/invites/).*", r"\1[redacted]", path, flags=re.DOTALL)
 
 
 def session_cookie(

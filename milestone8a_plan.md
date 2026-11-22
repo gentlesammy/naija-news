@@ -289,6 +289,11 @@ challenge-only, disabled, expired and stale-generation states are covered.
 
 ## Stage 8a.6 — Deliver authentication and first-owner bootstrap
 
+**Status:** Implemented locally; [report](docs/phase-8a-stages-8a.6-8a.7.md) and
+[ADR 0022](docs/adr/0022-admin-authentication-and-account-lifecycle.md) record the
+journeys, operator procedure, checks and remaining gates. Migration c860001 follows
+c810001; no development migration or real account creation is performed.
+
 **Goal:** Complete a secure CLI → enrolment → password/TOTP → session journey.
 
 **Primary files:** Account services, auth schemas/routes, CLI and protocol tests.
@@ -314,6 +319,11 @@ cross-process cases pass; password-only or pending-enrolment requests cannot rea
 protected resources. No real admin is created by the test suite.
 
 ## Stage 8a.7 — Implement invitations, recovery and account safeguards
+
+**Status:** Implemented locally with 8a.6; see the report/ADR above for one-use
+proofs, owner safeguards, conservative challenge cancellation, private delivery,
+failure recovery and actual local evidence. Provider dispatch, UI, real HTTPS,
+independent review, hosted checks and owner sign-off remain subsequent stages.
 
 **Goal:** Manage administrators without weakening the authentication boundary.
 

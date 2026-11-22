@@ -16,6 +16,42 @@ from app.core.admin_http import private_path, session_cookie
 from app.services import admin_security as security
 
 
+def test_malformed_identity_encoding_is_a_bounded_client_error():
+    from werkzeug.exceptions import BadRequest
+
+    with pytest.raises(BadRequest, match="encoding"):
+        security.identity("\ud800")
+
+
+def test_account_management_booleans_keep_explicit_contract_types():
+    from marshmallow import ValidationError
+
+    from app.schemas.admin import AdminManageSchema
+
+    schema = AdminManageSchema()
+    for value in ["true", "false", 0, 1, None]:
+        with pytest.raises(ValidationError):
+            schema.load({"active": value})
+    assert schema.load({"active": False}) == {"active": False}
+    properties = create_app("testing").extensions["admin_openapi"]["components"]["schemas"][
+        "AdminManage"
+    ]["properties"]
+    assert properties["active"]["type"] == "boolean"
+    assert properties["reset_factor"]["enum"] == [True]
+
+
+def test_bootstrap_password_is_not_accepted_in_process_arguments():
+    result = (
+        create_app("testing")
+        .test_cli_runner()
+        .invoke(
+            args=["admin", "create", "synthetic@example.test", "--password", "not-a-secret-fixture"]
+        )
+    )
+    assert result.exit_code == 2
+    assert "No such option" in result.output and "--password" in result.output
+
+
 @pytest.mark.parametrize(
     "permission,method,step_up",
     [
@@ -175,15 +211,17 @@ def test_cold_repeated_factory_exports_are_isolated_and_public_unchanged():
     expected = first.extensions["admin_openapi"]
     second = create_app("testing")
     assert second.extensions["admin_openapi"] == expected
-    assert set(expected["paths"]) == {"/api/v1/admin/auth/csrf"}
-    assert set(expected["components"]["schemas"]) <= {
-        "AdminCsrf",
-        "AdminCsrfData",
-        "AdminEmptyMeta",
-        "Problem",
-        "Error",
-        "PaginationMetadata",
-    }
+    committed = json.loads(
+        (Path(__file__).resolve().parents[3] / "docs/openapi/v1-admin.json").read_bytes()
+    )
+    assert expected == committed
+    assert all(path.startswith("/api/v1/admin/") for path in expected["paths"])
+    for methods in expected["paths"].values():
+        for method, operation in methods.items():
+            if method == "parameters":
+                continue
+            assert operation["x-permission"] in security.KNOWN
+            assert operation["x-step-up"] == (operation["x-permission"] in security.STEP_UP)
     for app in (first, second):
         assert app.test_client().get("/api/v1/openapi.json").get_json() == public
         assert all(not path.startswith("/api/v1/admin") for path in public["paths"])
@@ -202,8 +240,8 @@ def test_explicit_permission_sets_and_mandatory_step_up():
 @pytest.mark.parametrize(
     "method,path,status",
     [
-        ("GET", "/api/v1/admin/auth/login", 404),
-        ("OPTIONS", "/api/v1/admin/auth/login", 404),
+        ("GET", "/api/v1/admin/auth/login", 405),
+        ("OPTIONS", "/api/v1/admin/auth/missing", 404),
         ("POST", "/api/v1/admin/auth/csrf", 405),
     ],
 )
@@ -215,6 +253,15 @@ def test_unmatched_admin_methods_preserve_routing_errors_without_dependencies(me
     assert not any(key.lower().startswith("access-control-") for key, _ in response.headers)
 
 
-@pytest.mark.parametrize("suffix", ["secret/accept", "malformed/secret/accept", "secret/other"])
+@pytest.mark.parametrize(
+    "suffix",
+    [
+        "secret/accept",
+        "malformed/secret/accept",
+        "secret/other",
+        "\nsecret/accept",
+        "\r\nsecret/accept",
+    ],
+)
 def test_invite_path_redaction_includes_malformed_tokens(suffix):
     assert private_path("/api/v1/admin/invites/" + suffix) == "/api/v1/admin/invites/[redacted]"

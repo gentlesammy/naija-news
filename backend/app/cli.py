@@ -5,6 +5,7 @@ from __future__ import annotations
 import click
 from flask import Flask
 
+from app.admin_cli import register_admin_cli
 from app.ingestion.pipeline import run_pipeline
 from app.ingestion.retention import prune_expired_data
 from app.services.seed import seed_all
@@ -13,6 +14,7 @@ from app.services.story_maintenance import reconcile_leads
 
 def register_cli(app: Flask) -> None:
     """Register custom CLI commands with the Flask application."""
+    register_admin_cli(app)
 
     @app.cli.group("stories")
     def stories_group() -> None:

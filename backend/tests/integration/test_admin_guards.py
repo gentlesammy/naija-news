@@ -250,7 +250,7 @@ def test_admin_cors_conditionals_methods_content_type_and_redacted_errors(
         headers=headers(reservation.csrf),
         json={},
     )
-    assert missing.status_code == 404 and secret not in missing.get_data(as_text=True)
+    assert missing.status_code == 401 and secret not in missing.get_data(as_text=True)
     assert secret not in caplog.text
 
 

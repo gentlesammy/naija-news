@@ -14,7 +14,7 @@ Stages 4.10–4.11 add mandatory Phase 4 acceptance cases, live OpenAPI validati
 
 Status: **Revision 27 (2026-11-12): Phases 0–2 are complete. Phase 3 implementation through Stages 3.0–3.10 is ready for review, including mandatory integration CI, persisted quality evidence, and real cross-process refresh verification. Local results and operational contracts are in the [Phase 3 handoff](docs/phase-3-handoff.md). Phase acceptance still requires a green hosted CI run and owner sign-off; this checkout has no Git remote, so no hosted result is claimed. Stage 4.1 public schema/cursor foundations are implemented at the owner's request; Stages 4.0-4.11 are implemented locally, with final acceptance pending, including ranked coverage, accurate polling, response caching, and HTTP validators. Earlier Stage 4.2 verification passed 560 backend tests (194 integration); the current batch evidence is linked above. Hosted CI is deferred by the owner. See [Stage 4.0 evidence](docs/phase-4-stage-4.0.md). See [Stage 4.1 evidence](docs/phase-4-stage-4.1.md) and [ADR 0003](docs/adr/0003-public-contract-foundations.md). The unchanged 300-pair fixture and 0.30/0.25 thresholds remain. D18 seed activation is deferred by the owner, and refresh delivery stays disabled until the Phase 7 receiver exists. Earlier baseline/live-publisher evidence is historical.**
 
-This document describes the target architecture and implemented foundations, core models/seeds, seven-stage ingestion, maintenance, and cache/refresh producers. The stack contains PostgreSQL, Redis, a migration service, Flask API, Celery worker, beat, and Next.js public news pages. Backend tooling, Makefile, pre-commit hooks, and CI exist. Article, discovery, story, and update read endpoints are implemented. Response caching, HTTP validators, distributed rate limits, and public CORS are implemented. The public frontend, refresh receiver and isolated acceptance tooling are implemented locally; [Phase 7 verification](docs/phase-7-verification.md) records failed and pending acceptance gates. Admin API and production infrastructure remain planned; publisher-image storage is retired. Milestones 1 and 2 are both part of **Phase 0**, not the later ingestion Phase 2.
+This document describes the target architecture and implemented foundations, core models/seeds, seven-stage ingestion, maintenance, and cache/refresh producers. The stack contains PostgreSQL, Redis, a migration service, Flask API, Celery worker, beat, and Next.js public news pages. Backend tooling, Makefile, pre-commit hooks, and CI exist. Article, discovery, story, and update read endpoints are implemented. Response caching, HTTP validators, distributed rate limits, and public CORS are implemented. The public frontend, refresh receiver and isolated acceptance tooling are implemented locally; [Phase 7 verification](docs/phase-7-verification.md) records failed and pending acceptance gates. Admin authentication/account APIs are implemented locally; the admin UI, operational APIs and production infrastructure remain planned. Publisher-image storage is retired. Milestones 1 and 2 are both part of **Phase 0**, not the later ingestion Phase 2.
 
 ## 1. Overview
 
@@ -578,6 +578,16 @@ Below the cards: the top 5 failing feeds, ingestion lag (time since the last new
 - **admin_recovery_codes**: `admin_user_id`, `code_hash`, `used_at`.
 
 ## 7c. Admin security
+
+**Stages 8a.6–8a.7 (2026-11-22):** [Report](docs/phase-8a-stages-8a.6-8a.7.md) and
+[ADR 0022](docs/adr/0022-admin-authentication-and-account-lifecycle.md) deliver
+CLI bootstrap, password/TOTP login, step-up, restricted enrolment/recovery and
+owner-protected account/invite/session APIs. Migration **c860001 after c810001**
+isolates encrypted pending factors from confirmed credentials. Every sensitive
+write rechecks authority under management lock 801001; last-owner invariants include
+routine resets and emergency CLI replacement. Development is unchanged. Separate
+admin contracts are regenerated; dispatch, UI, HTTPS and formal security/hosted/
+owner acceptance remain later gates. Earlier dated checkpoints retain their scope.
 
 **Stages 8a.4–8a.5 (2026-11-17):** [Report](docs/phase-8a-stages-8a.4-8a.5.md) and
 [ADR 0021](docs/adr/0021-bounded-admin-sessions-and-request-guards.md) record bounded

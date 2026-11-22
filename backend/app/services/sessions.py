@@ -480,11 +480,9 @@ def revoke(
     digest = None
     try:
         with db.session.begin():
-            current = authorize_in_transaction(
-                principal, step_up=target_id not in {None, principal.user_id}
-            )
+            current = authorize_in_transaction(principal, step_up=target_id is not None)
             target = target_id or current.user_id
-            if target != current.user_id and current.role != "owner":
+            if target_id is not None and current.role != "owner":
                 raise Forbidden()
             row = db.session.get(AdminSession, handle, with_for_update=True)
             if row is None or row.user_id != target:
@@ -554,11 +552,9 @@ def list_sessions(principal: Principal, *, target_id: int | None = None) -> dict
     result = []
     try:
         with db.session.begin():
-            current = authorize_in_transaction(
-                principal, step_up=target_id not in {None, principal.user_id}
-            )
+            current = authorize_in_transaction(principal, step_up=target_id is not None)
             target = target_id or current.user_id
-            if target != current.user_id and current.role != "owner":
+            if target_id is not None and current.role != "owner":
                 raise Forbidden()
             rows = db.session.scalars(
                 select(AdminSession)

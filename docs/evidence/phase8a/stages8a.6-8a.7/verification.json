@@ -1,0 +1,339 @@
+{
+  "audits": {
+    "backend_requirements": 0,
+    "changed_source": 0,
+    "frontend_high": 1,
+    "frontend_retry": {
+      "exit_code": 1,
+      "vulnerabilities": {
+        "critical": 0,
+        "high": 0,
+        "info": 0,
+        "low": 0,
+        "moderate": 8
+      }
+    },
+    "git_history": 0
+  },
+  "backend_case_counts": {
+    "account_lifecycle": 72,
+    "integration": 712
+  },
+  "base_revision": "0523d81d505554fa8d35457985641f9347921bc4",
+  "branch": "feat/phase-8a-auth-account-lifecycle",
+  "captured_at": "2026-11-22T09:48:39.320891+00:00",
+  "frontend": {
+    "build": "passed",
+    "test_files": 25,
+    "tests": 351
+  },
+  "limits": [
+    "Development not migrated/activated",
+    "Hosted CI deferred",
+    "Independent security and owner acceptance pending",
+    "Real HTTPS/browser acceptance remains 8a.11"
+  ],
+  "mandatory_source_identity": {
+    "changed_files": [],
+    "matched_files": 238
+  },
+  "public_artifacts_unchanged": true,
+  "raw_artifacts": {
+    "gates-clustering-development.json.gz": {
+      "bytes": 33084,
+      "source_sha256": "35c595846a13daf96a6d820786816de122059dc18fae295462373da74da6957e"
+    },
+    "gates-clustering-holdout.json.gz": {
+      "bytes": 14415,
+      "source_sha256": "44342d7151fa6c1f9f084571dbf3c299c585fedc48af2b72fb8a1ba3c1726261"
+    },
+    "gates-cross-process-refresh.json.gz": {
+      "bytes": 268,
+      "source_sha256": "1d7c16999255be6473c2b6314de3e24307e2ae2e0577dde04c9f21ccb9bcf5eb"
+    },
+    "gates-phase4-acceptance.json.gz": {
+      "bytes": 148873,
+      "source_sha256": "d5c4405634d06f1443073d7ec1d0e42f69b9338697130260eca21b18c6aa1eda"
+    },
+    "gates-phase5-acceptance.json.gz": {
+      "bytes": 158261,
+      "source_sha256": "a1e0a53624b9039c880fa9b6a2e1c7f6ee3a7bdbfd0056e4a739d361c016e902"
+    },
+    "gates-phase6-acceptance.json.gz": {
+      "bytes": 140411,
+      "source_sha256": "d935151495c63b20dca4213a28166066c4e707643497085c127b8edc5e81ee3d"
+    },
+    "phase8a67-audit-status.json.gz": {
+      "bytes": 118,
+      "source_sha256": "ab3f51790c68c73206f2b9009270320097855c401ca86be4a94bbab71d5a1db6"
+    },
+    "phase8a67-audits.err.log.gz": {
+      "bytes": 528,
+      "source_sha256": "a30c9b4f14506bad9673c111c782ba09d71aa39daa878b583dd892b961b008f0"
+    },
+    "phase8a67-audits.out.log.gz": {
+      "bytes": 6632,
+      "source_sha256": "45de8c0ddaa30f6c4b112066fb4afa0514b384a8b4a4728b1d81c8fe6c774527"
+    },
+    "phase8a67-final-checks.err.log.gz": {
+      "bytes": 2702,
+      "source_sha256": "a924ed9be8e5062cba7a3002b7ca1a50a88361cf3a3d9be25560a25db46783d2"
+    },
+    "phase8a67-final-checks.out.log.gz": {
+      "bytes": 5560,
+      "source_sha256": "2efd92970e5df5cb73ae476bc5589d68a62c7d4c21dba6a85007594a36eb3d1d"
+    },
+    "phase8a67-final-focused.xml.gz": {
+      "bytes": 29972,
+      "source_sha256": "61986e2b97c597d60c8aa352c3f02336b2b07ed1c092c2b52da021f147c7420b"
+    },
+    "phase8a67-final-unit.xml.gz": {
+      "bytes": 6622,
+      "source_sha256": "7e21dfd2365a5116d54c43c07f6adf170341834bf11bb38c3a9224bb99c6fcc4"
+    },
+    "phase8a67-focused.err.log.gz": {
+      "bytes": 2702,
+      "source_sha256": "03acd07815797d543ca8e67a571aa8fbc2f9c69e32144e91ee11a2ba9b08a4c3"
+    },
+    "phase8a67-focused.out.log.gz": {
+      "bytes": 2632,
+      "source_sha256": "d5f0a4fb7c821c312149b9b3180eea43f264edc119b08f46be29cd84c906f25d"
+    },
+    "phase8a67-focused.xml.gz": {
+      "bytes": 21680,
+      "source_sha256": "2126a2bcdf2df07f8340331bb46c3a22e273a48806506a238044c4f7c8510e36"
+    },
+    "phase8a67-frontend-audit-retry.err.log.gz": {
+      "bytes": 685,
+      "source_sha256": "5e85f62a3c864cc1d7f46460c59d366b5bd092e6d5699af50ef8627874c8852e"
+    },
+    "phase8a67-frontend-audit-retry.out.log.gz": {
+      "bytes": 20,
+      "source_sha256": "04f2ffc8b996d2f124a8bc667632a21da2a771f56dbcec73b2e8d2685b7154da"
+    },
+    "phase8a67-frontend-audit-retry2.err.log.gz": {
+      "bytes": 301,
+      "source_sha256": "17a1ee7c9a020c0ba00ed61844ae087a05b14f591e7d5e9bcc6a613a29a27c6c"
+    },
+    "phase8a67-frontend-audit-retry2.out.log.gz": {
+      "bytes": 23524,
+      "source_sha256": "e224f25283ac4f543e88132585afd26262c6a963ee32d2336f72605cd0e84d9f"
+    },
+    "phase8a67-frontend.out.log.gz": {
+      "bytes": 1736,
+      "source_sha256": "ca57848e8536b64e5648baed100a2290b5814785c53fd71b28edc127f28c8cbd"
+    },
+    "phase8a67-full-attempt1-source.json.gz": {
+      "bytes": 26952,
+      "source_sha256": "1db83516a40744cd22a6fc6ef256364e894782be9091c928766ac4f38c62b18a"
+    },
+    "phase8a67-full-attempt1.err.log.gz": {
+      "bytes": 2702,
+      "source_sha256": "85d1b605412f666215f5ab13e6cb7e2c48bb96c8a129be0353036a167dc5014b"
+    },
+    "phase8a67-full-attempt1.out.log.gz": {
+      "bytes": 6140,
+      "source_sha256": "1fede9a5feedf601941bd5493776a47ee58d30d75bed557c667c7f835079f8bd"
+    },
+    "phase8a67-full-attempt1.xml.gz": {
+      "bytes": 155395,
+      "source_sha256": "c0a779ceff08906964886a15af4ae1ceaa001ccf07de8894cc1c23ef24150214"
+    },
+    "phase8a67-full-source.json.gz": {
+      "bytes": 26952,
+      "source_sha256": "4c5e04d1e553c01b8c51874d7007a5a39a3fc917bc55c86b616d8a99c0729366"
+    },
+    "phase8a67-full.xml.gz": {
+      "bytes": 331717,
+      "source_sha256": "a3e90d7f3cba295710d4720de72312ea7f0bf065694644b5e33499e2f678ed14"
+    },
+    "phase8a67-verify.err.log.gz": {
+      "bytes": 2701,
+      "source_sha256": "64dc926310b236140f4498828921b9730d3ea35d2793d3d6a0c8316972473b77"
+    },
+    "phase8a67-verify.out.log.gz": {
+      "bytes": 12644,
+      "source_sha256": "ed4923acbdf49bbd6a29cf677588f9f0e0f1658485a9709ba1bc0f6a9a663bf5"
+    }
+  },
+  "reports": {
+    "final-focused": [
+      {
+        "errors": "0",
+        "failures": "1",
+        "hostname": "2d73cefc6c98",
+        "name": "pytest",
+        "skipped": "0",
+        "tests": "136",
+        "time": "268.687",
+        "timestamp": "2026-11-22T04:11:35.770262+00:00"
+      }
+    ],
+    "final-unit": [
+      {
+        "errors": "0",
+        "failures": "0",
+        "hostname": "d8caf24ad7ec",
+        "name": "pytest",
+        "skipped": "0",
+        "tests": "44",
+        "time": "12.601",
+        "timestamp": "2026-11-22T08:26:13.774349+00:00"
+      }
+    ],
+    "focused": [
+      {
+        "errors": "0",
+        "failures": "1",
+        "hostname": "20ab31c66f3f",
+        "name": "pytest",
+        "skipped": "0",
+        "tests": "144",
+        "time": "209.166",
+        "timestamp": "2026-11-22T03:43:39.987468+00:00"
+      }
+    ],
+    "full": [
+      {
+        "errors": "0",
+        "failures": "0",
+        "hostname": "b0069a8c414f",
+        "name": "pytest",
+        "skipped": "0",
+        "tests": "1324",
+        "time": "1693.339",
+        "timestamp": "2026-11-22T08:27:20.708010+00:00"
+      }
+    ]
+  },
+  "sources_captured_after_verification": [
+    {
+      "path": "AGENTS.md",
+      "sha256": "4c9c4fdbe2f2016540e5c26f9f066ddd5a0aef5a887ea84a53bc586db34c827f"
+    },
+    {
+      "path": "README.md",
+      "sha256": "cde63f75beb148549a49466b78f577d059894fe316cd9a9c6c5f31bf8732aa01"
+    },
+    {
+      "path": "architecture.md",
+      "sha256": "c0bf453c9b32e28e4a5e65ce4d466e088065f8ac8dc632c2724cda49181fd5b9"
+    },
+    {
+      "path": "backend/app/admin_cli.py",
+      "sha256": "7c371c8c4e4b6ef181632907926a0cda5e4af4a997ee7a300a0ae0644db30359"
+    },
+    {
+      "path": "backend/app/api/v1/admin/__init__.py",
+      "sha256": "bd064e74241ba38c0e458ce67c3d6f4e8f8f1da36f14cd923a9219476f08d73b"
+    },
+    {
+      "path": "backend/app/api/v1/admin/auth.py",
+      "sha256": "cf5350e6b3b020373cec4eb65b213a3d14b971965b9fd39d725870e0647ed671"
+    },
+    {
+      "path": "backend/app/api/v1/admin/contracts.py",
+      "sha256": "3f1dfd68d8a6a580d5f7bd4565c026575558bfdf909e51795b397182b1465382"
+    },
+    {
+      "path": "backend/app/api/v1/admin/users.py",
+      "sha256": "01ba7b8730bb6c54b7835376cc76ff840604fc3ef208b8ffaa22d9e1aff61642"
+    },
+    {
+      "path": "backend/app/cli.py",
+      "sha256": "4fd484229b1c0730b29c3fb9bc4fa6af55e4be2137e9fc8a0d4687b82ab42a2b"
+    },
+    {
+      "path": "backend/app/core/admin_http.py",
+      "sha256": "cf891effd368c9d9be8a71ad0c459936df3d6c82e3f64faecaf0b14872750647"
+    },
+    {
+      "path": "backend/app/core/credentials.py",
+      "sha256": "a1d8feaae48e009eb7eac9e4f4730d3228aa91777c41f5a739ab899c98f26e3f"
+    },
+    {
+      "path": "backend/app/extensions.py",
+      "sha256": "b31f2357606fc5e4df14d6c0dfa1714ae05a8bda232e58cd83d2ce894ed48e83"
+    },
+    {
+      "path": "backend/app/models/accounts.py",
+      "sha256": "ae8fbfbf0c93afe91387f633ca5ac785a22cd06727cb8d44dc4b86c3bf06576a"
+    },
+    {
+      "path": "backend/app/schemas/admin.py",
+      "sha256": "8240769320a302b5d0396026827ba3fe1efdf96bea840085031b091372286124"
+    },
+    {
+      "path": "backend/app/services/admin_accounts.py",
+      "sha256": "b11173f5b16d3689c3e78b2a542194283553a10a441601effce9b5c04721e9f8"
+    },
+    {
+      "path": "backend/app/services/admin_security.py",
+      "sha256": "b91d7768f2bcff1dd27bf70e20bc376fd52800479ab786e338916b8648280a36"
+    },
+    {
+      "path": "backend/app/services/audit.py",
+      "sha256": "4cc1748bb5b9eb9e4480245da2cfde6ff6a0d9b72887d1ba50c6d6c91f7d0594"
+    },
+    {
+      "path": "backend/app/services/sessions.py",
+      "sha256": "40910d52a0d20f6811def84b79b3ed3a3bcaade80cccbc4963625d67798502b8"
+    },
+    {
+      "path": "backend/migrations/versions/c860001_pending_enrolment_factor.py",
+      "sha256": "af5ae92b1f1b420051632ba7a271c27ced126c51750394d3a1ead6f1bf7ec7b3"
+    },
+    {
+      "path": "backend/tests/contracts.py",
+      "sha256": "d930253a758afce3459a7f447f759ed777f984a67c6dd6186fb4aba56361afab"
+    },
+    {
+      "path": "backend/tests/integration/admin_account_process.py",
+      "sha256": "bc1b3334fcfbc43c9e0a69ef349a3f575191c38396aed38f67215b582788910a"
+    },
+    {
+      "path": "backend/tests/integration/test_admin_accounts.py",
+      "sha256": "953868798a8fcff83ba0ac885e0970ce4fd3868328723fe5da35c1bf047794a3"
+    },
+    {
+      "path": "backend/tests/integration/test_admin_guards.py",
+      "sha256": "6b054dcf2053823117099430c2e9e9100f128d84243db34e48b470809e412d5a"
+    },
+    {
+      "path": "backend/tests/integration/test_public_rate_limits.py",
+      "sha256": "46326937d56a7097e91c9318745b0fb9453ca0494cd8823faa84e29d76cc9467"
+    },
+    {
+      "path": "backend/tests/unit/core/test_credentials.py",
+      "sha256": "9b9c6736000e67e2a54974f188a8b55b4143906d0ccf7e9251feebe9184ca257"
+    },
+    {
+      "path": "backend/tests/unit/test_admin_security.py",
+      "sha256": "f995a6507d17a585a675bf377fdbb38b10d0dfd5d8be8b6ae8ec4fcceb403cc8"
+    },
+    {
+      "path": "docs/adr/0022-admin-authentication-and-account-lifecycle.md",
+      "sha256": "a7cb8ace23ca4b2f21739ea38c4498c4a3db40314a9f2ccbcc4fa9cd23410330"
+    },
+    {
+      "path": "docs/openapi/v1-admin.json",
+      "sha256": "9b54ac7b709471c20ec12e0b68abcaa7eeec98f5393889257eeaa50647bab21b"
+    },
+    {
+      "path": "docs/phase-8a-stages-8a.6-8a.7.md",
+      "sha256": "00d4f2414c4aa43e2835aa7588cd93606ee3f0d838e5b7a63a38490d3eb7226e"
+    },
+    {
+      "path": "frontend/src/lib/api/admin-response-contract.json",
+      "sha256": "efc58e3ad52a0e92fb714ba99153bf4373aa3fd6896ad75cbd58a6c5dc765e74"
+    },
+    {
+      "path": "frontend/src/lib/api/admin-schema.d.ts",
+      "sha256": "2119a1794b6ff0def33452f59a9e7fb4c57f68b6d7e678222c64ae98bef01e23"
+    },
+    {
+      "path": "milestone8a_plan.md",
+      "sha256": "167d0326b883cf4255dfc25c318376d7cb5979365ddbafa272f224db288ccc38"
+    }
+  ]
+}

@@ -12,9 +12,9 @@ def public_spec():
     return json.loads(path.read_text(encoding="utf-8"))
 
 
-def validate_response(response, path, *, spec=None):
+def validate_response(response, path, *, spec=None, method="get"):
     spec = spec or public_spec()
-    operation = spec["paths"][path]["get"]
+    operation = spec["paths"][path][method]
     declaration = operation["responses"][str(response.status_code)]
     if response.status_code == 304:
         assert "content" not in declaration and response.data == b""

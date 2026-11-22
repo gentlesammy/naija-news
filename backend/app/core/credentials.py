@@ -56,7 +56,11 @@ def _blocked_passwords() -> frozenset[str]:
 
 
 def validate_password(value: str) -> None:
-    if not 12 <= len(value) <= 128 or len(value.encode("utf-8")) > 1024:
+    try:
+        encoded = value.encode("utf-8")
+    except UnicodeError:
+        raise ValueError("Password must be valid UTF-8") from None
+    if not 12 <= len(value) <= 128 or len(encoded) > 1024:
         raise ValueError("Password must contain 12 through 128 characters and at most 1024 bytes")
     if value.casefold() in _blocked_passwords():
         raise ValueError("Choose a password outside the offline common-password list")
@@ -70,7 +74,11 @@ def hash_password(value: str) -> str:
 
 def verify_password(encoded: str | None, candidate: str) -> tuple[bool, bool]:
     """Unknown principals pay the same Argon2 cost; return valid / needs rehash."""
-    if not 1 <= len(candidate) <= 128 or len(candidate.encode("utf-8")) > 1024:
+    try:
+        size = len(candidate.encode("utf-8"))
+    except UnicodeError:
+        return False, False
+    if not 1 <= len(candidate) <= 128 or size > 1024:
         return False, False
     with _slot():
         try:

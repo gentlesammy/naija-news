@@ -27,6 +27,13 @@ def test_invalid_or_common_passwords_cannot_be_created(candidate):
         c.hash_password(candidate)
 
 
+def test_surrogate_password_input_fails_without_an_encoding_exception():
+    candidate = "synthetic password \ud800"
+    with pytest.raises(ValueError, match="UTF-8"):
+        c.hash_password(candidate)
+    assert c.verify_password(None, candidate) == (False, False)
+
+
 def test_corpus_integrity_and_hash_admission(monkeypatch):
     c._blocked_passwords.cache_clear()
     with monkeypatch.context() as patch:

@@ -1,4 +1,68 @@
 {
+  "AdminChallenge": {
+    "additionalProperties": false,
+    "properties": {
+      "data": {
+        "$ref": "#/components/schemas/AdminChallengeData"
+      },
+      "meta": {
+        "$ref": "#/components/schemas/AdminEmptyMeta"
+      }
+    },
+    "required": ["data", "meta"],
+    "type": "object"
+  },
+  "AdminChallengeData": {
+    "additionalProperties": false,
+    "properties": {
+      "csrf_token": {
+        "pattern": "^[A-Za-z0-9_-]{43}$",
+        "type": "string"
+      },
+      "provisioning_uri": {
+        "type": "string"
+      },
+      "secret": {
+        "pattern": "^[A-Z2-7]{32}$",
+        "type": "string"
+      },
+      "state": {
+        "enum": ["password", "bootstrap", "invite", "recovery"],
+        "type": "string"
+      }
+    },
+    "required": ["csrf_token", "state"],
+    "type": "object"
+  },
+  "AdminCodes": {
+    "additionalProperties": false,
+    "properties": {
+      "data": {
+        "$ref": "#/components/schemas/AdminCodesData"
+      },
+      "meta": {
+        "$ref": "#/components/schemas/AdminEmptyMeta"
+      }
+    },
+    "required": ["data", "meta"],
+    "type": "object"
+  },
+  "AdminCodesData": {
+    "additionalProperties": false,
+    "properties": {
+      "recovery_codes": {
+        "items": {
+          "pattern": "^[0-9a-f]{32}$",
+          "type": "string"
+        },
+        "maxItems": 10,
+        "minItems": 10,
+        "type": "array"
+      }
+    },
+    "required": ["recovery_codes"],
+    "type": "object"
+  },
   "AdminCsrf": {
     "additionalProperties": false,
     "properties": {
@@ -23,9 +87,263 @@
     "required": ["csrf_token"],
     "type": "object"
   },
+  "AdminEmpty": {
+    "additionalProperties": false,
+    "properties": {
+      "data": {
+        "$ref": "#/components/schemas/AdminEmptyMeta"
+      },
+      "meta": {
+        "$ref": "#/components/schemas/AdminEmptyMeta"
+      }
+    },
+    "required": ["data", "meta"],
+    "type": "object"
+  },
   "AdminEmptyMeta": {
     "additionalProperties": false,
     "properties": {},
+    "type": "object"
+  },
+  "AdminIdentity": {
+    "additionalProperties": false,
+    "properties": {
+      "data": {
+        "$ref": "#/components/schemas/AdminIdentityData"
+      },
+      "meta": {
+        "$ref": "#/components/schemas/AdminEmptyMeta"
+      }
+    },
+    "required": ["data", "meta"],
+    "type": "object"
+  },
+  "AdminIdentityData": {
+    "additionalProperties": false,
+    "properties": {
+      "csrf_token": {
+        "pattern": "^[A-Za-z0-9_-]{43}$",
+        "type": "string"
+      },
+      "email": {
+        "format": "email",
+        "type": "string"
+      },
+      "id": {
+        "type": "integer"
+      },
+      "permissions": {
+        "items": {
+          "type": "string"
+        },
+        "type": "array"
+      },
+      "role": {
+        "enum": ["viewer", "editor", "owner"],
+        "type": "string"
+      },
+      "step_up_expires_at": {
+        "format": "date-time",
+        "nullable": true,
+        "type": "string"
+      }
+    },
+    "required": [
+      "csrf_token",
+      "id",
+      "permissions",
+      "role",
+      "step_up_expires_at"
+    ],
+    "type": "object"
+  },
+  "AdminInviteData": {
+    "additionalProperties": false,
+    "properties": {
+      "consumed": {
+        "type": "boolean"
+      },
+      "email": {
+        "format": "email",
+        "type": "string"
+      },
+      "expires_at": {
+        "format": "date-time",
+        "type": "string"
+      },
+      "id": {
+        "type": "integer"
+      },
+      "revoked": {
+        "type": "boolean"
+      },
+      "role": {
+        "type": "string"
+      }
+    },
+    "required": ["consumed", "email", "expires_at", "id", "revoked", "role"],
+    "type": "object"
+  },
+  "AdminInviteList": {
+    "additionalProperties": false,
+    "properties": {
+      "data": {
+        "items": {
+          "$ref": "#/components/schemas/AdminInviteData"
+        },
+        "type": "array"
+      },
+      "meta": {
+        "$ref": "#/components/schemas/AdminListMeta"
+      }
+    },
+    "required": ["data", "meta"],
+    "type": "object"
+  },
+  "AdminListMeta": {
+    "additionalProperties": false,
+    "properties": {
+      "next_cursor": {
+        "nullable": true,
+        "type": "string"
+      }
+    },
+    "required": ["next_cursor"],
+    "type": "object"
+  },
+  "AdminSessionData": {
+    "additionalProperties": false,
+    "properties": {
+      "created_at": {
+        "format": "date-time",
+        "type": "string"
+      },
+      "current": {
+        "type": "boolean"
+      },
+      "device": {
+        "type": "string"
+      },
+      "id": {
+        "format": "uuid",
+        "type": "string"
+      },
+      "ip": {
+        "nullable": true,
+        "type": "string"
+      },
+      "last_seen": {
+        "format": "date-time",
+        "type": "string"
+      }
+    },
+    "required": ["created_at", "current", "device", "id", "ip", "last_seen"],
+    "type": "object"
+  },
+  "AdminSessionList": {
+    "additionalProperties": false,
+    "properties": {
+      "data": {
+        "items": {
+          "$ref": "#/components/schemas/AdminSessionData"
+        },
+        "type": "array"
+      },
+      "meta": {
+        "$ref": "#/components/schemas/AdminListMeta"
+      }
+    },
+    "required": ["data", "meta"],
+    "type": "object"
+  },
+  "AdminStep": {
+    "additionalProperties": false,
+    "properties": {
+      "data": {
+        "$ref": "#/components/schemas/AdminStepData"
+      },
+      "meta": {
+        "$ref": "#/components/schemas/AdminEmptyMeta"
+      }
+    },
+    "required": ["data", "meta"],
+    "type": "object"
+  },
+  "AdminStepData": {
+    "additionalProperties": false,
+    "properties": {
+      "step_up_expires_at": {
+        "format": "date-time",
+        "type": "string"
+      }
+    },
+    "required": ["step_up_expires_at"],
+    "type": "object"
+  },
+  "AdminToken": {
+    "additionalProperties": false,
+    "properties": {
+      "data": {
+        "$ref": "#/components/schemas/AdminTokenData"
+      },
+      "meta": {
+        "$ref": "#/components/schemas/AdminEmptyMeta"
+      }
+    },
+    "required": ["data", "meta"],
+    "type": "object"
+  },
+  "AdminTokenData": {
+    "additionalProperties": false,
+    "properties": {
+      "expires_at": {
+        "format": "date-time",
+        "type": "string"
+      },
+      "id": {
+        "type": "integer"
+      },
+      "token": {
+        "pattern": "^[A-Za-z0-9_-]{43}$",
+        "type": "string"
+      }
+    },
+    "type": "object"
+  },
+  "AdminUserData": {
+    "additionalProperties": false,
+    "properties": {
+      "email": {
+        "format": "email",
+        "type": "string"
+      },
+      "id": {
+        "type": "integer"
+      },
+      "role": {
+        "type": "string"
+      },
+      "status": {
+        "type": "string"
+      }
+    },
+    "required": ["email", "id", "role", "status"],
+    "type": "object"
+  },
+  "AdminUserList": {
+    "additionalProperties": false,
+    "properties": {
+      "data": {
+        "items": {
+          "$ref": "#/components/schemas/AdminUserData"
+        },
+        "type": "array"
+      },
+      "meta": {
+        "$ref": "#/components/schemas/AdminListMeta"
+      }
+    },
+    "required": ["data", "meta"],
     "type": "object"
   },
   "Problem": {
