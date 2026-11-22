@@ -579,6 +579,12 @@ Below the cards: the top 5 failing feeds, ingestion lag (time since the last new
 
 ## 7c. Admin security
 
+**Stage 8a.11:** [Report](docs/phase-8a-stage-8a.11.md) and
+[ADR 0025](docs/adr/0025-isolated-https-admin-acceptance.md) describe the
+isolated nginx TLS lab, real Chromium and Flask account journeys, and
+dependency fault injection. The fixture uses the repository's runtime audit
+grants and shared PostgreSQL/Redis behind two independent API processes.
+
 **Stages 8a.9–8a.10:** [Report](docs/phase-8a-stages-8a.9-8a.10.md) and
 [ADR 0024](docs/adr/0024-admin-interface-and-browser-authority.md) record the
 dynamic admin layout and strict per-response CSP. The browser uses fixed,

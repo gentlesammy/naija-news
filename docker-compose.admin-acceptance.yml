@@ -1,0 +1,122 @@
+# Standalone Stage 8a.11 lab. The runner owns all credentials and resources.
+x-app: &app
+  image: ${ADMIN_LAB_BACKEND:?Run verify-admin-stack.py}
+  environment: &app-environment
+    APP_ENV: development
+    SECRET_KEY: ${ADMIN_LAB_SECRET:?Run verify-admin-stack.py}
+    DATABASE_URL: postgresql+psycopg://lab_runtime:${ADMIN_LAB_RUNTIME_PASSWORD:?Run verify-admin-stack.py}@postgres:5432/phase8a_https
+    REDIS_URL: redis://:${ADMIN_LAB_REDIS_PASSWORD:?Run verify-admin-stack.py}@redis:6379/0
+    CELERY_BROKER_URL: redis://:${ADMIN_LAB_REDIS_PASSWORD:?Run verify-admin-stack.py}@redis:6379/0
+    CELERY_RESULT_BACKEND: redis://:${ADMIN_LAB_REDIS_PASSWORD:?Run verify-admin-stack.py}@redis:6379/1
+    ADMIN_ORIGIN: https://127.0.0.1:${ADMIN_LAB_PORT:?Run verify-admin-stack.py}
+    ADMIN_CREDENTIALS_ENABLED: "true"
+    ADMIN_CREDENTIAL_KEY_ID: lab
+    ADMIN_CREDENTIAL_KEYS: ${ADMIN_LAB_KEYS:?Run verify-admin-stack.py}
+    ADMIN_NOTIFICATION_PROVIDER: console
+    CORS_ORIGINS: https://public-client.example.test
+    API_DOCS_ENABLED: "false"
+    LOG_LEVEL: WARNING
+    REVALIDATION_ENABLED: "false"
+    ADMIN_LAB_PROJECT: ${ADMIN_LAB_PROJECT:?Run verify-admin-stack.py}
+  volumes:
+    - ./backend:/app:ro
+    - ./docs:/docs:ro
+  tmpfs: ["/tmp:size=48m"]
+  mem_limit: 384m
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: lab_migrator
+      POSTGRES_DB: phase8a_https
+      POSTGRES_PASSWORD: ${ADMIN_LAB_DB_PASSWORD:?Run verify-admin-stack.py}
+    tmpfs: ["/var/lib/postgresql/data:size=256m"]
+    volumes:
+      - ./infra/postgres/init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U lab_migrator -d phase8a_https"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+    mem_limit: 384m
+
+  redis:
+    image: redis:7-alpine
+    environment:
+      LAB_REDIS_PASSWORD: ${ADMIN_LAB_REDIS_PASSWORD:?Run verify-admin-stack.py}
+    command: ["sh", "-c", "exec redis-server --requirepass \"$$LAB_REDIS_PASSWORD\" --save '' --appendonly no"]
+    tmpfs: ["/data:size=32m"]
+    healthcheck:
+      test: ["CMD-SHELL", "REDISCLI_AUTH=\"$$LAB_REDIS_PASSWORD\" redis-cli ping | grep -q PONG"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+    mem_limit: 96m
+
+  ingress:
+    image: nginx@sha256:901e593c95dc85f5a729f5765516321366ef4ac401821431d408897e95287d0a
+    entrypoint:
+      - /bin/sh
+      - -ec
+      - envsubst '$$ADMIN_LAB_PORT' < /etc/nginx/lab.conf > /tmp/nginx.conf && exec nginx -c /tmp/nginx.conf -g 'daemon off;'
+    environment:
+      ADMIN_LAB_PORT: ${ADMIN_LAB_PORT:?Run verify-admin-stack.py}
+    volumes:
+      - ./infra/nginx/admin-acceptance.conf:/etc/nginx/lab.conf:ro
+      - type: bind
+        source: ${ADMIN_LAB_TLS:?Run verify-admin-stack.py}
+        target: /tls
+        read_only: true
+        bind:
+          create_host_path: false
+    ports:
+      - "127.0.0.1:${ADMIN_LAB_PORT}:${ADMIN_LAB_PORT}"
+    tmpfs: ["/tmp:size=16m"]
+    mem_limit: 64m
+    networks: [default, edge]
+
+  prepare:
+    <<: *app
+    profiles: [tools]
+    environment:
+      <<: *app-environment
+      ADMIN_LAB_MIGRATOR_URL: postgresql+psycopg://lab_migrator:${ADMIN_LAB_DB_PASSWORD:?Run verify-admin-stack.py}@postgres:5432/phase8a_https
+      ADMIN_LAB_RUNTIME_PASSWORD: ${ADMIN_LAB_RUNTIME_PASSWORD:?Run verify-admin-stack.py}
+    volumes:
+      - ./backend:/app:ro
+      - ./infra/postgres:/infra/postgres:ro
+    entrypoint: ["python", "-m", "tests.phase8a_https", "prepare"]
+
+  api-a:
+    <<: *app
+    command: ["gunicorn", "--bind", "0.0.0.0:5000", "--workers", "1", "--threads", "2", "tests.phase8a_https:serve()"]
+
+  api-b:
+    <<: *app
+    command: ["gunicorn", "--bind", "0.0.0.0:5000", "--workers", "1", "--threads", "2", "tests.phase8a_https:serve()"]
+
+  frontend:
+    image: ${ADMIN_LAB_FRONTEND:?Run verify-admin-stack.py}
+    command: ["node", "node_modules/next/dist/bin/next", "start", "--hostname", "0.0.0.0"]
+    environment:
+      NODE_ENV: production
+      SITE_URL: https://127.0.0.1:${ADMIN_LAB_PORT}
+      API_INTERNAL_URL: http://api-a:5000
+    tmpfs: ["/tmp:size=32m", "/app/.next/cache:uid=1000,gid=1000,size=64m"]
+    mem_limit: 512m
+
+  worker:
+    <<: *app
+    profiles: [delivery]
+    command: ["celery", "-A", "tests.phase8a_worker:celery", "worker", "--pool=solo", "--concurrency=1", "-Q", "celery", "--without-gossip", "--without-mingle", "--without-heartbeat", "--loglevel=WARNING"]
+
+  beat:
+    <<: *app
+    profiles: [delivery]
+    command: ["celery", "-A", "tests.phase8a_worker:celery", "beat", "--schedule=/tmp/admin-lab-beat", "--loglevel=WARNING"]
+
+networks:
+  default:
+    internal: true
+  edge: {}

@@ -8,6 +8,17 @@ Conventions for anyone (human or AI agent) working in this repository. Read [arc
 
 ## Current milestone checkpoint
 
+- **Stage 8a.11:** [Report](docs/phase-8a-stage-8a.11.md) and
+  [ADR 0025](docs/adr/0025-isolated-https-admin-acceptance.md) introduce the
+  standalone admin HTTPS lab. Use `infra/scripts/verify-admin-stack.ps1` or
+  `.sh` to bind a disposable loopback nginx listener, migrate with a separate
+  runtime role, and test browser cookies and cross-process admin authority.
+  The runner owns the TLS material, credentials, network, and cleanup.
+  All five local case groups passed with the pinned Linux client, including
+  six Chromium journeys. Thirteen lower-layer Flask tests passed. Windows
+  host TLS resets and the verified Linux fallback are recorded in the report.
+  Stage 8a.12 adds mandatory evidence and independent review.
+
 - **Stages 8a.9–8a.10:** [Report](docs/phase-8a-stages-8a.9-8a.10.md) and
   [ADR 0024](docs/adr/0024-admin-interface-and-browser-authority.md) add the
   dynamic Next.js admin shell, account self-service, and owner users, invitations,

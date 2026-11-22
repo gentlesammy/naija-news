@@ -1,0 +1,74 @@
+{
+  "project": "naijanews-admin-0d2292678376",
+  "cases": {
+    "https-network-cors-and-csrf": {
+      "status": "passed",
+      "detail": {
+        "document_and_api_paths": 12,
+        "internal_denials": 28,
+        "isolated_tls_trust": true
+      }
+    },
+    "real-chromium": {
+      "status": "passed",
+      "count": 6
+    },
+    "lost-enqueue-worker-and-provider-recovery": {
+      "status": "passed",
+      "detail": {
+        "lost_enqueue": true,
+        "recovered_by_beat": true,
+        "provider_failures": 1,
+        "attempts": 2
+      }
+    },
+    "redis-and-postgres-fail-closed": {
+      "status": "passed",
+      "detail": {
+        "redis_and_database": "failed closed and recovered",
+        "failed_logout_preserved_cookie": true
+      }
+    },
+    "cross-process-consumption-and-revocation": {
+      "status": "passed",
+      "detail": {
+        "totp": [
+          200,
+          401
+        ],
+        "revocation": [
+          200,
+          401
+        ],
+        "recovery": [
+          401,
+          200
+        ],
+        "invite": [
+          200,
+          401
+        ],
+        "last_owner": [
+          409,
+          200
+        ]
+      }
+    }
+  },
+  "client": "isolated-linux-ingress-namespace",
+  "frontend_source_sha256": "8745d4a170c617a171b5184cc9107e66622082ae310c57e87603bc79c8c316fc",
+  "git_revision": "94374b4a86590663afa6f8ab0a538185291d00ef",
+  "migration": "c880001",
+  "browser_cases": [
+    "trusted-tls-csp-and-frame-denial",
+    "owner-enrolment-and-first-party-cookies",
+    "owner-invitation-enrolment-and-sign-in",
+    "step-up-expiry-password-change-and-logout",
+    "recovery-and-idle-session-expiry",
+    "login-lockout-at-real-threshold"
+  ],
+  "cleanup": {
+    "containers": 0,
+    "networks": 0
+  }
+}

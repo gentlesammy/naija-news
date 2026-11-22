@@ -1,0 +1,121 @@
+[
+  {
+    "project": "naijanews-admin-aadc250389be",
+    "cases": {},
+    "frontend_source_sha256": "6bbcd61c2133153678ffc5538199535fa6ac8b6c3ef373baab1de1ef6e13f016",
+    "git_revision": "94374b4a86590663afa6f8ab0a538185291d00ef",
+    "failed": {
+      "case": "startup",
+      "reason": "TimeoutExpired"
+    },
+    "cleanup": {
+      "containers": 0,
+      "networks": 0
+    }
+  },
+  {
+    "project": "naijanews-admin-efcc84def2fd",
+    "cases": {},
+    "frontend_source_sha256": "875dc4d31d02373ea204dfa4f348ce0df7f0e0efedda7873a1d682fc7d11e2ef",
+    "git_revision": "94374b4a86590663afa6f8ab0a538185291d00ef",
+    "failed": {
+      "case": "https-readiness",
+      "reason": "Owned HTTPS stack did not become ready"
+    },
+    "cleanup": {
+      "containers": 0,
+      "networks": 0
+    }
+  },
+  {
+    "project": "naijanews-admin-535e6c32539b",
+    "cases": {},
+    "frontend_source_sha256": "4145d6c8f6f31041a4631d93a78ce7ffcec6d636b8fd284e9a7db00d08ae6b27",
+    "git_revision": "94374b4a86590663afa6f8ab0a538185291d00ef",
+    "failed": {
+      "case": "https-readiness",
+      "reason": "Generated TLS authority did not verify the loopback leaf"
+    },
+    "cleanup": {
+      "containers": 0,
+      "networks": 0
+    }
+  },
+  {
+    "project": "naijanews-admin-66a2bb5a3667",
+    "cases": {
+      "linux-https-transport-smoke": {
+        "status": "failed",
+        "reason": "SSLCertVerificationError"
+      }
+    },
+    "client": "isolated-linux-ingress-namespace",
+    "frontend_source_sha256": "893a8bcfbd8f2b1cecddba923fc268b340df2c93bb6c81239da88fd8ff86bdef",
+    "git_revision": "94374b4a86590663afa6f8ab0a538185291d00ef",
+    "cleanup": {
+      "containers": 0,
+      "networks": 0
+    }
+  },
+  {
+    "project": "naijanews-admin-db767f39e13f",
+    "cases": {
+      "https-network-cors-and-csrf": {
+        "status": "passed",
+        "detail": {
+          "document_and_api_paths": 12,
+          "internal_denials": 28,
+          "isolated_tls_trust": true
+        }
+      }
+    },
+    "client": "isolated-linux-ingress-namespace",
+    "frontend_source_sha256": "0da53fa9925a1c5c2c4afd54f6221338004560d41dd18baf3adf9ce465ec48cb",
+    "git_revision": "94374b4a86590663afa6f8ab0a538185291d00ef",
+    "migration": "c880001",
+    "browser_cases": [
+      "trusted-tls-csp-and-frame-denial",
+      "owner-enrolment-and-first-party-cookies",
+      "owner-invitation-enrolment-and-sign-in"
+    ],
+    "failed": {
+      "case": "real-chromium",
+      "reason": "Browser case failed: step-up-expiry-password-change-and-logout (Error)"
+    },
+    "cleanup": {
+      "containers": 0,
+      "networks": 0
+    }
+  },
+  {
+    "project": "naijanews-admin-1c76259155a4",
+    "cases": {
+      "https-network-cors-and-csrf": {
+        "status": "passed",
+        "detail": {
+          "document_and_api_paths": 12,
+          "internal_denials": 28,
+          "isolated_tls_trust": true
+        }
+      }
+    },
+    "client": "isolated-linux-ingress-namespace",
+    "frontend_source_sha256": "37cd87d5a663f04a9d0f3fd29a6eac496065a5b121657cb64af1eaa2e5aa50c8",
+    "git_revision": "94374b4a86590663afa6f8ab0a538185291d00ef",
+    "migration": "c880001",
+    "browser_cases": [
+      "trusted-tls-csp-and-frame-denial",
+      "owner-enrolment-and-first-party-cookies",
+      "owner-invitation-enrolment-and-sign-in",
+      "step-up-expiry-password-change-and-logout"
+    ],
+    "failed": {
+      "case": "real-chromium",
+      "reason": "Browser case failed: recovery-and-idle-session-expiry (Error, line 323)"
+    },
+    "cleanup": {
+      "containers": 0,
+      "networks": 0
+    }
+  }
+]

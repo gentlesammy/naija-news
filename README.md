@@ -1,5 +1,10 @@
 # NaijaNews
 
+[Stage 8a.11](docs/phase-8a-stage-8a.11.md) adds the standalone admin HTTPS
+acceptance lab. Its Windows and Bash runners create a disposable Compose
+project, exercise real Chromium cookies and independent Flask processes,
+and retain a sanitized evidence report.
+
 [Stages 8a.9–8a.10](docs/phase-8a-stages-8a.9-8a.10.md) add the Next.js admin
 interface for sign-in, enrolment, recovery, account settings, sessions, and
 owner account and invitation management. The browser uses the existing Flask

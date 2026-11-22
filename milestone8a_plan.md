@@ -448,6 +448,11 @@ validation and failure recovery. Human assistive review is separately recorded.
 
 ## Stage 8a.11 — Prove security through isolated HTTPS ingress
 
+**Status:** Implemented and verified in the isolated Linux-client lab. The
+[stage report](docs/phase-8a-stage-8a.11.md) records five passing case groups,
+six real Chromium journeys, cleanup, and the Windows TLS transport limit.
+See [ADR 0025](docs/adr/0025-isolated-https-admin-acceptance.md).
+
 **Goal:** Exercise real browser cookies, CSRF and cross-process revocation.
 
 **Primary files:** Proposed standalone admin acceptance Compose/HTTPS ingress,
