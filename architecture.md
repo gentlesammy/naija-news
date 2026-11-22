@@ -579,6 +579,14 @@ Below the cards: the top 5 failing feeds, ingestion lag (time since the last new
 
 ## 7c. Admin security
 
+**Stages 8a.9–8a.10:** [Report](docs/phase-8a-stages-8a.9-8a.10.md) and
+[ADR 0024](docs/adr/0024-admin-interface-and-browser-authority.md) record the
+dynamic admin layout and strict per-response CSP. The browser uses fixed,
+typed same-origin admin operations and keeps CSRF and one-time proofs in memory.
+Each protected view waits for Flask identity. Owner changes require a target
+confirmation, a fresh permission and step-up check, and a re-read of the selected
+record. The public shell and route URLs remain separate from admin rendering.
+
 **Stage 8a.8:** [Report](docs/phase-8a-stage-8a.8.md) and
 [ADR 0023](docs/adr/0023-admin-notification-delivery.md) record committed-only
 security mail, recipient snapshots, encrypted private invitations, retries and

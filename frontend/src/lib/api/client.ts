@@ -1,4 +1,5 @@
 import type { components, paths } from "./schema";
+import type { paths as AdminPaths } from "./admin-schema";
 import { matchesContract } from "./contract";
 import { responseFreshness, type Freshness } from "./freshness";
 
@@ -211,6 +212,7 @@ async function jsonRequest(
   credentials: RequestCredentials,
   schemaName: string,
   validate: (name: string, value: unknown) => boolean,
+  admin?: { method: string; csrf?: string; json?: string },
 ) {
   const controller = new AbortController();
   let timedOut = false;
@@ -224,8 +226,22 @@ async function jsonRequest(
   const startedAt = Date.now();
   try {
     const response = await transport(url, {
-      method: "GET",
-      headers: { Accept: "application/json, application/problem+json" },
+      method: admin?.method ?? "GET",
+      headers: {
+        Accept: "application/json, application/problem+json",
+        ...(admin?.csrf
+          ? { "X-CSRF-Token": admin.csrf, "Content-Type": "application/json" }
+          : {}),
+      },
+      ...(admin
+        ? {
+            body: admin.json,
+            mode: "same-origin",
+            referrer: "",
+            // Keep the browser's exact Origin on writes while suppressing Referer.
+            referrerPolicy: admin.csrf ? "origin" : "no-referrer",
+          }
+        : {}),
       credentials: credentials,
       cache: "no-store",
       redirect: "error",
@@ -254,7 +270,7 @@ async function jsonRequest(
       throw new ApiError(
         problem ? "problem" : "http",
         response.status,
-        problem,
+        admin ? undefined : problem,
         retry,
       );
     }
@@ -285,22 +301,167 @@ async function jsonRequest(
   }
 }
 
-/** Fixed same-origin admin operations; never uses public/private origin adapters. */
+const adminEndpoints = {
+  csrf: ["/api/v1/admin/auth/csrf", "get", "AdminCsrf"],
+  login: ["/api/v1/admin/auth/login", "post", "AdminChallenge"],
+  totp: ["/api/v1/admin/auth/totp", "post", "AdminIdentity"],
+  me: ["/api/v1/admin/auth/me", "get", "AdminIdentity"],
+  logout: ["/api/v1/admin/auth/logout", "post", "AdminEmpty"],
+  stepUp: ["/api/v1/admin/auth/step-up", "post", "AdminStep"],
+  start: ["/api/v1/admin/auth/enrolment/start", "post", "AdminChallenge"],
+  confirm: ["/api/v1/admin/auth/enrolment/confirm", "post", "AdminCodes"],
+  recovery: ["/api/v1/admin/auth/recovery", "post", "AdminChallenge"],
+  accept: ["/api/v1/admin/invites/{token}/accept", "post", "AdminChallenge"],
+  password: ["/api/v1/admin/auth/password", "post", "AdminEmpty"],
+  codes: ["/api/v1/admin/auth/recovery-codes", "post", "AdminCodes"],
+  sessions: ["/api/v1/admin/auth/sessions", "get", "AdminSessionList"],
+  revokeSession: [
+    "/api/v1/admin/auth/sessions/{handle}",
+    "delete",
+    "AdminEmpty",
+  ],
+  users: ["/api/v1/admin/users", "get", "AdminUserList"],
+  invites: ["/api/v1/admin/users/invites", "get", "AdminInviteList"],
+  invite: ["/api/v1/admin/users/invites", "post", "AdminToken"],
+  revokeInvite: [
+    "/api/v1/admin/users/invites/{invite_id}",
+    "delete",
+    "AdminEmpty",
+  ],
+  manage: ["/api/v1/admin/users/{user_id}", "patch", "AdminToken"],
+  userSessions: [
+    "/api/v1/admin/users/{user_id}/sessions",
+    "get",
+    "AdminSessionList",
+  ],
+  revokeUserSession: [
+    "/api/v1/admin/users/{user_id}/sessions/{handle}",
+    "delete",
+    "AdminEmpty",
+  ],
+} as const satisfies Record<
+  string,
+  readonly [
+    keyof AdminPaths,
+    "get" | "post" | "delete" | "patch",
+    keyof typeof import("./admin-response-contract.json"),
+  ]
+>;
+
+export type AdminOperation = keyof typeof adminEndpoints;
+type AdminMethods = {
+  [K in AdminOperation]: AdminPaths[(typeof adminEndpoints)[K][0]][(typeof adminEndpoints)[K][1]];
+};
+type AdminParams<K extends AdminOperation> = AdminMethods[K] extends {
+  parameters: infer Params;
+}
+  ? Params
+  : never;
+type AdminJSON<T> = T extends { content: { "application/json": infer Body } }
+  ? Body
+  : never;
+export type AdminBody<K extends AdminOperation> = AdminMethods[K] extends {
+  responses: { 200: infer Response };
+}
+  ? AdminJSON<Response>
+  : never;
+export type AdminOptions<K extends AdminOperation> = {
+  signal?: AbortSignal;
+} & Pick<AdminParams<K>, Extract<keyof AdminParams<K>, "query" | "path">> &
+  (AdminMethods[K] extends { requestBody?: infer Body }
+    ? AdminJSON<Body> extends never
+      ? { body?: never }
+      : { body: AdminJSON<Body> }
+    : { body?: never });
+
+const proofPattern = /^[A-Za-z0-9_-]{43}$(?![\s\S])/;
+const handlePattern = /^[\da-f]{8}(?:-[\da-f]{4}){3}-[\da-f]{12}$(?![\s\S])/i;
+
+function adminUrl(
+  pattern: string,
+  options: { path?: object; query?: object },
+  paged: boolean,
+) {
+  const keys = [...pattern.matchAll(/\{(\w+)\}/g)].map((match) => match[1]);
+  const params = options.path as Record<string, unknown> | undefined;
+  if (Object.keys(params ?? {}).some((key) => !keys.includes(key)))
+    throw new ApiError("input");
+  const endpoint = pattern.replace(/\{(\w+)\}/g, (_segment, key: string) => {
+    const value = params?.[key];
+    const valid =
+      key === "token" || key === "handle"
+        ? typeof value === "string" &&
+          (key === "token" ? proofPattern : handlePattern).test(value)
+        : typeof value === "number" && Number.isSafeInteger(value) && value > 0;
+    if (!valid) throw new ApiError("input");
+    return encodeURIComponent(String(value));
+  });
+  const query = new URLSearchParams();
+  for (const [key, value] of Object.entries(options.query ?? {})) {
+    if (!paged || !["limit", "cursor"].includes(key))
+      throw new ApiError("input");
+    if (value === undefined) continue;
+    if (
+      key === "cursor"
+        ? typeof value !== "string" || !value.length || value.length > 2048
+        : !Number.isInteger(value) || value < 1 || value > 100
+    )
+      throw new ApiError("input");
+    query.set(key, String(value));
+  }
+  return endpoint + (query.size ? `?${query}` : "");
+}
+
+/** Fixed same-origin requests. CSRF belongs only to this client instance and never to storage. */
 export function createAdminApiClient(config: { fetch?: typeof fetch } = {}) {
   const transport = config.fetch ?? globalThis.fetch;
+  let csrf: string | undefined;
+  let epoch = 0;
+  function clear() {
+    csrf = undefined;
+    epoch += 1;
+  }
+  async function request<K extends AdminOperation>(
+    operation: K,
+    options: AdminOptions<K>,
+  ): Promise<AdminBody<K>> {
+    if (!Object.hasOwn(adminEndpoints, operation)) throw new ApiError("input");
+    const [pattern, method, schema] = adminEndpoints[operation];
+    const url = adminUrl(
+      pattern,
+      options as { path?: object; query?: object },
+      operation === "users" || operation === "invites",
+    );
+    const token = csrf;
+    if (method !== "get" && (!token || !options.body))
+      throw new ApiError("input");
+    const requestEpoch = epoch;
+    const { default: rules } = await import("./admin-response-contract.json");
+    const { matchesResponseContract } = await import("./response-validator");
+    const result = await jsonRequest(
+      url,
+      options,
+      transport,
+      "same-origin",
+      schema,
+      (name, value) => matchesResponseContract(rules, name, value),
+      {
+        method: method.toUpperCase(),
+        csrf: method === "get" ? undefined : token,
+        json: method === "get" ? undefined : JSON.stringify(options.body),
+      },
+    );
+    if (requestEpoch !== epoch || options.signal?.aborted)
+      throw new ApiError("aborted");
+    const { data } = result.body as { data: { csrf_token?: string } };
+    if (data.csrf_token && proofPattern.test(data.csrf_token))
+      csrf = data.csrf_token;
+    if (["logout", "password", "confirm"].includes(operation)) clear();
+    return result.body as AdminBody<K>;
+  }
   return {
-    async csrf(options: { signal?: AbortSignal } = {}) {
-      const { default: rules } = await import("./admin-response-contract.json");
-      const { matchesResponseContract } = await import("./response-validator");
-      const result = await jsonRequest(
-        "/api/v1/admin/auth/csrf",
-        options,
-        transport,
-        "same-origin",
-        "AdminCsrf",
-        (name, value) => matchesResponseContract(rules, name, value),
-      );
-      return result.body as import("./admin-schema").paths["/api/v1/admin/auth/csrf"]["get"]["responses"][200]["content"]["application/json"];
-    },
+    request,
+    clear,
+    csrf: (options: { signal?: AbortSignal } = {}) => request("csrf", options),
   };
 }

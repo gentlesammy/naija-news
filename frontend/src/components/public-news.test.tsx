@@ -5,7 +5,7 @@ import { PublicShell } from "./public-shell";
 import { HeadlineList, StoryList } from "./headline-list";
 import { LoadingState, EmptyState, UnavailableState } from "./news-states";
 import { PublishedTime } from "./published-time";
-import ErrorPage from "@/app/error";
+import ErrorPage from "@/app/(public)/error";
 import { article, category, story } from "@/lib/api/fixtures.test-support";
 const now = Date.parse(article.published_at) + 60000;
 

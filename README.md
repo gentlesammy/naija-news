@@ -1,5 +1,12 @@
 # NaijaNews
 
+[Stages 8a.9–8a.10](docs/phase-8a-stages-8a.9-8a.10.md) add the Next.js admin
+interface for sign-in, enrolment, recovery, account settings, sessions, and
+owner account and invitation management. The browser uses the existing Flask
+admin API on the same HTTPS origin. The report includes commands for the
+production browser suite with synthetic users. Isolated HTTPS ingress
+verification follows in Stage 8a.11.
+
 [Stage 8a.8](docs/phase-8a-stage-8a.8.md) adds security email delivery and offline
 country-change detection for admin sign-ins. The worker recovers committed
 outbox items after a lost enqueue. Development may opt into redacted console

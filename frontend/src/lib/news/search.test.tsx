@@ -3,7 +3,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 vi.mock("server-only", () => ({}));
 vi.mock("next/server", () => ({ connection: async () => undefined }));
-import Search, { metadata } from "@/app/search/page";
+import Search, { metadata } from "@/app/(public)/search/page";
 import {
   article,
   category,

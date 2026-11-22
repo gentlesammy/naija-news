@@ -8,6 +8,18 @@ Conventions for anyone (human or AI agent) working in this repository. Read [arc
 
 ## Current milestone checkpoint
 
+- **Stages 8a.9–8a.10:** [Report](docs/phase-8a-stages-8a.9-8a.10.md) and
+  [ADR 0024](docs/adr/0024-admin-interface-and-browser-authority.md) add the
+  dynamic Next.js admin shell, account self-service, and owner users, invitations,
+  and sessions. Keep all admin requests in the shared typed client and CSRF and
+  proofs in memory. Recheck API permission, fresh step-up, and the selected
+  target before submitting owner changes. The admin proxy supplies a new strict
+  CSP nonce to Next and the response. Run the dedicated production Playwright
+  config for synthetic browser journeys. Local verification passed 148 Flask
+  integration tests, 360 frontend tests, the production build, and 13 Chromium
+  scenarios. Checkout migration head is c880001. Stage 8a.11 is the isolated
+  HTTPS integration checkpoint.
+
 - **Stage 8a.8:** [Report](docs/phase-8a-stage-8a.8.md) and
   [ADR 0023](docs/adr/0023-admin-notification-delivery.md) add an opt-in sender,
   post-commit Celery wakeup and recovery sweep, separate encrypted private invite

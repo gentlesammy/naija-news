@@ -8,17 +8,17 @@ vi.mock("next/navigation", () => ({
     throw new Error("NEXT_NOT_FOUND");
   },
 }));
-import Home, { generateMetadata as homeMetadata } from "@/app/page";
+import Home, { generateMetadata as homeMetadata } from "@/app/(public)/page";
 import CategoryPage, {
   generateMetadata as categoryMetadata,
-} from "@/app/categories/[slug]/page";
-import TagPage from "@/app/tags/[slug]/page";
+} from "@/app/(public)/categories/[slug]/page";
+import TagPage from "@/app/(public)/tags/[slug]/page";
 import PublisherPage, {
   generateMetadata as publisherMetadata,
-} from "@/app/publishers/[slug]/page";
+} from "@/app/(public)/publishers/[slug]/page";
 import StoryPage, {
   generateMetadata as storyMetadata,
-} from "@/app/stories/[id]/page";
+} from "@/app/(public)/stories/[id]/page";
 import {
   fixtureApi,
   jsonResponse,

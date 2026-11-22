@@ -387,6 +387,10 @@ detection is deterministic and performs no external login-time requests.
 
 ## Stage 8a.9 — Build the hardened admin shell and self-service UI
 
+**Status:** Implemented locally. See the [stage report](docs/phase-8a-stages-8a.9-8a.10.md)
+and [ADR 0024](docs/adr/0024-admin-interface-and-browser-authority.md) for the
+browser request boundary, CSP, self-service flows, and verification evidence.
+
 **Goal:** Make authentication and own-account management usable and accessible.
 
 **Primary files:** Proposed `/admin` layout/login/enrolment/account/session pages,
@@ -416,6 +420,10 @@ focus/status, password managers/paste, keyboard, expired challenges, CSRF and
 outages. No secret/admin payload enters public caches, bundles, storage or logs.
 
 ## Stage 8a.10 — Build owner account-management journeys
+
+**Status:** Implemented locally. The [stage report](docs/phase-8a-stages-8a.9-8a.10.md)
+records browser journeys, Flask authority checks, and the remaining HTTPS and
+human review gates.
 
 **Goal:** Owners can invite and maintain administrators through the guarded API.
 

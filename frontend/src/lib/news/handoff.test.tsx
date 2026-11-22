@@ -8,7 +8,7 @@ vi.mock("next/navigation", () => ({
     throw new Error("NEXT_NOT_FOUND");
   },
 }));
-import OutPage, { metadata } from "@/app/out/[id]/page";
+import OutPage, { metadata } from "@/app/(public)/out/[id]/page";
 import { HandoffPage } from "./handoff";
 import { articleHref } from "@/lib/article-link";
 import { HeadlineList, StoryList } from "@/components/headline-list";
