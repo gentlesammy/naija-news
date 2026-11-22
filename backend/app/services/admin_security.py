@@ -368,21 +368,12 @@ def record_failure_in_transaction(
             user.failed_attempts += 1
             if user.failed_attempts >= 5:
                 user.failed_attempts, user.locked_until = 5, stamp + timedelta(minutes=15)
-                from app.services.notifications import register_intent
+                from app.services.notifications import active_owner_ids, register_intent
 
                 event = record(
                     "account.locked", context, entity_id=user.id, after={"reason": "locked"}
                 )
-                owners = db.session.scalars(
-                    select(AdminUser.id).where(
-                        AdminUser.role == "owner",
-                        AdminUser.status == "active",
-                        AdminUser.password_hash.is_not(None),
-                        AdminUser.totp_ciphertext.is_not(None),
-                        AdminUser.totp_key_id.is_not(None),
-                    )
-                )
-                for recipient in owners:
+                for recipient in active_owner_ids():
                     register_intent(event, recipient)
     protected = AuditContext(
         context.request_id,

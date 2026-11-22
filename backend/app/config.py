@@ -15,6 +15,7 @@ import binascii
 import json
 import math
 import os
+import re
 from collections.abc import Mapping
 from pathlib import Path
 from typing import TYPE_CHECKING, Any
@@ -24,6 +25,7 @@ from celery.schedules import crontab
 from dotenv import load_dotenv
 
 if TYPE_CHECKING:
+    from app.core.admin_country import CountryLookup
     from app.core.credentials import Keyring
 
 _BACKEND_DIR = Path(__file__).resolve().parent.parent
@@ -69,6 +71,13 @@ class BaseConfig:
     ADMIN_CREDENTIAL_KEYS = _env("ADMIN_CREDENTIAL_KEYS", "")
     ADMIN_ORIGIN = _env("ADMIN_ORIGIN", "")
     ADMIN_DOCS_ENABLED = _env_bool("ADMIN_DOCS_ENABLED", False)
+    ADMIN_NOTIFICATION_PROVIDER = _env("ADMIN_NOTIFICATION_PROVIDER", "disabled")
+    ADMIN_NOTIFICATION_SES_REGION = _env("ADMIN_NOTIFICATION_SES_REGION", "")
+    ADMIN_NOTIFICATION_FROM = _env("ADMIN_NOTIFICATION_FROM", "")
+    ADMIN_INVITE_DELIVERY_KEY_ID = _env("ADMIN_INVITE_DELIVERY_KEY_ID", "")
+    ADMIN_INVITE_DELIVERY_KEYS = _env("ADMIN_INVITE_DELIVERY_KEYS", "")
+    ADMIN_COUNTRY_DATABASE = _env("ADMIN_COUNTRY_DATABASE", "")
+    ADMIN_COUNTRY_SHA256 = _env("ADMIN_COUNTRY_SHA256", "")
     # Code-reviewed exact ingress peers only; never trust X-Forwarded-For globally.
     ADMIN_TRUSTED_INGRESS_PEERS: tuple[str, ...] = ()
     DEBUG = False
@@ -125,6 +134,11 @@ class BaseConfig:
             "maintenance.*": {"queue": "maintenance"},
         },
         "beat_schedule": {
+            "recover-admin-notifications": {
+                "task": "admin_notifications.dispatch",
+                "schedule": 30.0,
+                "options": {"queue": "celery", "expires": 30},
+            },
             "schedule-due-feeds-every-minute": {
                 "task": "ingestion.schedule_due_feeds",
                 "schedule": 60.0,
@@ -145,6 +159,7 @@ class BaseConfig:
         "app.tasks.ingestion",
         "app.tasks.maintenance",
         "app.tasks.revalidate",
+        "app.tasks.notifications",
     )
 
     # --- API / OpenAPI (Flask-Smorest) -------------------------------------------------
@@ -386,6 +401,69 @@ def credential_keyring(config: Mapping[str, Any]) -> Keyring:
         raise ConfigError(
             "Enabled admin credentials require a valid 32-byte keyring and active key ID."
         ) from None
+
+
+def invite_delivery_keyring(config: Mapping[str, Any]) -> Keyring:
+    try:
+        ring = credential_keyring(
+            {
+                "ADMIN_CREDENTIAL_KEY_ID": config["ADMIN_INVITE_DELIVERY_KEY_ID"],
+                "ADMIN_CREDENTIAL_KEYS": config["ADMIN_INVITE_DELIVERY_KEYS"],
+            }
+        )
+        credentials = credential_keyring(config)
+        if set(ring.keys.values()) & set(credentials.keys.values()):
+            raise ValueError("Keys must be independent")
+    except (ConfigError, ValueError, KeyError):
+        raise ConfigError("SES delivery requires a distinct, versioned invite keyring.") from None
+    return ring
+
+
+def configure_admin_delivery(config: Mapping[str, Any]) -> CountryLookup | None:
+    """Validate safety settings and load the offline country dataset once per app."""
+    from marshmallow import ValidationError
+    from marshmallow.validate import Email
+    from maxminddb.errors import InvalidDatabaseError
+
+    from app.core.admin_country import load_country_lookup
+
+    provider = config["ADMIN_NOTIFICATION_PROVIDER"]
+    production = config["APP_ENV"] == "production"
+    if provider not in ("disabled", "console", "ses"):
+        raise ConfigError("Invalid admin notification provider.")
+    if provider == "console" and production:
+        raise ConfigError("Console notification delivery is unavailable in production.")
+    if provider == "ses":
+        region, sender = config["ADMIN_NOTIFICATION_SES_REGION"], config["ADMIN_NOTIFICATION_FROM"]
+        if (
+            not production
+            or not config["ADMIN_CREDENTIALS_ENABLED"]
+            or not config["ADMIN_ORIGIN"]
+            or not isinstance(region, str)
+            or not re.fullmatch(r"[a-z]{2}-[a-z]+-[1-9][0-9]?", region)
+            or not isinstance(sender, str)
+            or not sender.isascii()
+            or not 3 <= len(sender) <= 254
+        ):
+            raise ConfigError("SES requires production admin configuration, region and sender.")
+        try:
+            Email()(sender)
+        except ValidationError:
+            raise ConfigError("Invalid SES sender address.") from None
+    path, digest = config["ADMIN_COUNTRY_DATABASE"], config["ADMIN_COUNTRY_SHA256"]
+    if path == digest == "" and not (production and config["ADMIN_CREDENTIALS_ENABLED"]):
+        return None
+    if (
+        not isinstance(path, str)
+        or not Path(path).is_absolute()
+        or not isinstance(digest, str)
+        or not re.fullmatch(r"[0-9a-f]{64}", digest)
+    ):
+        raise ConfigError("Admin country lookup requires an absolute MMDB path and SHA-256.")
+    try:
+        return load_country_lookup(Path(path), digest)
+    except (OSError, ValueError, InvalidDatabaseError):
+        raise ConfigError("Cannot load the configured admin country dataset.") from None
 
 
 def validate_revalidation_origin(value: object) -> str:

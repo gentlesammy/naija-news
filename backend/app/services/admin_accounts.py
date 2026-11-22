@@ -27,10 +27,18 @@ from app.core.credentials import verify_password as check_password
 from app.errors import AdminUnavailable, Conflict, Forbidden, ServiceUnavailable, Unauthorized
 from app.extensions import db
 from app.models.accounts import AdminChallenge, AdminInvite, AdminSession, AdminUser
+from app.models.audit import AuditLog
 from app.services import accounts, sessions
 from app.services import admin_security as security
 from app.services.audit import AuditContext, record
-from app.services.notifications import register_intent
+from app.services.notifications import (
+    active_owner_ids as _owners,
+)
+from app.services.notifications import (
+    cancel_private_invites,
+    register_intent,
+    register_private_invite,
+)
 
 
 @dataclass(frozen=True, repr=False)
@@ -158,23 +166,6 @@ def _restricted(
     return Transition(data, preauth=replacement)
 
 
-def _owners() -> set[int]:
-    return set(
-        db.session.scalars(
-            select(AdminUser.id).where(
-                AdminUser.role == "owner",
-                AdminUser.status == "active",
-                AdminUser.password_hash.is_not(None),
-                AdminUser.totp_ciphertext.is_not(None),
-                AdminUser.totp_key_id.is_not(None),
-                func.length(AdminUser.password_hash) > 0,
-                func.length(AdminUser.totp_ciphertext) > 0,
-                func.length(AdminUser.totp_key_id) > 0,
-            )
-        )
-    )
-
-
 def _alert(
     action: str,
     target: int,
@@ -183,10 +174,11 @@ def _alert(
     before: dict[str, object] | None = None,
     after: dict[str, object] | None = None,
     previous_owners: set[int] | None = None,
-) -> None:
+) -> AuditLog:
     event = record(action, context, entity_id=target, before=before, after=after)
     for recipient in (previous_owners or set()) | _owners():
         register_intent(event, recipient)
+    return event
 
 
 def _preserve_owner(user: AdminUser) -> None:
@@ -475,15 +467,19 @@ def invite(principal: sessions.Principal, email: str, role: str, audit: AuditCon
         if user is not None:
             sessions.invalidate_all_in_transaction(user.id, audit)
             _cancel(user.id)
-        db.session.execute(
-            update(AdminInvite)
-            .where(
-                AdminInvite.email == email,
-                AdminInvite.consumed_at.is_(None),
-                AdminInvite.revoked_at.is_(None),
+        revoked_ids = list(
+            db.session.scalars(
+                update(AdminInvite)
+                .where(
+                    AdminInvite.email == email,
+                    AdminInvite.consumed_at.is_(None),
+                    AdminInvite.revoked_at.is_(None),
+                )
+                .values(revoked_at=sessions.now())
+                .returning(AdminInvite.id)
             )
-            .values(revoked_at=sessions.now())
         )
+        cancel_private_invites(revoked_ids)
         stamp = sessions.now()
         row = AdminInvite(
             email=email,
@@ -495,7 +491,8 @@ def invite(principal: sessions.Principal, email: str, role: str, audit: AuditCon
         )
         db.session.add(row)
         db.session.flush()
-        _alert("invite.created", row.id, audit)
+        event = _alert("invite.created", row.id, audit)
+        register_private_invite(event, row, token)
         data = {"id": row.id, "token": token, "expires_at": row.expires_at.isoformat()}
     return Transition(data)
 
@@ -532,6 +529,7 @@ def accept_invite(
             sessions.invalidate_all_in_transaction(user.id, audit)
         user.role, user.password_hash = row.role, encoded
         row.consumed_at = sessions.now()
+        cancel_private_invites([row.id])
         digest, secret = _challenge(user, "invite", setup=True, deadline=row.expires_at)
         record("invite.accepted", audit, entity_id=user.id, after={"status": "pending"})
     return _restricted(context, "invite", digest, secret)
@@ -548,6 +546,7 @@ def revoke_invite(principal: sessions.Principal, invite_id: int, audit: AuditCon
             raise Conflict("The invitation has already been accepted.")
         if row.revoked_at is None:
             row.revoked_at = sessions.now()
+            cancel_private_invites([row.id])
             record("invite.revoked", audit, entity_id=row.id)
     return Transition({})
 

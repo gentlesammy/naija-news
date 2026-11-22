@@ -1,0 +1,171 @@
+{
+  "captured_at": "2026-11-22T14:40:47.354636+00:00",
+  "base_revision": "dc2763ba5e01b6abfccb3c53dbffe6dc640b895f",
+  "mandatory_backend": {
+    "tests": 1353,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "integration": 726,
+    "notification_integration": 14,
+    "elapsed_seconds": 1153.334
+  },
+  "source_files": [
+    {
+      "path": ".env.example",
+      "sha256": "f8568d8103f7d5427eaf363b7de1eb58e541323017a757761997adb143cff43f"
+    },
+    {
+      "path": "backend/app/__init__.py",
+      "sha256": "f12f80d82130ec2498f34616a873edc4257d7f20282778424dd7e5bc08a8b5bd"
+    },
+    {
+      "path": "backend/app/config.py",
+      "sha256": "8d0f8257da9d0df83bc11c6221f191d62fe0fcf225e43f081d225edb57e50c16"
+    },
+    {
+      "path": "backend/app/core/admin_country.py",
+      "sha256": "70031dd82795b7f5cb0f16a5925299d1c44ed1e9ba85e19ca78199a518fee31a"
+    },
+    {
+      "path": "backend/app/core/admin_mail.py",
+      "sha256": "400fe86ba92af34d006d48b1d87f8e8c6299af42d677839d8be9d69683774cd3"
+    },
+    {
+      "path": "backend/app/models/notifications.py",
+      "sha256": "a1697c04e9a864668cb26d0620fc0a9c9b41aaf2c4c3b7fb919560b95fdc187b"
+    },
+    {
+      "path": "backend/app/services/admin_accounts.py",
+      "sha256": "c85d087eb5848698ad17fdebfcdac6110c2f6aed7c044f209c1652c13a5fc694"
+    },
+    {
+      "path": "backend/app/services/admin_security.py",
+      "sha256": "be4dbf03b86f60a589f0943f9def1019c0f780bffa3b2c368110fb1913752124"
+    },
+    {
+      "path": "backend/app/services/audit.py",
+      "sha256": "e252250df7299440e3eafa1a1c1b7a8e524daef7253023651eb718467ad38364"
+    },
+    {
+      "path": "backend/app/services/notifications.py",
+      "sha256": "502ec46f385ac7bfcdfd785e06309625a24ea5b86aa9bc1ce7ece66889c15d01"
+    },
+    {
+      "path": "backend/app/services/sessions.py",
+      "sha256": "6cf64318dc677283d32fffc3ef45181b5de2efd08754ee07e9da3617b7a2ff37"
+    },
+    {
+      "path": "backend/app/tasks/notifications.py",
+      "sha256": "a8f90b990bfe5380f3478366f4fa0d5dfe77088fdd098ce824c592c9e8bcd52b"
+    },
+    {
+      "path": "backend/migrations/versions/c880001_security_notification_delivery.py",
+      "sha256": "3721bec1e047dce41346e64959b01ababee9dc229c41bded170c04579bdb00b9"
+    },
+    {
+      "path": "backend/pyproject.toml",
+      "sha256": "1580cb61ff639ef0d73e91cc963ff2b4b54243927615146abd50485bad48186b"
+    },
+    {
+      "path": "backend/requirements.txt",
+      "sha256": "1d2f0549352b056d8db1f683eb0ffaf81c4b397045acbfc1e2ef61c1f91b3f45"
+    },
+    {
+      "path": "backend/tests/integration/test_admin_notifications.py",
+      "sha256": "db1fb7ef1209eca06a6d9ff96caf4e7f2940545b74ffb79eed5ecb7416650993"
+    },
+    {
+      "path": "backend/tests/unit/test_admin_notification_adapters.py",
+      "sha256": "3ab5f22a0117a3d58bd0e70b623c0b4aed382545fa0bb523262390e623ef33cd"
+    },
+    {
+      "path": "docker-compose.test.yml",
+      "sha256": "7cbcbca7b51ec00a0db6f7716f221e2dec9e1fac4eae4e16645102d000540143"
+    }
+  ],
+  "dataset": {
+    "publisher": "DB-IP Country Lite",
+    "release": "2026-11",
+    "license": "CC BY 4.0",
+    "sha256": "145ce5dfb812d8de28547e6289bb5c5f8b3df2f1dea21d324d5b575e0431311f"
+  },
+  "raw_artifacts": [
+    {
+      "path": "raw/phase8a88-audit-attempt1.err.log.gz",
+      "sha256": "4d784550ee9c59bf4bc382d00a232e5464b7e8ddc4278353e485aaa9049d523b"
+    },
+    {
+      "path": "raw/phase8a88-audit-attempt1.out.log.gz",
+      "sha256": "fcd06b1c4d9a89ddfea4d5a031c948015af59d0ea2ea997dee7b969aa2060e04"
+    },
+    {
+      "path": "raw/phase8a88-audit.err.log.gz",
+      "sha256": "79d30422388543b2563e1dde76bb7e7857d7ef0c6fdf05c8c71598633ca07e1e"
+    },
+    {
+      "path": "raw/phase8a88-audit.out.log.gz",
+      "sha256": "2e04994cc799edd683fa303f7578801bb332021134cc76116ffc52612951cc73"
+    },
+    {
+      "path": "raw/phase8a88-focused.err.log.gz",
+      "sha256": "e98d360b296efe1637fa671e33d34c567f9e7d7dcab818c19b939813576c9689"
+    },
+    {
+      "path": "raw/phase8a88-focused.out.log.gz",
+      "sha256": "541d70f0e66106a1505a06790fbd16afdae0885eda7c76a0e62d0f5057469de1"
+    },
+    {
+      "path": "raw/phase8a88-focused.xml.gz",
+      "sha256": "23b42189fe4fdb8df184286b2d17ca01a9e84dabf27c90bf804c58347d7aa166"
+    },
+    {
+      "path": "raw/phase8a88-full.xml.gz",
+      "sha256": "67a3e740eb1259d9911fb64d41a099ec45fbebb5019532b3860f9af245b3e6a4"
+    },
+    {
+      "path": "raw/clustering-development.json.gz",
+      "sha256": "35c595846a13daf96a6d820786816de122059dc18fae295462373da74da6957e"
+    },
+    {
+      "path": "raw/clustering-holdout.json.gz",
+      "sha256": "44342d7151fa6c1f9f084571dbf3c299c585fedc48af2b72fb8a1ba3c1726261"
+    },
+    {
+      "path": "raw/cross-process-refresh.json.gz",
+      "sha256": "295a52e46b9cd9deb66829ee4c34c4af1c041357a154fcd3e2f2447ba1362cab"
+    },
+    {
+      "path": "raw/phase4-acceptance.json.gz",
+      "sha256": "c01a5b9a4ab115dd04d653c033fe05f2661eb62abaf34e06acf2a56813fed059"
+    },
+    {
+      "path": "raw/phase5-acceptance.json.gz",
+      "sha256": "2e18349376e320395486ca671d6e88c329b3d7319d4d4dcba0dda12f9947f1fd"
+    },
+    {
+      "path": "raw/phase6-acceptance.json.gz",
+      "sha256": "d3c09a61cb7bb4b311cd3fc250b4773d3c2d731f11bcbe46740db9fde00cdf2b"
+    },
+    {
+      "path": "raw/phase8a88-secrets.err.log.gz",
+      "sha256": "4c318908e69ef5c28256515e45ef1d548c6b95282c180111208ca9b7fc68a851"
+    },
+    {
+      "path": "raw/phase8a88-secrets.out.log.gz",
+      "sha256": "102954a264df42137d3b8e40c4c86330491710bd73eabbfe95873df285253692"
+    },
+    {
+      "path": "raw/phase8a88-source.json.gz",
+      "sha256": "42923947eff210be495108398e6afdbed6e024d144aaa6d24cf094be6124cfd4"
+    },
+    {
+      "path": "raw/phase8a88-verify.err.log.gz",
+      "sha256": "b3222d9fe48346610bce07d768bb8389725f2ed75383b9c1b0f8ccb9297def78"
+    },
+    {
+      "path": "raw/phase8a88-verify.out.log.gz",
+      "sha256": "f2d01e6eb9e687023298744b12ed68439eb3bbd18f75497fe3339f583151c84a"
+    }
+  ]
+}

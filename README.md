@@ -1,5 +1,13 @@
 # NaijaNews
 
+[Stage 8a.8](docs/phase-8a-stage-8a.8.md) adds security email delivery and offline
+country-change detection for admin sign-ins. The worker recovers committed
+outbox items after a lost enqueue. Development may opt into redacted console
+summaries. Production SES uses the EC2 instance role and a distinct keyring for
+private invitation delivery. Migration **c880001 follows c860001**. The report
+documents dataset provenance, settings, verification and the remaining live
+SES, ingress and browser gates.
+
 [Stages 8a.6–8a.7](docs/phase-8a-stages-8a.6-8a.7.md) add audited CLI bootstrap,
 password/TOTP login, session-bound step-up, restricted enrolment/recovery and
 owner-protected account/invitation management. Migration **c860001 after c810001**

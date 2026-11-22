@@ -31,7 +31,7 @@ services:
       retries: 30
 
   backend-test:
-    image: naijanews-backend:dev
+    image: ${BACKEND_TEST_IMAGE:-naijanews-backend:dev}
     environment:
       APP_ENV: testing
       TEST_DATABASE_URL: postgresql+psycopg://naijanews_test:${TEST_POSTGRES_PASSWORD:?Use infra/scripts/test-backend.ps1}@postgres-test:5432/naijanews_test

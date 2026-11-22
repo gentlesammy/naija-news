@@ -8,6 +8,18 @@ Conventions for anyone (human or AI agent) working in this repository. Read [arc
 
 ## Current milestone checkpoint
 
+- **Stage 8a.8:** [Report](docs/phase-8a-stage-8a.8.md) and
+  [ADR 0023](docs/adr/0023-admin-notification-delivery.md) add an opt-in sender,
+  post-commit Celery wakeup and recovery sweep, separate encrypted private invite
+  delivery, and offline country-change detection during successful login activation.
+  Apply **c880001 after c860001** before deploying the updated admin code. Preserve
+  the before/after active-owner recipient union and the lease/attempt budget. Never
+  put invitation proofs in owner alerts, logs or Celery arguments. Production
+  admin credentials require a checksum-pinned DB-IP Country Lite MMDB and SES
+  uses only the EC2 role. Development rollout, SES activation and owner acceptance
+  remain pending. All 1,353 tests pass locally (726 integration). Stage 8a.9 adds
+  the admin shell and enrolment UI.
+
 - **Stages 8a.6–8a.7 (2026-11-22):** [Report](docs/phase-8a-stages-8a.6-8a.7.md)
   and [ADR 0022](docs/adr/0022-admin-authentication-and-account-lifecycle.md) add CLI
   bootstrap/emergency recovery, password/TOTP login, step-up and guarded account,

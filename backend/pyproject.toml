@@ -24,6 +24,12 @@ dependencies = [
     "cryptography==50.0.2",
     "cffi==2.1.1",
     "pycparser==3.12",
+    "botocore==1.44.9",
+    "jmespath==1.0.1",
+    "python-dateutil==2.9.0.post0",
+    "six==1.17.0",
+    "urllib3==2.8.0",
+    "maxminddb==3.1.0",
     "flask==3.1.3",
     "flask-smorest==0.47.0",
     "marshmallow==4.3.1",
@@ -107,6 +113,11 @@ strict = true
 warn_return_any = true
 warn_unused_configs = true
 show_error_codes = true
+
+[[tool.mypy.overrides]]
+# SDK is confined to the SES adapter. Use a typed mail boundary in services.
+module = "botocore.*"
+ignore_missing_imports = true
 
 # -- Per-module overrides for untyped third-party libraries -------------------
 # celery: no py.typed marker; its decorators and base classes are untyped.

@@ -7,7 +7,7 @@ from typing import Any
 
 from flask import Flask
 
-from app.config import get_config, validate_config
+from app.config import configure_admin_delivery, get_config, validate_config
 
 
 def create_app(config_name: str | None = None, overrides: Mapping[str, Any] | None = None) -> Flask:
@@ -27,6 +27,22 @@ def create_app(config_name: str | None = None, overrides: Mapping[str, Any] | No
         app.config["OPENAPI_URL_PREFIX"] = None
 
     validate_config(app.config)
+    country_lookup = configure_admin_delivery(app.config)
+    if country_lookup is not None:
+        app.extensions["admin_country_lookup"] = country_lookup
+    notification_provider = app.config["ADMIN_NOTIFICATION_PROVIDER"]
+    if notification_provider == "ses":
+        from app.config import invite_delivery_keyring
+        from app.core.admin_mail import SesMail
+
+        app.extensions["admin_invite_delivery_keyring"] = invite_delivery_keyring(app.config)
+        app.extensions["admin_mail"] = SesMail(
+            app.config["ADMIN_NOTIFICATION_SES_REGION"], app.config["ADMIN_NOTIFICATION_FROM"]
+        )
+    elif notification_provider == "console":
+        from app.core.admin_mail import ConsoleMail
+
+        app.extensions["admin_mail"] = ConsoleMail()
     if app.config["ADMIN_CREDENTIALS_ENABLED"]:
         from app.config import credential_keyring
 
@@ -36,6 +52,8 @@ def create_app(config_name: str | None = None, overrides: Mapping[str, Any] | No
     beat_schedule = dict(celery_config.get("beat_schedule", {}))
     if not app.config["REVALIDATION_ENABLED"]:
         beat_schedule.pop("recover-pending-revalidation", None)
+    if notification_provider == "disabled":
+        beat_schedule.pop("recover-admin-notifications", None)
     app.config["CELERY"] = {**celery_config, "beat_schedule": beat_schedule}
 
     # Imported here so config (and python-dotenv) is loaded before extensions.
@@ -86,6 +104,23 @@ def create_app(config_name: str | None = None, overrides: Mapping[str, Any] | No
         )
 
     app.extensions["revalidation_schedule"] = schedule_revalidation
+
+    def wake_admin_notifications() -> None:
+        if not app.config["CELERY"].get("task_always_eager", False):
+            celery = app.extensions["celery"]
+            with celery.connection_for_write(
+                connect_timeout=2,
+                transport_options={"socket_connect_timeout": 2, "socket_timeout": 2},
+            ) as connection:
+                celery.send_task(
+                    "admin_notifications.dispatch",
+                    queue="celery",
+                    expires=30,
+                    retry=False,
+                    connection=connection,
+                )
+
+    app.extensions["admin_notification_wakeup"] = wake_admin_notifications
     init_cache(app, queue_revalidation)
     init_dictionary_invalidation()
     from app.services.metadata import init_metadata_invalidation

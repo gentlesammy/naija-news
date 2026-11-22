@@ -9,6 +9,7 @@ from uuid import UUID, uuid4
 
 from sqlalchemy.dialects.postgresql import insert
 
+from app.core.admin_country import country_code
 from app.errors import Conflict
 from app.extensions import db
 from app.models.audit import AuditLog
@@ -16,6 +17,7 @@ from app.models.audit import AuditLog
 ACTION_NAMES = frozenset(
     {
         "login.success",
+        "login.country_changed",
         "login.failure",
         "totp.accepted",
         "totp.rejected",
@@ -42,7 +44,15 @@ ACTION_NAMES = frozenset(
     }
 )
 _FIELDS = frozenset(
-    {"role", "status", "credential_generation", "recovery_generation", "reason", "outcome"}
+    {
+        "role",
+        "status",
+        "credential_generation",
+        "recovery_generation",
+        "reason",
+        "outcome",
+        "country",
+    }
 )
 _LABELS = frozenset(
     {
@@ -77,8 +87,9 @@ def _state(values: dict[str, object] | None) -> dict[str, object]:
     for name, value in result.items():
         if name not in _FIELDS or not (
             (name.endswith("generation") and type(value) is int and value >= 0)
+            or (name == "country" and country_code(value) is not None)
             or (
-                name not in {"credential_generation", "recovery_generation"}
+                name not in {"credential_generation", "recovery_generation", "country"}
                 and isinstance(value, str)
                 and value in _LABELS
             )

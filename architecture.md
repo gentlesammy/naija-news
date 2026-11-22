@@ -579,6 +579,15 @@ Below the cards: the top 5 failing feeds, ingestion lag (time since the last new
 
 ## 7c. Admin security
 
+**Stage 8a.8:** [Report](docs/phase-8a-stage-8a.8.md) and
+[ADR 0023](docs/adr/0023-admin-notification-delivery.md) record committed-only
+security mail, recipient snapshots, encrypted private invitations, retries and
+offline country baselines. Migration **c880001 follows c860001**. The development
+console emits redacted summaries and production SES is opt-in with the EC2 role.
+The admin sign-in path uses a checksum-pinned local MMDB and the existing trusted
+peer policy. The real ingress, browser enrolment, live SES and Phase 8b producers
+remain separate work.
+
 **Stages 8a.6–8a.7 (2026-11-22):** [Report](docs/phase-8a-stages-8a.6-8a.7.md) and
 [ADR 0022](docs/adr/0022-admin-authentication-and-account-lifecycle.md) deliver
 CLI bootstrap, password/TOTP login, step-up, restricted enrolment/recovery and

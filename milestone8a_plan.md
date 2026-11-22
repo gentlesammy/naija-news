@@ -354,6 +354,10 @@ other users; all roles retain only their specified self-service actions.
 
 ## Stage 8a.8 — Deliver security notifications
 
+**Status:** Implemented locally. See [verification and operation](docs/phase-8a-stage-8a.8.md)
+and [ADR 0023](docs/adr/0023-admin-notification-delivery.md). Migration c880001
+follows c860001. Live SES/IAM, enrolment UI and ingress acceptance remain pending.
+
 **Goal:** Owners receive auditable alerts with bounded, recoverable delivery.
 
 **Primary files:** Proposed `services/notifications.py`, thin tasks, provider

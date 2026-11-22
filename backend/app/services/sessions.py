@@ -415,6 +415,10 @@ def activate(
                 entity_id=user.id,
                 after={"credential_generation": user.credential_generation},
             )
+            if action == "login.success":
+                from app.services.notifications import record_login_country
+
+                record_login_country(user, event_context)
             principal = Principal(
                 row.id,
                 user.id,
