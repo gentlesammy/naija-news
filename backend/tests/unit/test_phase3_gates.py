@@ -10,7 +10,16 @@ pytest_plugins = ("pytester",)
 
 @pytest.mark.parametrize(
     "mode",
-    ["missing-urls", "empty-selection", "missing-gates", "skip", "setup-skip", "xfail", "pass"],
+    [
+        "missing-urls",
+        "empty-selection",
+        "missing-gates",
+        "skip",
+        "setup-skip",
+        "xfail",
+        "runxfail",
+        "pass",
+    ],
 )
 def test_required_gate_rejects_false_success(
     pytester: pytest.Pytester,
@@ -27,11 +36,9 @@ def test_required_gate_rejects_false_success(
         # Isolate the reporting guard from module-presence checks in these synthetic cases.
         setup += (
             "from tests import phase3_gates\n"
-            "phase3_gates.PHASE6_REQUIREMENTS = {}\n"
             "phase3_gates.REQUIRED_MODULES = frozenset()\n"
             "phase3_gates.REQUIRED_CASES = frozenset()\n"
-            "phase3_gates.PHASE4_REQUIREMENTS = {}\n"
-            "phase3_gates.PHASE5_REQUIREMENTS = {}\n"
+            "phase3_gates.REGISTRIES = {}\n"
         )
     pytester.makeconftest(setup)
     marker = "" if mode == "empty-selection" else "@pytest.mark.integration\n"
@@ -44,17 +51,19 @@ def test_required_gate_rejects_false_success(
     pytester.makepyfile("import pytest\n" + marker + "def test_gate():\n    " + code + "\n")
     result = pytester.runpytest_subprocess(
         "--require-integration",
+        *(("--runxfail",) if mode == "runxfail" else ()),
         "--strict-markers",
         "-q",
         "-o",
         "markers=integration: synthetic integration gate",
     )
-    if mode in {"missing-urls", "empty-selection", "missing-gates"}:
+    if mode in {"missing-urls", "empty-selection", "missing-gates", "runxfail"}:
         assert result.ret == pytest.ExitCode.USAGE_ERROR
         expected = {
             "missing-urls": "TEST_REDIS_URL",
             "empty-selection": "No integration tests selected",
             "missing-gates": "Missing required Phase 3 gates",
+            "runxfail": "cannot be combined with --runxfail",
         }[mode]
         assert expected in result.stderr.str() + result.stdout.str()
     elif mode in {"skip", "setup-skip", "xfail"}:
@@ -76,12 +85,10 @@ def test_phase4_gate_requires_variants_and_records_evidence(
     pytester.makeconftest(
         'pytest_plugins = ("tests.phase3_gates",)\n'
         "from tests import phase3_gates\n"
-        "phase3_gates.PHASE6_REQUIREMENTS = {}\n"
         "phase3_gates.REQUIRED_MODULES = frozenset()\n"
         "phase3_gates.REQUIRED_CASES = frozenset()\n"
-        "phase3_gates.PHASE4_REQUIREMENTS = {'protocol': "
-        "('test_protocol.py::test_response[head]', 'test_protocol.py::test_response[304]')}\n"
-        "phase3_gates.PHASE5_REQUIREMENTS = {}\n"
+        "phase3_gates.REGISTRIES = {'4': {'protocol': "
+        "('test_protocol.py::test_response[head]', 'test_protocol.py::test_response[304]')}}\n"
     )
     variants = "['head']" if omit_variant else "['head', '304']"
     pytester.makepyfile(
@@ -118,9 +125,9 @@ def test_phase4_gate_requires_variants_and_records_evidence(
 
 
 @pytest.mark.parametrize("omit_variant", [False, True])
-@pytest.mark.parametrize("phase", [5, 6])
-def test_query_and_retirement_gates_require_variants_and_record_evidence(
-    pytester: pytest.Pytester, monkeypatch: pytest.MonkeyPatch, omit_variant: bool, phase: int
+@pytest.mark.parametrize("phase", ["5", "6", "8a"])
+def test_later_gates_require_variants_and_record_evidence(
+    pytester: pytest.Pytester, monkeypatch: pytest.MonkeyPatch, omit_variant: bool, phase: str
 ) -> None:
     monkeypatch.setenv("PYTHONPATH", str(Path(__file__).resolve().parents[2]))
     monkeypatch.setenv("TEST_DATABASE_URL", "postgresql+psycopg://test:test@localhost/test")
@@ -128,14 +135,11 @@ def test_query_and_retirement_gates_require_variants_and_record_evidence(
     pytester.makeconftest(
         'pytest_plugins = ("tests.phase3_gates",)\n'
         "from tests import phase3_gates\n"
-        "phase3_gates.PHASE6_REQUIREMENTS = {}\n"
         "phase3_gates.REQUIRED_MODULES = frozenset()\n"
         "phase3_gates.REQUIRED_CASES = frozenset()\n"
-        "phase3_gates.PHASE4_REQUIREMENTS = {}\n"
-        "phase3_gates.PHASE5_REQUIREMENTS = {}\n"
-        f"phase3_gates.PHASE{phase}_REQUIREMENTS = {{'search': "
+        f"phase3_gates.REGISTRIES = {{{phase!r}: {{'search': "
         "('test_search.py::test_search_contract[matching]', "
-        "'test_search.py::test_search_contract[validator]')}\n"
+        "'test_search.py::test_search_contract[validator]')}}\n"
     )
     variants = "['matching']" if omit_variant else "['matching', 'validator']"
     pytester.makepyfile(

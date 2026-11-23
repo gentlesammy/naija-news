@@ -57,7 +57,7 @@ jobs:
 
   integration:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 35
     defaults:
       run:
         working-directory: backend
@@ -107,7 +107,7 @@ jobs:
           sudo apt-get install -y --no-install-recommends postgresql-client
           python -m tests.prepare_database
           flask --app wsgi db upgrade
-      - name: Required Phase 3/4/5/6 correctness, live contracts, quality, and dispatch gates
+      - name: Required Phase 3–6 and Phase 8a correctness, contracts, and security gates
         run: >-
           python -m pytest tests/integration --require-integration
           --phase3-evidence-dir=test-results --junitxml=test-results/integration.xml
@@ -157,8 +157,9 @@ jobs:
 
   public_acceptance:
     needs: [backend, integration, frontend, secrets]
+    if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v7
         with:
@@ -180,6 +181,7 @@ jobs:
           pnpm --dir frontend install --frozen-lockfile
           pnpm --dir frontend exec playwright install --with-deps chromium
       - name: Build shared dependency images sequentially
+        id: acceptance_images
         run: |
           docker build --target dev -t naijanews-backend:dev backend
           docker build -t naijanews-frontend:latest frontend
@@ -195,6 +197,27 @@ jobs:
           path: |
             docs/evidence/phase7/stage7.10/
             backend/test-results/naijanews-refresh-*/
+          if-no-files-found: error
+          retention-days: 14
+      - name: Measure admin credential latency and memory
+        if: ${{ always() && steps.acceptance_images.outcome == 'success' }}
+        run: |
+          mkdir -p backend/test-results/phase8a-browser
+          docker run --rm --network none \
+            --mount type=bind,src="$PWD/infra/scripts",dst=/proof,readonly \
+            naijanews-backend:dev python /proof/benchmark-admin-credentials.py \
+            >backend/test-results/phase8a-browser/credentials.json
+      - name: Required admin browser and HTTPS acceptance
+        if: ${{ always() && steps.acceptance_images.outcome == 'success' }}
+        run: |
+          python -m unittest discover -s infra/scripts -p test_phase8a_evidence.py
+          bash ./infra/scripts/accept-admin-frontend.sh
+      - name: Publish admin browser and HTTPS evidence
+        if: ${{ always() && steps.acceptance_images.outcome == 'success' }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: phase-8a-admin-acceptance
+          path: backend/test-results/phase8a-browser/
           if-no-files-found: error
           retention-days: 14
 

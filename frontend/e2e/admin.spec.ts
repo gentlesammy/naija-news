@@ -500,3 +500,37 @@ for (const mode of ["enrolment", "recovery"] as const) {
     );
   });
 }
+
+for (const width of [640, 1280]) {
+  test(`P8A-17 owner keyboard dialog and axe at ${width}px and 200% zoom`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await adminFixture().attach(page, "owner", true);
+    await page.goto("/admin/invites");
+    await page.getByLabel("Email address").fill("zoom-invitee@example.test");
+    const trigger = page.getByRole("button", { name: "Create invitation" });
+    await expect(trigger).toBeEnabled();
+    const layout = await page.evaluate(() => {
+      document.documentElement.style.zoom = "2";
+      return {
+        zoom: getComputedStyle(document.documentElement).zoom,
+        width: document.documentElement.scrollWidth,
+        viewport: window.innerWidth,
+      };
+    });
+    expect(layout.zoom).toBe("2");
+    expect(layout.width).toBeLessThanOrEqual(layout.viewport + 1);
+    await trigger.focus();
+    await page.keyboard.press("Enter");
+    const dialog = page.getByRole("dialog", { name: "Send invitation" });
+    const cancel = dialog.getByRole("button", { name: "Cancel" });
+    await expect(cancel).toBeFocused();
+    await page.keyboard.press("Tab");
+    await expect(dialog.getByRole("button", { name: "Confirm" })).toBeFocused();
+    await scan(page);
+    await page.keyboard.press("Escape");
+    await expect(dialog).toHaveCount(0);
+    await expect(trigger).toBeFocused();
+  });
+}

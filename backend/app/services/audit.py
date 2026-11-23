@@ -17,6 +17,7 @@ from app.models.audit import AuditLog
 ACTION_NAMES = frozenset(
     {
         "login.success",
+        "login.challenge_started",
         "login.country_changed",
         "login.failure",
         "totp.accepted",
@@ -41,6 +42,8 @@ ACTION_NAMES = frozenset(
         "recovery.accepted",
         "recovery.rejected",
         "factor.rotated",
+        "enrolment.started",
+        "auth.challenge_cancelled",
     }
 )
 _FIELDS = frozenset(

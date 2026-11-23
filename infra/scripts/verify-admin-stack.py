@@ -25,6 +25,7 @@ from pathlib import Path
 from threading import Barrier
 
 from admin_lab_transport import ContainerTransport
+from phase8a_evidence import LIVE_JOURNEYS, live_failures
 
 ROOT = Path(__file__).resolve().parents[2]
 COMPOSE = ROOT / "docker-compose.admin-acceptance.yml"
@@ -205,10 +206,12 @@ def assert_winner(results: list[Result], rejected: set[int]) -> list[int]:
 
 
 class Lab:
-    def __init__(self, work: Path, backend_image: str, client_image: str | None) -> None:
+    def __init__(
+        self, work: Path, backend_image: str, client_image: str | None, evidence_root: Path
+    ) -> None:
         self.project = f"naijanews-admin-{secrets.token_hex(6)}"
         self.work = work
-        self.output = ROOT / "backend/test-results/phase8a-https" / self.project
+        self.output = evidence_root / self.project
         self.output.mkdir(parents=True, exist_ok=False)
         self.backend_image = backend_image
         self.frontend_image = f"naijanews-frontend:{self.project}"
@@ -270,6 +273,7 @@ class Lab:
                 [executable(args[0]), *args[1:]],
                 cwd=ROOT,
                 input=input_text,
+                stdin=subprocess.DEVNULL if input_text is None else None,
                 capture_output=True,
                 text=True,
                 encoding="utf-8",
@@ -475,6 +479,7 @@ class Lab:
                 "docker-compose.admin-acceptance.yml",
                 "infra/scripts/verify-admin-stack.py",
                 "infra/scripts/admin_lab_transport.py",
+                "infra/scripts/phase8a_evidence.py",
             ],
             label="source inventory",
         )
@@ -678,7 +683,9 @@ class Lab:
         outcome = json.loads(lines[-1])
         self.report["browser_cases"] = outcome.get("observations", [])
         require(
-            result.returncode == 0 and len(outcome["observations"]) == 6,
+            result.returncode == 0
+            and len(outcome["observations"]) == len(LIVE_JOURNEYS)
+            and set(outcome["observations"]) == LIVE_JOURNEYS,
             f"Browser case failed: {outcome.get('failure', 'initialization')}"
             f" ({outcome.get('error', 'unknown')}, line {outcome.get('line', 'unknown')})"
             + (f": {outcome['fixture']}" if outcome.get("fixture") else ""),
@@ -899,6 +906,9 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--backend-image", default="naijanews-backend:dev")
     parser.add_argument(
+        "--evidence-root", type=Path, default=ROOT / "backend/test-results/phase8a-https"
+    )
+    parser.add_argument(
         "--container-browser-image", help="Use a local pinned Linux Playwright image"
     )
     options = parser.parse_args()
@@ -909,7 +919,12 @@ def main() -> None:
         parser.error("Use a valid local Docker image reference")
     failure = False
     with tempfile.TemporaryDirectory(prefix="naijanews-admin-tls-") as directory:
-        lab = Lab(Path(directory), options.backend_image, options.container_browser_image)
+        lab = Lab(
+            Path(directory),
+            options.backend_image,
+            options.container_browser_image,
+            options.evidence_root.resolve(),
+        )
         try:
             owner = lab.start()
             lab.report["migration"] = owner["migration"]
@@ -917,7 +932,10 @@ def main() -> None:
             lab.active_case = "real-chromium"
             print("Checking real browser account journeys", flush=True)
             primary = lab.browser(owner)
-            lab.report["cases"]["real-chromium"] = {"status": "passed", "count": 6}
+            lab.report["cases"]["real-chromium"] = {
+                "status": "passed",
+                "count": len(lab.report["browser_cases"]),
+            }
             lab.write_evidence()
             lab.case("lost-enqueue-worker-and-provider-recovery", lab.delivery)
             owner_session = lab.authenticate(primary, owner=True)
@@ -941,6 +959,12 @@ def main() -> None:
                 lab.report["cleanup"] = {"status": "failed", "reason": type(error).__name__}
                 lab.write_evidence()
                 print(f"Cleanup failed for {lab.project}", flush=True)
+        if problems := live_failures(lab.report):
+            failure = True
+            lab.report["acceptance_failures"] = problems
+            lab.write_evidence()
+            for problem in problems:
+                print(problem, flush=True)
         print(f"Evidence: {lab.output}", flush=True)
     raise SystemExit(1 if failure else 0)
 

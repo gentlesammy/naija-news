@@ -1,0 +1,15 @@
+[
+  {
+    "package": "pip",
+    "version": "25.0.1",
+    "total_entries": 12,
+    "unique_advisories": [
+      "PYSEC-2026-1795",
+      "PYSEC-2026-1796",
+      "PYSEC-2026-196",
+      "PYSEC-2026-2875",
+      "PYSEC-2026-2876",
+      "PYSEC-2026-3721"
+    ]
+  }
+]

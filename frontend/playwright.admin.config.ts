@@ -8,13 +8,16 @@ export default defineConfig({
   workers: 1,
   forbidOnly: true,
   timeout: 30000,
-  outputDir: "../backend/test-results/phase8a-admin-browser",
+  outputDir:
+    process.env.ADMIN_BROWSER_OUTPUT ??
+    "../backend/test-results/phase8a-admin-browser",
   reporter: [
     ["line"],
     [
       "json",
       {
         outputFile:
+          process.env.ADMIN_BROWSER_REPORT ??
           "../backend/test-results/phase8a-admin-browser/results.json",
       },
     ],

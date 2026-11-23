@@ -231,6 +231,7 @@ def login(email: str, password: str, context: security.Preauth, audit: AuditCont
             if rehash:
                 user.password_hash = _hash(password)
             digest, _ = _challenge(user, "password")
+            record("login.challenge_started", audit, entity_id=user.id)
         else:
             security.record_failure_in_transaction(email, audit)
     if digest is None:
@@ -286,6 +287,7 @@ def start_enrolment(
         ):
             purpose = row.purpose
             digest, secret = _challenge(user, purpose, setup=True, deadline=row.expires_at)
+            record("enrolment.started", audit, entity_id=user.id)
         else:
             if row is not None and row.consumed_at is None and row.attempts < 5:
                 row.attempts += 1
@@ -382,7 +384,7 @@ def logout(bearer: str | None, context: security.Preauth | None, audit: AuditCon
         with db.session.begin():
             sessions.management_lock()
             if context.challenge_hash:
-                db.session.execute(
+                target = db.session.scalar(
                     update(AdminChallenge)
                     .where(
                         AdminChallenge.token_hash == context.challenge_hash,
@@ -393,7 +395,10 @@ def logout(bearer: str | None, context: security.Preauth | None, audit: AuditCon
                         pending_totp_ciphertext=None,
                         pending_totp_key_id=None,
                     )
+                    .returning(AdminChallenge.user_id)
                 )
+                if target is not None:
+                    record("auth.challenge_cancelled", audit, entity_id=target)
         _drop(context)
     return Transition({}, clear=True)
 

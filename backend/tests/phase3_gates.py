@@ -12,6 +12,14 @@ from pluggy import Result
 from tests.phase4_requirements import PHASE4_REQUIREMENTS
 from tests.phase5_requirements import PHASE5_REQUIREMENTS
 from tests.phase6_requirements import PHASE6_REQUIREMENTS
+from tests.phase8a_requirements import PHASE8A_REQUIREMENTS
+
+REGISTRIES = {
+    "4": PHASE4_REQUIREMENTS,
+    "5": PHASE5_REQUIREMENTS,
+    "6": PHASE6_REQUIREMENTS,
+    "8a": PHASE8A_REQUIREMENTS,
+}
 
 REQUIRED_MODULES = frozenset(
     {
@@ -81,7 +89,7 @@ def pytest_addoption(parser: pytest.Parser) -> None:
     group.addoption(
         "--require-integration",
         action="store_true",
-        help="Require all Phase 3, Phase 4, Phase 5 and Phase 6 gates, without skips/xfails.",
+        help="Require Phases 3 through 6 and Phase 8a gates, without skips or xfails.",
     )
     group.addoption(
         "--phase3-evidence-dir",
@@ -92,6 +100,8 @@ def pytest_addoption(parser: pytest.Parser) -> None:
 
 def pytest_configure(config: pytest.Config) -> None:
     if config.getoption("--require-integration"):
+        if config.getoption("runxfail"):
+            raise pytest.UsageError("--require-integration cannot be combined with --runxfail")
         if not all(os.environ.get(key) for key in ("TEST_DATABASE_URL", "TEST_REDIS_URL")):
             raise pytest.UsageError(
                 "--require-integration needs TEST_DATABASE_URL and TEST_REDIS_URL "
@@ -124,24 +134,21 @@ class Phase3Gates:
         if missing:
             raise pytest.UsageError("Missing required Phase 3 gates: " + ", ".join(missing))
         self.selected = {item.nodeid: f"{item.path.name}::{item.name}" for item in selected}
-        required = {case for cases in PHASE4_REQUIREMENTS.values() for case in cases}
-        missing_phase4 = sorted(case for case in required if not self._matching(case))
-        if missing_phase4:
-            raise pytest.UsageError("Missing required Phase 4 gates: " + ", ".join(missing_phase4))
-        required_phase5 = {case for cases in PHASE5_REQUIREMENTS.values() for case in cases}
-        missing_phase5 = sorted(case for case in required_phase5 if not self._matching(case))
-        if missing_phase5:
-            raise pytest.UsageError("Missing required Phase 5 gates: " + ", ".join(missing_phase5))
-        required_phase6 = {case for cases in PHASE6_REQUIREMENTS.values() for case in cases}
-        missing_phase6 = sorted(case for case in required_phase6 if not self._matching(case))
-        if missing_phase6:
-            raise pytest.UsageError("Missing required Phase 6 gates: " + ", ".join(missing_phase6))
+        for phase, registry in REGISTRIES.items():
+            required = {case for cases in registry.values() for case in cases}
+            absent = sorted(
+                case for case in required if not self._matching(case, exact=phase == "8a")
+            )
+            if absent:
+                raise pytest.UsageError(
+                    f"Missing required Phase {phase} gates: " + ", ".join(absent)
+                )
 
-    def _matching(self, case: str) -> list[str]:
+    def _matching(self, case: str, *, exact: bool) -> list[str]:
         return [
             node
             for node, name in self.selected.items()
-            if name == case or name.startswith(case + "[")
+            if name == case or (not exact and name.startswith(case + "["))
         ]
 
     @pytest.hookimpl(hookwrapper=True)
@@ -161,103 +168,43 @@ class Phase3Gates:
             self.reports.setdefault(item.nodeid, {})[report.when] = report.outcome
 
     def pytest_sessionfinish(self, session: pytest.Session, exitstatus: int) -> None:
+        passed_phases = {"setup": "passed", "call": "passed", "teardown": "passed"}
+        if exitstatus == 0 and (
+            not self.selected
+            or any(self.reports.get(node) != passed_phases for node in self.selected)
+        ):
+            session.exitstatus = pytest.ExitCode.TESTS_FAILED
         output = self.config.getoption("--phase3-evidence-dir")
         if output is None:
             return
-        requirements = {}
-        for name, cases in PHASE4_REQUIREMENTS.items():
-            nodes = sorted({node for case in cases for node in self._matching(case)})
-            passed = (
-                all(self._matching(case) for case in cases)
-                and bool(nodes)
-                and all(
-                    self.reports.get(node)
-                    == {"setup": "passed", "call": "passed", "teardown": "passed"}
-                    for node in nodes
-                )
-            )
-            requirements[name] = {
-                "status": "passed" if passed else "incomplete-or-failed",
-                "cases": nodes,
-            }
-        phase5_requirements = {}
-        for name, cases in PHASE5_REQUIREMENTS.items():
-            nodes = sorted({node for case in cases for node in self._matching(case)})
-            passed = (
-                all(self._matching(case) for case in cases)
-                and bool(nodes)
-                and all(
-                    self.reports.get(node)
-                    == {"setup": "passed", "call": "passed", "teardown": "passed"}
-                    for node in nodes
-                )
-            )
-            phase5_requirements[name] = {
-                "status": "passed" if passed else "incomplete-or-failed",
-                "cases": nodes,
-            }
         output.mkdir(parents=True, exist_ok=True)
-        phase6_requirements = {}
-        for name, cases in PHASE6_REQUIREMENTS.items():
-            nodes = sorted({node for case in cases for node in self._matching(case)})
-            passed = (
-                all(self._matching(case) for case in cases)
-                and bool(nodes)
-                and all(
-                    self.reports.get(node)
-                    == {"setup": "passed", "call": "passed", "teardown": "passed"}
-                    for node in nodes
+        for phase, registry in REGISTRIES.items():
+            requirements = {}
+            for name, cases in registry.items():
+                matches = [self._matching(case, exact=phase == "8a") for case in cases]
+                nodes = sorted({node for match in matches for node in match})
+                passed = (
+                    all(matches)
+                    and bool(nodes)
+                    and all(self.reports.get(node) == passed_phases for node in nodes)
                 )
+                requirements[name] = {
+                    "status": "passed" if passed else "incomplete-or-failed",
+                    "cases": nodes,
+                }
+            (output / f"phase{phase}-acceptance.json").write_text(
+                json.dumps(
+                    {
+                        "schema_version": 1,
+                        "exit_status": int(session.exitstatus),
+                        "duration_seconds": time.perf_counter() - self.started,
+                        "selected_integration_cases": len(self.selected),
+                        "requirements": requirements,
+                        "cases": self.reports,
+                    },
+                    indent=2,
+                    sort_keys=True,
+                )
+                + "\n",
+                encoding="utf-8",
             )
-            phase6_requirements[name] = {
-                "status": "passed" if passed else "incomplete-or-failed",
-                "cases": nodes,
-            }
-        (output / "phase6-acceptance.json").write_text(
-            json.dumps(
-                {
-                    "schema_version": 1,
-                    "exit_status": int(exitstatus),
-                    "duration_seconds": time.perf_counter() - self.started,
-                    "selected_integration_cases": len(self.selected),
-                    "requirements": phase6_requirements,
-                    "cases": self.reports,
-                },
-                indent=2,
-                sort_keys=True,
-            )
-            + "\n",
-            encoding="utf-8",
-        )
-        (output / "phase4-acceptance.json").write_text(
-            json.dumps(
-                {
-                    "schema_version": 1,
-                    "exit_status": int(exitstatus),
-                    "duration_seconds": time.perf_counter() - self.started,
-                    "selected_integration_cases": len(self.selected),
-                    "requirements": requirements,
-                    "cases": self.reports,
-                },
-                indent=2,
-                sort_keys=True,
-            )
-            + "\n",
-            encoding="utf-8",
-        )
-        (output / "phase5-acceptance.json").write_text(
-            json.dumps(
-                {
-                    "schema_version": 1,
-                    "exit_status": int(exitstatus),
-                    "duration_seconds": time.perf_counter() - self.started,
-                    "selected_integration_cases": len(self.selected),
-                    "requirements": phase5_requirements,
-                    "cases": self.reports,
-                },
-                indent=2,
-                sort_keys=True,
-            )
-            + "\n",
-            encoding="utf-8",
-        )

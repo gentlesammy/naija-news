@@ -1,5 +1,17 @@
 # NaijaNews
 
+The [Phase 9 deployment plan](milestone9_plan.md) breaks AWS deployment and
+production hardening into proposed stages 9.0–9.11, with dependencies,
+acceptance checks and an operator handoff.
+
+[Stages 8a.12–8a.13](docs/phase-8a-verification.md) add mandatory admin route,
+CSRF, audit, and production browser acceptance. The
+[operator handoff](docs/phase-8a-handoff.md) covers rollout through migration
+`c880001`, two-owner bootstrap, recovery, and incident response. The
+[ASVS review](docs/security/phase-8a-asvs.md) tracks open security findings.
+Independent review, deployment verification, hosted CI, and owner acceptance
+remain pending.
+
 [Stage 8a.11](docs/phase-8a-stage-8a.11.md) adds the standalone admin HTTPS
 acceptance lab. Its Windows and Bash runners create a disposable Compose
 project, exercise real Chromium cookies and independent Flask processes,

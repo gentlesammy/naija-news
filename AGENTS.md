@@ -8,6 +8,15 @@ Conventions for anyone (human or AI agent) working in this repository. Read [arc
 
 ## Current milestone checkpoint
 
+- **Stages 8a.12–8a.13 (2026-11-23):** [Acceptance ledger](docs/phase-8a-verification.md),
+  [operator handoff](docs/phase-8a-handoff.md) and [ASVS review](docs/security/phase-8a-asvs.md).
+  Required backend tests retain Phases 3–6 and add exact admin cases, including
+  the Flask route and authority matrix. The serial admin browser runner requires
+  both the production synthetic and isolated HTTPS lanes. Restricted challenge
+  creation and cancellation record primary audit events in the owning
+  transaction. Rollout still uses `c880001`. See the ledger for measured outcomes
+  and pending independent, manual, deployment, hosted and owner gates.
+
 - **Stage 8a.11:** [Report](docs/phase-8a-stage-8a.11.md) and
   [ADR 0025](docs/adr/0025-isolated-https-admin-acceptance.md) introduce the
   standalone admin HTTPS lab. Use `infra/scripts/verify-admin-stack.ps1` or

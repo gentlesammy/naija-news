@@ -1,0 +1,174 @@
+{
+  "schema_version": 1,
+  "review_date": "2026-11-23",
+  "base_revision": "075b7d14bdd7c69103efde7c4fdc3276bc0dbb76",
+  "backend": {
+    "cases": 1407,
+    "failures": [
+      "test_required_gate_rejects_false_success[skip]",
+      "test_required_gate_rejects_false_success[setup-skip]",
+      "test_required_gate_rejects_false_success[xfail]",
+      "test_required_gate_rejects_false_success[pass]",
+      "test_phase4_gate_requires_variants_and_records_evidence[False]",
+      "test_phase4_gate_requires_variants_and_records_evidence[True]",
+      "test_query_and_retirement_gates_require_variants_and_record_evidence[5-False]",
+      "test_query_and_retirement_gates_require_variants_and_record_evidence[5-True]",
+      "test_query_and_retirement_gates_require_variants_and_record_evidence[6-False]",
+      "test_query_and_retirement_gates_require_variants_and_record_evidence[6-True]"
+    ],
+    "errors": [],
+    "skips": [],
+    "exit_status": 1,
+    "integration_cases": 780,
+    "phase8a_groups": {
+      "abuse-and-account-lifecycle": "passed",
+      "committed-notification-delivery": "passed",
+      "csrf-for-every-mutation": "passed",
+      "permissions-and-live-contract": "passed",
+      "populated-storage-and-audit-acl": "passed",
+      "session-deadlines-and-availability": "passed",
+      "single-consumption-and-last-owner": "passed",
+      "transactional-audit": "passed"
+    },
+    "cleanup": {
+      "networks": 0,
+      "project": "naijanews-test-d234fb5f9aee",
+      "containers": 0
+    },
+    "updated_gate_regression_windows": {
+      "cases": 16,
+      "failures": [],
+      "errors": [],
+      "skips": []
+    },
+    "updated_gate_regression_linux": {
+      "cases": 16,
+      "failures": [],
+      "errors": [],
+      "skips": []
+    }
+  },
+  "preliminary": [
+    {
+      "trial": "focused Flask harness",
+      "passed": 23,
+      "failed": 27
+    },
+    {
+      "trial": "Windows bind-mounted required suite",
+      "passed": 171,
+      "status": "interrupted"
+    }
+  ],
+  "browser": {
+    "schema_version": 1,
+    "started_at": "2026-11-23T07:49:57.762305+00:00",
+    "revision": "075b7d14bdd7c69103efde7c4fdc3276bc0dbb76",
+    "source_sha256": "adc934344ea6bc5a8d0aaff0b079414b4065c37a9bb2b071ae9b42a020f98950",
+    "lanes": {
+      "synthetic": {
+        "status": "passed",
+        "problems": []
+      },
+      "https": {
+        "status": "passed",
+        "problems": [],
+        "report": "https/naijanews-admin-782c40ca164c/evidence.json"
+      }
+    },
+    "counts": {
+      "startTime": "2026-11-23T07:50:35.581Z",
+      "duration": 53015.102,
+      "expected": 15,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    }
+  },
+  "frontend_tests": [
+    "Test Files  28 passed (28)",
+    "Tests  360 passed (360)"
+  ],
+  "static": {
+    "ruff": "passed",
+    "mypy_files": 125,
+    "import_contracts": 6,
+    "bandit": "passed",
+    "declared_requirements_audit": "passed",
+    "installed_image_audit": "failed",
+    "gitleaks": {
+      "commits": 47,
+      "leaks": 0,
+      "working_source_leaks": 0
+    },
+    "frontend": {
+      "lint": 0,
+      "typecheck": 0,
+      "format:check": 0,
+      "types": 0,
+      "types:admin": 0,
+      "contract-drift": 0
+    },
+    "frontend_high_gate": "passed"
+  },
+  "pending": [
+    "independent security decisions and manual accessibility",
+    "approved populated deployment and live provider",
+    "GitHub remote and hosted CI",
+    "owner decisions and sign-off"
+  ],
+  "artifacts": [
+    {
+      "name": "backend-source-files.json.gz",
+      "sha256": "1fd90515120d8aae57f91f91b5b1cec96e407f89452bd7db06d76a912168f2e2"
+    },
+    {
+      "name": "backend-source.json",
+      "sha256": "e0ac3746231f1e23b73b4e0c383215e66f1314cf2633da1e2906635523806e6d"
+    },
+    {
+      "name": "browser-acceptance.json",
+      "sha256": "0998e932aee863b8d6a657b6112771a868ef95c297c2be38bfc4f5d64b433f40"
+    },
+    {
+      "name": "browser-earlier-trials.json",
+      "sha256": "854815ffad0c6abf7efafe7f893e0f58bd2dae160a88f49984ab17e5eff44c9d"
+    },
+    {
+      "name": "credentials.json",
+      "sha256": "5da5aa00ba8e6713d0d7582e3b0fc801734fed222f1c48448bef7dc8a3587315"
+    },
+    {
+      "name": "frontend-advisories.json",
+      "sha256": "7d1c32a21498ec2c29fa0ad4c31986812ef940af841a129041cf2cf5ed16d464"
+    },
+    {
+      "name": "https-evidence.json",
+      "sha256": "495ff0a1802e483f2958c88325e45df7e2d475ad5675415ec4de647cb7fc44e1"
+    },
+    {
+      "name": "installed-image-advisories.json",
+      "sha256": "3cc6278c30386464143bad9c889e5d09fd239dfb1c7b7f3feea0caecc642696b"
+    },
+    {
+      "name": "interrupted-bind-mount-phase8a-acceptance.json.gz",
+      "sha256": "c8866e62760c89a732ae51cf54a57b4a40ec64ee5ffc0e00d2b704f28d778f14"
+    },
+    {
+      "name": "phase4-acceptance.json.gz",
+      "sha256": "08e26f52a604a603b00acb95e57e1fc8d390b8eca84340b57bed8b0addc39fe3"
+    },
+    {
+      "name": "phase5-acceptance.json.gz",
+      "sha256": "3bacebf3b89c1ceaa6777a755ca130945e8d4fb6f280c7b976d9c75dc1e4ec90"
+    },
+    {
+      "name": "phase6-acceptance.json.gz",
+      "sha256": "26b7d35247ace326299979331c5faf7c455a4e40ae75c3491af8f9cebe3d7bfe"
+    },
+    {
+      "name": "phase8a-acceptance.json.gz",
+      "sha256": "599e379815c896b491e3dcd1936fa051a8dbf79cd4ad7ff76dbe71e4eca3eaac"
+    }
+  ]
+}

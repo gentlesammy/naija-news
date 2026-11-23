@@ -579,6 +579,14 @@ Below the cards: the top 5 failing feeds, ingestion lag (time since the last new
 
 ## 7c. Admin security
 
+**Stages 8a.12–8a.13:** The [acceptance ledger](docs/phase-8a-verification.md),
+[ASVS review](docs/security/phase-8a-asvs.md), and
+[operator handoff](docs/phase-8a-handoff.md) cover independent route and journey
+inventories, the current outcomes, and rollout and recovery. Restricted login
+and enrolment challenge creation and cancellation write redacted primary audit
+events in the owning SQL transaction. The phase release ledger tracks the
+independent review, deployment, hosted CI and owner decisions.
+
 **Stage 8a.11:** [Report](docs/phase-8a-stage-8a.11.md) and
 [ADR 0025](docs/adr/0025-isolated-https-admin-acceptance.md) describe the
 isolated nginx TLS lab, real Chromium and Flask account journeys, and

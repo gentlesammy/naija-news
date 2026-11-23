@@ -1,0 +1,72 @@
+[
+  {
+    "runner": {
+      "schema_version": 1,
+      "started_at": "2026-11-23T05:33:52.417854+00:00",
+      "revision": "075b7d14bdd7c69103efde7c4fdc3276bc0dbb76",
+      "source_sha256": "f86c0398279acfb43b447a5702ee7ffb7a4dc58075e5d33f1248cd89c51c93e2",
+      "lanes": {
+        "synthetic": {
+          "status": "passed",
+          "problems": []
+        },
+        "https": {
+          "status": "failed",
+          "problems": [
+            "HTTPS runner exited unsuccessfully",
+            "Admin HTTPS inventory differs: missing=['cross-process-consumption-and-revocation', 'redis-and-postgres-fail-closed'], extra=[], duplicate=[]",
+            "HTTPS runner recorded an execution failure",
+            "HTTPS group did not pass: lost-enqueue-worker-and-provider-recovery"
+          ],
+          "report": "https/naijanews-admin-389060e48edb/evidence.json"
+        }
+      }
+    },
+    "https": {
+      "project": "naijanews-admin-389060e48edb",
+      "cases": {
+        "https-network-cors-and-csrf": {
+          "status": "passed",
+          "detail": {
+            "document_and_api_paths": 12,
+            "internal_denials": 28,
+            "isolated_tls_trust": true
+          }
+        },
+        "real-chromium": {
+          "status": "passed",
+          "count": 6
+        },
+        "lost-enqueue-worker-and-provider-recovery": {
+          "status": "failed",
+          "reason": "driver state exceeded 120 seconds"
+        }
+      },
+      "client": "isolated-linux-ingress-namespace",
+      "frontend_source_sha256": "875dc920642c8cc062c6efe74d75d3ecc628d617ed32bd765dbcc6d7fddc7c36",
+      "git_revision": "075b7d14bdd7c69103efde7c4fdc3276bc0dbb76",
+      "migration": "c880001",
+      "browser_cases": [
+        "trusted-tls-csp-and-frame-denial",
+        "owner-enrolment-and-first-party-cookies",
+        "owner-invitation-enrolment-and-sign-in",
+        "step-up-expiry-password-change-and-logout",
+        "recovery-and-idle-session-expiry",
+        "login-lockout-at-real-threshold"
+      ],
+      "failed": {
+        "case": "lost-enqueue-worker-and-provider-recovery",
+        "reason": "driver state exceeded 120 seconds"
+      },
+      "cleanup": {
+        "containers": 0,
+        "networks": 0
+      },
+      "acceptance_failures": [
+        "Admin HTTPS inventory differs: missing=['cross-process-consumption-and-revocation', 'redis-and-postgres-fail-closed'], extra=[], duplicate=[]",
+        "HTTPS runner recorded an execution failure",
+        "HTTPS group did not pass: lost-enqueue-worker-and-provider-recovery"
+      ]
+    }
+  }
+]

@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "started_at": "2026-11-23T07:49:57.762305+00:00",
+  "revision": "075b7d14bdd7c69103efde7c4fdc3276bc0dbb76",
+  "source_sha256": "adc934344ea6bc5a8d0aaff0b079414b4065c37a9bb2b071ae9b42a020f98950",
+  "lanes": {
+    "synthetic": {
+      "status": "passed",
+      "problems": []
+    },
+    "https": {
+      "status": "passed",
+      "problems": [],
+      "report": "https/naijanews-admin-782c40ca164c/evidence.json"
+    }
+  }
+}
